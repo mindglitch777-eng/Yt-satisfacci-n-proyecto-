@@ -1,0 +1,14 @@
+# "WHICH ONE CAN REACH THE CENTER?" (grabación 20261130_002404, ~85 s)
+
+## Mecánica
+- Disco de anillos concéntricos hechos de ladrillitos, con una calavera en el centro.
+- Arriba, una barra con 6 concursantes (PHONE 15 cm, CRAYON 9 cm, ERASER 5 cm, COIN 2,4 cm, PAPER CLIP 3 cm, GLITTER 0,2 mm). El que juega tiene un círculo blanco; el que se trabó, una X roja.
+- El objeto da vueltas pegado al borde exterior (una vuelta cada ~2,75 s) y en cada vuelta se come un grosor de capa, en espiral. Los pedacitos salen volando hacia afuera.
+- La cámara se acerca para que la órbita se vea siempre del mismo tamaño. El color del borde que se come cambia por etapa (rojo → naranja → amarillo → verde → celeste → azul → violeta → rosa) y hacia el centro avanza la gama.
+- Cuanto más grande el objeto, antes se traba y sale el siguiente desde donde quedó.
+
+## Turnos medidos
+teléfono 0–4 s · crayón 4–26 · goma 26–38 · moneda 38–47 · clip 47–68 · brillantina 68–84 (llega al centro).
+
+## Implementación
+Anillos geométricos (cada uno 2,5% más chico), así se ven igual a cualquier zoom. Los anillos enteros se dibujan en una imagen guardada (60 fps); solo los que se están comiendo se dibujan en vivo. Lleva el mismo phonk propio.
