@@ -36,8 +36,8 @@ small{color:var(--muted)}
 <canvas id="c"></canvas>
 <div id="panel"><div class="box">
  <h1>¿Quién llega <b>al centro?</b></h1>
- <p class="hint">Copia medida del video "WHICH ONE CAN REACH THE CENTER?": un disco de anillos de ladrillitos de colores. Cada objeto da vueltas pegado al borde (una vuelta cada 2,75 s) y se come una capa por vuelta, en espiral, mientras la cámara se acerca. Los grandes se traban antes. Turnos medidos: teléfono 0–4 s, crayón 4–26, goma 26–38, moneda 38–47, clip 47–68 y brillantina 68–84, que llega al centro. Tocá <b>Empezar</b> y grabá.</p>
- <label>Título <input type="text" id="t1" value="WHICH ONE CAN REACH THE CENTER?"></label>
+ <p class="hint">Copia medida del video "WHICH ONE CAN REACH THE CENTER?": un disco de anillos de ladrillitos de colores. Cada leyenda (personajes históricos, dominio público) rueda pegada al borde (una vuelta cada 2,75 s) y se come una capa por vuelta, en espiral, mientras la cámara se acerca. Los grandes se traban antes. Turnos medidos: 0–4 s, 4–26, 26–38, 38–47, 47–68 y 68–84 (la última llega al centro). Tocá <b>Empezar</b> y grabá.</p>
+ <label>Título <input type="text" id="t1" value="WHICH LEGEND CAN REACH THE CENTER?"></label>
  <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="mus" checked style="width:auto"> Música phonk propia (sin derechos)</label>
  <button id="go" type="button">▶ Empezar</button>
@@ -46,7 +46,7 @@ small{color:var(--muted)}
 {
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
 $('vol').addEventListener('input',()=>$('vVol').textContent=(+$('vol').value).toFixed(2));
-try{const v=JSON.parse(localStorage.getItem('rg1')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k]}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('rg2')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k]}catch(e){}
 
 // ---------- audio ----------
 let ac,master,verb;
@@ -78,8 +78,9 @@ const alive=new Uint8Array(NR*SG),aliveN=new Int16Array(NR);
 // y hacia el centro avanza ~75° de tono. Así en pantalla se ve una sola gama que va cambiando a medida que se cava.
 const LH=Math.log(HOLE),hue=k=>{const p=Math.log(Math.max(front,HOLE))/LH,rel=Math.min(1,Math.log(front/rOut(k))/Math.max(.2,Math.log(front/HOLE)));return(12+p*330+Math.max(0,rel)*75)%360};
 // ---------- concursantes (turnos medidos en el video) ----------
-const C=[{n:'PHONE',s:'15 cm',t0:0,t1:4,rEnd:.82,L:2.1},{n:'CRAYON',s:'9 cm',t0:4,t1:26,rEnd:.45,L:4.2},{n:'ERASER',s:'5 cm',t0:26,t1:38,rEnd:.28,L:1.7},
- {n:'COIN',s:'2.4 cm',t0:38,t1:47,rEnd:.18,L:1},{n:'PAPER CLIP',s:'3 cm',t0:47,t1:68,rEnd:.08,L:3.2},{n:'GLITTER',s:'0.2 mm',t0:68,t1:84,rEnd:HOLE,L:1}];
+// leyendas históricas (todas de hace siglos: dominio público); retratos propios dibujados con código
+const C=[{n:'LINCOLN',s:'1809',t0:0,t1:4,rEnd:.82,L:1},{n:'NAPOLEON',s:'1769',t0:4,t1:26,rEnd:.45,L:1},{n:'BEETHOVEN',s:'1770',t0:26,t1:38,rEnd:.28,L:1},
+ {n:'DA VINCI',s:'1452',t0:38,t1:47,rEnd:.18,L:1},{n:'NEWTON',s:'1643',t0:47,t1:68,rEnd:.08,L:1},{n:'CLEOPATRA',s:'69 BC',t0:68,t1:84,rEnd:HOLE,L:1}];
 const REV=2.75;let rStart=[];{let r=1;for(const c of C){rStart.push(r);const revs=(c.t1-c.t0)/REV;c.th=(r-c.rEnd)/revs;r=c.rEnd}}
 // ---------- estado ----------
 let W,H,U,dpr,CX,CY;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H/2+U*.08}
@@ -110,11 +111,12 @@ let DC=null,dcZ=0,dcKey='',dcH=-1;
 function diskCache(){const tp=2*Math.PI,key=Array.from(aliveN,(n,k)=>n===SG?1:0).join(''),hk=Math.round(hue(0));
  if(DC&&Math.abs(zoom/dcZ-1)<.04&&key===dcKey&&Math.abs(hk-dcH)<3)return;dcZ=zoom;dcKey=key;dcH=hk;
  const S=Math.ceil(Math.min(W,H)*1.1*dpr);if(!DC){DC=document.createElement('canvas')}DC.width=DC.height=S;const g=DC.getContext('2d'),m=S/2,z=zoom*dpr;
- for(let k=0;k<NR;k++){const ro=rOut(k)*z,ri=rIn(k)*z;if(ro<1)break;if(aliveN[k]!==SG)continue;g.fillStyle=`hsl(${hue(k)},95%,${48+(k%2)*4}%)`;g.beginPath();g.arc(m,m,ro,0,tp);g.arc(m,m,ri,0,tp,true);g.fill()}
- g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=.8*dpr;g.beginPath();
- for(let k=0;k<NR;k+=4){const ro=rOut(k)*z,ri=rIn(Math.min(NR-1,k+3))*z;if(ro<6*dpr)break;let full=true;for(let q=k;q<k+4&&q<NR;q++)if(aliveN[q]!==SG)full=false;if(!full)continue;
-  const st=ro*tp/SG<3*dpr?2:1;for(let j=0;j<SG;j+=st){const a=j/SG*tp,c=Math.cos(a),s=Math.sin(a);g.moveTo(m+c*ri,m+s*ri);g.lineTo(m+c*ro,m+s*ro)}}
- g.stroke();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=dpr;g.beginPath();for(let k=0;k<NR;k+=8){const ro=rOut(k)*z;if(ro<4)break;if(aliveN[k]!==SG)continue;g.moveTo(m+ro,m);g.arc(m,m,ro,0,tp)}g.stroke()}
+ for(let k=0;k<NR;k++){const ro=rOut(k)*z,ri=rIn(k)*z;if(ro<1)break;if(aliveN[k]!==SG)continue;g.fillStyle=`hsl(${hue(k)},95%,${48+(k%2)*5}%)`;g.beginPath();g.arc(m,m,ro,0,tp);g.arc(m,m,ri,0,tp,true);g.fill()}
+ // separación de cada anillo + ladrillos alternados (como una pared): así se ve cada anillo, no solo el color
+ for(let k=0;k<NR;k++){const ro=rOut(k)*z,ri=rIn(k)*z,th=ro-ri;if(ro<3*dpr)break;if(aliveN[k]!==SG)continue;
+  g.strokeStyle=k%5===0?'rgba(255,255,255,.7)':'rgba(0,0,0,.45)';g.lineWidth=Math.max(.6*dpr,th*(k%5===0?.1:.14));g.beginPath();g.arc(m,m,ro,0,tp);g.stroke();
+  if(th<2.2*dpr)continue;const nb=Math.max(24,Math.min(SG,Math.round(ro*tp/(th*2.2)))),off=(k%2)*.5;g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=Math.max(.5*dpr,th*.09);g.beginPath();
+  for(let j=0;j<nb;j++){const a=(j+off)/nb*tp,c=Math.cos(a),s=Math.sin(a);g.moveTo(m+c*(ri+th*.08),m+s*(ri+th*.08));g.lineTo(m+c*(ro-th*.08),m+s*(ro-th*.08))}g.stroke()}}
 function drawDisk(){const tp=2*Math.PI;diskCache();const sc=zoom/dcZ,S=DC.width/dpr*sc;cx.drawImage(DC,CX-S/2,CY-S/2,S,S);
  for(let k=0;k<NR;k++){const ro=rOut(k)*zoom,ri=rIn(k)*zoom;if(ro<1)break;if(!aliveN[k]||aliveN[k]===SG)continue;
   cx.fillStyle=`hsl(${hue(k)},95%,${48+(k%2)*4}%)`;cx.beginPath();for(let j=0;j<SG;j++){if(!alive[k*SG+j])continue;const a=j/SG*tp,b=(j+1)/SG*tp;cx.moveTo(CX+Math.cos(a)*ri,CY+Math.sin(a)*ri);cx.arc(CX,CY,ro,a,b);cx.arc(CX,CY,ri,b,a,true);cx.closePath()}cx.fill()}}
@@ -122,15 +124,29 @@ function skull(x,y,r){cx.fillStyle='#000';cx.beginPath();cx.arc(x,y,r*1.5,0,6.28
  cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y-r*.15,r*.72,0,6.283);cx.fill();cx.fillRect(x-r*.42,y+r*.3,r*.84,r*.45);
  cx.fillStyle='#000';cx.beginPath();cx.arc(x-r*.28,y-r*.12,r*.2,0,6.283);cx.arc(x+r*.28,y-r*.12,r*.2,0,6.283);cx.fill();cx.beginPath();cx.moveTo(x,y+r*.05);cx.lineTo(x-r*.1,y+r*.25);cx.lineTo(x+r*.1,y+r*.25);cx.fill();
  for(let i=-1;i<=1;i++)cx.fillRect(x+i*r*.22-r*.03,y+r*.42,r*.06,r*.3)}
-// los objetos (dibujados por código), orientados según la tangente
-function drawObj(i,x,y,len,thk,rot,scale=1){cx.save();cx.translate(x,y);cx.rotate(rot);cx.scale(scale,scale);const l=len/2,t=thk/2;
- if(i===0){cx.fillStyle='#1b1f2a';rr(-l,-t,len,thk,t*.35);const g=cx.createLinearGradient(-l,-t,l,t);g.addColorStop(0,'#3a6bff');g.addColorStop(.5,'#8a5cff');g.addColorStop(1,'#2fb7ff');cx.fillStyle=g;rr(-l*.9,-t*.75,len*.9,thk*.75,t*.2)}
- else if(i===1){cx.fillStyle='#2f6bff';rr(-l,-t*.7,len*.86,thk*.7*2,t*.3);cx.fillStyle='#1d4ad0';cx.beginPath();cx.moveTo(l*.72,-t*.7);cx.lineTo(l,0);cx.lineTo(l*.72,t*.7);cx.fill();cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(-l*.8,-t*.4,len*.6,t*.2)}
- else if(i===2){cx.fillStyle='#f2f2f2';rr(-l,-t,len,thk,t*.2);cx.fillStyle='#2f5bd6';cx.fillRect(-l*.2,-t,len*.35,thk);cx.fillStyle='#e8343a';cx.fillRect(l*.45,-t,len*.05,thk)}
- else if(i===3){const g=cx.createRadialGradient(-t*.3,-t*.3,t*.1,0,0,t);g.addColorStop(0,'#fff3b0');g.addColorStop(.5,'#f2c230');g.addColorStop(1,'#b07d10');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,t,0,6.283);cx.fill()}
- else if(i===4){cx.strokeStyle='#d6dbe3';cx.lineWidth=t*.35;cx.beginPath();cx.moveTo(-l*.6,-t*.5);cx.lineTo(l*.8,-t*.5);cx.arc(l*.8,0,t*.5,-Math.PI/2,Math.PI/2);cx.lineTo(-l,t*.5);cx.arc(-l,0,t*.5,Math.PI/2,Math.PI*1.5);cx.lineTo(l*.5,-t*.5+t*.05);cx.stroke()}
- else{for(let k=0;k<6;k++){cx.fillStyle=`hsl(${k*60},90%,65%)`;cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,t*1.1,k*Math.PI/3,(k+1)*Math.PI/3);cx.fill()}}
- cx.restore()}
+// retratos propios (caricatura simple) de cada leyenda; d = diámetro
+const SKIN='#f1c9a0';
+function drawObj(i,x,y,d,_t,rot,scale=1){const r=d/2;cx.save();cx.translate(x,y);cx.rotate(rot||0);
+ // ficha: aro de color + cara
+ cx.fillStyle=['#3b5bdb','#c92a2a','#5f3dc4','#2b8a3e','#e67700','#c2255c'][i];cx.beginPath();cx.arc(0,0,r,0,6.283);cx.fill();
+ cx.save();cx.beginPath();cx.arc(0,0,r*.86,0,6.283);cx.clip();cx.fillStyle='#fdf3e7';cx.fillRect(-r,-r,2*r,2*r);
+ const f=(c,px,py,rx,ry,a0=0,a1=6.283)=>{cx.fillStyle=c;cx.beginPath();cx.ellipse(px*r,py*r,rx*r,ry*r,0,a0,a1);cx.fill()};
+ const eyes=(y=-.02)=>{f('#222',-.18,y,.06,.07);f('#222',.18,y,.06,.07);f('#c0392b',0,.3,.13,.05)};
+ if(i===0){ // Lincoln: galera negra y barba
+  f(SKIN,0,.08,.42,.5);f('#1a1a1a',0,.42,.4,.28);f(SKIN,0,.22,.25,.14);cx.fillStyle='#111';cx.fillRect(-r*.38,-r*1,r*.76,r*.62);cx.fillRect(-r*.6,-r*.42,r*1.2,r*.12);eyes(-.02)}
+ else if(i===1){ // Napoleón: bicornio y mechón
+  f(SKIN,0,.12,.42,.5);cx.fillStyle='#111';cx.beginPath();cx.moveTo(-r*.9,-r*.3);cx.quadraticCurveTo(0,-r*1.05,r*.9,-r*.3);cx.quadraticCurveTo(0,-r*.48,-r*.9,-r*.3);cx.fill();
+  f('#c9a227',0,-.42,.09,.09);f('#3b2a1a',-.18,-.22,.16,.08);eyes(.05)}
+ else if(i===2){ // Beethoven: pelo gris despeinado
+  for(let k=0;k<9;k++){const a=Math.PI*(.95+k*.14);f('#8c8c8c',Math.cos(a)*.42,Math.sin(a)*.42-.05,.2,.2)}f(SKIN,0,.12,.4,.48);cx.fillStyle='#222';cx.fillRect(-r*.28,-r*.12,r*.2,r*.04);cx.fillRect(r*.08,-r*.12,r*.2,r*.04);eyes(.02)}
+ else if(i===3){ // Da Vinci: pelo y barba largos blancos
+  f('#e9e9e9',0,0,.55,.62);f(SKIN,0,-.05,.34,.38);f('#efefef',0,.42,.36,.38);f(SKIN,0,.15,.18,.07);eyes(-.08)}
+ else if(i===4){ // Newton: peluca de rulos blancos
+  for(let k=0;k<12;k++){const a=Math.PI*(.75+k*.13);f('#f4f4f4',Math.cos(a)*.48,Math.sin(a)*.48+.05,.18,.2);f('#d8d8d8',Math.cos(a)*.48,Math.sin(a)*.48+.12,.08,.08)}f(SKIN,0,.08,.38,.46);eyes(.02)}
+ else{ // Cleopatra: pelo negro recto, vincha dorada
+  f('#111',0,.05,.6,.66);f(SKIN,0,.08,.36,.44);cx.fillStyle='#111';cx.fillRect(-r*.38,-r*.38,r*.76,r*.22);cx.fillStyle='#e0b030';cx.fillRect(-r*.42,-r*.2,r*.84,r*.06);f('#e0b030',0,-.2,.07,.08);
+  cx.strokeStyle='#1a1a1a';cx.lineWidth=r*.05;cx.beginPath();cx.moveTo(-.3*r,-.02*r);cx.lineTo(-.06*r,-.02*r);cx.moveTo(.06*r,-.02*r);cx.lineTo(.3*r,-.02*r);cx.stroke();eyes(.02)}
+ cx.restore();cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=Math.max(1,r*.08);cx.beginPath();cx.arc(0,0,r*.93,0,6.283);cx.stroke();cx.restore()}
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h);cx.fill()}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
  budget=6;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
@@ -143,7 +159,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  drawDisk();
  for(const d of debris){d.x+=d.vx*dt;d.y+=d.vy*dt;d.a+=d.va*dt;d.l-=dt;const[sx,sy]=W2S(d.x,d.y),sz=Math.max(1.5,d.s*zoom);cx.save();cx.translate(sx,sy);cx.rotate(d.a);cx.globalAlpha=Math.min(1,d.l);cx.fillStyle=`hsl(${hue(d.k)},95%,55%)`;cx.beginPath();cx.moveTo(-sz,-sz*.6);cx.lineTo(sz,0);cx.lineTo(-sz,sz*.6);cx.fill();cx.restore()}cx.globalAlpha=1;debris=debris.filter(d=>d.l>0);
  skull(CX,CY,Math.max(6,HOLE*.55*zoom));
- if(!ended){const[x,y]=W2S(Math.cos(ang)*rc,Math.sin(ang)*rc);cx.shadowColor='rgba(80,140,255,.6)';cx.shadowBlur=8;drawObj(ci,x,y,c.L*c.th*zoom,c.th*zoom,ang+Math.PI/2);cx.shadowBlur=0}
+ if(!ended){const d=Math.max(c.th*zoom*1.05,U*.1),rp=front+d/zoom*.12;const[x,y]=W2S(Math.cos(ang)*rp,Math.sin(ang)*rp);drawObj(ci,x,y,d,0,Math.sin(T*3)*.25)}
  cx.restore();
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${Math.min(.8,flash*.4)})`;cx.fillRect(0,0,W,H)}
  // título y barra de concursantes
@@ -152,10 +168,10 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  const bw=U*.96,bx=W/2-bw/2,by=CY-U*.86,bh=U*.17;cx.fillStyle='#16171b';cx.beginPath();cx.roundRect?cx.roundRect(bx,by,bw,bh,bh*.4):cx.rect(bx,by,bw,bh);cx.fill();
  for(let i=0;i<6;i++){const x=bx+bw*(i+.5)/6,y=by+bh*.33,big=[[.11,.05],[.11,.02],[.08,.04],[.04,.04],[.1,.035],[.03,.03]][i];
   if(i===ci&&!ended||done[i]===2){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,U*.04,0,6.283);cx.stroke()}
-  cx.globalAlpha=done[i]===1?.4:1;drawObj(i,x,y,U*big[0]*.6,U*big[1]*.6,i===1||i===4?-.5:0);cx.globalAlpha=1;
+  cx.globalAlpha=done[i]===1?.4:1;drawObj(i,x,y,U*.085,0,0);cx.globalAlpha=1;
   cx.font=`700 ${U*.024}px Inter,sans-serif`;cx.fillStyle=done[i]===1?'#777':'#fff';cx.fillText(C[i].n,x,by+bh*.7);cx.font=`500 ${U*.019}px Inter,sans-serif`;cx.fillStyle='#999';cx.fillText(C[i].s,x,by+bh*.87);
   if(done[i]===1){cx.strokeStyle='#ff3b30';cx.lineWidth=3;const s=U*.035;cx.beginPath();cx.moveTo(x-s,y-s);cx.lineTo(x+s,y+s);cx.moveTo(x+s,y-s);cx.lineTo(x-s,y+s);cx.stroke()}}
- if(ended){const k=Math.min(1,(T-endT)*2);cx.globalAlpha=k;cx.font=`900 ${U*.08}px Inter,sans-serif`;cx.fillStyle='#fff';cx.fillText('GLITTER',W/2,CY+U*.62);cx.font=`700 ${U*.045}px Inter,sans-serif`;cx.fillText('REACHED THE CENTER!',W/2,CY+U*.7);cx.globalAlpha=1}
+ if(ended){const k=Math.min(1,(T-endT)*2);cx.globalAlpha=k;drawObj(C.length-1,W/2,CY,U*.3,0,0);cx.font=`900 ${U*.08}px Inter,sans-serif`;cx.fillStyle='#fff';cx.fillText(C[C.length-1].n,W/2,CY+U*.62);cx.font=`700 ${U*.045}px Inter,sans-serif`;cx.fillText('REACHED THE CENTER!',W/2,CY+U*.7);cx.globalAlpha=1}
  cx.textAlign='left';
 }
 const CLOSE=[];
@@ -190,7 +206,7 @@ function musicTick(){if(!ac||quiet||!$('mus').checked||!mBus)return;const now=ac
 requestAnimationFrame(frame);
 function setup(){resize();reset();CLOSE.length=0;for(let t=.6;t<84;t+=.6)CLOSE.push(t);buildSteps();mSched=0;if(ac)musicInit()}
 function start(){initAudio();ac.resume&&ac.resume();
- try{localStorage.setItem('rg1',JSON.stringify(Object.fromEntries(['t1','vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{localStorage.setItem('rg2',JSON.stringify(Object.fromEntries(['t1','vol'].map(k=>[k,$(k).value]))))}catch(e){}
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
  $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
 $('go').addEventListener('click',start);

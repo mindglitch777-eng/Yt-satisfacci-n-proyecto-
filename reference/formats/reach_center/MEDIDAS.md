@@ -12,3 +12,8 @@ teléfono 0–4 s · crayón 4–26 · goma 26–38 · moneda 38–47 · clip 47
 
 ## Implementación
 Anillos geométricos (cada uno 2,5% más chico), así se ven igual a cualquier zoom. Los anillos enteros se dibujan en una imagen guardada (60 fps); solo los que se están comiendo se dibujan en vivo. Lleva el mismo phonk propio.
+
+## Versión propia (pedido del usuario 30/11)
+- Concursantes: leyendas históricas de dominio público (Lincoln, Napoleón, Beethoven, Da Vinci, Newton, Cleopatra), con retratos propios dibujados por código. No se usan fotos ni imágenes de terceros. Título: "WHICH LEGEND CAN REACH THE CENTER?".
+- Anillos visibles uno por uno: cada anillo tiene su separación oscura, ladrillos alternados como una pared y una línea blanca cada 5 anillos.
+- La ficha rueda pegada al borde que se come y se ve siempre grande (≥10% del ancho).
