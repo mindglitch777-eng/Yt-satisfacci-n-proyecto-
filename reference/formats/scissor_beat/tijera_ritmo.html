@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tijera al ritmo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>Tijera <b>al ritmo</b></h1>
+ <p class="hint">Copia medida del video de BongoBeats: dos agujas giran desde el centro y se cierran como tijera cada 0,70 s (0,47 s en la parte rápida, de 12,7 a 20,4 s). Lo que queda en la cuña se parte en 2 del color nuevo y el borde se pinta de ese color. Explota a los 27,5 s. Pensado para ponerle tu phonk encima. Tocá <b>Empezar</b> y grabá. Doble toque para volver.</p>
+ <label>Texto arriba (opcional) <input type="text" id="t1" value=""><span>*palabra* = rojo · ^palabra^ = amarillo</span></label>
+ <div class="row">
+  <label>Bolas en pantalla <span id="vCap">1000</span><input type="range" id="cap" min="500" max="1500" step="50" value="1000"></label>
+  <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ </div>
+ <button id="go" type="button">▶ Empezar</button>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const S=[["cap","vCap",v=>v],["vol","vVol",v=>(+v).toFixed(2)]];
+for(const[s,o,f] of S)$(s).addEventListener('input',()=>$(o).textContent=f($(s).value));
+try{const v=JSON.parse(localStorage.getItem('sc1')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k];for(const[s,o,f] of S)$(o).textContent=f($(s).value)}catch(e){}
+
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const PENTA=[0,2,4,7,9,12,14];let budget=0;
+const sSnap=g=>{const f=330*Math.pow(2,PENTA[g%7]/12);osc('sine',90,40,.25,.5);noise(.07,6000,2500,.45,3);osc('square',f*2,f*2,.08,.07);osc('square',f*3,f*3,.06,.04)};
+function sPop(g){if(budget<=0)return;budget--;const f=660*Math.pow(2,PENTA[(g+((Math.random()*3)|0))%7]/12);osc('sine',f,f,.07,.1)}
+function sTick(){if(budget<=0)return;budget--;osc('sine',1800+Math.random()*900,900,.02,.03)}
+const sBoom=()=>{osc('sine',70,25,1.6,.9);noise(1.4,2400,150,.9,.5)};
+
+// ---------- geometría medida (fracciones del radio R) ----------
+let W,H,U,R,CX,CY,dpr;const D2R=Math.PI/180;
+const BR=.029,CONE0=.48,CONE1=.95,CONEW=.12;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);R=U*.40;CX=W/2;CY=H/2-U*.05}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+const dirOf=a=>[Math.sin(a*D2R),-Math.cos(a*D2R)],angOf=(x,y)=>(Math.atan2(x-CX,-(y-CY))/D2R+360)%360,wrap=a=>((a+540)%360)-180;
+
+// ---------- ritmo medido: cierres de la tijera ----------
+const CLOSE=[];{let t=.87;while(t<12.7){CLOSE.push(t);t+=.70}while(t<20.45){CLOSE.push(t);t+=.47}while(t<25.6){CLOSE.push(t);t+=.70}while(t<27.4){CLOSE.push(t);t+=.235}}
+const END=27.5,SPREAD=55;
+const REF=[[0,1],[.87,2],[2.5,4],[3.5,10],[4.5,20],[5.5,45],[7.5,80],[8.5,150],[12.5,250],[15,400],[17.5,700],[20,1000],[27.5,1000]];
+function refCount(t){for(let i=1;i<REF.length;i++)if(t<=REF[i][0]){const[a,ca]=REF[i-1],[b,cb]=REF[i],k=(t-a)/(b-a);return ca*Math.pow(cb/ca,k)}return 1000}let CAPT=1; // medido: en cada cierre cambia de color casi todo lo que agarró la cuña
+const GCOL=['#ff3fb4','#ffe14a','#5f6bff','#ff4a4a','#7dffb3','#ff9a3c','#7ff3ff','#c58bff','#b8ff5a','#ff7ad1','#fff27a','#62d0ff'];
+
+// ---------- simulación ----------
+const DT=1/120;
+let balls=[],sparks=[],T=0,acc=0,ci=0,gen=0,ended=false,endT=0,flash=0,shake=0,running=false,last=0,ringCol='#ffffff',ringT=0,
+ A={a:290,w:0},B={a:100,w:0},target=200,prevT=200,full=false;
+const G=()=>R*.45;
+function newBall(x,y,vx,vy,g){balls.push({x,y,vx,vy,g,r:BR*R})}
+let track=null;
+function pickTarget(){if(!balls.length)return 180;
+ // apunta a donde se juntan más bolas (como el original: la tijera va a buscarlas)
+ let best=null,bc=-1;for(let k=0;k<Math.min(12,balls.length);k++){const b=balls[(Math.random()*balls.length)|0],ab=angOf(b.x,b.y);let c=0;
+  for(const q of balls)if(Math.abs(wrap(angOf(q.x,q.y)-ab))<10&&Math.hypot(q.x-CX,q.y-CY)<R*CONE1)c++;if(c>bc){bc=c;best=b}}
+ track=best;return angOf(best.x,best.y)}
+function handsAt(t){// fase de cada intervalo: abrir (45%) y cerrar acelerando (55%)
+ const k=ci,tc=CLOSE[Math.min(k,CLOSE.length-1)],tp=k?CLOSE[k-1]:0,P=tc-tp,u=Math.min(1,Math.max(0,(t-tp)/P));
+ const from=k?prevT:target;let a,b;
+ if(u<.45){const e=u/.45,s=e*e*(3-2*e);a=from+wrap(target-SPREAD-from)*s;b=from+wrap(target+SPREAD-from)*s;if(!k){a=290+wrap(target-SPREAD-290)*s;b=100+wrap(target+SPREAD-100)*s}}
+ else{const e=Math.pow((u-.45)/.55,1.8);a=target-SPREAD*(1-e);b=target+SPREAD*(1-e)}
+ return[a,b]}
+function reset(){balls=[];sparks=[];T=0;acc=0;ci=0;gen=0;ended=false;endT=0;flash=0;shake=0;ringCol='#ffffff';ringT=0;full=false;
+ newBall(CX+R*.05,CY+R*(1-BR)-1,0,0,0);target=angOf(CX+R*.05,CY+R*.95);prevT=target;A.a=290;B.a=100}
+function hitHand(b,h){const[ux,uy]=dirOf(h.a),dx=b.x-CX,dy=b.y-CY,proj=dx*ux+dy*uy;if(proj<0||proj>R*CONE1)return;
+ const px=ux*proj,py=uy*proj,nx0=dx-px,ny0=dy-py,d=Math.hypot(nx0,ny0),wd=(proj>R*CONE0?CONEW*R*((proj/R-CONE0)/(CONE1-CONE0))*.5:R*.006)+b.r;if(d>=wd)return;
+ const nx=d?nx0/d:-uy,ny=d?ny0/d:ux;b.x=CX+px+nx*wd;b.y=CY+py+ny*wd;
+ const w=h.w*D2R,sx=-w*(b.y-CY),sy=w*(b.x-CX),rvx=b.vx-sx,rvy=b.vy-sy,vn=rvx*nx+rvy*ny;if(vn<0){b.vx-=1.05*vn*nx;b.vy-=1.05*vn*ny}}
+function step(){T+=DT;
+ if(ci<CLOSE.length&&T>=CLOSE[ci]){snap();prevT=target;ci++;if(ci<CLOSE.length)target=pickTarget()}
+ if(track&&balls.includes(track)&&ci<CLOSE.length&&T<CLOSE[ci]-.04){const ta=angOf(track.x,track.y);target+=wrap(ta-target)*Math.min(1,DT*12)}
+ const[a,b]=ci<CLOSE.length?handsAt(T):[A.a,B.a];A.w=(a-A.a)/DT;B.w=(b-B.a)/DT;A.a=a;B.a=b;
+ const g=G();
+ for(const p of balls){p.vy+=g*DT;p.x+=p.vx*DT;p.y+=p.vy*DT}
+ if(ended)return;
+ const cs=BR*R*2.2,grid=new Map();
+ for(const p of balls){const k=((p.x/cs)|0)*4096+((p.y/cs)|0);let q=grid.get(k);if(!q)grid.set(k,q=[]);q.push(p)}
+ for(const[k,a2] of grid){const gx=Math.floor(k/4096),gy=k-gx*4096;
+  for(let ox=0;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){if(ox===0&&oy<0)continue;const o=ox||oy?grid.get((gx+ox)*4096+gy+oy):a2;if(!o)continue;
+   for(let i=0;i<a2.length;i++){const p=a2[i];for(let j=(o===a2?i+1:0);j<o.length;j++){const q=o[j];
+    const dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pen=(rr-d)*.5;
+    p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){const im=vn*.8;p.vx+=im*nx;p.vy+=im*ny;q.vx-=im*nx;q.vy-=im*ny}}}}}
+ const tc=CLOSE[Math.min(ci,CLOSE.length-1)],tp=ci?CLOSE[ci-1]:0,closing=(T-tp)/(tc-tp)>=.45; // al abrirse las agujas pasan por encima (no desarman el grupo); al cerrarse empujan
+ for(const p of balls){if(closing){hitHand(p,A);hitHand(p,B)}
+  const dx=p.x-CX,dy=p.y-CY,d=Math.hypot(dx,dy),m=R*.985-p.r;if(d>m){const nx=dx/d,ny=dy/d;p.x=CX+nx*m;p.y=CY+ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny;if(vn>R*.5)sTick()}}}
+ if(T>=END)explode()}
+// cierre: lo que queda en la cuña se parte en 2 del color nuevo
+function snap(){gen++;const col=gen;sSnap(gen);ringCol=GCOL[gen%GCOL.length];ringT=1;flash=.6;shake=Math.max(shake,.4);
+ const cap=+$('cap').value,hit=[];
+ for(const p of balls){const dx=p.x-CX,dy=p.y-CY,rho=Math.hypot(dx,dy);if(rho>R*CONE1+p.r)continue;
+  const da=Math.abs(wrap(angOf(p.x,p.y)-target));if(da<SPREAD*CAPT||rho<R*.06)hit.push(p)}
+ if(!hit.length)return;
+ // ritmo medido del original (cuántas bolas hay a cada segundo): se parten primero las que quedaron más apretadas en el centro de la cuña
+ hit.sort((p,q)=>Math.abs(wrap(angOf(p.x,p.y)-target))-Math.abs(wrap(angOf(q.x,q.y)-target)));
+ const allow=Math.max(1,Math.round(refCount(T)-balls.length));hit.length=Math.min(hit.length,allow);
+ for(const p of balls){if(Math.abs(wrap(angOf(p.x,p.y)-target))<SPREAD*.5&&Math.hypot(p.x-CX,p.y-CY)<R*CONE1+p.r)p.g=col} // la cuña pinta del color nuevo lo que agarró
+ const set=new Set(hit);balls=balls.filter(p=>!set.has(p));
+ hit.forEach((p,i)=>{const per=balls.length+2+(hit.length-i-1)>cap?1:2,rho=Math.hypot(p.x-CX,p.y-CY);
+  for(let k=0;k<per;k++){const a=Math.random()*6.283,v=R*(.05+Math.random()*.2);
+   newBall(p.x+Math.cos(a)*p.r*.6,p.y+Math.sin(a)*p.r*.6,p.vx*.2+Math.cos(a)*v,p.vy*.5+Math.sin(a)*v,col);sPop(gen)}
+  if(sparks.length<260)sparks.push({x:p.x,y:p.y,vx:(Math.random()-.5)*R,vy:(Math.random()-.5)*R,l:.3,c:GCOL[col%GCOL.length]})})}
+function explode(){if(ended)return;ended=true;endT=T;sBoom();shake=1.3;flash=1.2;
+ for(const p of balls){const a=Math.atan2(p.y-CY,p.x-CX),v=R*(.6+Math.random()*2.4);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.r*=.45}}
+
+// ---------- dibujo ----------
+let SPR=new Map();
+function sprite(c){let s=SPR.get(c);if(s)return s;const r=BR*R,sc=dpr*2,sz=Math.ceil(r*2*sc+4),o=document.createElement('canvas');o.width=o.height=sz;const g=o.getContext('2d');g.scale(sc,sc);
+ const m=sz/sc/2,gr=g.createRadialGradient(m-r*.35,m-r*.4,r*.05,m,m,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,c);gr.addColorStop(1,'rgba(0,0,0,.55)');
+ g.fillStyle=c;g.beginPath();g.arc(m,m,r,0,6.283);g.fill();g.fillStyle=gr;g.fill();s={o,s:sz/sc};SPR.set(c,s);return s}
+function drawHand(h){const[ux,uy]=dirOf(h.a),[nx,ny]=[-uy,ux];
+ cx.strokeStyle='#7d8189';cx.lineWidth=R*.007;cx.beginPath();cx.moveTo(CX,CY);cx.lineTo(CX+ux*R*CONE0,CY+uy*R*CONE0);cx.stroke();
+ const x0=CX+ux*R*CONE0,y0=CY+uy*R*CONE0,x1=CX+ux*R*CONE1,y1=CY+uy*R*CONE1,w0=R*.012,w1=CONEW*R*.5;
+ const g=cx.createLinearGradient(x1+nx*w1,y1+ny*w1,x1-nx*w1,y1-ny*w1);g.addColorStop(0,'#1f2125');g.addColorStop(.3,'#6d7178');g.addColorStop(.48,'#d8dbe0');g.addColorStop(.62,'#7a7e86');g.addColorStop(1,'#1c1e22');
+ cx.fillStyle=g;cx.beginPath();cx.moveTo(x0+nx*w0,y0+ny*w0);cx.lineTo(x1+nx*w1,y1+ny*w1);cx.lineTo(x1-nx*w1,y1-ny*w1);cx.lineTo(x0-nx*w0,y0-ny*w0);cx.closePath();cx.fill();
+ // aros del cono
+ cx.strokeStyle='rgba(30,32,36,.8)';cx.lineWidth=R*.006;for(const f of[.18,.6]){const d=CONE0+(CONE1-CONE0)*f,w=w0+(w1-w0)*f,px=CX+ux*R*d,py=CY+uy*R*d;cx.beginPath();cx.moveTo(px+nx*w,py+ny*w);cx.lineTo(px-nx*w,py-ny*w);cx.stroke()}
+ cx.fillStyle='#d9dce1';cx.beginPath();cx.ellipse(x1,y1,w1,R*.012,h.a*D2R,0,6.283);cx.fill()}
+function richLine(s,y,size){if(!s)return;cx.font=`${size}px 'Lilita One',Inter,sans-serif`;cx.textBaseline='middle';cx.textAlign='left';
+ const parts=[];let re=/(\*[^*]+\*|\^[^^]+\^|[^*^]+)/g,m;while((m=re.exec(s)))parts.push(m[0]);
+ const segs=parts.map(p=>p[0]=='*'?[p.slice(1,-1),'#ff3b30']:p[0]=='^'?[p.slice(1,-1),'#ffd60a']:[p,'#fff']);
+ let w=segs.reduce((a,[t])=>a+cx.measureText(t).width,0);const mw=W*.92;if(w>mw){size*=mw/w;cx.font=`${size}px 'Lilita One',Inter,sans-serif`;w=mw}
+ let x=W/2-w/2;cx.lineJoin='round';cx.lineWidth=size*.18;cx.strokeStyle='#000';for(const[t,c] of segs){cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y);x+=cx.measureText(t).width}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=7;if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
+ flash=Math.max(0,flash-dt*4);shake=Math.max(0,shake-dt*3);ringT=Math.max(0,ringT-dt*1.2);
+ cx.save();cx.translate((Math.random()-.5)*shake*R*.02,(Math.random()-.5)*shake*R*.02);
+ const fade=ended?Math.max(0,1-(T-endT)*1.2):1;
+ // cuña entre las agujas (se ve la zona que va a cortar)
+ if(!ended){const gap=wrap(B.a-A.a);if(gap>0&&gap<130){cx.fillStyle=GCOL[(gen+1)%GCOL.length];cx.globalAlpha=.14*(1-gap/130)+.03;cx.beginPath();cx.moveTo(CX,CY);cx.arc(CX,CY,R*CONE1,(A.a-90)*D2R,(B.a-90)*D2R);cx.closePath();cx.fill();cx.globalAlpha=1}}
+ for(const p of balls){const sp=sprite(GCOL[p.g%GCOL.length]);const k=p.r/(BR*R);cx.globalAlpha=ended?fade:1;cx.drawImage(sp.o,p.x-sp.s/2*k,p.y-sp.s/2*k,sp.s*k,sp.s*k)}cx.globalAlpha=1;
+ if(!ended){drawHand(A);drawHand(B);cx.strokeStyle='#cfd2d8';cx.lineWidth=R*.008;cx.fillStyle='#000';cx.beginPath();cx.arc(CX,CY,R*.022,0,6.283);cx.fill();cx.stroke();
+  cx.strokeStyle=ringCol;cx.lineWidth=R*.016;cx.shadowColor=ringCol;cx.shadowBlur=R*.08*ringT;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();cx.shadowBlur=0}
+ for(const s of sparks){cx.fillStyle=s.c;cx.globalAlpha=Math.min(1,s.l*3);cx.fillRect(s.x,s.y,R*.012,R*.012)}cx.globalAlpha=1;
+ cx.restore();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.06})`;cx.fillRect(0,0,W,H)}
+ richLine($('t1').value,CY-R*1.3,R*.14);
+}
+requestAnimationFrame(frame);
+function setup(){resize();reset()}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{localStorage.setItem('sc1',JSON.stringify(Object.fromEntries(['t1','cap','vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>
