@@ -17,3 +17,8 @@ Medido con OCR cuadro a cuadro (el video arranca en el segundo 15,5 de la grabac
 ## Implementación
 Bolas reales a velocidad constante (hasta 150 por columna) y un relleno de puntitos según la cuenta. La bola sola saca 1 por golpe; su lanzamiento se elige simulando para que el golpe 30 caiga a los 20 s. Con muchas bolas, la vida baja siguiendo los segundos medidos.
 Variante de 2 columnas (grabación 0020, "1 ball vs 10,000 balls", 16 pisos, ×3 vs ×12): misma página, se cambian COLS y FLOORS.
+
+## Regla del usuario (30/11): la resta tiene que verse
+- Nada de puntos quietos: cada bola real arrastra un grupito de puntos y todo se mueve, sube y baja.
+- La vida del piso baja solo cuando una bola choca contra la plataforma (chispa en el punto de choque), a un ritmo parejo por golpe.
+- El piso se rompe con el golpe que lo deja en 0, nunca por tiempo.
