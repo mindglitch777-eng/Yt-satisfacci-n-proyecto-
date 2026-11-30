@@ -106,3 +106,12 @@ Distancia contra los últimos 50 publicados en `history.json`: si un genoma qued
   (sin gravedad, brazos en tijera, golpe que apunta a la bola, ritmo de 0.7 s a 1.3 s, ×2 de lo atrapado, bola que se achica).
 - Formatos nuevos: primero medir la referencia y escribir su `target.json`; si `measure.py` no cubre la mecánica
   (aspas, aro con hueco, merge), primero se le agregan las métricas que falten y después se programa.
+
+## REGLA PERMANENTE: física de la bola en prensas y aplastadores (usuario, 30/11/2026)
+- La bola **NUNCA** se escapa, se escurre ni se resbala de la máquina. Nada de empujones ni teletransportes.
+- Rebota de forma natural contra las paredes. Los golpes errados (casi-golpes) pasan **por su trayectoria natural**:
+  se elige por simulación previa un lanzamiento inicial (paso de física fijo y determinista) que pasa cerca del borde
+  de la placa en los golpes 1 y 2 sin tocarla y queda debajo en el 3. Implementación de referencia: `pickStart()` en el artifact "Prensa x3".
+- Al aplastar, la bola se cambia por N bolas (×2 por defecto) con progresión matemática. Las bolas se achican poco
+  y tienen un radio mínimo que hace que el tope de bolas llene TODA la caja: muchísimas bolas visibles, nunca puntitos imperceptibles.
+  Con la caja llena, el contador sigue sumando y al final viene la explosión animada.
