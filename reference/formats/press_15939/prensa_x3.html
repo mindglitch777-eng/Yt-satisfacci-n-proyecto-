@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Prensa x3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>Prensa <b>×3</b></h1>
+ <p class="hint">Copia medida del video de 15.939 bolas: prensa del ancho del piso, golpes en los mismos segundos (2,2 · 6,4 · 10,4 · 14,2…), la bola rebota libre por toda la caja y recién en el 3er golpe queda abajo. Tocá <b>Empezar</b> y grabá con audio interno. Doble toque para volver acá.</p>
+ <label>Línea 1 <input type="text" id="t1" value="Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"><span>*palabra* = rojo · ^palabra^ = amarillo</span></label>
+ <label>Línea 2 <input type="text" id="t2" value="How many can it *HANDLE*?"></label>
+ <div class="row">
+  <label>Se parte en <span id="vSplit">3</span><input type="range" id="split" min="2" max="4" step="1" value="3"></label>
+  <label>Contador final <span id="vTarget">15939</span><input type="range" id="target" min="3000" max="40000" step="1" value="15939"></label>
+ </div>
+ <div class="row">
+  <label>Bolas en pantalla <span id="vCap">1800</span><input type="range" id="cap" min="800" max="3000" step="100" value="1800"></label>
+  <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ </div>
+ <button id="go" type="button">▶ Empezar</button>
+ <small>"Bolas en pantalla" es cuántas se simulan de verdad (llenan toda la caja). Si el celular se traba al grabar, bajalo.</small>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const S=[["split","vSplit",v=>v],["target","vTarget",v=>v],["cap","vCap",v=>v],["vol","vVol",v=>(+v).toFixed(2)]];
+for(const[s,o,f] of S)$(s).addEventListener('input',()=>$(o).textContent=f($(s).value));
+try{const v=JSON.parse(localStorage.getItem('press3')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k];for(const[s,o,f] of S)$(o).textContent=f($(s).value)}catch(e){}
+
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const PENTA=[0,2,4,7,9];let budget=0;
+const sThud=()=>{osc('sine',110,38,.5,.9);noise(.3,700,150,.6,.8)};
+const sHiss=()=>noise(.5,500,2600,.07,.7);
+const sCrunch=n=>{noise(.16,3200,600,Math.min(.75,.3+n*.015),1.4);osc('square',200,55,.13,.13)};
+function sPop(g){if(budget<=0)return;budget--;const k=(Math.random()*5)|0,f=392*Math.pow(2,(PENTA[k]+12*((g%3)*.5))/12);osc('triangle',f*1.5,f,.1,.13)}
+function sTock(v){if(budget<=0)return;budget--;const k=Math.min(4,(v/BW*2)|0),f=523*Math.pow(2,PENTA[k]/12);osc('sine',f,f*.98,.12,Math.min(.35,.08+v/BW*.12));osc('triangle',f*2,f*2,.04,.05)}
+function sTick(v){if(budget<=0)return;budget--;osc('sine',1500+Math.random()*900,800,.025,Math.min(.06,v/BW*.03))}
+const sBoom=()=>{osc('sine',75,25,1.8,1);noise(1.6,2000,100,1,.5)};
+
+// ---------- geometría (medida en el video: caja 416 px de ancho) ----------
+let W,H,U,BW,dpr;const B={};
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);BW=U*.87;B.l=W/2-BW/2;B.r=W/2+BW/2;B.top=H*.5-BW*.40;
+ B.wb=B.top+BW*.78;B.floor=B.top+BW*.957;B.fl=B.l+BW*.192;B.fr=B.r-BW*.192;
+ B.pt=BW*.075;B.rest=B.top+BW*.036;B.low=B.floor-BW*.03-B.pt;
+ const s2=Math.SQRT1_2;B.planes=[[B.l,0,1,0],[B.r,0,-1,0],[B.l,B.top,0,1],[B.l,B.floor,0,-1],[B.l,B.wb,s2,-s2],[B.r,B.wb,-s2,-s2]];
+ B.segs=[[B.l,B.top-BW,B.l,B.wb],[B.l,B.wb,B.fl,B.floor],[B.fl,B.floor,B.fr,B.floor],[B.fr,B.floor,B.r,B.wb],[B.r,B.wb,B.r,B.top-BW],[B.r,B.top,B.l,B.top]]}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+
+// ---------- tiempos medidos (segundo en que la prensa llega abajo) ----------
+const REFC=[1,1,3,9,21,49,109,239,408,852,1760,3130,5450,8837,13645,15939];
+const SLAMS=[2.2,6.4,10.4,14.2,17.7,21.1,24.4,27.5,30.5,33.4,36.2,38.6,41.2,43.1,44.3],END=45.2;
+// un ciclo: baja en 0.33P, queda abajo 0.1P, sube en 0.38P (P = tiempo hasta el golpe siguiente)
+const ease=k=>.7*k+.3*(1-Math.cos(Math.PI*k))/2;
+function plateY(t){for(let i=0;i<SLAMS.length;i++){const tb=SLAMS[i],P=i<SLAMS.length-1?SLAMS[i+1]-tb:1.9,Pp=i?tb-SLAMS[i-1]:4.2,d=.33*Pp,h=.1*P,u=.38*P;
+  if(t>=tb-d&&t<tb)return B.rest+(B.low-B.rest)*ease((t-(tb-d))/d);
+  if(t>=tb&&t<tb+h)return B.low;
+  if(t>=tb+h&&t<tb+h+u)return B.low-(B.low-B.rest)*ease((t-tb-h)/u)}
+ return B.rest}
+
+// ---------- simulación (paso fijo: la misma física en la búsqueda y en pantalla) ----------
+const DT=1/120,HUES=[158,190,222,262,298,330,8,32,52,90,128];
+let balls=[],sparks=[],shards=[],count=1,shown=1,gen=0,T=0,acc=0,slamIdx=0,ended=false,flash=0,shake=0,running=false,last=0,
+ plate={y:0,vy:0},crushOn=false,touched=false,crushedAt=-1,full=false,slamBoosted=-1,trail=[];
+const G=()=>BW*2.3,rMin=()=>Math.sqrt(1.0*.92/(Math.PI*+$('cap').value))*BW;
+function newBall(x,y,r,vx,vy,g){balls.push({x,y,r,vx,vy,g,h:HUES[g%HUES.length]+Math.random()*14-7,sq:0})}
+function reset(c){balls=[];sparks=[];shards=[];count=1;shown=1;gen=0;T=0;acc=0;slamIdx=0;ended=false;flash=0;shake=0;crushOn=false;touched=false;crushedAt=-1;full=false;slamBoosted=-1;trail=[];
+ plate.y=B.rest;plate.vy=0;newBall(c.x,c.y,BW*.0385,c.vx,c.vy,0)}
+
+// la caja es convexa: cada lado es un semiplano (nada puede quedar afuera aunque lo empujen fuerte)
+function walls(b,e){for(const[px,py,nx,ny] of B.planes){const sd=(b.x-px)*nx+(b.y-py)*ny;if(sd>=b.r)continue;
+  b.x+=nx*(b.r-sd);b.y+=ny*(b.r-sd);const vn=b.vx*nx+b.vy*ny;
+  if(vn<0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny;b.vx*=.995;if(-vn>BW*.25){b.sq=Math.min(1,-vn/BW*.6);balls.length<4?sTock(-vn):sTick(-vn)}}}}
+// placa sólida (rectángulo). Devuelve true si la bola quedó apretada contra el piso.
+function plateHit(b){const pl=B.fl,pr=B.fr,top=plate.y,bot=plate.y+B.pt;
+ const qx=b.x<pl?pl:b.x>pr?pr:b.x,qy=b.y<top?top:b.y>bot?bot:b.y;let nx=b.x-qx,ny=b.y-qy,d=Math.hypot(nx,ny);
+ if(d>=b.r)return false;
+ let pen;if(d===0){nx=0;ny=b.y>(top+bot)/2?1:-1;pen=ny>0?bot+b.r-b.y:b.y-(top-b.r)}else{nx/=d;ny/=d;pen=b.r-d}
+ if(ny<-.5){nx+=(b.x<W/2?-1:1)*.35;const l=Math.hypot(nx,ny);nx/=l;ny/=l} // la cara de arriba es un trapecio: lo que cae encima resbala al costado
+ b.x+=nx*pen;b.y+=ny*pen;
+ const rvx=b.vx,rvy=b.vy-plate.vy,vn=rvx*nx+rvy*ny;if(vn<0){b.vx-=1.4*vn*nx;b.vy=plate.vy+rvy-1.4*vn*ny}
+ return true}
+function step(){T+=DT;const py=plateY(T);plate.vy=(py-plate.y)/DT;plate.y=py;
+ if(slamIdx<SLAMS.length&&T>=SLAMS[slamIdx]){sThud();shake=Math.max(shake,.45);if(slamIdx>=2)crushOn=true;slamIdx++}
+ if(slamIdx<SLAMS.length&&Math.abs(T-(SLAMS[slamIdx]-.33*(slamIdx?SLAMS[slamIdx]-SLAMS[slamIdx-1]:4.2)))<DT/2)sHiss();
+ const lowNow=plate.y>=B.low-1e-6,descending=plate.vy>0,g=G(),e=balls.length===1?.93:.86,squeezed=[];
+ if(slamIdx>=2)crushOn=true;
+ let rmax=0;for(const b of balls){if(ended){b.vy+=g*.35*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;continue}
+  b.vy+=g*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;b.sq=Math.max(0,b.sq-DT*6);if(b.r>rmax)rmax=b.r}
+ if(ended)return;
+ // choques entre bolas (grilla)
+ const cs=Math.max(rmax*2,BW*.01),grid=new Map();
+ for(const b of balls){const k=((b.x/cs)|0)*4096+((b.y/cs)|0);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(b)}
+ for(const[k,a] of grid){const gx=Math.floor(k/4096),gy=k-gx*4096;
+  for(let ox=0;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){if(ox===0&&oy<0)continue;const o=ox||oy?grid.get((gx+ox)*4096+gy+oy):a;if(!o)continue;
+   for(let i=0;i<a.length;i++){const p=a[i];for(let j=(o===a?i+1:0);j<o.length;j++){const q=o[j];
+    const dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pen=(rr-d)*.5;
+    p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){const im=vn*.9;p.vx+=im*nx;p.vy+=im*ny;q.vx-=im*nx;q.vy-=im*ny}}}}}
+ // restricciones duras al final (nada atraviesa la placa ni las paredes)
+ for(const b of balls){walls(b,e);const hit=plateHit(b);walls(b,e);
+  const under=b.x>B.fl&&b.x<B.fr&&b.y>plate.y+B.pt;
+  if(hit&&!crushOn&&under&&plate.vy>0)touched=true;
+  if(under&&crushOn&&(descending||lowNow)&&(B.floor-(plate.y+B.pt)<b.r*1.9||lowNow))squeezed.push(b)}
+ if(squeezed.length)crush(squeezed);
+ if(T>=END)explode()}
+
+let lastCrunch=-9;
+function crush(list){const split=+$('split').value,cap=+$('cap').value,set=new Set(list);
+ if(crushedAt<0)crushedAt=T;
+ if(T-lastCrunch>.3){gen++;sCrunch(list.length);shake=1;flash=1}lastCrunch=T;
+ balls=balls.filter(b=>!set.has(b));const rm=rMin();
+ list.forEach((b,i)=>{const side=b.x<W/2?-1:1;
+  if(!full&&balls.length+split+(list.length-i-1)>cap)full=true;
+  const per=full?1:split,nr=full?b.r:Math.max(rm,b.r*.78);
+  if(!full)count+=split-1;
+  for(let k=0;k<per;k++){const sx=side<0?B.fl-nr*(1.2+Math.random()*1.5):B.fr+nr*(1.2+Math.random()*1.5);
+   newBall(sx,B.floor-BW*.06-nr-Math.random()*BW*.04,nr,side*BW*(.3+Math.random()*.9),-BW*(1.4+Math.random()*1.3),gen);sPop(gen)}
+  if(sparks.length<300)for(let k=0;k<2;k++)sparks.push({x:side<0?B.fl:B.fr,y:B.floor-BW*.04,vx:side*BW*(.3+Math.random()),vy:-BW*Math.random()*.9,l:.35})})
+ // con la caja llena el contador sigue creciendo en la misma curva del video hasta el número final
+ // (curva medida en el video, golpe por golpe, escalada al número final elegido)
+ if(full&&slamBoosted!==slamIdx){slamBoosted=slamIdx;const k=+$('target').value/15939,ref=REFC[Math.min(REFC.length-1,slamIdx-1)]*k;
+  count=Math.max(count+list.length*(split-1),Math.round(ref))}
+}
+function explode(){if(ended)return;ended=true;count=Math.max(count,full?+$('target').value:count);sBoom();shake=1.6;flash=1.3;
+ for(const b of balls){const a=Math.atan2(b.y-(B.top+B.floor)/2,b.x-W/2),v=BW*(.8+Math.random()*2.4);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v-BW*.5}
+ for(const[x1,y1,x2,y2] of B.segs.slice(0,5).concat([[B.l,B.top,B.r,B.top]]))for(let i=0;i<10;i++){const t=i/10,yy1=Math.max(y1,B.top),yy2=Math.max(y2,B.top);
+  shards.push({x:x1+(x2-x1)*t,y:yy1+(yy2-yy1)*t,vx:(Math.random()-.5)*BW*1.8,vy:-BW*Math.random()*1.2,a:Math.random()*6,va:(Math.random()-.5)*12,l:3})}}
+
+// ---------- búsqueda del lanzamiento: la bola NUNCA se empuja ----------
+// Se prueban lanzamientos con la misma física; se elige uno en el que la bola rebota libre,
+// pasa cerca del borde de la placa en los golpes 1 y 2 sin que la toque, y queda debajo en el 3.
+let START=null;
+function pickStart(){quiet=true;let seed=12345,best=null,bs=-1e9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let n=0;n<600;n++){const c={x:B.l+BW*(.08+rnd()*.84),y:B.top+BW*(.15+rnd()*.5),vx:BW*(rnd()<.5?-1:1)*(.35+rnd()*.9),vy:-BW*rnd()*1.2};
+  reset(c);const near=[9,9];let ok=true,minSpeed=1e9;
+  while(T<SLAMS[2]+.6&&crushedAt<0){step();if(touched){ok=false;break}const b=balls[0];
+   for(let i=0;i<2;i++)if(T>SLAMS[i]-.5&&T<SLAMS[i]+.1){const gap=b.x<W/2?B.fl-(b.x+b.r):(b.x-b.r)-B.fr;if(b.y>plate.y)near[i]=Math.min(near[i],Math.max(0,gap)/b.r)}
+   if(T>1)minSpeed=Math.min(minSpeed,Math.hypot(b.vx,b.vy))}
+  if(!ok||crushedAt<0||crushedAt<SLAMS[2]-1.2||near[0]>2||near[1]>2)continue;
+  const sc=-Math.abs(near[0]-.6)-Math.abs(near[1]-.6)+Math.min(1,minSpeed/BW);if(sc>bs){bs=sc;best=c}}
+ quiet=false;return best||{x:B.l+BW*.2,y:B.top+BW*.3,vx:BW*.6,vy:0}}
+
+// ---------- dibujo ----------
+function hazard(x,y,w,h){cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.fillStyle='#ffd400';cx.fillRect(x,y,w,h);cx.fillStyle='#1a1a1a';
+ for(let i=-h;i<w;i+=h*1.5){cx.beginPath();cx.moveTo(x+i,y+h);cx.lineTo(x+i+h*.7,y);cx.lineTo(x+i+h*1.05,y);cx.lineTo(x+i+h*.35,y+h);cx.fill()}cx.restore()}
+function richLine(s,y,size){cx.font=`900 ${size}px Inter,sans-serif`;cx.textBaseline='middle';cx.textAlign='left';
+ const parts=[];let re=/(\*[^*]+\*|\^[^^]+\^|[^*^]+)/g,m;while((m=re.exec(s)))parts.push(m[0]);
+ const segs=parts.map(p=>p[0]=='*'?[p.slice(1,-1),'#ff3b30']:p[0]=='^'?[p.slice(1,-1),'#ffd60a']:[p,'#fff']);
+ let w=segs.reduce((a,[t])=>a+cx.measureText(t).width,0);const mw=BW*1.06;if(w>mw){size*=mw/w;cx.font=`900 ${size}px Inter,sans-serif`;w=mw}
+ let x=W/2-w/2;for(const[t,c] of segs){cx.fillStyle=c;cx.fillText(t,x,y);x+=cx.measureText(t).width}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=7;if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ if(!ended&&balls.length<4&&Math.random()<1)trail.push(balls.map(b=>[b.x,b.y,b.r,b.h]));if(trail.length>4)trail.shift();
+ for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=BW*2*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
+ for(const s of shards){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=BW*2.2*dt;s.a+=s.va*dt;s.l-=dt}
+ flash=Math.max(0,flash-dt*4);shake=Math.max(0,shake-dt*3);shown+=(count-shown)*Math.min(1,dt*10);if(Math.abs(count-shown)<1)shown=count;
+ cx.save();cx.translate((Math.random()-.5)*shake*BW*.02,(Math.random()-.5)*shake*BW*.02);
+ const lw=BW*.011;
+ if(!ended){cx.strokeStyle='#8dff2a';cx.lineWidth=lw;cx.shadowColor='#8dff2a';cx.shadowBlur=BW*.03;cx.lineJoin='round';cx.lineCap='round';
+  const gx1=W/2-BW*.06,gx2=W/2+BW*.06;cx.beginPath();cx.moveTo(gx1,B.top);cx.lineTo(B.l,B.top);cx.lineTo(B.l,B.wb);cx.lineTo(B.fl,B.floor);cx.lineTo(B.fr,B.floor);cx.lineTo(B.r,B.wb);cx.lineTo(B.r,B.top);cx.lineTo(gx2,B.top);cx.stroke();cx.shadowBlur=0}
+ hazard(B.fl,B.floor+lw*.8,B.fr-B.fl,BW*.03);
+ // estela de la bola (como en el original)
+ trail.forEach((f,i)=>{for(const[x,y,r,h] of f){cx.fillStyle=`hsla(${h},90%,55%,${.08+i*.05})`;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}});
+ for(const b of balls){cx.fillStyle=`hsl(${b.h},92%,58%)`;const sq=b.sq*.3;
+  if(b.r<BW*.007)cx.fillRect(b.x-b.r,b.y-b.r,b.r*2,b.r*2);
+  else{cx.beginPath();if(sq>.02)cx.ellipse(b.x,b.y,b.r*(1+sq),b.r*(1-sq),0,0,6.283);else cx.arc(b.x,b.y,b.r,0,6.283);cx.fill()}}
+ // prensa: vástago, placa con franjas y cara de arriba en trapecio
+ const pl=B.fl,pr=B.fr,py=plate.y;
+ cx.fillStyle='#2c2f36';cx.fillRect(W/2-BW*.041,B.top-BW*.09,BW*.082,py-B.top+BW*.09);cx.strokeStyle='#6b6f78';cx.lineWidth=1;cx.strokeRect(W/2-BW*.041,B.top-BW*.09,BW*.082,py-B.top+BW*.09);
+ cx.fillStyle='#24272d';cx.beginPath();cx.moveTo(W/2-BW*.05,py-BW*.012);cx.lineTo(W/2+BW*.05,py-BW*.012);cx.lineTo(pr,py+B.pt*.08);cx.lineTo(pl,py+B.pt*.08);cx.closePath();cx.fill();cx.strokeStyle='#8b8f98';cx.stroke();
+ cx.fillStyle='#1c1e22';cx.fillRect(pl,py,pr-pl,B.pt);hazard(pl+BW*.01,py+B.pt*.22,pr-pl-BW*.02,B.pt*.42);
+ cx.fillStyle='#8dff2a';cx.fillRect(pl,py+B.pt*.8,pr-pl,B.pt*.2);
+ for(const s of sparks){cx.fillStyle=`rgba(255,255,255,${s.l*2.6})`;cx.fillRect(s.x,s.y,BW*.009,BW*.009)}
+ for(const s of shards){if(s.l<=0)continue;cx.save();cx.translate(s.x,s.y);cx.rotate(s.a);cx.fillStyle='#8dff2a';cx.fillRect(-BW*.025,-BW*.005,BW*.05,BW*.01);cx.restore()}
+ cx.restore();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.08})`;cx.fillRect(0,0,W,H)}
+ richLine($('t1').value,B.top-BW*.233,BW*.041);richLine($('t2').value,B.top-BW*.17,BW*.066);
+ cx.font=`900 ${BW*.066}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
+ cx.fillText('Balls: '+Math.round(shown).toLocaleString('en-US'),W/2,B.floor+BW*.113);cx.textAlign='left';
+}
+requestAnimationFrame(frame);
+function setup(){resize();reset({x:0,y:0,vx:0,vy:0});START=pickStart();reset(START)}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{localStorage.setItem('press3',JSON.stringify(Object.fromEntries(['t1','t2','split','target','cap','vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+// solo para revisar: #t=20 adelanta la simulación hasta ese segundo y la congela
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>
