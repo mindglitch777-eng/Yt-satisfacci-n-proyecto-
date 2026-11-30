@@ -23,3 +23,10 @@ Cada bola aplastada explota en 10. Cantidad medida: 24 s: 6 · 28: 15 · 30: 25 
 
 ## Visual
 Fondo bordó oscuro, aro rojo neón con brillo, varillas doradas con bisagras, texto blanco condensado en 2 líneas debajo del círculo. Música: el mismo phonk propio (4 tiempos por vuelta).
+
+## Corrección del usuario (30/11): movimientos más lógicos, la bola no se queda quieta, 60 fps
+- Giro continuo: sin saltos entre fases (smootherstep).
+- Las varillas terminan un poco antes del borde, así la bola no queda trabada en la esquina. Si una bola casi no avanza en 0,4 s, sale hacia el centro (determinista, para que la búsqueda siga valiendo). Las varillas siempre cubren el largo de la caja.
+- La aplastada cuenta el grosor de la varilla: no se escapa en el último instante.
+- 60 fps: fondo y aro con brillo pre-dibujados una sola vez y brillo de la verde horneado en su sprite (nada de shadowBlur por cuadro). Física a 120 Hz, ~0,45 ms por paso con 700 bolas.
+- Si va atrasado contra la curva medida, el estallido es más grande (6 a 30 bolas). Así el ritmo no depende de la suerte.

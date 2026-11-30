@@ -80,7 +80,7 @@ let W,H,U,R,CX,CY,dpr;const D2R=Math.PI/180;
 const BR=.032,ROD=1.32,ARM=.31,BOXL=.52,SPEED=2.14; // rod largo, brazo, largo de la caja; bola verde 2.14 R/s sin gravedad
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
  U=Math.min(W,H*9/16);R=U*.40;CX=W/2;CY=H/2-U*.12}
-addEventListener('resize',()=>{if(!running)resize()});resize();
+addEventListener('resize',()=>{if(!running){resize();BG=null;SPR=new Map()}});resize();
 
 // ---------- tiempos medidos ----------
 const P=2.333,FIRST=.7,CATCH=10,LOOP=45.5; // aplasta a los 0,7 + k·2,333 s; la 11ª (k=10, 24 s) agarra a la verde
@@ -94,11 +94,11 @@ const CLOSE=[];const COLS=['#ff3d6e','#ffd23f','#ff7a3d','#ff5fb0','#ffe680','#f
 let TH0=-12;
 function pose(t){const k=Math.floor((t-FIRST)/P),s=t-FIRST-k*P,th0=TH0+45*(k+1),thn=th0+45,h=ARM*R/2,open=.47*R;
  let th,o,alpha=0; // alpha: inclinación de los brazos (0 = caja recta, 90 = aplastada)
- const sm=x=>x<0?0:x>1?1:x*x*(3-2*x);
+ const sm=x=>x<0?0:x>1?1:x*x*x*(x*(x*6-15)+10); // smootherstep: arranca y frena suave
  if(t<FIRST){const e=Math.pow(Math.max(0,(t-(FIRST-.25))/.25),1.8);return{th:TH0+20*(t/FIRST),o:h*Math.cos(e*Math.PI/2*.97),alpha:e*90*.97}}
  if(s<.25){const e=sm(s/.25);th=th0+20;alpha=(1-e)*87;o=h*Math.cos(alpha*D2R)}
  else if(s<.55){const e=sm((s-.25)/.3);th=th0+20-e*30;o=h+(open-h)*e;alpha=-e*35}
- else if(s<1.05){const e=sm((s-.55)/.5);th=th0-10+e*(45-10+10);o=open;alpha=-35+e*10}
+ else if(s<1.05){const e=sm((s-.55)/.5);th=th0-10+e*55;o=open;alpha=-35+e*10}
  else if(s<1.35){const e=sm((s-1.05)/.3);th=thn;o=open+(h-open)*e;alpha=-25*(1-e)}
  else if(s<2.08){const e=(s-1.35)/.73;th=thn+20*e;o=h;alpha=0}
  else{const e=Math.pow((s-2.08)/.253,1.8);th=thn+20;alpha=e*87;o=h*Math.cos(alpha*D2R)}
@@ -114,8 +114,8 @@ function segs(t){const p=pose(t),c=center(t),u=[Math.cos(p.th*D2R),Math.sin(p.th
   const ex=hx-u[0]*ROD*R*sg,ey=hy-u[1]*ROD*R*sg; // otra punta de la varilla
   const a=(p.alpha)*D2R,ax=hx-(n[0]*Math.cos(a)+u[0]*Math.sin(a))*ARM*R*sg,ay=hy-(n[1]*Math.cos(a)+u[1]*Math.sin(a))*ARM*R*sg;
   // la varilla termina en el borde del círculo (como en el original)
-  let [cx1,cy1]=[ex,ey];{const dx=ex-hx,dy=ey-hy,fx=hx-CX,fy=hy-CY,A=dx*dx+dy*dy,B=2*(fx*dx+fy*dy),Cc=fx*fx+fy*fy-(R*.985)**2,D=B*B-4*A*Cc;
-   if(D>0){const tt=(-B+Math.sqrt(D))/(2*A);if(tt<1&&tt>0){cx1=hx+dx*tt;cy1=hy+dy*tt}}}
+  let [cx1,cy1]=[ex,ey];{const dx=ex-hx,dy=ey-hy,fx=hx-CX,fy=hy-CY,A=dx*dx+dy*dy,B=2*(fx*dx+fy*dy),Cc=fx*fx+fy*fy-(R*.985-BR*R*2.6)**2,D=B*B-4*A*Cc;
+   if(D>0){const tt=Math.max((BOXL+.12)/ROD,(-B+Math.sqrt(D))/(2*A));if(tt<1&&tt>0){cx1=hx+dx*tt;cy1=hy+dy*tt}}}
   out.push({x1:cx1,y1:cy1,x2:hx,y2:hy,rod:1},{x1:hx,y1:hy,x2:ax,y2:ay,rod:0})}
  return{list:out,p,c,u,n}}
 
@@ -133,7 +133,7 @@ function step(){T+=DT;const G=segs(T);GEO=G;
  const tcol=FIRST+kc*P;let collapsed=false;if(T>=tcol){collapsed=true;kc++}
  for(const b of balls){b.x+=b.vx*DT;b.y+=b.vy*DT}
   // aplastada: lo que quedó dentro de la caja cuando las varillas ya no le dejan lugar (antes de que la empujen)
- if(G.p.alpha>30&&pose(T+DT).alpha>G.p.alpha){const hit=balls.filter(b=>T-b.born>.5&&inBox(b,G)&&2*G.p.o<b.r*2.6);
+ if(G.p.alpha>30&&pose(T+DT).alpha>G.p.alpha){const hit=balls.filter(b=>T-b.born>.5&&inBox(b,G)&&G.p.o<(b.r+R*.012)*1.15);
   if(hit.length){if(kc<CATCH)caught=true;else crush(hit,G)}}
  // choques entre bolas
  if(balls.length>1){const cs=BR*R*2.2,grid=new Map();
@@ -149,6 +149,7 @@ function step(){T+=DT;const G=segs(T);GEO=G;
   const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy),m=R*.975-b.r;if(d>m){const nx=dx/d,ny=dy/d;b.x=CX+nx*m;b.y=CY+ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;balls.length<4&&sTock()}}
   const sp=Math.hypot(b.vx,b.vy)||1;b.vx*=SPEED*R/sp;b.vy*=SPEED*R/sp}
  prevSeg=G.list.map(s=>({...s}));
+ if(Math.round(T/DT)%48===0)for(const b of balls){if(b.px!==undefined&&Math.hypot(b.x-b.px,b.y-b.py)<R*.12){const a=Math.atan2(CY-b.y,CX-b.x)+.4*Math.sin(T*7);b.vx=Math.cos(a)*SPEED*R;b.vy=Math.sin(a)*SPEED*R}b.px=b.x;b.py=b.y}
  if(collapsed){sClack();shake=Math.max(shake,.35)}
 
  if(T>=LOOP){whiteT=T;sWhite();flash=1.4;reset(START);T=0}}
@@ -156,7 +157,7 @@ function crush(hit,G){if(!hit.length)return;const cap=+$('cap').value;
  hit.sort((a,b)=>Math.hypot(a.x-G.c.x,a.y-G.c.y)-Math.hypot(b.x-G.c.x,b.y-G.c.y));
  const allow=Math.max(1,Math.ceil((refCount(T+1.2)*(cap/1000)-balls.length)/9));
  sCrush(hit.length);shake=1;flash=.8;
- for(const b of hit.slice(0,allow)){const nn=b.green?6:10;balls.splice(balls.indexOf(b),1);
+ for(const b of hit.slice(0,allow)){const behind=refCount(T+1.2)*(cap/1000)/Math.max(1,balls.length),nn=b.green?6:Math.round(Math.min(30,Math.max(6,10*Math.sqrt(behind))));balls.splice(balls.indexOf(b),1);
   for(let k=0;k<nn&&balls.length<cap;k++){const a=Math.random()*6.283;newBall(b.x+Math.cos(a)*b.r,b.y+Math.sin(a)*b.r,a,COLS[(Math.random()*COLS.length)|0]);sPop()}
   for(let k=0;k<8&&sparks.length<300;k++){const a=Math.random()*6.283,v=R*(.3+Math.random());sparks.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.35,c:b.green?'#3dff6a':b.c})}}}
 
@@ -177,18 +178,20 @@ function pickStart(){quiet=true;let seed=2024;const rnd=()=>(seed=(seed*16807)%2
  quiet=false;if(best){OFF=best.OFF;return best.st}OFF={x:0,y:0,t1:1e9,t2:1e9};return null}
 
 // ---------- dibujo ----------
-let SPR=new Map();
-function sprite(c,r){const key=c+r.toFixed(2);let s=SPR.get(key);if(s)return s;const sc=dpr*2,sz=Math.ceil(r*2*sc+4),o=document.createElement('canvas');o.width=o.height=sz;const g=o.getContext('2d');g.scale(sc,sc);
+let SPR=new Map(),BG=null;
+function makeBG(){BG=document.createElement('canvas');BG.width=W*dpr;BG.height=H*dpr;const g=BG.getContext('2d');g.scale(dpr,dpr);
+ const bg=g.createRadialGradient(CX,CY,R*.1,CX,CY,H*.7);bg.addColorStop(0,'#24070c');bg.addColorStop(1,'#0b0305');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='#ff2d55';g.lineWidth=R*.014;g.shadowColor='#ff2d55';g.shadowBlur=R*.09;g.beginPath();g.arc(CX,CY,R,0,6.283);g.stroke();g.stroke()}
+function sprite(c,r,glow=0){const key=c+r.toFixed(2)+glow;let s=SPR.get(key);if(s)return s;const sc=dpr*2,sz=Math.ceil((r*2+glow*2)*sc+4),o=document.createElement('canvas');o.width=o.height=sz;const g=o.getContext('2d');g.scale(sc,sc);
  const m=sz/sc/2,gr=g.createRadialGradient(m-r*.35,m-r*.4,r*.05,m,m,r);gr.addColorStop(0,'#fff');gr.addColorStop(.3,c);gr.addColorStop(1,'rgba(0,0,0,.6)');
- g.fillStyle=c;g.beginPath();g.arc(m,m,r,0,6.283);g.fill();g.fillStyle=gr;g.fill();s={o,s:sz/sc};SPR.set(key,s);return s}
+ if(glow){g.shadowColor=c;g.shadowBlur=glow*sc}g.fillStyle=c;g.beginPath();g.arc(m,m,r,0,6.283);g.fill();g.shadowBlur=0;g.fillStyle=gr;g.fill();s={o,s:sz/sc};SPR.set(key,s);return s}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
- const bg=cx.createRadialGradient(CX,CY,R*.1,CX,CY,H*.7);bg.addColorStop(0,'#24070c');bg.addColorStop(1,'#0b0305');cx.fillStyle=bg;cx.fillRect(0,0,W,H);if(!running)return;
+ if(!BG)makeBG();cx.setTransform(1,0,0,1,0,0);cx.drawImage(BG,0,0);cx.setTransform(dpr,0,0,dpr,0,0);if(!running)return;
  budget=7;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
  for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
  flash=Math.max(0,flash-dt*3);shake=Math.max(0,shake-dt*3);
  cx.save();cx.translate((Math.random()-.5)*shake*R*.02,(Math.random()-.5)*shake*R*.02);
- cx.strokeStyle='#ff2d55';cx.lineWidth=R*.014;cx.shadowColor='#ff2d55';cx.shadowBlur=R*.09;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();cx.shadowBlur=0;
- for(const b of balls){if(b.green){cx.shadowColor='#3dff6a';cx.shadowBlur=R*.06}const sp=sprite(b.c,b.r);cx.drawImage(sp.o,b.x-sp.s/2,b.y-sp.s/2,sp.s,sp.s);cx.shadowBlur=0}
+ for(const b of balls){const sp=sprite(b.c,b.r,b.green?R*.06:0);cx.drawImage(sp.o,b.x-sp.s/2,b.y-sp.s/2,sp.s,sp.s)}
  // máquina dorada
  if(GEO){cx.lineCap='round';for(const s of GEO.list){cx.strokeStyle='#8a5a1c';cx.lineWidth=R*.034;cx.beginPath();cx.moveTo(s.x1,s.y1);cx.lineTo(s.x2,s.y2);cx.stroke();
    cx.strokeStyle='#f0bd5c';cx.lineWidth=R*.024;cx.beginPath();cx.moveTo(s.x1,s.y1);cx.lineTo(s.x2,s.y2);cx.stroke()}
