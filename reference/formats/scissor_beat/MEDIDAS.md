@@ -18,3 +18,8 @@ Se parten primero las más apretadas en el centro de la cuña, hasta lo que marc
 - Movimiento medido cuadro a cuadro: tras cada cierre las dos agujas salen del punto de encuentro en sentidos contrarios (una por el arco corto y otra por el largo, alternando), arrancan lentas, aceleran (u^2.2) y chocan en el punto nuevo, que queda a 100°–260° del anterior. Al chocar rebotan unos 7°.
 - Bolas de radio 0,04 R (antes 0,029) y tope de 650: se ven y llenan el círculo. Gravedad 0,25 R/s² (flotan como en el original).
 - Conos más grandes y claros (0,5 R a 0,96 R, ancho 0,15 R). La cuña solo destella del color nuevo al cerrar.
+
+## Música (pedido del usuario 30/11)
+Phonk propio sintetizado en la página (sin derechos de autor), clavado a los cierres: cada cierre es un tiempo, con 4 semicorcheas por tiempo.
+Lleva 808 con glide (Fa#, Re, Mi, Do#), clap en 2 y 4, hats, y cencerro con melodía propia en Fa# menor. En la parte rápida acelera solo, y el frenesí final hace un redoble de cencerro.
+Mezcla a -17 LUFS sin clipping (medido renderizando offline con `#render`).
