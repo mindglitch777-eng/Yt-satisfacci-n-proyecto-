@@ -5,7 +5,7 @@ Regla: cada formato se mide primero (como `press_15939/MEDIDAS.md`) y recién de
 | # | Grabación | Formato | Mecánica | Orden |
 |---|---|---|---|---|
 | 14 | 20261130_004005 | Prensa ×3 "15,939 pieces" | placa que baja, lo que queda abajo se parte en 3 | HECHO |
-| 4 | 20261130_004116 | Mandíbulas en círculo ×3 "How many can it HANDLE?" | 4 barras que se cierran en cruz, lo atrapado se parte en 3 | 1 |
+| 4 | 20261130_004116 | Mandíbulas en círculo ×3 "How many can it HANDLE?" | 4 barras que se cierran en cruz, lo atrapado se parte en 3 | HECHO |
 | 13 | 20261130_0020 | "1 ball vs 10,000 balls, who reaches the bottom first?" | 2 columnas con pisos: ×3 por piso vs +12 por piso | 2 |
 | 15 | 20261130_0019 | "1,000,000 vs 100 vs 1" | 3 columnas que rompen pisos, carrera | 2b (misma base que 13) |
 | 6 | 20261130_0017 | Bimball "2 BALLS → 938 BALLS" | círculo con conos-sierra, cada choque divide | 3 |

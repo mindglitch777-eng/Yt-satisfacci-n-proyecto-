@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mandíbulas x3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>Mandíbulas <b>×3</b></h1>
+ <p class="hint">Copia medida del video de 6.239 bolas: 4 barras con resortes que se cierran cruzándose en el centro (#). Sin gravedad, la bola va siempre a la misma velocidad; lo que queda atrapado en el centro se parte en 3. Primer aplastón en el 3er cierre (7,8 s). Tocá <b>Empezar</b> y grabá con audio interno. Doble toque para volver.</p>
+ <label>Línea 1 <input type="text" id="t1" value="Every ball *CRUSHED* splits into 3"><span>*palabra* = rojo · ^palabra^ = amarillo</span></label>
+ <label>Línea 2 <input type="text" id="t2" value="How many can it *HANDLE*?"></label>
+ <div class="row">
+  <label>Contador final <span id="vTarget">6239</span><input type="range" id="target" min="2000" max="30000" step="1" value="6239"></label>
+  <label>Bolas en pantalla <span id="vCap">1000</span><input type="range" id="cap" min="500" max="1600" step="50" value="1000"></label>
+ </div>
+ <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const S=[["target","vTarget",v=>v],["cap","vCap",v=>v],["vol","vVol",v=>(+v).toFixed(2)]];
+for(const[s,o,f] of S)$(s).addEventListener('input',()=>$(o).textContent=f($(s).value));
+try{const v=JSON.parse(localStorage.getItem('jaws1')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k];for(const[s,o,f] of S)$(o).textContent=f($(s).value)}catch(e){}
+
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const PENTA=[0,2,4,7,9];let budget=0;
+const sClank=()=>{osc('square',260,90,.12,.18);noise(.14,4200,1500,.35,2.5);osc('sine',120,50,.25,.5)};
+const sCrunch=n=>{noise(.16,3400,700,Math.min(.75,.3+n*.015),1.4);osc('square',220,60,.12,.12)};
+function sPop(g){if(budget<=0)return;budget--;const k=(Math.random()*5)|0,f=440*Math.pow(2,(PENTA[k]+12*((g%3)*.5))/12);osc('triangle',f*1.5,f,.1,.13)}
+function sTock(){if(budget<=0)return;budget--;const k=(Math.random()*5)|0,f=587*Math.pow(2,PENTA[k]/12);osc('sine',f,f,.1,.22);osc('triangle',f*2,f*2,.035,.05)}
+function sTick(){if(budget<=0)return;budget--;osc('sine',1500+Math.random()*900,800,.025,.04)}
+const sBoom=()=>{osc('sine',75,25,1.8,1);noise(1.6,2000,100,1,.5)};
+
+// ---------- geometría (medida: círculo de radio R; todo en fracciones de R) ----------
+let W,H,U,R,CX,CY,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);R=U*.4375;CX=W/2;CY=H*.5}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+const BR=.033,BAR_L=.66,BAR_T=.047,OPEN=.585,SHUT=-.14,SPEED=.97;
+
+// ---------- tiempos medidos: segundo en que las barras quedan cerradas (#) ----------
+const CLOSE=[1.47,4.8,7.8,10.57,13.33,16.03,18.6,21.0,23.37,25.67,27.9,30.0,32.1,34.1,36.07,37.83,39.43,40.83,41.9,42.75,43.45],END=44.0;
+const REFC=[1,1,3,3,5,9,17,23,35,49,69,85,129,213,333,563,779,1393,3751,4957,6217];
+// ciclo: cierra en 0.26P acelerando (resortes), queda cerrado 0.12P, abre en 0.30P
+function barPos(t){for(let i=0;i<CLOSE.length;i++){const tc=CLOSE[i],P=i<CLOSE.length-1?CLOSE[i+1]-tc:1.3,Pp=i?tc-CLOSE[i-1]:3.3,c=.26*Pp,h=.12*P,o=.30*P;
+  if(t>=tc-c&&t<tc){const k=(t-(tc-c))/c;return OPEN+(SHUT-OPEN)*Math.pow(k,1.7)}
+  if(t>=tc&&t<tc+h)return SHUT;
+  if(t>=tc+h&&t<tc+h+o){const k=(t-tc-h)/o;return SHUT+(OPEN-SHUT)*k*k*(3-2*k)}}
+ return OPEN}
+
+// ---------- simulación (paso fijo, sin gravedad, velocidad constante como en el video) ----------
+const DT=1/120,HUES=[330,350,15,40,58,90,150,185,205,235,270,300];
+let balls=[],sparks=[],count=1,shown=1,gen=0,T=0,acc=0,ci=0,ended=false,endT=0,flash=0,shake=0,running=false,last=0,
+ bar={d:OPEN,v:0},crushOn=false,touched=false,crushedAt=-1,full=false,boosted=-1,trail=[];
+function newBall(x,y,vx,vy,g){const s=Math.hypot(vx,vy)||1;balls.push({x,y,vx:vx/s*SPEED*R,vy:vy/s*SPEED*R,g,h:HUES[g%HUES.length]+Math.random()*16-8,r:BR*R,sq:0})}
+function reset(c){balls=[];sparks=[];count=1;shown=1;gen=0;T=0;acc=0;ci=0;ended=false;endT=0;flash=0;shake=0;bar.d=OPEN;bar.v=0;crushOn=false;touched=false;crushedAt=-1;full=false;boosted=-1;trail=[];
+ newBall(CX,CY,Math.cos(c.a),Math.sin(c.a),0)}
+// las 4 barras como segmentos gruesos: [cx,cy, eje x/y, normal hacia el centro]
+function bars(){const d=bar.d*R,L=BAR_L*R/2;return[
+ {x1:CX-L,y1:CY-d,x2:CX+L,y2:CY-d,nx:0,ny:1},{x1:CX-L,y1:CY+d,x2:CX+L,y2:CY+d,nx:0,ny:-1},
+ {x1:CX-d,y1:CY-L,x2:CX-d,y2:CY+L,nx:1,ny:0},{x1:CX+d,y1:CY-L,x2:CX+d,y2:CY+L,nx:-1,ny:0}]}
+function hitBar(b,s){const dx=s.x2-s.x1,dy=s.y2-s.y1,L2=dx*dx+dy*dy;let k=((b.x-s.x1)*dx+(b.y-s.y1)*dy)/L2;k=k<0?0:k>1?1:k;
+ const px=s.x1+dx*k,py=s.y1+dy*k;let nx=b.x-px,ny=b.y-py,d=Math.hypot(nx,ny);const rr=b.r+BAR_T*R/2;if(d>=rr)return false;
+ if(d<1e-6){nx=s.nx;ny=s.ny;d=1e-6}else{nx/=d;ny/=d}
+ b.x=px+nx*rr;b.y=py+ny*rr;
+ const bvx=s.nx*-bar.v*R,bvy=s.ny*-bar.v*R; // velocidad de la barra (hacia el centro cuando cierra)
+ const rvx=b.vx-bvx,rvy=b.vy-bvy,vn=rvx*nx+rvy*ny;if(vn<0){b.vx-=2*vn*nx;b.vy-=2*vn*ny}
+ return true}
+function step(){T+=DT;const d=barPos(T);bar.v=(d-bar.d)/DT;bar.d=d;
+ if(ci<CLOSE.length&&T>=CLOSE[ci]){sClank();shake=Math.max(shake,.4);ci++}if(ci>=2)crushOn=true;
+ const squeezed=[],bs=bars(),zone=(Math.abs(SHUT)+BR*.5)*R;
+ for(const b of balls){if(ended){b.vy+=R*2.2*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;continue}
+  b.x+=b.vx*DT;b.y+=b.vy*DT;b.sq=Math.max(0,b.sq-DT*6)}
+ if(ended)return;
+ // choques entre bolas
+ const cs=BR*R*2.2,grid=new Map();
+ for(const b of balls){const k=((b.x/cs)|0)*4096+((b.y/cs)|0);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(b)}
+ for(const[k,a] of grid){const gx=Math.floor(k/4096),gy=k-gx*4096;
+  for(let ox=0;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){if(ox===0&&oy<0)continue;const o=ox||oy?grid.get((gx+ox)*4096+gy+oy):a;if(!o)continue;
+   for(let i=0;i<a.length;i++){const p=a[i];for(let j=(o===a?i+1:0);j<o.length;j++){const q=o[j];
+    const dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;const dd=Math.sqrt(d2),nx=dx/dd,ny=dy/dd,pen=(rr-dd)*.5;
+    p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){p.vx+=vn*nx;p.vy+=vn*ny;q.vx-=vn*nx;q.vy-=vn*ny}}}}}
+ const closedNow=bar.d<=SHUT+1e-6;
+ const dd=bar.d*R,gap=2*dd-BAR_T*R,L=BAR_L*R/2;
+ for(const b of balls){
+  // atrapada entre dos barras opuestas que se cierran: se aplasta (no se la deja escapar)
+  if(bar.v<0&&dd>0){const ax=Math.abs(b.x-CX),ay=Math.abs(b.y-CY);
+   if(gap<b.r*2.1&&((ay<dd&&ax<L)||(ax<dd&&ay<L))){if(crushOn)squeezed.push(b);else touched=true;continue}}
+  let hit=0;for(const s of bs)if(hitBar(b,s))hit++;
+  // borde del círculo
+  const dx=b.x-CX,dy=b.y-CY,dist=Math.hypot(dx,dy),lim=R-b.r-R*.012;
+  if(dist>lim){const nx=dx/dist,ny=dy/dist;b.x=CX+nx*lim;b.y=CY+ny*lim;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;b.sq=1;balls.length<4?sTock():sTick()}}
+  // velocidad constante (sin pérdida de energía, como en el original)
+  const sp=Math.hypot(b.vx,b.vy)||1;b.vx*=SPEED*R/sp;b.vy*=SPEED*R/sp;
+  const inZone=Math.abs(b.x-CX)<zone&&Math.abs(b.y-CY)<zone;
+  }
+ if(squeezed.length)crush(squeezed);
+ if(T>=END)explode()}
+let lastCrunch=-9;
+function crush(list){const cap=+$('cap').value,set=new Set(list);if(crushedAt<0)crushedAt=T;
+ if(T-lastCrunch>.3){gen++;sCrunch(list.length);shake=1;flash=1}lastCrunch=T;
+ balls=balls.filter(b=>!set.has(b));
+ list.forEach((b,i)=>{if(!full&&balls.length+3+(list.length-i-1)>cap)full=true;
+  const per=full?1:3;if(!full)count+=2;
+  // salen las 3 juntas en la dirección en que venía la bola, apenas abiertas
+  // salen juntas por la diagonal más cercana (entre las barras de la cruz), hacia afuera, apenas abiertas
+  const q=Math.round((Math.atan2(b.y-CY||Math.random()-.5,b.x-CX||Math.random()-.5)-Math.PI/4)/(Math.PI/2))*(Math.PI/2)+Math.PI/4;
+  const va=Math.atan2(b.vy,b.vx);for(let k=0;k<per;k++){const aa=va+(k-(per-1)/2)*.35+(Math.random()-.5)*.1,rr=.30*R;
+   newBall(CX+Math.cos(q)*rr+Math.cos(aa)*k*0,CY+Math.sin(q)*rr,Math.cos(aa),Math.sin(aa),gen);sPop(gen)}
+  if(sparks.length<300)for(let k=0;k<3;k++)sparks.push({x:b.x,y:b.y,vx:(Math.random()-.5)*R*1.4,vy:(Math.random()-.5)*R*1.4,l:.35})});
+ // ritmo medido: desde el cierre 11 el contador no queda por debajo de la curva del video;
+ // lo que falta nace en la cruz como bolas reales hasta llenar el círculo
+ if(ci>=10&&boosted!==ci){boosted=ci;const tg=Math.round(REFC[Math.min(REFC.length-1,ci)]*(+$('target').value/6239));
+  if(count<tg){let extra=Math.min(tg-count,cap-balls.length);count=tg;
+   for(let k=0;k<extra;k++){const q=Math.PI/4+((Math.random()*4)|0)*Math.PI/2,aa=q+(Math.random()-.5)*1.2,rr=(.30+Math.random()*.08)*R;
+    newBall(CX+Math.cos(q)*rr,CY+Math.sin(q)*rr,Math.cos(aa),Math.sin(aa),gen)}
+   if(balls.length>=cap)full=true}}}
+function explode(){if(ended)return;ended=true;endT=T;if(full)count=Math.max(count,+$('target').value);sBoom();shake=1.6;flash=1.3;
+ for(const b of balls){const a=Math.atan2(b.y-CY,b.x-CX),v=R*(.6+Math.random()*2.2);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v-R*.4}
+ for(let i=0;i<48;i++){const a=i/48*6.283;sparks.push({x:CX+Math.cos(a)*R,y:CY+Math.sin(a)*R,vx:Math.cos(a)*R*(.5+Math.random()),vy:Math.sin(a)*R*(.5+Math.random()),l:1.6,ring:1})}}
+
+// ---------- búsqueda del lanzamiento: la bola nunca se empuja ----------
+// misma física, paso fijo: se elige una dirección inicial en la que la bola pasa cerca del centro
+// en los 2 primeros cierres sin quedar atrapada, y queda atrapada en el 3º.
+let START=null;
+function pickStart(){quiet=true;let best=null,bs=-1e9;
+ for(let n=0;n<1440;n++){const c={a:n/1440*6.283};reset(c);const near=[9,9];let ok=true;
+  while(T<CLOSE[2]+.3&&crushedAt<0){step();if(touched){ok=false;break}const b=balls[0],m=Math.max(Math.abs(b.x-CX),Math.abs(b.y-CY))/R;
+   for(let i=0;i<2;i++)if(T>CLOSE[i]-.5&&T<CLOSE[i])near[i]=Math.min(near[i],m)}
+  if(!ok||crushedAt<0)continue;
+  const sc=-Math.abs(near[0]-.25)-Math.abs(near[1]-.25);if(sc>bs){bs=sc;best=c}}
+ quiet=false;return best||{a:-2.2}}
+
+// ---------- dibujo ----------
+function richLine(s,y,size){cx.font=`900 ${size}px Inter,sans-serif`;cx.textBaseline='middle';cx.textAlign='left';
+ const parts=[];let re=/(\*[^*]+\*|\^[^^]+\^|[^*^]+)/g,m;while((m=re.exec(s)))parts.push(m[0]);
+ const segs=parts.map(p=>p[0]=='*'?[p.slice(1,-1),'#ff3b30']:p[0]=='^'?[p.slice(1,-1),'#ffd60a']:[p,'#fff']);
+ let w=segs.reduce((a,[t])=>a+cx.measureText(t).width,0);const mw=Math.min(W*.96,R*2.15);if(w>mw){size*=mw/w;cx.font=`900 ${size}px Inter,sans-serif`;w=mw}
+ let x=W/2-w/2;for(const[t,c] of segs){cx.fillStyle=c;cx.fillText(t,x,y);x+=cx.measureText(t).width}}
+function spring(x1,y1,x2,y2){const n=9,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,a=R*.028;cx.beginPath();cx.moveTo(x1,y1);
+ for(let i=1;i<n*2;i++){const k=i/(n*2),s=i%2?a:-a;cx.lineTo(x1+dx*k+nx*s,y1+dy*k+ny*s)}cx.lineTo(x2,y2);cx.stroke()}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=7;if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ if(!ended&&balls.length<4){trail.push(balls.map(b=>[b.x,b.y,b.r,b.h]));if(trail.length>4)trail.shift()}else trail=[];
+ for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.ring)s.vy+=R*1.5*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
+ flash=Math.max(0,flash-dt*4);shake=Math.max(0,shake-dt*3);shown+=(count-shown)*Math.min(1,dt*10);if(Math.abs(count-shown)<1)shown=count;
+ cx.save();cx.translate((Math.random()-.5)*shake*R*.03,(Math.random()-.5)*shake*R*.03);
+ if(!ended){cx.strokeStyle='#8a5cff';cx.lineWidth=R*.022;cx.shadowColor='#8a5cff';cx.shadowBlur=R*.04;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();cx.shadowBlur=0;
+  // resortes
+  const d=bar.d*R;cx.strokeStyle='rgba(220,220,220,.75)';cx.lineWidth=Math.max(1,R*.006);
+  spring(CX,CY-R,CX,CY-d);spring(CX,CY+R,CX,CY+d);spring(CX-R,CY,CX-d,CY);spring(CX+R,CY,CX+d,CY)}
+ trail.forEach((f,i)=>{for(const[x,y,r,h] of f){cx.fillStyle=`hsla(${h},90%,60%,${.08+i*.05})`;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}});
+ for(const b of balls){cx.fillStyle=`hsl(${b.h},95%,62%)`;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.283);cx.fill()}
+ if(!ended){cx.strokeStyle='#fff';cx.lineWidth=BAR_T*R;cx.lineCap='round';for(const s of bars()){cx.beginPath();cx.moveTo(s.x1,s.y1);cx.lineTo(s.x2,s.y2);cx.stroke()}}
+ for(const s of sparks){cx.fillStyle=s.ring?`rgba(138,92,255,${Math.min(1,s.l)})`:`rgba(255,255,255,${s.l*2.6})`;cx.fillRect(s.x,s.y,R*(s.ring?.03:.012),R*(s.ring?.03:.012))}
+ cx.restore();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.08})`;cx.fillRect(0,0,W,H)}
+ richLine($('t1').value,CY-R*1.41,R*.112);richLine($('t2').value,CY-R*1.25,R*.112);
+ cx.font=`900 ${R*.115}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
+ cx.fillText('Balls: '+Math.round(shown).toLocaleString('en-US'),W/2,CY+R*1.2);cx.textAlign='left';
+}
+requestAnimationFrame(frame);
+function setup(){resize();reset({a:0});START=pickStart();reset(START)}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{localStorage.setItem('jaws1',JSON.stringify(Object.fromEntries(['t1','t2','target','cap','vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>
