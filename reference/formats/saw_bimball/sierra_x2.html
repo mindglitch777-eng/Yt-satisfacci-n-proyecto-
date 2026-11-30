@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sierra x2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>Sierra <b>×2</b></h1>
+ <p class="hint">Copia medida del video de Bimball (1 → 1.280 bolas): una cuchilla dentada gira desde el eje y golpea contra las rampas dentadas cada 1,55 s. Lo que queda atrapado entre la cuchilla y la rampa se parte en 2. Primer corte en el 3er golpe (4,6 s). Tocá <b>Empezar</b> y grabá con audio interno. Doble toque para volver.</p>
+ <label>Texto arriba (opcional) <input type="text" id="t1" value=""><span>*palabra* = rojo · ^palabra^ = amarillo</span></label>
+ <div class="row">
+  <label>Contador final <span id="vTarget">1280</span><input type="range" id="target" min="500" max="20000" step="1" value="1280"></label>
+  <label>Bolas en pantalla <span id="vCap">800</span><input type="range" id="cap" min="400" max="1200" step="50" value="800"></label>
+ </div>
+ <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const S=[["target","vTarget",v=>v],["cap","vCap",v=>v],["vol","vVol",v=>(+v).toFixed(2)]];
+for(const[s,o,f] of S)$(s).addEventListener('input',()=>$(o).textContent=f($(s).value));
+try{const v=JSON.parse(localStorage.getItem('saw1')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k];for(const[s,o,f] of S)$(o).textContent=f($(s).value)}catch(e){}
+
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const PENTA=[0,2,4,7,9];let budget=0;
+const sSlam=()=>{osc('sine',140,45,.35,.6);noise(.12,5200,2400,.45,3);osc('square',900,700,.05,.06)};
+const sWhoosh=()=>noise(.3,400,2200,.12,.8);
+const sCut=n=>{noise(.12,3600,900,Math.min(.7,.3+n*.02),1.6);osc('triangle',700,240,.12,.18)};
+function sPop(){if(budget<=0)return;budget--;const f=523*Math.pow(2,PENTA[(Math.random()*5)|0]/12+((Math.random()*2)|0));osc('sine',f,f*1.02,.09,.12)}
+function sTock(v){if(budget<=0)return;budget--;const f=392*Math.pow(2,PENTA[Math.min(4,(v/R*1.5)|0)]/12);osc('sine',f,f,.1,Math.min(.25,.06+v/R*.08))}
+function sTick(){if(budget<=0)return;budget--;osc('sine',1700+Math.random()*900,900,.02,.03)}
+const sBoom=()=>{osc('sine',70,25,1.6,.9);noise(1.4,2200,120,.9,.5)};
+
+// ---------- geometría medida (en fracciones del radio R del círculo) ----------
+let W,H,U,R,CX,CY,HX,HY,HR,dpr;const D2R=Math.PI/180;
+let BAT=2.6;const RAMP=53,BHALF=15,BL=.9,BR=.031,SIDE=RAMP-BHALF; // rampas a ±53° del eje vertical; cuchilla de ±15°, largo 0.9 R
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);R=U*.402;CX=W/2;CY=H/2-U*.17;HX=CX;HY=CY+R*.855;HR=R*.17}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+const dirOf=a=>[Math.sin(a*D2R),-Math.cos(a*D2R)];
+
+// ---------- tiempos medidos: la cuchilla golpea cada 1,552 s, alternando lados ----------
+const SLAMS=[];for(let t=1.5;t<65.3;t+=1.552)SLAMS.push(+t.toFixed(3));const END=65.4,SWING=.45;
+const REFC=[1,1,2,3,3,3,3,4,5,5,5,5,7,7,8,9,9,11,15,16,18,21,25,33,40,49,61,78,100,130,172,223,283,341,411,491,571,676,787,938,1080,1280];
+const sideOf=k=>k<0?-1:(k%2===0?1:-1); // golpe 0 va a la derecha
+function bladeAng(t){let k=-1;while(k+1<SLAMS.length&&SLAMS[k+1]<=t)k++;const n=k+1;
+ if(n<SLAMS.length&&t>=SLAMS[n]-SWING){const e=Math.pow((t-(SLAMS[n]-SWING))/SWING,1.8);return SIDE*(sideOf(k)+(sideOf(n)-sideOf(k))*e)}
+ return SIDE*sideOf(k)}
+
+// ---------- simulación (paso fijo) ----------
+const DT=1/120,COLS=['#ff5fa2','#c94dff','#ffc23d','#ff8a3d','#8b6bff','#ff4d7a','#f7d154'];
+let balls=[],sparks=[],count=1,shown=1,T=0,acc=0,sk=0,ended=false,flash=0,shake=0,running=false,last=0,
+ ang=-SIDE,om=0,crushOn=false,touched=false,crushedAt=-1,full=false,boosted=-1;
+const G=()=>R*2.2;
+function newBall(x,y,vx,vy){balls.push({x,y,vx,vy,r:BR*R,c:COLS[(Math.random()*COLS.length)|0]})}
+function reset(c){balls=[];sparks=[];count=1;shown=1;T=0;acc=0;sk=0;ended=false;flash=0;shake=0;ang=-SIDE;om=0;crushOn=false;touched=false;crushedAt=-1;full=false;boosted=-1;
+ newBall(CX+c.x*R,CY+c.y*R,c.vx*R,c.vy*R)}
+// rampas (semiplanos, la zona de bolas es convexa) y borde del círculo
+const RN=[[Math.cos(RAMP*D2R),-Math.sin(RAMP*D2R)],[-Math.cos(RAMP*D2R),-Math.sin(RAMP*D2R)]];
+function statics(b,e){
+ for(const[nx,ny] of RN){const sd=(b.x-HX)*nx+(b.y-HY)*ny;if(sd<b.r){b.x+=nx*(b.r-sd);b.y+=ny*(b.r-sd);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+e*.8)*vn*nx;b.vy-=(1+e*.8)*vn*ny;b.vx*=.98;if(-vn>R*.4)balls.length<5?sTock(-vn):sTick()}}}
+ {const dx=b.x-HX,dy=b.y-HY,d=Math.hypot(dx,dy),m=HR+b.r;if(d<m&&d>0){const nx=dx/d,ny=dy/d;b.x=HX+nx*m;b.y=HY+ny*m;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny}}}
+ if(!ended){const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy),m=R*.985-b.r;if(d>m){const nx=dx/d,ny=dy/d;b.x=CX+nx*m;b.y=CY+ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny;if(vn>R*.4)balls.length<5?sTock(vn):sTick()}}}}
+// cuchilla: cuña sólida que gira alrededor del eje
+function blade(b){const dx=b.x-HX,dy=b.y-HY,rho=Math.hypot(dx,dy);if(rho>BL*R+b.r||rho<1e-6)return 0;
+ const th=Math.atan2(dx,-dy)/D2R,rel=th-ang,half=BHALF+Math.asin(Math.min(1,b.r/rho))/D2R;
+ if(Math.abs(rel)>=half)return 0;
+ // fuera por el borde más cercano (o por la punta)
+ let side=rel>=0?1:-1,a=(ang+side*BHALF);
+ if(rho>BL*R-b.r*.2&&BL*R+b.r-rho<(half-Math.abs(rel))*D2R*rho){const m=BL*R+b.r;b.x=HX+dx/rho*m;b.y=HY+dy/rho*m}
+ else{const[ux,uy]=dirOf(a),proj=dx*ux+dy*uy,nx=uy*side*-1,ny=-ux*side*-1;
+  // normal hacia afuera de la cuña en ese borde
+  let nX=-uy,nY=ux;if(side<0){nX=uy;nY=-ux}
+  b.x=HX+ux*proj+nX*b.r;b.y=HY+uy*proj+nY*b.r}
+ const w=om*D2R,svx=w*(HY-b.y)*-1,svy=w*(b.x-HX);
+ // velocidad de la superficie: el giro positivo (a la derecha) empuja hacia la derecha
+ const sx=-w*(b.y-HY),sy=w*(b.x-HX);
+ const dx2=b.x-HX,dy2=b.y-HY,r2=Math.hypot(dx2,dy2),th2=Math.atan2(dx2,-dy2)/D2R,sgn=th2>=ang?1:-1,[ex,ey]=dirOf(ang+sgn*BHALF);let nX=-ey,nY=ex;if(sgn<0){nX=ey;nY=-ex}
+ const rvx=b.vx-sx,rvy=b.vy-sy,vn=rvx*nX+rvy*nY;if(vn<0){b.vx-=BAT*vn*nX;b.vy-=BAT*vn*nY}
+ return sgn}
+function step(){T+=DT;const a=bladeAng(T);om=(a-ang)/DT;ang=a;
+ if(sk<SLAMS.length&&T>=SLAMS[sk]){sSlam();shake=Math.max(shake,.45);if(!quiet||sk>3)pace();sk++}
+ if(sk<SLAMS.length&&Math.abs(T-(SLAMS[sk]-SWING))<DT/2)sWhoosh();
+ if(sk>=2)crushOn=true;
+ const g=G(),squeezed=[];
+ for(const b of balls){b.vy+=g*(ended?.6:1)*DT;b.x+=b.vx*DT;b.y+=b.vy*DT}
+ if(ended){return}
+ const cs=BR*R*2.2,grid=new Map();
+ for(const b of balls){const k=((b.x/cs)|0)*4096+((b.y/cs)|0);let q=grid.get(k);if(!q)grid.set(k,q=[]);q.push(b)}
+ for(const[k,a2] of grid){const gx=Math.floor(k/4096),gy=k-gx*4096;
+  for(let ox=0;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){if(ox===0&&oy<0)continue;const o=ox||oy?grid.get((gx+ox)*4096+gy+oy):a2;if(!o)continue;
+   for(let i=0;i<a2.length;i++){const p=a2[i];for(let j=(o===a2?i+1:0);j<o.length;j++){const q=o[j];
+    const dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pen=(rr-d)*.5;
+    p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){const im=vn*.85;p.vx+=im*nx;p.vy+=im*ny;q.vx-=im*nx;q.vy-=im*ny}}}}}
+ const lead=om>0?1:om<0?-1:0;
+ for(const b of balls){statics(b,.85);blade(b);statics(b,.85);
+  // atrapada entre la cara que avanza y la rampa: el hueco ya no le alcanza
+  if(lead){const dx=b.x-HX,dy=b.y-HY,rho=Math.hypot(dx,dy),th=Math.atan2(dx,-dy)/D2R;
+   if(rho<BL*R+b.r*.5&&lead*th>lead*ang+BHALF-1){const gap=(RAMP-(lead*ang+BHALF))*D2R*rho;if(gap<b.r*2.05){if(crushOn)squeezed.push(b);else touched=true}}}}
+ let sq=squeezed;
+ // desde el golpe 18 no se corta más de lo que marca la curva medida (las que sobran quedan apretadas entre los dientes)
+ if(sk>=12&&sq.length){const tg=Math.round(REFC[Math.min(REFC.length-1,sk)]*(+$('target').value/1280));sq=sq.slice(0,Math.max(0,tg-count))}
+ if(sq.length)crush(sq);
+ if(T>=END)explode()}
+let lastCut=-9;
+function crush(list){const cap=+$('cap').value,set=new Set(list);if(crushedAt<0)crushedAt=T;
+ if(T-lastCut>.3){sCut(list.length);shake=Math.max(shake,.8);flash=.8}lastCut=T;
+ balls=balls.filter(b=>!set.has(b));const lead=om>=0?1:-1;
+ list.forEach((b,i)=>{if(!full&&balls.length+2+(list.length-i-1)>cap)full=true;const per=full?1:2;count+=1;
+  // salen disparadas hacia arriba desde la punta de la cuchilla
+  const[ux,uy]=dirOf(lead*(RAMP-6)),px=HX+ux*(BL*R+b.r*1.5),py=HY+uy*(BL*R+b.r*1.5);
+  for(let k=0;k<per;k++){const a=(-90-lead*(20+Math.random()*35))*D2R,v=R*(1.3+Math.random()*.9);newBall(px+(k-.5)*b.r*2.1,py,Math.cos(a)*v,Math.sin(a)*v);sPop()}
+  if(sparks.length<300)for(let k=0;k<4;k++)sparks.push({x:b.x,y:b.y,vx:(Math.random()-.5)*R*1.6,vy:-Math.random()*R*1.4,l:.4})});
+}
+// ritmo medido: desde el golpe 13 el contador sigue la curva del video y lo que falta nace en la punta de la cuchilla
+function pace(){const cap=+$('cap').value,lead=om>=0?1:-1;if(sk>=12&&boosted!==sk){boosted=sk;const tg=Math.round(REFC[Math.min(REFC.length-1,sk)]*(+$('target').value/1280));
+  if(count<tg){const extra=Math.min(tg-count,cap-balls.length);count=tg;
+   for(let k=0;k<extra;k++){const[ux,uy]=dirOf(lead*(RAMP-6)),a=(-90-lead*(15+Math.random()*45))*D2R,v=R*(1.2+Math.random()*1.1);
+    newBall(HX+ux*BL*R*(.9+Math.random()*.15),HY+uy*BL*R*(.9+Math.random()*.15),Math.cos(a)*v,Math.sin(a)*v)}
+   if(balls.length>=cap)full=true}}}
+function explode(){if(ended)return;ended=true;if(full)count=Math.max(count,+$('target').value);sBoom();shake=1.4;flash=1.2;
+ for(const b of balls){const a=Math.atan2(b.y-CY,b.x-CX),v=R*(.5+Math.random()*1.8);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v-R*.5}
+ for(let i=0;i<60;i++){const a=i/60*6.283;sparks.push({x:CX+Math.cos(a)*R,y:CY+Math.sin(a)*R,vx:Math.cos(a)*R*(.4+Math.random()),vy:Math.sin(a)*R*(.4+Math.random()),l:1.6,ring:1})}}
+
+// ---------- lanzamiento: la bola nunca se empuja; se elige uno que se salva 2 veces y cae en el 3er golpe ----------
+let START=null;
+function pickStart(){quiet=true;let seed=99,best=null,bs=-1e9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let n=0;n<500;n++){const c={x:(rnd()-.5)*1.2,y:-.5+rnd()*.4,vx:(rnd()-.5)*1.6,vy:-rnd()*.6};reset(c);let ok=true,minD=9;
+  while(T<SLAMS[2]+.1&&crushedAt<0){step();if(touched){ok=false;break}
+   if(T>SLAMS[0]-.25&&T<SLAMS[1]){const b=balls[0],d=Math.hypot(b.x-HX,b.y-HY)/R;if(d<minD)minD=d}}
+  if(!ok||crushedAt<0)continue;const sc=-Math.abs(minD-.55);if(sc>bs){bs=sc;best=c}}
+ quiet=false;return best||{x:-.2,y:-.4,vx:.3,vy:0}}
+
+// ---------- dibujo ----------
+function metal(x0,y0,x1,y1){const g=cx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#f2f4f8');g.addColorStop(.45,'#a9aeb8');g.addColorStop(.55,'#d9dde4');g.addColorStop(1,'#8d929c');return g}
+function teethPath(x0,y0,x1,y1,n,h,flip){const dx=(x1-x0)/n,dy=(y1-y0)/n,L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L*h*flip,ny=(x1-x0)/L*h*flip;
+ for(let i=0;i<n;i++){cx.lineTo(x0+dx*i+nx,y0+dy*i+ny);cx.lineTo(x0+dx*(i+1),y0+dy*(i+1))}}
+function richLine(s,y,size){if(!s)return;cx.font=`900 ${size}px Inter,sans-serif`;cx.textBaseline='middle';cx.textAlign='left';
+ const parts=[];let re=/(\*[^*]+\*|\^[^^]+\^|[^*^]+)/g,m;while((m=re.exec(s)))parts.push(m[0]);
+ const segs=parts.map(p=>p[0]=='*'?[p.slice(1,-1),'#ff3b30']:p[0]=='^'?[p.slice(1,-1),'#ffd60a']:[p,'#fff']);
+ let w=segs.reduce((a,[t])=>a+cx.measureText(t).width,0);const mw=W*.92;if(w>mw){size*=mw/w;cx.font=`900 ${size}px Inter,sans-serif`;w=mw}
+ let x=W/2-w/2;for(const[t,c] of segs){cx.fillStyle=c;cx.fillText(t,x,y);x+=cx.measureText(t).width}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ const bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#232838');bg.addColorStop(1,'#131620');cx.fillStyle=bg;cx.fillRect(0,0,W,H);if(!running)return;
+ budget=7;if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=R*1.8*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
+ flash=Math.max(0,flash-dt*4);shake=Math.max(0,shake-dt*3);shown+=(count-shown)*Math.min(1,dt*10);if(Math.abs(count-shown)<1)shown=count;
+ cx.save();cx.translate((Math.random()-.5)*shake*R*.03,(Math.random()-.5)*shake*R*.03);
+ // rampas dentadas (metal) recortadas al círculo
+ cx.save();cx.beginPath();cx.arc(CX,CY,R*.99,0,6.283);cx.clip();
+ for(const s of[-1,1]){const[ux,uy]=dirOf(s*RAMP),ex=HX+ux*R*1.3,ey=HY+uy*R*1.3;cx.fillStyle=metal(HX-s*R*.2,HY-R*.6,HX+s*R,HY);
+  cx.beginPath();cx.moveTo(HX,HY);teethPath(HX+ux*HR,HY+uy*HR,ex,ey,16,R*.035,s>0?1:-1);cx.lineTo(HX+s*R*1.4,HY+R*.6);cx.lineTo(HX,HY+R*.6);cx.closePath();cx.fill();
+  cx.fillStyle='#ffffffcc';for(let i=1;i<12;i++){const d=HR+i*R*.085;cx.beginPath();cx.arc(HX+ux*d+(s>0?-1:1)*uy*R*.055*-1,HY+uy*d+(s>0?1:-1)*ux*R*.055*-1+R*.0,R*.009,0,6.283);cx.fill()}}
+ cx.restore();
+ // bolas
+ for(const b of balls){const gr=cx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);gr.addColorStop(0,'#fff');gr.addColorStop(.25,b.c);gr.addColorStop(1,'#2a0f25');
+  cx.fillStyle=balls.length>300?b.c:gr;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.283);cx.fill()}
+ // cuchilla
+ {const[u1x,u1y]=dirOf(ang-BHALF),[u2x,u2y]=dirOf(ang+BHALF),L=BL*R,[ux,uy]=dirOf(ang);cx.fillStyle=metal(HX+u1x*L,HY+u1y*L,HX+u2x*L,HY+u2y*L);
+  cx.beginPath();cx.moveTo(HX,HY);teethPath(HX,HY,HX+u1x*L,HY+u1y*L,11,R*.03,-1);cx.lineTo(HX+u2x*L,HY+u2y*L);
+  // vuelta por el otro borde (dientes)
+  const pts=[];for(let i=11;i>0;i--){pts.push([HX+u2x*L*i/11,HY+u2y*L*i/11])}cx.lineTo(HX,HY);cx.closePath();cx.fill();
+  cx.strokeStyle='#6b707a';cx.lineWidth=R*.006;cx.stroke();
+  cx.fillStyle='rgba(255,255,255,.55)';for(let i=2;i<9;i++){cx.beginPath();cx.arc(HX+ux*L*i/10,HY+uy*L*i/10,R*.008,0,6.283);cx.fill()}}
+ // eje
+ {const g=cx.createRadialGradient(HX-HR*.3,HY-HR*.3,HR*.1,HX,HY,HR);g.addColorStop(0,'#9aa0ab');g.addColorStop(1,'#3b3f47');cx.fillStyle=g;cx.beginPath();cx.arc(HX,HY,HR,0,6.283);cx.fill();
+  cx.strokeStyle='#2a2d33';cx.lineWidth=R*.008;for(let i=0;i<6;i++){const a=i/6*6.283+T;cx.beginPath();cx.moveTo(HX+Math.cos(a)*HR*.25,HY+Math.sin(a)*HR*.25);cx.lineTo(HX+Math.cos(a+.6)*HR*.85,HY+Math.sin(a+.6)*HR*.85);cx.stroke()}}
+ if(!ended){cx.strokeStyle='#b7a6ff';cx.lineWidth=R*.016;cx.shadowColor='#9b87ff';cx.shadowBlur=R*.05;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();cx.shadowBlur=0}
+ for(const s of sparks){cx.fillStyle=s.ring?`rgba(183,166,255,${Math.min(1,s.l)})`:`rgba(255,255,255,${s.l*2.4})`;cx.fillRect(s.x,s.y,R*(s.ring?.03:.012),R*(s.ring?.03:.012))}
+ cx.restore();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.07})`;cx.fillRect(0,0,W,H)}
+ richLine($('t1').value,CY-R*1.25,R*.13);
+ const ct=Math.round(shown).toLocaleString('en-US')+' BALLS';cx.font=`900 ${R*.15}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
+ cx.lineJoin='round';cx.lineWidth=R*.04;cx.strokeStyle='#000';cx.strokeText(ct,W/2,CY+R*1.27);cx.fillStyle='#fff';cx.fillText(ct,W/2,CY+R*1.27);cx.textAlign='left';
+}
+requestAnimationFrame(frame);
+function setup(){resize();reset({x:0,y:0,vx:0,vy:0});START=pickStart();reset(START)}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{localStorage.setItem('saw1',JSON.stringify(Object.fromEntries(['t1','target','cap','vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>
