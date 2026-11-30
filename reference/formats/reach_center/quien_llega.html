@@ -79,30 +79,42 @@ const alive=new Uint8Array(NR*SG),aliveN=new Int16Array(NR);
 const LH=Math.log(HOLE),hue=k=>{const p=Math.log(Math.max(front,HOLE))/LH,rel=Math.min(1,Math.log(front/rOut(k))/Math.max(.2,Math.log(front/HOLE)));return(12+p*330+Math.max(0,rel)*75)%360};
 // ---------- concursantes (turnos medidos en el video) ----------
 // leyendas históricas (todas de hace siglos: dominio público); retratos propios dibujados con código
-const C=[{n:'LINCOLN',s:'1809',t0:0,t1:4,rEnd:.82,L:1},{n:'NAPOLEON',s:'1769',t0:4,t1:26,rEnd:.45,L:1},{n:'BEETHOVEN',s:'1770',t0:26,t1:38,rEnd:.28,L:1},
+const C=[{n:'LINCOLN',s:'1809',t0:0,t1:5.2,rEnd:.82,L:1},{n:'NAPOLEON',s:'1769',t0:5.2,t1:26,rEnd:.45,L:1},{n:'BEETHOVEN',s:'1770',t0:26,t1:38,rEnd:.28,L:1},
  {n:'DA VINCI',s:'1452',t0:38,t1:47,rEnd:.18,L:1},{n:'NEWTON',s:'1643',t0:47,t1:68,rEnd:.08,L:1},{n:'CLEOPATRA',s:'69 BC',t0:68,t1:84,rEnd:HOLE,L:1}];
-const REV=2.75;let rStart=[];{let r=1;for(const c of C){rStart.push(r);const revs=(c.t1-c.t0)/REV;c.th=(r-c.rEnd)/revs;r=c.rEnd}}
+// cada turno, medido cuadro a cuadro: (1) la ficha entra lanzada desde afuera (arriba a la derecha) y cae en el escalón
+// que dejó la anterior (a las 3), (2) da vueltas en sentido horario comiéndose una capa por vuelta (espiral),
+// (3) frena y se queda trabada ~1 s, (4) X roja, la cámara se mete hacia el disco y gira para dejar el escalón a las 3,
+// cambia el color y entra la siguiente. La primera ya arranca cavando (gancho del primer cuadro).
+const REV=2.4,ENTER=.8,STUCK=1.1,TRANS=.9,SLOW=1.0;let rStart=[];
+{let r=1;C.forEach((c,i)=>{rStart.push(r);c.dig=c.t1-c.t0-(i?ENTER:0)-STUCK-(i<C.length-1?TRANS:0);if(i===C.length-1)c.dig=c.t1-c.t0-ENTER-.3;
+ const laps=(c.dig-SLOW/2)/REV;c.th=(r-c.rEnd)/laps;r=c.rEnd})}
 // ---------- estado ----------
 let W,H,U,dpr,CX,CY;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H/2+U*.08}
 addEventListener('resize',()=>{if(!running){resize();DC=null}});resize();
-const DT=1/120;let T=0,acc=0,running=false,last=0,ci=0,ang=0,front=1,zoom=1,debris=[],done=new Array(6).fill(0),ended=false,endT=0,flash=0,shake=0,lastRing=-1;
-function reset(){alive.fill(1);aliveN.fill(SG);T=0;acc=0;ci=0;ang=-Math.PI/2;front=1;zoom=1;debris=[];done.fill(0);ended=false;flash=0;shake=0;lastRing=-1}
+const DT=1/120;let viewRot=0,vrFrom=0,vrTo=0,phase='dig',pT=0,traveled=0,ex=0,ey=0,T=0,acc=0,running=false,last=0,ci=0,ang=0,front=1,zoom=1,debris=[],done=new Array(6).fill(0),ended=false,endT=0,flash=0,shake=0,lastRing=-1;
+function reset(){alive.fill(1);aliveN.fill(SG);T=0;acc=0;ci=0;ang=Math.PI*.5;viewRot=0;zoom=U*.40/(1+C[0].th*1.4);vrFrom=0;vrTo=0;phase='dig';pT=0;traveled=0;ex=0;ey=0;front=1;debris=[];done.fill(0);ended=false;flash=0;shake=0;lastRing=-1}
 function objR(){const c=C[ci];return front+c.th*.5}
-function step(){T+=DT;if(ended)return;const c=C[ci];
- if(T>=c.t1){ // se trabó: no entra más (o llegó al centro)
-  if(ci===C.length-1){ended=true;endT=T;sWin();flash=1.4;done[ci]=2;for(let k=0;k<NR;k++){aliveN[k]=0}alive.fill(0);return}
-  done[ci]=1;sFail();shake=.6;ci++;return}
- const u=(T-c.t0)/(c.t1-c.t0);front=rStart[ci]+(c.rEnd-rStart[ci])*u; // espiral: baja un grosor por vuelta
- ang+=2*Math.PI/REV*DT;
- // come los ladrillos que toca
- const rc=front+c.th*.5,half=c.L*c.th*.5/rc;
- for(let k=0;k<NR;k++){if(!aliveN[k])continue;if(rOut(k)<front)break;
+function eat(c){const rc=front+c.th*.5,half=c.th*.55/rc;
+ for(let k=0;k<NR;k++){if(!aliveN[k])continue;if(rOut(k)<front)break; // se come todo lo que está del borde hacia afuera en ese ángulo: el surco queda limpio
   const a0=Math.floor(((ang-half)/(2*Math.PI))*SG),a1=Math.floor(((ang+half)/(2*Math.PI))*SG);
   for(let a=a0;a<=a1;a++){const j=((a%SG)+SG)%SG,id=k*SG+j;if(!alive[id])continue;alive[id]=0;aliveN[k]--;sChip(k);
-   if(debris.length<400){const th=(j+.5)/SG*2*Math.PI,rr=(rIn(k)+rOut(k))/2,sp=.4+Math.random()*.9;debris.push({x:Math.cos(th)*rr,y:Math.sin(th)*rr,vx:(Math.cos(th)*sp+(Math.random()-.5)*.6)*rr,vy:(Math.sin(th)*sp+(Math.random()-.5)*.6)*rr,a:Math.random()*6,va:(Math.random()-.5)*12,k,l:1+Math.random()*.6,s:(rOut(k)-rIn(k))*.7})}}
+   if(debris.length<500){const th=(j+.5)/SG*2*Math.PI,rr=(rIn(k)+rOut(k))/2,sp=.5+Math.random()*1.1,tx=-Math.sin(th),ty=Math.cos(th);
+    debris.push({x:Math.cos(th)*rr,y:Math.sin(th)*rr,vx:(Math.cos(th)*sp*.6+tx*sp*.8+(Math.random()-.5)*.5)*rr,vy:(Math.sin(th)*sp*.6+ty*sp*.8+(Math.random()-.5)*.5)*rr,a:Math.random()*6,va:(Math.random()-.5)*14,k,l:.9+Math.random()*.7,s:(rOut(k)-rIn(k))*.8})}}
   if(!aliveN[k]&&k>lastRing){lastRing=k;sRing(k)}}
- // cámara: el borde de la órbita queda siempre del mismo tamaño en pantalla
- const zt=U*.40/(rc+c.th*.9);zoom+=(zt-zoom)*Math.min(1,DT*3)}
+ // todo lo que queda afuera de la espiral ya pasada también cae (no quedan restos flotando)
+ for(let k=0;k<NR;k++){if(rIn(k)<front+c.th*1.02)break;if(!aliveN[k])continue;const lap=traveled>=2*Math.PI;if(lap){for(let j=0;j<SG;j++)alive[k*SG+j]=0;aliveN[k]=0}}}
+function step(){T+=DT;if(ended)return;const c=C[ci];pT+=DT;const rc=front+c.th*.5;
+ if(phase==='enter'){ // lanzada desde arriba a la derecha, cae en el escalón de las 3
+  const e=Math.min(1,pT/ENTER),k=1-Math.pow(1-e,2),sx=rc*2.2,sy=-rc*2.4,tx=Math.cos(ang)*rc,ty=Math.sin(ang)*rc;
+  ex=sx+(tx-sx)*k;ey=sy+(ty-sy)*k-Math.sin(e*Math.PI)*rc*.35;if(e>=1){phase='dig';pT=0;shake=.4;sRing(3)}}
+ else if(phase==='dig'){const sp=pT>c.dig-SLOW?Math.max(0,(c.dig-pT)/SLOW):1,dA=2*Math.PI/REV*sp*DT;ang+=dA;traveled+=dA;
+  front=Math.max(c.rEnd,rStart[ci]-c.th*traveled/(2*Math.PI));eat(c);
+  if(pT>=c.dig){if(ci===C.length-1){ended=true;endT=T;sWin();flash=1.4;done[ci]=2;aliveN.fill(0);alive.fill(0);return}phase='stuck';pT=0}}
+ else if(phase==='stuck'){if(pT>=STUCK){done[ci]=1;sFail();shake=.5;phase='trans';pT=0;vrFrom=viewRot;let to=-ang;while(to-vrFrom>Math.PI)to-=2*Math.PI;while(to-vrFrom<-Math.PI)to+=2*Math.PI;vrTo=to}}
+ else if(phase==='trans'){const e=Math.min(1,pT/TRANS),sm=e*e*(3-2*e);viewRot=vrFrom+(vrTo-vrFrom)*sm;
+  if(e>=1){ci++;phase='enter';pT=0;traveled=0;front=rStart[ci];const n=C[ci];ex=n.th*0;}}
+ // cámara: sigue el borde que se cava; en el cambio de ficha se mete hacia el disco (zoom fuerte) y vuelve
+ const cc=C[ci],zt=U*.40/(front+cc.th*1.4)*(phase==='trans'?1+.55*Math.sin(Math.min(1,pT/TRANS)*Math.PI):1);zoom+=(zt-zoom)*Math.min(1,DT*(phase==='trans'?6:3))}
 // ---------- dibujo ----------
 const W2S=(x,y)=>[CX+x*zoom,CY+y*zoom];
 // 60 fps: los anillos enteros (casi todos) se dibujan en una imagen guardada y se reusan escalándola;
@@ -156,10 +168,13 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  // guías blancas
  cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.5;cx.beginPath();cx.arc(CX,CY,(rc+c.th*.75)*zoom,0,6.283);cx.stroke();
  cx.strokeStyle='rgba(255,255,255,.45)';cx.beginPath();cx.arc(CX,CY,(rc+c.th*.75)*zoom*1.32,0,6.283);cx.stroke();
+ cx.save();cx.translate(CX,CY);cx.rotate(viewRot);cx.translate(-CX,-CY);
  drawDisk();
  for(const d of debris){d.x+=d.vx*dt;d.y+=d.vy*dt;d.a+=d.va*dt;d.l-=dt;const[sx,sy]=W2S(d.x,d.y),sz=Math.max(1.5,d.s*zoom);cx.save();cx.translate(sx,sy);cx.rotate(d.a);cx.globalAlpha=Math.min(1,d.l);cx.fillStyle=`hsl(${hue(d.k)},95%,55%)`;cx.beginPath();cx.moveTo(-sz,-sz*.6);cx.lineTo(sz,0);cx.lineTo(-sz,sz*.6);cx.fill();cx.restore()}cx.globalAlpha=1;debris=debris.filter(d=>d.l>0);
  skull(CX,CY,Math.max(6,HOLE*.55*zoom));
- if(!ended){const d=Math.max(c.th*zoom*1.05,U*.1),rp=front+d/zoom*.12;const[x,y]=W2S(Math.cos(ang)*rp,Math.sin(ang)*rp);drawObj(ci,x,y,d,0,Math.sin(T*3)*.25)}
+ if(!ended){const d=Math.max(c.th*zoom*1.05,U*.1),rp=front+d/zoom*.12;let px=Math.cos(ang)*rp,py=Math.sin(ang)*rp;if(phase==='enter'){px=ex;py=ey}
+  const[x,y]=W2S(px,py);drawObj(ci,x,y,d,0,phase==='dig'?traveled*2:phase==='enter'?pT*9:traveled*2)}
+ cx.restore();
  cx.restore();
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${Math.min(.8,flash*.4)})`;cx.fillRect(0,0,W,H)}
  // título y barra de concursantes

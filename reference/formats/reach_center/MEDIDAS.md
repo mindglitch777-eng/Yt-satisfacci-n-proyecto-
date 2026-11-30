@@ -17,3 +17,10 @@ Anillos geométricos (cada uno 2,5% más chico), así se ven igual a cualquier z
 - Concursantes: leyendas históricas de dominio público (Lincoln, Napoleón, Beethoven, Da Vinci, Newton, Cleopatra), con retratos propios dibujados por código. No se usan fotos ni imágenes de terceros. Título: "WHICH LEGEND CAN REACH THE CENTER?".
 - Anillos visibles uno por uno: cada anillo tiene su separación oscura, ladrillos alternados como una pared y una línea blanca cada 5 anillos.
 - La ficha rueda pegada al borde que se come y se ve siempre grande (≥10% del ancho).
+
+## Mecánica de cada turno (revisada cuadro a cuadro, corrección del usuario 30/11)
+1. La ficha **entra lanzada desde afuera** (arriba a la derecha) y cae en el escalón que dejó la anterior, a las 3 (0,8 s). La primera ya arranca cavando (gancho del primer cuadro).
+2. Da vueltas **en sentido horario** pegada al borde y se come una capa entera por vuelta (todo lo que está del borde hacia afuera en ese ángulo cae en pedacitos): queda un surco limpio en espiral.
+3. Frena (último segundo) y queda **trabada ~1 s**.
+4. Aparece la X roja; la cámara **se mete hacia el disco** (zoom fuerte que vuelve) y **gira** para dejar el escalón a las 3; cambia el color y se lanza la siguiente.
+Turnos: 0–5,2 · 5,2–26 · 26–38 · 38–47 · 47–68 · 68–84 s.
