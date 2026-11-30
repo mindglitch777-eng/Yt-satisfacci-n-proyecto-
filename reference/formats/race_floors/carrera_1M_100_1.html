@@ -88,16 +88,16 @@ const SLOW=47,FIN=64.2,CAP=320,SAT=7;let hitFx=[];
 
 // ---------- simulación: bolas reales a velocidad constante; cada una pesa cuenta/bolas ----------
 const DT=1/120;let T=0,acc=0,running=false,last=0,ended=false,endT=0,flash=0,shake=0,slowOn=false,confetti=[],winText='';
-let RED_A=null;
+let RED_A=null,onlyRed=false;
 function reset(){hitFx=[];T=0;acc=0;ended=false;endT=0;flash=0;shake=0;slowOn=false;confetti=[];winText='';
  COLS.forEach((d,i)=>{const c=C[i];Object.assign(c,{d,floor:1,ts:0,count:d.n0,rem:HP(1),balls:[],rate:0,hits:0,flashL:0,done:false});spawn(c,Math.min(CAP,d.n0),true)});
  if(RED_A){const b=C[2].balls[0];Object.assign(b,RED_A)}}
 // la bola sola: se elige (simulando) su lanzamiento para que el golpe 30 caiga en el segundo medido (20 s)
-function pickRed(){quiet=true;let best=null,be=1e9;const c=C[2];
+function pickRed(){quiet=true;onlyRed=true;let best=null,be=1e9;const c=C[2];
  for(let n=0;n<400;n++){RED_A=null;reset();const b=c.balls[0],a=(.25+n/400*1.05)*(n%2?1:-1)+(n%4>1?Math.PI:0);
   const s0={x:c.x+c.w*(.15+(n*37%70)/100),y:c.top+b.r*1.5,vx:Math.cos(a),vy:Math.abs(Math.sin(a))};Object.assign(b,s0);
-  while(T<26&&c.floor===1)step();const e=Math.abs(T-COLS[2].brk[2]);if(e<be){be=e;best=s0}}
- RED_A=best;quiet=false}
+  while(T<26&&c.floor===1)step();const e=Math.abs(T-COLS[2].brk[2]);if(e<be){be=e;best=s0}if(be<.05)break}
+ RED_A=best;quiet=false;onlyRed=false}
 function spawn(c,n,fresh){const yb=lineY(c,c.floor);for(let k=0;k<n;k++){const src=!fresh&&c.balls.length?c.balls[(Math.random()*c.balls.length)|0]:null;
  const a=Math.random()*6.283,r=c.d.n0===1&&fresh?c.w*.035:c.w*.012;
  const sat=[];for(let q=0;q<SAT;q++)sat.push([(Math.random()-.5)*c.w*.07,(Math.random()-.5)*c.w*.07]);
@@ -110,7 +110,7 @@ function breakFloor(c,i){sBreak(i,c.floor);c.flashL=1;shake=Math.max(shake,.35);
  for(const b of c.balls)if(c.d.n0>1||c.count>1)b.r=c.w*.012;
  if(c.floor>FLOORS){c.done=true;return}c.rem=HP(c.floor);c.ts=T}
 function step(){T+=DT;if(!slowOn&&T>=SLOW){slowOn=true;sSlow()}
- COLS.forEach((d,i)=>{const c=C[i];if(c.done||ended)return;const yb=lineY(c,Math.min(c.floor,FLOORS)),v=speed(c);let hits=0;
+ COLS.forEach((d,i)=>{const c=C[i];if(c.done||ended||(onlyRed&&i!==2))return;const yb=lineY(c,Math.min(c.floor,FLOORS)),v=speed(c);let hits=0;
   for(const b of c.balls){const vb=c.count===1?v:v*b.s;b.x+=b.vx*vb*DT;b.y+=b.vy*vb*DT;
    if(b.x<c.x+b.r){b.x=c.x+b.r;b.vx=Math.abs(b.vx)}if(b.x>c.x+c.w-b.r){b.x=c.x+c.w-b.r;b.vx=-Math.abs(b.vx)}
    if(b.y<c.top+b.r){b.y=c.top+b.r;b.vy=Math.abs(b.vy)}
