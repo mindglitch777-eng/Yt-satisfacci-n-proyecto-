@@ -24,3 +24,8 @@ La bola sola se lanza (elegido por simulación) para salvarse en los golpes 1 y 
 - Cuchilla con dientes en los dos bordes (8 por lado), veta clara central. Eje: esfera metálica con grietas oscuras.
 - Al cortar: la bola se deshace en pedacitos de su color que quedan flotando, y las 2 nuevas salen por la boca del corte hacia el centro. Las que agrega la curva salen en chorro, nunca todas juntas.
 - Contador "N BALLS" en letra redondeada gruesa (Lilita One) con borde negro.
+
+## Regla del usuario (30/11): ninguna bola sale de la nada
+- Cada bola nueva nace de un corte (×2). Nada de chorros de relleno ni bolas que quedan apretadas o rotas abajo.
+- Los pedacitos del corte duran menos de 1 s y se desvanecen.
+- El ritmo se ajusta sin inventar bolas: solo cambia cuánto tarda una bola golpeada en volver a su velocidad (si va atrasada caen más en la sierra; si va adelantada vuelan más).
