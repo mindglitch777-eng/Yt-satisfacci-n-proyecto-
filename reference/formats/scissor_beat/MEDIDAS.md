@@ -13,3 +13,8 @@ Medido con el ángulo de las dos agujas cuadro a cuadro (fracciones del radio R)
 ## Cantidad de bolas (contadas en los cuadros)
 0,87 s: 2 · 2,5: 4 · 3,5: 10 · 4,5: 20 · 5,5: 45 · 7,5: 80 · 8,5: 150 · 12,5: 250 · 15: 400 · 17,5: 700 · 20: lleno (~1.000).
 Se parten primero las más apretadas en el centro de la cuña, hasta lo que marca esa curva. Toda bola nueva nace de un corte.
+
+## Corrección del usuario (30/11): "no se ve bien, movimientos no fluidos, bolas muy chicas"
+- Movimiento medido cuadro a cuadro: tras cada cierre las dos agujas salen del punto de encuentro en sentidos contrarios (una por el arco corto y otra por el largo, alternando), arrancan lentas, aceleran (u^2.2) y chocan en el punto nuevo, que queda a 100°–260° del anterior. Al chocar rebotan unos 7°.
+- Bolas de radio 0,04 R (antes 0,029) y tope de 650: se ven y llenan el círculo. Gravedad 0,25 R/s² (flotan como en el original).
+- Conos más grandes y claros (0,5 R a 0,96 R, ancho 0,15 R). La cuña solo destella del color nuevo al cerrar.
