@@ -44,7 +44,7 @@ small{color:var(--muted)}
   <label>Contador final <span id="vTarget">15939</span><input type="range" id="target" min="3000" max="40000" step="1" value="15939"></label>
  </div>
  <div class="row">
-  <label>Bolas en pantalla <span id="vCap">1800</span><input type="range" id="cap" min="800" max="3000" step="100" value="1800"></label>
+  <label>Bolas en pantalla <span id="vCap">900</span><input type="range" id="cap" min="500" max="1600" step="50" value="900"></label>
   <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  </div>
  <button id="go" type="button">▶ Empezar</button>
@@ -55,7 +55,7 @@ small{color:var(--muted)}
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
 const S=[["split","vSplit",v=>v],["target","vTarget",v=>v],["cap","vCap",v=>v],["vol","vVol",v=>(+v).toFixed(2)]];
 for(const[s,o,f] of S)$(s).addEventListener('input',()=>$(o).textContent=f($(s).value));
-try{const v=JSON.parse(localStorage.getItem('press3')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k];for(const[s,o,f] of S)$(o).textContent=f($(s).value)}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('press4')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k];for(const[s,o,f] of S)$(o).textContent=f($(s).value)}catch(e){}
 
 // ---------- audio ----------
 let ac,master,verb;
@@ -143,6 +143,8 @@ function step(){T+=DT;const py=plateY(T);plate.vy=(py-plate.y)/DT;plate.y=py;
     p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){const im=vn*.9;p.vx+=im*nx;p.vy+=im*ny;q.vx-=im*nx;q.vy-=im*ny}}}}}
  // restricciones duras al final (nada atraviesa la placa ni las paredes)
  for(const b of balls){walls(b,e);const hit=plateHit(b);walls(b,e);
+  // encima de la placa: si no entra entre la placa y el techo, cae por el borde del trapecio
+  if(b.y<plate.y&&b.x>B.fl-b.r&&b.x<B.fr+b.r&&plate.y-B.top<b.r*2.05){b.x=b.x<W/2?B.fl-b.r*1.05:B.fr+b.r*1.05;b.vy=Math.max(b.vy,plate.vy)}
   const under=b.x>B.fl&&b.x<B.fr&&b.y>plate.y+B.pt;
   if(hit&&!crushOn&&under&&plate.vy>0)touched=true;
   if(under&&crushOn&&(descending||lowNow)&&(B.floor-(plate.y+B.pt)<b.r*1.9||lowNow))squeezed.push(b)}
@@ -156,10 +158,10 @@ function crush(list){const split=+$('split').value,cap=+$('cap').value,set=new S
  balls=balls.filter(b=>!set.has(b));const rm=rMin();
  list.forEach((b,i)=>{const side=b.x<W/2?-1:1;
   if(!full&&balls.length+split+(list.length-i-1)>cap)full=true;
-  const per=full?1:split,nr=full?b.r:Math.max(rm,b.r*.78);
+  const per=full?1:split,nr=full?b.r:Math.max(rm,b.r*.9);
   if(!full)count+=split-1;
   for(let k=0;k<per;k++){const sx=side<0?B.fl-nr*(1.2+Math.random()*1.5):B.fr+nr*(1.2+Math.random()*1.5);
-   newBall(sx,B.floor-BW*.06-nr-Math.random()*BW*.04,nr,side*BW*(.3+Math.random()*.9),-BW*(1.4+Math.random()*1.3),gen);sPop(gen)}
+   newBall(sx,B.floor-BW*.06-nr-Math.random()*BW*.04,nr,BW*(side*.15+(Math.random()*2-1)*.9),-BW*(1.5+Math.random()*1.4),gen);sPop(gen)}
   if(sparks.length<300)for(let k=0;k<2;k++)sparks.push({x:side<0?B.fl:B.fr,y:B.floor-BW*.04,vx:side*BW*(.3+Math.random()),vy:-BW*Math.random()*.9,l:.35})})
  // con la caja llena el contador sigue creciendo en la misma curva del video hasta el número final
  // (curva medida en el video, golpe por golpe, escalada al número final elegido)
@@ -227,7 +229,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
 requestAnimationFrame(frame);
 function setup(){resize();reset({x:0,y:0,vx:0,vy:0});START=pickStart();reset(START)}
 function start(){initAudio();ac.resume&&ac.resume();
- try{localStorage.setItem('press3',JSON.stringify(Object.fromEntries(['t1','t2','split','target','cap','vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{localStorage.setItem('press4',JSON.stringify(Object.fromEntries(['t1','t2','split','target','cap','vol'].map(k=>[k,$(k).value]))))}catch(e){}
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
  $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
 $('go').addEventListener('click',start);

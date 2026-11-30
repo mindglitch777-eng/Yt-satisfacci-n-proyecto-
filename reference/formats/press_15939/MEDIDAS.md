@@ -6,7 +6,8 @@ Medido con píxeles sobre la grabación (480 px de ancho, caja de 416 px). Todo 
 - Caja: paredes verticales hasta 0.78 BW; chaflanes a 45° hasta el piso a 0.957 BW. Piso de 0.192 a 0.808 BW (0.615 BW de ancho).
 - **La placa es del ancho del piso (0.615 BW)**, no de toda la caja. Grosor de choque ≈0.075 BW.
 - Reposo: la placa queda a 0.036 BW del techo. Abajo: queda a 0.03 BW del piso.
-- Bola inicial: radio 0.0385 BW. Las hijas salen a ×0.78 (la placa dice "splits into 3 SMALLER ones").
+- Bola inicial: radio 0.0385 BW. Las hijas salen a ×0.9 y nunca bajan de ~0.018 BW (regla del usuario: achicar de a poco, que se vean y que llenen la caja; con ×0.78 a la 4ª aplastada ya eran puntitos).
+- ~900 bolas de ese tamaño llenan toda la caja hacia los 35 s; desde ahí el contador sigue la curva medida.
 
 ## Tiempo (segundo en que la placa llega abajo)
 2.2 · 6.4 · 10.4 · 14.2 · 17.7 · 21.1 · 24.4 · 27.5 · 30.5 · 33.4 · 36.2 · 38.6 · 41.2 · 43.1 · 44.3 → explota a 45.2.
