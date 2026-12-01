@@ -66,9 +66,9 @@ function sChime(k){if(budget<=0)return;budget--;const f=392*Math.pow(2,PENTA[Mat
 const sEnd=()=>{osc('sine',70,30,1.8,.8);noise(1.5,4000,300,.5,.5)};
 // ---------- geometría medida (unidades: semieje menor A=1) ----------
 const A=1,B=1.94,Cf=Math.sqrt(B*B-A*A),FR=.07; // focos en (0,±Cf)
-let W,H,U,dpr,S,OX,OY;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);S=Math.min(W*.44/A,H*.43/B);OX=W/2;OY=H/2}
+let W,H,U,dpr,S,OX,OY;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);S=Math.min(W*.42/A,H*.335/B);OX=W/2;OY=H/2}
 addEventListener('resize',()=>{if(!running)resize()});resize();
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const OPEN=26,SPEED=2.6,TAIL=1.6,MAXR=420,SPREAD=.055,END=31;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const OPEN=26,SPEED=1.76,TAIL=1.6,MAXR=420,SPREAD=.055,END=31;
 const DT=1/120;let EB=null,TR=null,tg=null,rays=[],T=0,acc=0,running=false,last=0,flashes=[],ended=false,endT=0,gen=0,glow=0;
 const HUE=k=>(k*320+250)%360;function newRay(x,y,dx,dy,k,g){const l=Math.hypot(dx,dy);rays.push({x,y,px:x,py:y,dx:dx/l,dy:dy/l,k,h:HUE(k),g,pts:[[x,y]],inF:1})}
 function reset(){seed=7;rays=[];flashes=[];T=0;acc=0;ended=false;gen=0;glow=0;
@@ -107,18 +107,18 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  // elipse con borde arcoíris y focos (pre-dibujados una vez)
  if(!EB){EB=document.createElement('canvas');EB.width=W*dpr;EB.height=H*dpr;const g=EB.getContext('2d');g.scale(dpr,dpr);g.lineWidth=Math.max(2,U*.006);const gr=g.createLinearGradient(0,OY-B*S,0,OY+B*S);['#7cffb0','#7cc8ff','#c38bff','#ff8ad8','#ffd27a','#b8ff7a'].forEach((c,i,a)=>gr.addColorStop(i/(a.length-1),c));
   g.strokeStyle=gr;g.shadowColor='#9fd8ff';g.shadowBlur=U*.025;g.beginPath();g.ellipse(OX,OY,A*S,B*S,0,0,6.283);g.stroke();g.stroke();g.shadowBlur=0;
-  g.strokeStyle='rgba(120,120,120,.8)';g.lineWidth=1.5;for(const sy of[-1,1]){g.beginPath();g.arc(OX,OY+sy*Cf*S,FR*S*.55,0,6.283);g.stroke()}}
+  g.strokeStyle='rgba(120,120,120,.8)';g.lineWidth=1.5;for(const sy of[-1,1]){g.beginPath();g.arc(OX,OY+sy*Cf*S,FR*S*.4,0,6.283);g.stroke()}}
  cx.setTransform(1,0,0,1,0,0);cx.drawImage(EB,0,0);cx.setTransform(dpr,0,0,dpr,0,0);
  // rayos: se pintan en una capa de luz que se va apagando (estela), en vez de redibujar colas largas
  if(!TR||TR.width!==Math.round(W)){TR=document.createElement('canvas');TR.width=Math.round(W);TR.height=Math.round(H);tg=TR.getContext('2d')}
- tg.globalCompositeOperation='destination-out';tg.fillStyle=`rgba(0,0,0,${Math.min(.5,dt*(ended?5:2.6))})`;tg.fillRect(0,0,W,H);
+ tg.globalCompositeOperation='destination-out';tg.fillStyle=`rgba(0,0,0,${Math.min(.5,dt*(ended?4:1.1))})`;tg.fillRect(0,0,W,H);
  tg.globalCompositeOperation='lighter';tg.lineCap='round';tg.lineWidth=Math.max(1.4,U*(rays.length>100?.0035:.006));tg.globalAlpha=rays.length>300?.22:rays.length>200?.3:rays.length>60?.5:1;
  const byH=new Map();for(const r of rays){const k=Math.round(r.h/10)*10%360;let a=byH.get(k);if(!a)byH.set(k,a=[]);a.push(r)}
  for(const[h,a] of byH){tg.strokeStyle=`hsl(${h},100%,58%)`;tg.beginPath();for(const r of a){const[x0,y0]=P(r.px,r.py),[x1,y1]=P(r.x,r.y);if(Math.hypot(x1-x0,y1-y0)<U*.3){tg.moveTo(x0,y0);tg.lineTo(x1,y1)}r.px=r.x;r.py=r.y}tg.stroke()}
  tg.globalAlpha=1;cx.drawImage(TR,0,0,W,H);
  cx.save();cx.globalCompositeOperation='lighter';
  if(rays.length<80)for(const r of rays){const[x,y]=P(r.x,r.y);cx.fillStyle=`hsl(${r.h},100%,80%)`;cx.beginPath();cx.arc(x,y,U*.008,0,6.283);cx.fill()}
- for(const f of flashes){f.l-=dt;const[x,y]=P(f.x,f.y),k=Math.max(0,f.l/.5),rg=cx.createRadialGradient(x,y,0,x,y,U*.09*(1.4-k));rg.addColorStop(0,`hsla(${f.h},100%,85%,${k})`);rg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rg;cx.fillRect(x-U*.15,y-U*.15,U*.3,U*.3)}
+ for(const f of flashes){f.l-=dt;const[x,y]=P(f.x,f.y),k=Math.max(0,f.l/.5),rg=cx.createRadialGradient(x,y,0,x,y,U*.05*(1.4-k));rg.addColorStop(0,`hsla(${f.h},100%,85%,${k})`);rg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rg;cx.fillRect(x-U*.15,y-U*.15,U*.3,U*.3)}
  flashes=flashes.filter(f=>f.l>0);cx.restore();
  if(ended&&T-endT>.3){const k=Math.min(1,(T-endT-.3)*1.5);const[x,y]=P(0,0);cx.fillStyle=`rgba(180,255,140,${k})`;cx.beginPath();cx.arc(x,y,U*.012,0,6.283);cx.fill()}
 }

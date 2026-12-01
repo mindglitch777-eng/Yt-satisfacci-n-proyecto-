@@ -11,3 +11,6 @@ Elipse vertical, alto/ancho = 1,94 (semiejes 1 y 1,94). Focos marcados con circu
 
 ## Render
 Los rayos se pintan en una capa de luz que se va apagando (estela) y el borde se dibuja una sola vez: 60 fps en la prueba. Al dividirse suena una campanita pentatónica que sube, más el phonk propio.
+
+## Corrección del usuario (01/12): más lento, más satisfactorio, círculo más chico
+Medido a 6 fps: los rayos son haces largos (estela de ~1 s) que van a ~1,76 semiejes/s (de arriba abajo en ~2,2 s); se dividen en cada pasada por un foco (1 → 2 a 0,8 s → 4 a 3,1 s → 8 a 5,1 s). La elipse ocupa ~2/3 del alto de la pantalla. El destello y los circulitos de los focos son chicos.
