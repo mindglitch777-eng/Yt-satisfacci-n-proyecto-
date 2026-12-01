@@ -8,3 +8,6 @@
 
 ## Nuestra versión
 Canciones de dominio público (Für Elise, Grieg, Korobeiniki, Himno a la alegría, Can-can). Final propio: a los 61 s se revela el nombre de la canción y el autor.
+
+## Sonido = recompensa (corrección del usuario 01/12)
+Cada choque destapa un pedacito de la canción real, siguiendo desde donde quedó. El pedacito crece con cada choque (0,16 s + 0,03 s por choque, hasta 2,4 s): al principio son notas sueltas y después suena seguida. Es FOMO: querés seguir escuchando. Melodías con su ritmo real. Mezcla a -14 LUFS (render offline con `#render`).

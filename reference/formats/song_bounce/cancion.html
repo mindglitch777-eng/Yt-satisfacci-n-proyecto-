@@ -64,15 +64,28 @@ function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=a
  o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
 // ---------- canciones (dominio público) ----------
-const MEL={elise:"E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5 E4 E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 C5 B4 A4 B4 C5 D5 E5 G4 F5 E5 D5 F4 E5 D5 C5 E4 D5 C5 B4",
- king:"B3 C#4 D4 E4 F#4 D4 F#4 F4 C#4 F4 E4 C4 E4 B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4",
- koro:"E5 B4 C5 D5 C5 B4 A4 A4 C5 E5 D5 C5 B4 C5 D5 E5 C5 A4 A4 D5 F5 A5 G5 F5 E5 C5 E5 D5 C5 B4 B4 C5 D5 E5 C5 A4 A4",
- joy:"E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
- can:"D4 D4 E4 G4 F#4 E4 A4 A4 A4 B4 F#4 G4 E4 E4 E4 G4 F#4 E4 D4 D5 C#5 B4 A4 G4 F#4 E4"};
+// melodías con ritmo (nota:duración en semicorcheas). Dominio público.
+const MEL={elise:"E5 D#5 E5 D#5 E5 B4 D5 C5 A4:3 C4 E4 A4 B4:3 E4 G#4 B4 C5:3 E4 E5 D#5 E5 D#5 E5 B4 D5 C5 A4:3 C4 E4 A4 B4:3 E4 C5 B4 A4:4 B4 C5 D5 E5:3 G4 F5 E5 D5:3 F4 E5 D5 C5:3 E4 D5 C5 B4:4",
+ king:"B3:2 C#4:2 D4:2 E4:2 F#4:2 D4:2 F#4:4 F4:2 C#4:2 F4:4 E4:2 C4:2 E4:4 B3:2 C#4:2 D4:2 E4:2 F#4:2 D4:2 F#4:2 B4:2 A4:2 F#4:2 D4:2 F#4:2 A4:8",
+ koro:"E5:4 B4:2 C5:2 D5:4 C5:2 B4:2 A4:4 A4:2 C5:2 E5:4 D5:2 C5:2 B4:6 C5:2 D5:4 E5:4 C5:4 A4:4 A4:8 D5:6 F5:2 A5:4 G5:2 F5:2 E5:6 C5:2 E5:4 D5:2 C5:2 B4:4 B4:2 C5:2 D5:4 E5:4 C5:4 A4:4 A4:8",
+ joy:"E4:4 E4:4 F4:4 G4:4 G4:4 F4:4 E4:4 D4:4 C4:4 C4:4 D4:4 E4:4 E4:6 D4:2 D4:8 E4:4 E4:4 F4:4 G4:4 G4:4 F4:4 E4:4 D4:4 C4:4 C4:4 D4:4 E4:4 D4:6 C4:2 C4:8",
+ can:"D4:2 D4:2 E4:2 G4:2 F#4:2 E4:2 A4:4 A4:2 A4:2 B4:2 F#4:2 G4:2 E4:2 E4:4 E4:2 G4:2 F#4:2 E4:2 D4:2 D5:2 C#5:2 B4:2 A4:2 G4:2 F#4:2 E4:4"};
 const NAME={elise:['FÜR ELISE','Beethoven, 1810'],king:['IN THE HALL OF THE MOUNTAIN KING','Grieg, 1875'],koro:['KOROBEINIKI','Russian folk song, 1861'],joy:['ODE TO JOY','Beethoven, 1824'],can:['CAN-CAN','Offenbach, 1858']};
 function freq(n){const m=/^([A-G])([#b]?)(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0);return 440*Math.pow(2,(b+(+m[3]+1)*12-69)/12)}
-let NOTES=[],ni=0,lastNote=-9;
-function note(){if(!ac||quiet)return;if(T-lastNote<.085)return;lastNote=T;const f=NOTES[ni%NOTES.length];ni++;osc('triangle',f,f,.55,.32);osc('sine',f*2,f*2,.35,.1);osc('sine',f*4,f*4,.12,.03)}
+const STEP16=.15;let SONG=[],SONGLEN=0;
+function loadSong(){SONG=[];let t=0;for(const tok of MEL[$('song').value].split(' ')){const[n,d]=tok.split(':'),f=freq(n),du=(+d||1)*STEP16;if(f)SONG.push({t,f,d:du});t+=du}SONGLEN=t}
+// ---------- la canción como recompensa ----------
+// cada choque destapa un pedacito de la canción real, siguiendo desde donde quedó. El pedacito crece con cada choque:
+// al principio son notas sueltas (no se reconoce) y después ya suena seguida (FOMO: querés seguir escuchando).
+let hitsN=0,songT=0,realEnd=0;
+function playSeg(t0,len,at){const v=V()*1.0,t1=t0+len;
+ for(const n of SONG){let st=n.t;for(let rep=0;rep<2;rep++){const s0=st+rep*SONGLEN;if(s0+n.d<=t0||s0>=t1)continue;
+  const from=Math.max(s0,t0),to=Math.min(s0+n.d,t1),when=at+(from-t0),dur=Math.max(.06,to-from);
+  for(const[mult,type,vol] of[[1,'triangle',.5],[2,'sine',.18],[.5,'sine',.22]]){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=n.f*mult;
+   g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol*v,when+.008);g.gain.setValueAtTime(vol*v*.8,when+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,when+dur+.12);
+   o.connect(g);g.connect(master);o.start(when);o.stop(when+dur+.15)}}}}
+function note(){hitsN++;if(!ac||quiet)return;const now=ac.currentTime;if(realEnd-now>1.2)return;
+ const len=Math.min(2.4,.16+hitsN*.03),at=Math.max(now,realEnd);playSeg(songT,len,at);songT=(songT+len)%SONGLEN;realEnd=at+len}
 const sDup=()=>{osc('sine',880,1760,.18,.25);osc('triangle',1320,2640,.12,.12)};
 const sReveal=()=>{osc('sine',70,30,1.6,.8);noise(1.2,3000,300,.5,.5)};
 
@@ -80,10 +93,10 @@ const sReveal=()=>{osc('sine',70,30,1.6,.8);noise(1.2,3000,300,.5,.5)};
 let W,H,U,R,CX,CY,dpr;const D2R=Math.PI/180;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);R=U*.41;CX=W/2;CY=H/2-U*.04}
 addEventListener('resize',()=>{if(!running)resize()});resize();
-const G=1.25,BR0=.035,BRMAX=.11,GROW=1.015,PILLW=.17,PILLV=135,FIRSTDUP=41,END=61,MAXB=5;
+const G=2.6,BR0=.035,BRMAX=.11,GROW=1.015,PILLW=.17,PILLV=135,FIRSTDUP=41,END=61,MAXB=5;
 const DT=1/120;let balls=[],T=0,acc=0,running=false,last=0,pill=0,glow=0,ended=false,endT=0,flash=0;
 function newBall(x,y,vx,vy,r){balls.push({x,y,vx,vy,r,hits:[],cd:0,E:(vx*vx+vy*vy)/2+G*y})}
-function reset(st){lastDup=-9;balls=[];T=0;ni=0;lastNote=-9;pill=st.p;glow=0;ended=false;flash=0;newBall(st.x,st.y,st.vx,st.vy,BR0)}
+function reset(st){lastDup=-9;balls=[];T=0;hitsN=0;songT=0;realEnd=0;pill=st.p;glow=0;ended=false;flash=0;newBall(st.x,st.y,st.vx,st.vy,BR0)}
 function step(){T+=DT;pill+=PILLV*DT;glow=Math.max(0,glow-DT*3);if(ended)return;
  for(const b of balls){b.vy+=G*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;b.cd=Math.max(0,b.cd-DT)}
  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const p=balls[i],q=balls[j],dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d=Math.hypot(dx,dy);if(d>=rr||!d)continue;
@@ -132,12 +145,20 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  cx.textAlign='left'}
 requestAnimationFrame(frame);
 let START=null;
-function setup(){resize();NOTES=MEL[$('song').value].split(' ').map(freq).filter(Boolean);START=pickStart()||{x:0,y:.6,vx:.8,vy:-.6,p:0};reset(START)}
+function setup(){resize();loadSong();START=pickStart()||{x:0,y:.6,vx:.8,vy:-.6,p:0};reset(START)}
 function start(){initAudio();ac.resume&&ac.resume();
  try{localStorage.setItem('song1',JSON.stringify({song:$('song').value,vol:$('vol').value}))}catch(e){}
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
  $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
 $('go').addEventListener('click',start);
+// revisión de audio: #render simula los choques y arma el audio offline (window.__wav)
+if(/render/.test(location.hash)){(async()=>{resize();loadSong();START=pickStart()||{x:0,y:.6,vx:.8,vy:-.6,p:0};reset(START);const hits=[];let hn=0;
+ quiet=true;while(T<62){step();if(hitsN>hn){hits.push(T);hn=hitsN}}quiet=false;
+ ac=new OfflineAudioContext(1,44100*63,44100);master=ac.createGain();master.gain.value=.9;$('vol').value='.8';master.connect(ac.destination);
+ hitsN=0;songT=0;realEnd=0;for(const th of hits){hitsN++;const now=th;if(realEnd-now>1.2)continue;const len=Math.min(2.4,.16+hitsN*.03),at=Math.max(now,realEnd);playSeg(songT,len,at);songT=(songT+len)%SONGLEN;realEnd=at+len}
+ const buf=await ac.startRendering(),L=buf.getChannelData(0),n=L.length,ab=new ArrayBuffer(44+n*2),dv=new DataView(ab),w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,44100,true);dv.setUint32(28,88200,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,L[i]))*32767,true);let bin='';const u=new Uint8Array(ab);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));window.__hits=hits.length;window.__wav=btoa(bin)})()}
 {const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();quiet=true;while(T<+m[1])step();running=true;window.__freeze=true}}
 let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
 }
