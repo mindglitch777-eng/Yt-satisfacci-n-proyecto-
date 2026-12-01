@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Elipse de luz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Lilita+One&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>Elipse <b>de luz</b></h1>
+ <p class="hint">Copia medida del video "upperclass": un rayo de luz rebota dentro de una elipse (alto/ancho 1,94). Todo rayo que pasa por un foco rebota hacia el otro foco; cada vez que cruza un foco se divide en 2 de colores vecinos. Se multiplica hasta pintar la elipse de arcoíris y termina juntándose en el eje. ~31 s. Tocá <b>Empezar</b> y grabá.</p>
+ <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="mus" checked style="width:auto"> Música phonk propia (sin derechos)</label>
+ <button id="go" type="button">▶ Empezar</button>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+$('vol').addEventListener('input',()=>$('vVol').textContent=(+$('vol').value).toFixed(2));
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const CLOSE=[];const PENTA=[0,2,4,7,9,12,14,16,19,21,24];let budget=0;
+function sChime(k){if(budget<=0)return;budget--;const f=392*Math.pow(2,PENTA[Math.min(10,k)]/12);osc('sine',f,f,.6,.14);osc('sine',f*2.01,f*2,.4,.05)}
+const sEnd=()=>{osc('sine',70,30,1.8,.8);noise(1.5,4000,300,.5,.5)};
+// ---------- geometría medida (unidades: semieje menor A=1) ----------
+const A=1,B=1.94,Cf=Math.sqrt(B*B-A*A),FR=.07; // focos en (0,±Cf)
+let W,H,U,dpr,S,OX,OY;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);S=Math.min(W*.44/A,H*.43/B);OX=W/2;OY=H/2}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const OPEN=26,SPEED=2.6,TAIL=1.6,MAXR=420,SPREAD=.055,END=31;
+const DT=1/120;let EB=null,TR=null,tg=null,rays=[],T=0,acc=0,running=false,last=0,flashes=[],ended=false,endT=0,gen=0,glow=0;
+const HUE=k=>(k*320+250)%360;function newRay(x,y,dx,dy,k,g){const l=Math.hypot(dx,dy);rays.push({x,y,px:x,py:y,dx:dx/l,dy:dy/l,k,h:HUE(k),g,pts:[[x,y]],inF:1})}
+function reset(){seed=7;rays=[];flashes=[];T=0;acc=0;ended=false;gen=0;glow=0;
+ // arranca desde el foco de abajo, apenas inclinado (medido: llega al foco de arriba a 1,0 s)
+ newRay(0,Cf,.06,-1,.5,0)}
+function inside(x,y){return x*x/(A*A)+y*y/(B*B)}
+function step(){T+=DT;glow=Math.max(0,glow-DT*2);if(ended){return}
+ const add=[];let splits=0;
+ for(const r of rays){let rem=SPEED*DT;
+  for(let it=0;it<3&&rem>0;it++){const nx=r.x+r.dx*rem,ny=r.y+r.dy*rem;
+   if(inside(nx,ny)<=1){r.x=nx;r.y=ny;rem=0;break}
+   // punto de choque exacto con la elipse
+   let lo=0,hi=rem;for(let k=0;k<22;k++){const m=(lo+hi)/2;inside(r.x+r.dx*m,r.y+r.dy*m)<=1?lo=m:hi=m}
+   r.x+=r.dx*lo;r.y+=r.dy*lo;rem-=lo;let gx=r.x/(A*A),gy=r.y/(B*B);const gl=Math.hypot(gx,gy);gx/=gl;gy/=gl;const vn=r.dx*gx+r.dy*gy;r.dx-=2*vn*gx;r.dy-=2*vn*gy;
+   r.x-=gx*1e-6;r.y-=gy*1e-6}
+  // ¿cruza un foco? se divide en 2 (colores vecinos, apenas abiertos)
+  const df=Math.min(Math.hypot(r.x,r.y-Cf),Math.hypot(r.x,r.y+Cf)),inF=df<FR;
+  if(inF&&!r.inF){const a=Math.atan2(r.dy,r.dx),fy=r.y>0?Cf:-Cf;r.x=0;r.y=fy;r.px=0;r.py=fy;
+   // se divide justo en el foco (los hijos siguen pasando por los focos: frentes sincronizados) y se abre en abanico.
+   // Hasta los 26 s sigue abriéndose; después la elipse los junta solos sobre el eje (final).
+   if(T<OPEN){if(rays.length+add.length<MAXR){const sp=.25+rnd()*.55;add.push([0,fy,Math.cos(a+sp),Math.sin(a+sp),0,r.g+1]);r.dx=Math.cos(a-sp);r.dy=Math.sin(a-sp);r.g++;splits++}
+    else{const na=a+(rnd()-.5)*1.4;r.dx=Math.cos(na);r.dy=Math.sin(na)}}
+   if(flashes.length<6)flashes.push({x:0,y:fy,h:r.h,l:.5})}
+  r.inF=inF}
+ for(const a of add){newRay(...a);rays[rays.length-1].inF=1}
+ for(const r of rays){const ang=Math.atan2(r.dx,r.y>0?-r.dy:r.dy);r.h=(ang/Math.PI*170+200+360)%360}
+ if(splits){gen++;sChime(Math.min(10,Math.floor(Math.log2(rays.length))));glow=Math.min(1,glow+.3)}
+ if(T>=END){ended=true;endT=T;sEnd()}}
+// ---------- dibujo ----------
+const P=(x,y)=>[OX+x*S,OY+y*S];
+function drawTail(r){// recorre hacia atrás desde la posición actual una longitud TAIL
+ let x=r.x,y=r.y,left=TAIL;cx.moveTo(...P(x,y));for(let i=r.pts.length-1;i>=0&&left>0;i--){const[px,py]=r.pts[i],d=Math.hypot(x-px,y-py);if(d>=left){const k=left/d;cx.lineTo(...P(x+(px-x)*k,y+(py-y)*k));left=0;break}cx.lineTo(...P(px,py));left-=d;x=px;y=py}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=4;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ const fade=ended?Math.max(0,1-(T-endT)*.8):1;
+ // elipse con borde arcoíris y focos (pre-dibujados una vez)
+ if(!EB){EB=document.createElement('canvas');EB.width=W*dpr;EB.height=H*dpr;const g=EB.getContext('2d');g.scale(dpr,dpr);g.lineWidth=Math.max(2,U*.006);const gr=g.createLinearGradient(0,OY-B*S,0,OY+B*S);['#7cffb0','#7cc8ff','#c38bff','#ff8ad8','#ffd27a','#b8ff7a'].forEach((c,i,a)=>gr.addColorStop(i/(a.length-1),c));
+  g.strokeStyle=gr;g.shadowColor='#9fd8ff';g.shadowBlur=U*.025;g.beginPath();g.ellipse(OX,OY,A*S,B*S,0,0,6.283);g.stroke();g.stroke();g.shadowBlur=0;
+  g.strokeStyle='rgba(120,120,120,.8)';g.lineWidth=1.5;for(const sy of[-1,1]){g.beginPath();g.arc(OX,OY+sy*Cf*S,FR*S*.55,0,6.283);g.stroke()}}
+ cx.setTransform(1,0,0,1,0,0);cx.drawImage(EB,0,0);cx.setTransform(dpr,0,0,dpr,0,0);
+ // rayos: se pintan en una capa de luz que se va apagando (estela), en vez de redibujar colas largas
+ if(!TR||TR.width!==Math.round(W)){TR=document.createElement('canvas');TR.width=Math.round(W);TR.height=Math.round(H);tg=TR.getContext('2d')}
+ tg.globalCompositeOperation='destination-out';tg.fillStyle=`rgba(0,0,0,${Math.min(.5,dt*(ended?5:2.6))})`;tg.fillRect(0,0,W,H);
+ tg.globalCompositeOperation='lighter';tg.lineCap='round';tg.lineWidth=Math.max(1.4,U*(rays.length>100?.0035:.006));tg.globalAlpha=rays.length>300?.22:rays.length>200?.3:rays.length>60?.5:1;
+ const byH=new Map();for(const r of rays){const k=Math.round(r.h/10)*10%360;let a=byH.get(k);if(!a)byH.set(k,a=[]);a.push(r)}
+ for(const[h,a] of byH){tg.strokeStyle=`hsl(${h},100%,58%)`;tg.beginPath();for(const r of a){const[x0,y0]=P(r.px,r.py),[x1,y1]=P(r.x,r.y);if(Math.hypot(x1-x0,y1-y0)<U*.3){tg.moveTo(x0,y0);tg.lineTo(x1,y1)}r.px=r.x;r.py=r.y}tg.stroke()}
+ tg.globalAlpha=1;cx.drawImage(TR,0,0,W,H);
+ cx.save();cx.globalCompositeOperation='lighter';
+ if(rays.length<80)for(const r of rays){const[x,y]=P(r.x,r.y);cx.fillStyle=`hsl(${r.h},100%,80%)`;cx.beginPath();cx.arc(x,y,U*.008,0,6.283);cx.fill()}
+ for(const f of flashes){f.l-=dt;const[x,y]=P(f.x,f.y),k=Math.max(0,f.l/.5),rg=cx.createRadialGradient(x,y,0,x,y,U*.09*(1.4-k));rg.addColorStop(0,`hsla(${f.h},100%,85%,${k})`);rg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rg;cx.fillRect(x-U*.15,y-U*.15,U*.3,U*.3)}
+ flashes=flashes.filter(f=>f.l>0);cx.restore();
+ if(ended&&T-endT>.3){const k=Math.min(1,(T-endT-.3)*1.5);const[x,y]=P(0,0);cx.fillStyle=`rgba(180,255,140,${k})`;cx.beginPath();cx.arc(x,y,U*.012,0,6.283);cx.fill()}
+}
+// ---------- música phonk propia (sintetizada acá, sin derechos de autor), clavada a los cierres ----------
+// 4 semicorcheas por cierre; cencerro con melodía en Fa# menor, 808 con glide, clap en 2 y 4, hats.
+const MEL=[[0,null,3,null,7,null,5,3,0,null,3,null,10,null,7,5],[0,null,3,null,7,null,5,3,2,null,0,null,-2,null,0,null],
+ [12,null,10,7,10,null,7,5,7,null,5,3,5,null,3,0],[0,0,3,null,7,null,12,10,7,null,5,null,3,null,2,null]];
+const ROOT=[0,-4,-2,-5]; // F#, D, E, C#  (i - VI - VII - v)
+let mT0=0,mSched=0,STEPS=[],dist=null;
+function buildSteps(){STEPS=[];const beats=[.17,...CLOSE];for(let i=0;i<beats.length;i++){const t=beats[i],P=i<beats.length-1?beats[i+1]-t:.24;
+  for(let k=0;k<4;k++)STEPS.push({t:t+k*P/4,beat:i,k,P})}}
+function curve(){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/n*2-1;c[i]=Math.tanh(x*3.5)}return c}
+function mOsc(t,type,f1,f2,dur,vol,dest,att=.003){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur*.9);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.03)}
+function mNoise(t,dur,type,f,vol,q=.8){const n=Math.ceil(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource();s.buffer=b;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(mBus);s.start(t)}
+let mBus=null;
+function musicInit(){if(mBus)return;mBus=ac.createGain();mBus.gain.value=.55;dist=ac.createWaveShaper();dist.curve=curve();dist.connect(mBus);mBus.connect(master)}
+function playStep(st,t){const vol=V(),bar=Math.floor(st.beat/4),pos=(st.beat%4)*4+st.k,mel=MEL[bar%4],root=ROOT[bar%4],fast=st.P<.5,fin=st.P<.3;
+ const F=n=>370*Math.pow(2,n/12); // F#4
+ if(st.k===0){mOsc(t,'sine',160,42,.42,.9*vol,dist);mOsc(t,'sine',46*Math.pow(2,root/12),44*Math.pow(2,root/12),Math.min(.9,st.P*1.3),.55*vol,dist,.01)} // 808 + bajo
+ if(st.k===0&&st.beat%2===1){mNoise(t,.16,'bandpass',1700,.55*vol,.7);mNoise(t+.012,.12,'highpass',3000,.3*vol)} // clap
+ if(st.k===3&&st.beat%4===3&&!fin)mOsc(t,'sine',150,45,.25,.6*vol,dist);
+ mNoise(t,st.k===2?.12:.03,'highpass',7500,(st.k===2?.12:.07)*vol*(fast?1.2:1),.5); // hats
+ const n=mel[pos];if(n!==null&&!fin){const f=F(n+ (st.beat>=0?0:0));const g=ac.createGain();g.connect(mBus);
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2.2;bp.Q.value=1.2;bp.connect(g);g.gain.value=1;
+  mOsc(t,'square',f*2,f*2,.16,.16*vol,bp);mOsc(t,'square',f*2*1.4826,f*2*1.4826,.12,.10*vol,bp)} // cencerro
+ if(fin&&st.k%2===0){const f=F(12+(st.beat%3)*3);mOsc(t,'square',f*2,f*2,.07,.12*vol,mBus)}}
+function musicTick(){if(!ac||quiet||!$('mus').checked||!mBus)return;const now=ac.currentTime,simNow=T;
+ while(mSched<STEPS.length&&STEPS[mSched].t<simNow+.25){const st=STEPS[mSched];const at=now+(st.t-simNow);if(at>now-.02&&!ended)playStep(st,Math.max(now,at));mSched++}}
+requestAnimationFrame(frame);
+function setup(){resize();reset();CLOSE.length=0;for(let t=.98;t<END;t+=.5)CLOSE.push(t);buildSteps();mSched=0;if(ac)musicInit()}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>
