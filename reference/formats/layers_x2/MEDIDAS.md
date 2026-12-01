@@ -20,3 +20,6 @@ La trayectoria es una parábola exacta entre golpes, que toca el techo y cae en 
 - Las mitades de cada capa rota **saltan hacia arriba** bisagradas en las paredes y después caen colgando (abanico).
 - Cada capa tiene su color según la profundidad: celeste → azul → violeta → rosa → rojo → amarillo → verde.
 - La cámara sigue a la bola con el ancho de la caja fijo (~74% de la pantalla).
+
+## Final propio (pedido del usuario 01/12: que dure más o tenga final)
+Una pasada más con la misma ley de tiempos (2048 capas, golpe a los 33,2 s, perforación 2,1 s) → explosión + cartel "2048 LAYERS DESTROYED!" → loop a los 40 s.

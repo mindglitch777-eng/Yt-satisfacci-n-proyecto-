@@ -36,7 +36,7 @@ small{color:var(--muted)}
 <canvas id="c"></canvas>
 <div id="panel"><div class="box">
  <h1>Capas <b>×2</b></h1>
- <p class="hint">Copia medida del video "1 → 1024": una bola con brillo cae sobre una pila de capas finitas; al tocar la pila la va perforando capa por capa hacia abajo; cuando rompió las que le tocan (1, 2, 4… 512) rebota hasta arriba y en la bajada siguiente perfora el doble. Las mitades rotas saltan y quedan colgando de las paredes. La pila baja, la bola cae cada vez más lejos y la cámara la sigue. Golpes medidos: 0,3 · 1,3 · 2,5 · 3,8 · 5,2 · 7,0 · 9,6 · 13,0 · 17,6 · 24,2 s; vuelve a empezar a los 29,8 s (loop). Tocá <b>Empezar</b> y grabá.</p>
+ <p class="hint">Copia medida del video "1 → 1024": una bola con brillo cae sobre una pila de capas finitas; al tocar la pila la va perforando capa por capa hacia abajo; cuando rompió las que le tocan (1, 2, 4… 512) rebota hasta arriba y en la bajada siguiente perfora el doble. Las mitades rotas saltan y quedan colgando de las paredes. La pila baja, la bola cae cada vez más lejos y la cámara la sigue. Golpes medidos: 0,3 · 1,3 · 2,5 · 3,8 · 5,2 · 7,0 · 9,6 · 13,0 · 17,6 · 24,2 s, una pasada final de 2048 capas (33,2 s) con cartel "2048 LAYERS DESTROYED!" y vuelve a empezar a los 40 s (loop). Tocá <b>Empezar</b> y grabá.</p>
  <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="mus" checked style="width:auto"> Música phonk propia (sin derechos)</label>
  <button id="go" type="button">▶ Empezar</button>
@@ -66,20 +66,20 @@ function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=a
 const PENTA=[0,2,4,7,9,12,14,16,19,21];let budget=0;
 function sHit(k,n){const f=330*Math.pow(2,PENTA[k%10]/12);osc('sine',f,f,.35,.35);osc('triangle',f*2,f*2,.2,.12);noise(.12+Math.min(.4,n/1500),5200,1500,Math.min(.7,.25+n/900),2);if(n>60)osc('sine',90,40,.4,.5)}
 function sSnap(){if(budget<=0)return;budget--;osc('square',2000+Math.random()*1500,900,.02,.025)}
-function sTop(){osc('sine',1400,1300,.04,.05)}
+const sBoom=()=>{osc('sine',70,25,1.6,.9);noise(1.4,2400,150,.9,.5)};function sTop(){osc('sine',1400,1300,.04,.05)}
 
 // ---------- medido en el video (OCR del contador a 10 fps + cuadros a 15 fps) ----------
 // La bola cae, y al tocar la pila la va PERFORANDO hacia abajo capa por capa (cada capa se rompe cuando la bola la cruza,
 // sus dos mitades saltan hacia arriba bisagradas en las paredes y después caen colgando). Cuando rompió las que le tocaban
 // (1, 2, 4… 512 = el contador) rebota hasta arriba y en la bajada siguiente vuelve a perforar el doble. El contador sube al rebotar.
-const HITS=[0.3,1.3,2.5,3.8,5.2,7.0,9.6,13.0,17.6,24.2],LOOP=29.8;
+const HITS=[0.3,1.3,2.5,3.8,5.2,7.0,9.6,13.0,17.6,24.2,33.2],LOOP=40,FIN=33.2; // la última pasada (2048) es nuestra: el final
 const BW=50,D0=12,BR=1.3;
 const surfAfter=k=>D0+(Math.pow(2,k)-1); // superficie después de k pasadas
-const DRILL=k=>Math.min(1.45,.06*Math.sqrt(Math.pow(2,k-1))+.04); // duración de la perforación de la pasada k (64 capas ≈ 0,5 s; 512 ≈ 1,4 s)
+const DRILL=k=>k>=11?2.1:Math.min(1.45,.06*Math.sqrt(Math.pow(2,k-1))+.04); // duración de la perforación de la pasada k (64 capas ≈ 0,5 s; 512 ≈ 1,4 s)
 // color de cada capa según su profundidad (como el original: celeste, azul, violeta, rosa, rojo→amarillo→verde)
-function layerHue(i){if(i<31)return 190;if(i<127)return 228;if(i<255)return 262;if(i<511)return 296+(i-255)/256*30;if(i<1023)return(355+(i-511)/512*150)%360;return 165}
+function layerHue(i){if(i>=1023)return(150+(i-1023)/1024*200)%360;if(i<31)return 190;if(i<127)return 228;if(i<255)return 262;if(i<511)return 296+(i-255)/256*30;if(i<1023)return(355+(i-511)/512*150)%360;return 165}
 const BALLH=[178,235,262,285,250,300,265,20,250,195,265];
-let W,H,U,dpr,camY=0;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16)}
+let W,H,U,dpr,camY=0,fin=0;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16)}
 addEventListener('resize',()=>{if(!running)resize()});resize();
 const DT=1/120;let T=0,acc=0,running=false,last=0,hk=0,broken=0,ropes=[],trail=[],zoom=1,flash=0,shake=0,bx=25,by=0;
 // trayectoria: perforar (y baja de la superficie vieja a la nueva) → subir al techo y bajar (parábola exacta) → perforar…
@@ -89,13 +89,13 @@ function ballY(t){const k=Math.min(HITS.length,Math.max(1,HITS.findIndex(h=>t<h)
   if(t>=c&&t<b){const y0=surfAfter(i)-BR,y1=surfAfter(i+1)-BR,u=(t-c)/(b-c);return y0+(y1-y0)*(1-Math.pow(1-u,1.6))} // perforando
   if(i&&t>=a&&t<c){const ys=surfAfter(i)-BR,A=ys-BR,g=8*A/Math.pow(c-a,2),u=t-a,h=(c-a)/2;return BR+g/2*(u-h)**2}} // sube al techo y vuelve
  return BR}
-function reset(){camY=0;T=0;acc=0;hk=0;broken=0;ropes=[];trail=[];zoom=W*.74/BW;flash=0;shake=0}
+function reset(){fin=0;camY=0;T=0;acc=0;hk=0;broken=0;ropes=[];trail=[];zoom=W*.74/BW;flash=0;shake=0}
 function step(){T+=DT;if(T>=LOOP){reset();return}
- bx=BW/2+BW*.28*Math.sin(T*1.1+.6);by=ballY(T);
+ bx=BW/2+BW*.28*Math.sin(T*1.1+.6);by=fin?surfAfter(11)-BR:ballY(T);
  // capas que la bola ya cruzó: se rompen de a una
- while(broken<surfAfter(Math.min(10,hk+1))-D0&&by+BR>D0+broken+.2){const y=D0+broken+.5,h=layerHue(broken);broken++;
+ while(broken<surfAfter(Math.min(11,hk+1))-D0&&by+BR>D0+broken+.2){const y=D0+broken+.5,h=layerHue(broken);broken++;
   ropes.push({y,L:bx,side:-1,th:0,w:-(4+Math.random()*3),h},{y,L:BW-bx,side:1,th:0,w:-(4+Math.random()*3),h});sSnap();if(broken%8===0)shake=Math.min(.6,shake+.05)}
- if(hk<HITS.length&&T>=HITS[hk]){hk++;sHit(hk,Math.pow(2,hk-1));flash=Math.min(1,.3+hk*.05)}
+ if(hk<HITS.length&&T>=HITS[hk]){hk++;sHit(hk,Math.pow(2,hk-1));flash=Math.min(1,.3+hk*.05);if(T>=FIN-.01){fin=T;flash=1.6;shake=1.4;sBoom()}}
  // mitades: saltan hacia arriba al romperse y después caen colgando (péndulo amortiguado, frenan en la pila)
  const top=D0+broken;for(const r of ropes){const dy=top-r.y,rest=dy>=r.L?Math.PI/2:Math.asin(Math.max(0,dy/r.L));r.w+=(-(r.th-rest)*14-r.w*2.2)*DT;r.th+=r.w*DT;if(r.th>rest){r.th=rest;r.w=0}const up=-Math.min(1.1,Math.asin(Math.min(1,(r.y-1)/r.L)));if(r.th<up){r.th=up;r.w=Math.abs(r.w)*.3}}
  // cámara: sigue a la bola (con mucha pila el techo o el fondo quedan fuera de cuadro)
@@ -125,7 +125,11 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  for(let i=0;i<trail.length;i++){const[tx,ty]=trail[i],k=i/trail.length;cx.fillStyle=`hsla(${hue},95%,60%,${k*.35})`;cx.beginPath();cx.arc(X(tx),Y(ty),Math.max(U*.016,BR*zoom)*(.3+k*.7),0,6.283);cx.fill()}
  const rb=Math.max(U*.016,BR*zoom);cx.shadowColor=`hsl(${hue},95%,60%)`;cx.shadowBlur=rb*4;cx.fillStyle=`hsl(${hue},95%,72%)`;cx.beginPath();cx.arc(X(bx),Y(by),rb,0,6.283);cx.fill();cx.shadowBlur=0;
  cx.restore();if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.06})`;cx.fillRect(0,0,W,H)}
- cx.font=`800 ${U*.06}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText(String(Math.pow(2,hk)),W/2,H*.31);cx.textAlign='left';
+ cx.font=`800 ${U*.06}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText(String(Math.pow(2,hk)),W/2,H*.31);
+ if(fin){const k=Math.min(1,(T-fin)*1.5),p=1+.06*Math.sin((T-fin)*8);cx.globalAlpha=k;cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(0,H*.45,W,H*.2);
+  cx.font=`900 ${U*.11*p}px Inter,sans-serif`;cx.fillStyle=`hsl(${(T-fin)*120%360},95%,65%)`;cx.fillText('2048',W/2,H*.52);
+  cx.font=`800 ${U*.045}px Inter,sans-serif`;cx.fillStyle='#fff';cx.fillText('LAYERS DESTROYED!',W/2,H*.59);cx.globalAlpha=1}
+ cx.textAlign='left';
 }
 const CLOSE=[];
 // ---------- música phonk propia (sintetizada acá, sin derechos de autor), clavada a los cierres ----------
