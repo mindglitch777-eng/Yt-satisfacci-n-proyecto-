@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Duplica las capas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Lilita+One&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>Capas <b>×2</b></h1>
+ <p class="hint">Copia medida del video "1 → 1024": una bola con brillo cae sobre una pila de capas finitas; cada golpe corta el doble de capas que el anterior (1, 2, 4… 512) y las capas cortadas quedan colgando de las paredes. La pila baja, la bola cae cada vez más lejos y la cámara se aleja. Golpes medidos: 0,3 · 1,3 · 2,5 · 3,8 · 5,2 · 7,0 · 9,6 · 13,0 · 17,6 · 24,2 s; vuelve a empezar a los 29,8 s (loop). Tocá <b>Empezar</b> y grabá.</p>
+ <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="mus" checked style="width:auto"> Música phonk propia (sin derechos)</label>
+ <button id="go" type="button">▶ Empezar</button>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+$('vol').addEventListener('input',()=>$('vVol').textContent=(+$('vol').value).toFixed(2));
+try{const v=JSON.parse(localStorage.getItem('dup1')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k]}catch(e){}
+
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const PENTA=[0,2,4,7,9,12,14,16,19,21];let budget=0;
+function sHit(k,n){const f=330*Math.pow(2,PENTA[k%10]/12);osc('sine',f,f,.35,.35);osc('triangle',f*2,f*2,.2,.12);noise(.12+Math.min(.4,n/1500),5200,1500,Math.min(.7,.25+n/900),2);if(n>60)osc('sine',90,40,.4,.5)}
+function sSnap(){if(budget<=0)return;budget--;osc('square',2000+Math.random()*1500,900,.02,.025)}
+function sTop(){osc('sine',1400,1300,.04,.05)}
+
+// ---------- medido en el video (OCR del contador, 10 fps) ----------
+const HITS=[0.3,1.3,2.5,3.8,5.2,7.0,9.6,13.0,17.6,24.2],LOOP=29.8;
+// unidades: grosor de capa = 1. Hueco inicial 12 capas (sale de los tiempos: con gravedad constante los intervalos crecen como √profundidad)
+const BW=50,D0=12,BR=1.3,NL=1200;
+const surfAfter=k=>D0+(Math.pow(2,k)-1); // superficie después de k golpes
+const STAGE=[[0,'#0a3a4a','#46e0ff'],[5,'#141c66','#7d8dff'],[7,'#2a1260','#b48cff'],[8,'#5a2a2a','#ff9b7a'],[9,'#3a1046','#ff7ad8']];
+const BALLH=[178,235,262,285,310,330,350,20,45,195,265];
+let W,H,U,dpr,camY=0;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16)}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+const DT=1/120;let T=0,acc=0,running=false,last=0,hk=0,ropes=[],trail=[],zoom=1,TOPY=0,flash=0,shake=0,surf=D0,bx=25,by=0;
+// trayectoria exacta: parábola de la superficie (antes del golpe) a la superficie nueva, tocando el techo, en los segundos medidos
+function seg(i){const a=i?HITS[i-1]:HITS[0]-.0,b=HITS[i],y1=i?surfAfter(i-1)-BR:BR,y2=surfAfter(i)-BR+ (i?0:0);
+ if(i===0){return null}
+ const A=y1-BR,B=(i<HITS.length?surfAfter(i-1+0)-BR:0);return null}
+function ballY(t){// devuelve y de la bola
+ if(t<HITS[0]){const B=D0-BR-BR,tA=HITS[0],g=8*(surfAfter(1)-BR*2)/Math.pow(HITS[1]-HITS[0],2),td=Math.sqrt(2*B/g),t0=tA-td;if(t<t0)return BR;return BR+g/2*(t-t0)**2}
+ let i=0;while(i<HITS.length-1&&t>=HITS[i+1])i++;
+ const a=HITS[i],b=i<HITS.length-1?HITS[i+1]:LOOP+.6,y1=surfAfter(i)-BR,y2=i<HITS.length-1?surfAfter(i+1)-BR:surfAfter(i+1)-BR;
+ // y1: donde rebotó (superficie antes del golpe i+1 = después de i golpes)… la bola rebota en la superficie que había al golpear
+ const ya=(i?surfAfter(i):D0)-BR,yb=surfAfter(i+1)-BR,Aup=ya-BR,Bdn=yb-BR,g=Math.pow((Math.sqrt(2*Aup)+Math.sqrt(2*Bdn))/(b-a),2),tu=Math.sqrt(2*Aup/g);
+ const u=t-a;return u<tu?ya-Math.sqrt(2*g*Aup)*u+g/2*u*u:BR+g/2*(u-tu)**2}
+function reset(){camY=0;T=0;acc=0;hk=0;ropes=[];trail=[];surf=D0;zoom=Math.min(W*.86/BW,H*.24/D0*1.5);flash=0;shake=0}
+function step(){T+=DT;if(T>=LOOP){reset();return}
+ bx=BW/2+BW*.3*Math.sin(T*1.1+.6);by=ballY(T);
+ if(hk<HITS.length&&T>=HITS[hk]){const n=Math.pow(2,hk),top=surf;hk++;surf=surfAfter(hk);sHit(hk,n);flash=Math.min(1,.3+n/600);shake=Math.min(1.2,.3+n/300);
+  // las capas cortadas (de arriba hacia abajo) quedan colgando de cada pared
+  for(let j=0;j<n;j++){const y=top+j+.5;ropes.push({y,L:bx,side:-1,t0:T,ph:Math.random()*6},{y,L:BW-bx,side:1,t0:T,ph:Math.random()*6})}
+  for(let j=0;j<Math.min(n,40);j++)sSnap()}
+ // cámara: muestra del techo hasta un poco debajo de la superficie; se aleja a medida que la pila baja
+ const zt=Math.max(W*.56/BW,Math.min(W*.86/BW,H*.56/(surf+surf*.12+4)));zoom+=(zt-zoom)*Math.min(1,DT*2.5);
+ // la cámara sigue a la bola (como en el original: con mucha pila, el techo o el piso quedan fuera de cuadro)
+ const vh=(H*1.0-H*.38)/zoom,ct=Math.max(0,Math.min(by-vh*.42,surf+5-vh));camY+=(ct-camY)*Math.min(1,DT*12)}
+// ---------- dibujo ----------
+function stageOf(k){let s=STAGE[0];for(const q of STAGE)if(k>=q[0])s=q;return s}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#040409';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=8;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ flash=Math.max(0,flash-dt*2.5);shake=Math.max(0,shake-dt*3);
+ const ox=W/2-BW*zoom/2+(Math.random()-.5)*shake*U*.01,oy=H*.38+(Math.random()-.5)*shake*U*.01,X=x=>ox+x*zoom,Y=y=>oy+(y-camY)*zoom,bot=H*1.02;
+ const st=stageOf(hk);cx.save();cx.beginPath();cx.rect(0,H*.36-2,W,H);cx.clip();
+ // caja (techo y paredes con degradé)
+ const yt=Math.max(Y(0),H*.36);cx.fillStyle='#0b0c16';cx.fillRect(X(0),yt,BW*zoom,bot-yt);
+ const gw=cx.createLinearGradient(0,Y(0),0,bot);gw.addColorStop(0,st[2]);gw.addColorStop(1,'#3b2cff');cx.strokeStyle=gw;cx.lineWidth=Math.max(1.5,U*.004);
+ cx.beginPath();if(Y(0)>=H*.36){cx.moveTo(X(0),bot);cx.lineTo(X(0),Y(0));cx.lineTo(X(BW),Y(0));cx.lineTo(X(BW),bot)}else{cx.moveTo(X(0),bot);cx.lineTo(X(0),yt);cx.moveTo(X(BW),yt);cx.lineTo(X(BW),bot)}cx.stroke();
+ // pila de capas
+ const sy=Y(surf);if(sy<bot){const g=cx.createLinearGradient(0,sy,0,bot);g.addColorStop(0,st[1]);g.addColorStop(1,'#05060c');cx.fillStyle=g;cx.fillRect(X(0),sy,BW*zoom,bot-sy);
+  const step=Math.max(1,Math.ceil(2.2/zoom));cx.strokeStyle=st[2];cx.globalAlpha=.55;cx.lineWidth=Math.max(.6,zoom*.22);cx.beginPath();
+  for(let y=surf;Y(y)<bot&&y<surf+400;y+=step){cx.moveTo(X(0),Y(y));cx.lineTo(X(BW),Y(y))}cx.stroke();cx.globalAlpha=1;
+  cx.strokeStyle=st[2];cx.lineWidth=Math.max(1.5,zoom*.5);cx.beginPath();cx.moveTo(X(0),sy);cx.lineTo(X(BW),sy);cx.stroke()}
+ // capas cortadas colgando (péndulo amortiguado; no atraviesan la pila)
+ cx.lineWidth=Math.max(.8,zoom*.25);let lastCol='';cx.beginPath();
+ for(const r of ropes){const tau=T-r.t0,dy=surf-r.y,tm=dy>=r.L?Math.PI/2:Math.asin(Math.max(0,dy/r.L)),th=tm*(1-Math.exp(-2.6*tau)*Math.cos(4.2*tau+0*r.ph));
+  const ax=r.side<0?0:BW,ex=ax-r.side*r.L*Math.cos(th),ey=r.y+r.L*Math.sin(th),mx=(ax+ex)/2-r.side*r.L*.04*Math.sin(th),my=(r.y+ey)/2+r.L*.12*Math.sin(2*th);
+  if(Y(r.y)>bot+20)continue;cx.moveTo(X(ax),Y(r.y));cx.quadraticCurveTo(X(mx),Y(my),X(ex),Y(Math.min(ey,surf)))}
+ cx.strokeStyle=st[2];cx.globalAlpha=.85;cx.stroke();cx.globalAlpha=1;
+ // bola con estela
+ const hue=BALLH[hk%BALLH.length];trail.push([bx,by]);if(trail.length>22)trail.shift();
+ for(let i=0;i<trail.length;i++){const[tx,ty]=trail[i],k=i/trail.length;cx.fillStyle=`hsla(${hue},95%,60%,${k*.35})`;cx.beginPath();cx.arc(X(tx),Y(ty),Math.max(U*.016,BR*zoom)*(.3+k*.7),0,6.283);cx.fill()}
+ const rb=Math.max(U*.016,BR*zoom);cx.shadowColor=`hsl(${hue},95%,60%)`;cx.shadowBlur=rb*4;cx.fillStyle=`hsl(${hue},95%,70%)`;cx.beginPath();cx.arc(X(bx),Y(by),rb,0,6.283);cx.fill();cx.shadowBlur=0;
+ cx.restore();if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.08})`;cx.fillRect(0,0,W,H)}
+ // contador
+ cx.font=`800 ${U*.06}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText(String(Math.pow(2,hk)),W/2,H*.31);cx.textAlign='left';
+}
+const CLOSE=[];
+// ---------- música phonk propia (sintetizada acá, sin derechos de autor), clavada a los cierres ----------
+// 4 semicorcheas por cierre; cencerro con melodía en Fa# menor, 808 con glide, clap en 2 y 4, hats.
+const MEL=[[0,null,3,null,7,null,5,3,0,null,3,null,10,null,7,5],[0,null,3,null,7,null,5,3,2,null,0,null,-2,null,0,null],
+ [12,null,10,7,10,null,7,5,7,null,5,3,5,null,3,0],[0,0,3,null,7,null,12,10,7,null,5,null,3,null,2,null]];
+const ROOT=[0,-4,-2,-5]; // F#, D, E, C#  (i - VI - VII - v)
+let mT0=0,mSched=0,STEPS=[],dist=null;
+function buildSteps(){STEPS=[];const beats=[.17,...CLOSE];for(let i=0;i<beats.length;i++){const t=beats[i],P=i<beats.length-1?beats[i+1]-t:.24;
+  for(let k=0;k<4;k++)STEPS.push({t:t+k*P/4,beat:i,k,P})}}
+function curve(){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/n*2-1;c[i]=Math.tanh(x*3.5)}return c}
+function mOsc(t,type,f1,f2,dur,vol,dest,att=.003){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur*.9);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.03)}
+function mNoise(t,dur,type,f,vol,q=.8){const n=Math.ceil(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource();s.buffer=b;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(mBus);s.start(t)}
+let mBus=null;
+function musicInit(){if(mBus)return;mBus=ac.createGain();mBus.gain.value=.55;dist=ac.createWaveShaper();dist.curve=curve();dist.connect(mBus);mBus.connect(master)}
+function playStep(st,t){const vol=V(),bar=Math.floor(st.beat/4),pos=(st.beat%4)*4+st.k,mel=MEL[bar%4],root=ROOT[bar%4],fast=st.P<.5,fin=st.P<.3;
+ const F=n=>370*Math.pow(2,n/12); // F#4
+ if(st.k===0){mOsc(t,'sine',160,42,.42,.9*vol,dist);mOsc(t,'sine',46*Math.pow(2,root/12),44*Math.pow(2,root/12),Math.min(.9,st.P*1.3),.55*vol,dist,.01)} // 808 + bajo
+ if(st.k===0&&st.beat%2===1){mNoise(t,.16,'bandpass',1700,.55*vol,.7);mNoise(t+.012,.12,'highpass',3000,.3*vol)} // clap
+ if(st.k===3&&st.beat%4===3&&!fin)mOsc(t,'sine',150,45,.25,.6*vol,dist);
+ mNoise(t,st.k===2?.12:.03,'highpass',7500,(st.k===2?.12:.07)*vol*(fast?1.2:1),.5); // hats
+ const n=mel[pos];if(n!==null&&!fin){const f=F(n+ (st.beat>=0?0:0));const g=ac.createGain();g.connect(mBus);
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2.2;bp.Q.value=1.2;bp.connect(g);g.gain.value=1;
+  mOsc(t,'square',f*2,f*2,.16,.16*vol,bp);mOsc(t,'square',f*2*1.4826,f*2*1.4826,.12,.10*vol,bp)} // cencerro
+ if(fin&&st.k%2===0){const f=F(12+(st.beat%3)*3);mOsc(t,'square',f*2,f*2,.07,.12*vol,mBus)}}
+function musicTick(){if(!ac||quiet||!$('mus').checked||!mBus)return;const now=ac.currentTime,simNow=T;
+ if(mSched>0&&STEPS[mSched-1].t>simNow+.5)mSched=0;
+ while(mSched<STEPS.length&&STEPS[mSched].t<simNow+.25){const st=STEPS[mSched];const at=now+(st.t-simNow);if(at>now-.02)playStep(st,Math.max(now,at));mSched++}}
+requestAnimationFrame(frame);
+function setup(){resize();reset();CLOSE.length=0;for(let t=.3;t<LOOP;t+=.6)CLOSE.push(t);buildSteps();mSched=0;if(ac)musicInit()}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{localStorage.setItem('dup1',JSON.stringify(Object.fromEntries(['vol'].map(k=>[k,$(k).value]))))}catch(e){}
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>
