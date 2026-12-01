@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>¿Cuándo reconociste la canción?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Lilita+One&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: máquina industrial en la noche, seca y exacta
+   IDEA: la prensa hidráulica del video de 15.939 bolas, con su ritmo medido cuadro a cuadro
+   PICTURE: el lienzo 9:16 a pantalla completa ES el video; el panel se esconde al grabar
+   COLOUR and TYPE: negro, verde neón del contenedor, franjas amarillas de peligro; Inter 900
+   LAYOUT: lienzo centrado; panel de ajustes en una columna encima */
+:root{color-scheme:dark;--ink:#f2f5ee;--muted:#9fa79a;--acc:#b6ff3a;--card:#12160f;--line:#2a3324}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px 28px;display:flex;justify-content:center}
+#panel[hidden]{display:none}
+.box{width:100%;max-width:440px;display:grid;gap:14px;align-content:start}
+h1{font:900 32px/1.05 Inter,sans-serif;margin:6px 0 0}
+h1 b{color:var(--acc)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label span{color:var(--muted);font-weight:500}
+input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{font:900 22px Inter,sans-serif;color:#0b1200;background:var(--acc);border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><div class="box">
+ <h1>¿Reconocés <b>la canción?</b></h1>
+ <p class="hint">Copia medida del video "WHEN DID YOU RECOGNIZED THE SONG?": una bola rebota con gravedad dentro del círculo y cada choque toca la nota siguiente de la canción; queda atada con hilos a los puntos donde chocó y crece de a poco. Una pastilla "×2" da vueltas por el borde (~135°/s, horario): la bola que la toca se duplica. Canciones de dominio público. Al final se revela cuál era. Tocá <b>Empezar</b> y grabá.</p>
+ <label>Canción <select id="song"><option value="elise">Für Elise · Beethoven</option><option value="king">En la gruta del rey de la montaña · Grieg</option><option value="koro">Korobeiniki (Tetris) · popular rusa</option><option value="joy">Himno a la alegría · Beethoven</option><option value="can">Can-can · Offenbach</option></select></label>
+ <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+$('vol').addEventListener('input',()=>$('vVol').textContent=(+$('vol').value).toFixed(2));
+try{const v=JSON.parse(localStorage.getItem('song1')||'null');if(v)for(const k in v)if($(k))$(k).value=v[k]}catch(e){}
+
+// ---------- audio ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();
+ const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+let quiet=false;function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+// ---------- canciones (dominio público) ----------
+const MEL={elise:"E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5 E4 E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 C5 B4 A4 B4 C5 D5 E5 G4 F5 E5 D5 F4 E5 D5 C5 E4 D5 C5 B4",
+ king:"B3 C#4 D4 E4 F#4 D4 F#4 F4 C#4 F4 E4 C4 E4 B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4",
+ koro:"E5 B4 C5 D5 C5 B4 A4 A4 C5 E5 D5 C5 B4 C5 D5 E5 C5 A4 A4 D5 F5 A5 G5 F5 E5 C5 E5 D5 C5 B4 B4 C5 D5 E5 C5 A4 A4",
+ joy:"E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
+ can:"D4 D4 E4 G4 F#4 E4 A4 A4 A4 B4 F#4 G4 E4 E4 E4 G4 F#4 E4 D4 D5 C#5 B4 A4 G4 F#4 E4"};
+const NAME={elise:['FÜR ELISE','Beethoven, 1810'],king:['IN THE HALL OF THE MOUNTAIN KING','Grieg, 1875'],koro:['KOROBEINIKI','Russian folk song, 1861'],joy:['ODE TO JOY','Beethoven, 1824'],can:['CAN-CAN','Offenbach, 1858']};
+function freq(n){const m=/^([A-G])([#b]?)(-?\d)$/.exec(n);if(!m)return 0;const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0);return 440*Math.pow(2,(b+(+m[3]+1)*12-69)/12)}
+let NOTES=[],ni=0,lastNote=-9;
+function note(){if(!ac||quiet)return;if(T-lastNote<.085)return;lastNote=T;const f=NOTES[ni%NOTES.length];ni++;osc('triangle',f,f,.55,.32);osc('sine',f*2,f*2,.35,.1);osc('sine',f*4,f*4,.12,.03)}
+const sDup=()=>{osc('sine',880,1760,.18,.25);osc('triangle',1320,2640,.12,.12)};
+const sReveal=()=>{osc('sine',70,30,1.6,.8);noise(1.2,3000,300,.5,.5)};
+
+// ---------- medido (fracciones del radio R) ----------
+let W,H,U,R,CX,CY,dpr;const D2R=Math.PI/180;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);R=U*.41;CX=W/2;CY=H/2-U*.04}
+addEventListener('resize',()=>{if(!running)resize()});resize();
+const G=1.25,BR0=.035,BRMAX=.11,GROW=1.015,PILLW=.17,PILLV=135,FIRSTDUP=41,END=61,MAXB=5;
+const DT=1/120;let balls=[],T=0,acc=0,running=false,last=0,pill=0,glow=0,ended=false,endT=0,flash=0;
+function newBall(x,y,vx,vy,r){balls.push({x,y,vx,vy,r,hits:[],cd:0,E:(vx*vx+vy*vy)/2+G*y})}
+function reset(st){lastDup=-9;balls=[];T=0;ni=0;lastNote=-9;pill=st.p;glow=0;ended=false;flash=0;newBall(st.x,st.y,st.vx,st.vy,BR0)}
+function step(){T+=DT;pill+=PILLV*DT;glow=Math.max(0,glow-DT*3);if(ended)return;
+ for(const b of balls){b.vy+=G*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;b.cd=Math.max(0,b.cd-DT)}
+ for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const p=balls[i],q=balls[j],dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d=Math.hypot(dx,dy);if(d>=rr||!d)continue;
+  const nx=dx/d,ny=dy/d,pen=(rr-d)/2;p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){p.vx+=vn*nx;p.vy+=vn*ny;q.vx-=vn*nx;q.vy-=vn*ny}}
+ const add=[];
+ for(const b of balls){const d=Math.hypot(b.x,b.y),m=1-b.r;
+  if(d>m){const nx=b.x/d,ny=b.y/d;b.x=nx*m;b.y=ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;
+    b.hits.push([nx,ny]);if(b.hits.length>28)b.hits.shift();b.r=Math.min(BRMAX,b.r*GROW);note();glow=1;
+    // ¿tocó la pastilla ×2?
+    const a=(Math.atan2(nx,-ny)/D2R+360)%360,pa=((pill%360)+360)%360,da=Math.abs(((a-pa+540)%360)-180);
+    if(da<PILLW/2/D2R*1.0+4&&b.cd<=0&&balls.length+add.length<MAXB&&!quietPick()&&T-lastDup>4){lastDup=T;b.cd=.6;const sp=Math.hypot(b.vx,b.vy),an=Math.atan2(b.vy,b.vx)+.5;
+     add.push([b.x-nx*b.r*2.2,b.y-ny*b.r*2.2,Math.cos(an)*sp,Math.sin(an)*sp,b.r,b.hits.slice()]);b.dupFlash=1;sDup();flash=.4}}}}
+ for(const b of balls){const v2=2*(b.E-G*b.y),sp=Math.hypot(b.vx,b.vy);if(v2>0&&sp>0){const k=Math.sqrt(v2)/sp;b.vx*=k;b.vy*=k}}
+ for(const[x,y,vx,vy,r,h] of add){newBall(x,y,vx,vy,r);balls[balls.length-1].hits=h;balls[balls.length-1].cd=.6;balls[balls.length-1].E=balls[0].E}
+ if(T>=END){ended=true;endT=T;sReveal();flash=1.2}}
+// la primera duplicación sale de la trayectoria natural: se elige el lanzamiento (simulando) que toca la pastilla por primera vez cerca de los 28 s
+let searching=false,lastDup=-9;const quietPick=()=>searching&&T<FIRSTDUP-1.5;
+function pickStart(){quiet=true;searching=true;let seed=77,best=null,be=1e9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let n=0;n<400;n++){const a=rnd()*6.283,v=.9+rnd()*.5,st={x:(rnd()-.5)*.6,y:.45+rnd()*.3,vx:Math.cos(a)*v,vy:-Math.abs(Math.sin(a))*v,p:rnd()*360};reset(st);
+  let first=-1;searching=false;while(T<FIRSTDUP+4){step();if(balls.length>1){first=T;break}}searching=true;
+  const e=first<0?99:Math.abs(first-FIRSTDUP);if(e<be){be=e;best=st}if(be<.5)break}
+ searching=false;quiet=false;return best}
+// ---------- dibujo ----------
+const BALLC=['#2f6bff','#ff8a1f'];
+function drawBall(b){const x=CX+b.x*R,y=CY+b.y*R,r=b.r*R;cx.save();cx.translate(x,y);cx.beginPath();cx.arc(0,0,r,0,6.283);cx.clip();
+ cx.fillStyle='#2f6bff';cx.fillRect(-r,-r,2*r,2*r);cx.fillStyle='#ff8a1f';cx.beginPath();cx.moveTo(-r,-r);cx.lineTo(r,-r);cx.lineTo(-r,r);cx.fill();
+ cx.fillStyle='#fff';cx.beginPath();cx.arc(-r*.25,-r*.05,r*.22,0,6.283);cx.arc(r*.3,-r*.05,r*.22,0,6.283);cx.fill();cx.fillStyle='#111';cx.beginPath();cx.arc(-r*.2,0,r*.1,0,6.283);cx.arc(r*.35,0,r*.1,0,6.283);cx.fill();
+ cx.strokeStyle='#111';cx.lineWidth=r*.1;cx.beginPath();cx.arc(r*.05,r*.25,r*.25,.2,Math.PI-.2);cx.stroke();cx.restore();
+ cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=Math.max(1,r*.08);cx.beginPath();cx.arc(x,y,r,0,6.283);cx.stroke()}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;flash=Math.max(0,flash-dt*2);
+ // hilos: de cada bola a los puntos donde chocó
+ cx.lineWidth=1;cx.strokeStyle='rgba(90,150,255,.55)';cx.beginPath();for(const b of balls){const x=CX+b.x*R,y=CY+b.y*R;for(const[hx,hy] of b.hits){cx.moveTo(x,y);cx.lineTo(CX+hx*R,CY+hy*R)}}cx.stroke();
+ // círculo (brilla en cada choque)
+ cx.strokeStyle='#fff';cx.lineWidth=R*.012;cx.shadowColor='#fff';cx.shadowBlur=R*.08*glow;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();cx.shadowBlur=0;
+ // pastilla ×2 que recorre el borde
+ {const a=pill*D2R,x=CX+Math.sin(a)*R*.985,y=CY-Math.cos(a)*R*.985;cx.save();cx.translate(x,y);cx.rotate(a);const w=PILLW*R,h=R*.085;
+  cx.fillStyle='#ff5fb8';cx.beginPath();cx.roundRect?cx.roundRect(-w/2,-h/2,w,h,h/2):cx.rect(-w/2,-h/2,w,h);cx.fill();cx.fillStyle='#fff';cx.font=`900 ${h*.75}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('×2',0,h*.04);cx.restore()}
+ for(const b of balls)drawBall(b);
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${Math.min(.7,flash*.25)})`;cx.fillRect(0,0,W,H)}
+ cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
+ let fs=U*.05;cx.font=`900 ${fs}px Inter,sans-serif`;const t1='WHEN DID YOU RECOGNIZE THE SONG?',tw=cx.measureText(t1).width;if(tw>W*.94){fs*=W*.94/tw;cx.font=`900 ${fs}px Inter,sans-serif`}cx.fillText(t1,W/2,CY-R*1.18);
+ if(!ended){cx.font=`800 ${U*.058}px Inter,sans-serif`;cx.fillText('Who Owns This Song?',W/2,CY+R*1.2)}
+ else{const k=Math.min(1,(T-endT)*1.5),nm=NAME[$('song').value];cx.globalAlpha=k;cx.font=`900 ${U*.075}px Inter,sans-serif`;let f2=U*.075;const w2=cx.measureText(nm[0]).width;if(w2>W*.94){f2*=W*.94/w2;cx.font=`900 ${f2}px Inter,sans-serif`}
+  cx.fillStyle='#ffd60a';cx.fillText(nm[0],W/2,CY+R*1.2);cx.font=`700 ${U*.042}px Inter,sans-serif`;cx.fillStyle='#fff';cx.fillText(nm[1],W/2,CY+R*1.2+U*.075);cx.globalAlpha=1}
+ cx.textAlign='left'}
+requestAnimationFrame(frame);
+let START=null;
+function setup(){resize();NOTES=MEL[$('song').value].split(' ').map(freq).filter(Boolean);START=pickStart()||{x:0,y:.6,vx:.8,vy:-.6,p:0};reset(START)}
+function start(){initAudio();ac.resume&&ac.resume();
+ try{localStorage.setItem('song1',JSON.stringify({song:$('song').value,vol:$('vol').value}))}catch(e){}
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ $('panel').hidden=true;setTimeout(()=>{setup();running=true;last=0},250)}
+$('go').addEventListener('click',start);
+{const m=/t=([\d.]+)/.exec(location.hash);if(m){$('panel').hidden=true;quiet=true;setup();quiet=true;while(T<+m[1])step();running=true;window.__freeze=true}}
+let lt=0;cv.addEventListener('pointerdown',()=>{const t=performance.now();if(t-lt<350){running=false;$('panel').hidden=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}lt=t});
+}
+</script>
+</body>
+</html>

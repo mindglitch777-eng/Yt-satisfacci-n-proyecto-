@@ -14,7 +14,7 @@ Regla: cada formato se mide primero (como `press_15939/MEDIDAS.md`) y recién de
 | 1 | 20261130_0024 | "Which one can reach the center?" | anillos concéntricos, varias fichas compiten | EN REVISIÓN (la mecánica todavía no coincide; el usuario la va a corregir) |
 | 9 | 20261130_0012 | Bandera de EE.UU. que se borra | bolas que van comiendo una imagen | DESCARTADO por el usuario |
 | 10 | 20261130_0011 | Duplicación 4 → 1024 en caja alta | cada rebote duplica, estela | HECHO |
-| 8 | 20261130_0016 | Cuenta regresiva 1000 → 0 | anillos que se rompen alrededor del centro | 9 |
-| 2 | 20261130_0014 | "When did you recognize the song?" | bola en círculo, cada rebote = nota, líneas al borde | 10 |
+| 8 | 20261130_0016 | Cuenta regresiva 1000 → 0 | anillos que se rompen alrededor del centro | DESCARTADO por el usuario |
+| 2 | 20261130_0014 | "When did you recognize the song?" | bola en círculo, cada rebote = nota, líneas al borde | HECHO |
 | 11 | 20261130_0015 | Elipse arcoíris | estelas de luz que pintan la elipse | 11 |
 | 3 | 20261130_0018 | NexusBoxLab (navegación del perfil) | referencia de catálogo, no es un formato | — |
