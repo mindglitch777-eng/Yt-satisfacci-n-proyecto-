@@ -1,6 +1,6 @@
 # BRAINROT PHYSICS — fábrica de Shorts satisfying 100% código
 
-> **PRIORIDAD ACTUAL (hasta el domingo 29/11): seguir `PLAN_10_FORMATOS.md` en modo ahorro.** Sus reglas están por encima de las de perfección de abajo.
+> **PRIORIDAD ACTUAL (desde 01/12): construir el sistema de `SISTEMA.md` (grabar, variar y subir los 9 formatos aprobados).** `PLAN_10_FORMATOS.md` ya no rige.
 
 ## Objetivo
 Canal de YouTube Shorts que crece en **vistas y suscriptores** y llega a **monetizar** (YPP).
