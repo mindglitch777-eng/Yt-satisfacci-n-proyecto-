@@ -24,3 +24,10 @@ Anillos geométricos (cada uno 2,5% más chico), así se ven igual a cualquier z
 3. Frena (último segundo) y queda **trabada ~1 s**.
 4. Aparece la X roja; la cámara **se mete hacia el disco** (zoom fuerte que vuelve) y **gira** para dejar el escalón a las 3; cambia el color y se lanza la siguiente.
 Turnos: 0–5,2 · 5,2–26 · 26–38 · 38–47 · 47–68 · 68–84 s.
+
+## Mecánica correcta (corrección del usuario 30/11 noche; medida a 10 fps en la barra y en las transiciones)
+- **Cada ficha arranca con el disco ENTERO**, no desde donde quedó la anterior.
+- Turnos (de la barra): ficha 1 0–5,2 s (X) · 2: 6,5–21,7 · 3: 22,4–33,3 · 4: 34,6–46,1 · 5: 47,3–66,0 · 6: 67,4–83,8 (llega).
+- Corte **anillo por anillo**: en cada vuelta (horaria, empezando a las 3) la ficha saca una capa entera (~20% del radio). Se ven dos escalones, uno a las 3 y otro donde está la ficha.
+- **La cámara se acerca** (el disco no crece): la capa que se corta se ve siempre del mismo tamaño, y la calavera del centro se ve cada vez más grande.
+- Se traba ~1 s → X → la cámara se aleja mientras **las capas vuelven girando** (reconstrucción ~1,3 s) y cambia el color (naranja, amarillo, verde, celeste, azul, rosa). La siguiente entra lanzada desde arriba a la derecha.

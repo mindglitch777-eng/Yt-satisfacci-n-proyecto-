@@ -70,69 +70,58 @@ const sRing=k=>{const f=523*Math.pow(2,PENTA[k%7]/12);osc('sine',f,f,.18,.18);os
 const sFail=()=>{osc('square',220,110,.35,.18);osc('square',165,82,.35,.12)};
 const sWin=()=>{[0,4,7,12,16,19].forEach((p,i)=>setTimeout(()=>osc('triangle',523*Math.pow(2,p/12),523*Math.pow(2,p/12),.5,.25),i*90));noise(1,4000,500,.4,.5)};
 
-// ---------- disco (mundo: radio 1) ----------
-const NR=142,SG=240,Q=.975,HOLE=.028; // anillos geométricos: cada uno 5,7% más chico (se ve igual a cualquier zoom)
+// ---------- disco (mundo: radio 1): anillos concéntricos geométricos, todos visibles ----------
+const NR=150,Q=.972,HOLE=.02,FLAP=.8; // cada vuelta la ficha corta un 20% del radio (espiral logarítmica: se ve igual a cualquier zoom)
 const rIn=k=>Math.pow(Q,k+1),rOut=k=>Math.pow(Q,k);
-const alive=new Uint8Array(NR*SG),aliveN=new Int16Array(NR);
-// color como en el original: el borde que se está comiendo tiene el color de la etapa (rojo→naranja→amarillo→verde→celeste→azul→violeta→rosa)
-// y hacia el centro avanza ~75° de tono. Así en pantalla se ve una sola gama que va cambiando a medida que se cava.
-const LH=Math.log(HOLE),hue=k=>{const p=Math.log(Math.max(front,HOLE))/LH,rel=Math.min(1,Math.log(front/rOut(k))/Math.max(.2,Math.log(front/HOLE)));return(12+p*330+Math.max(0,rel)*75)%360};
-// ---------- concursantes (turnos medidos en el video) ----------
+const BASE=[18,48,128,205,232,318]; // naranja, amarillo, verde, celeste, azul, rosa (uno por ficha, como en el original)
+let hueBase=18;const hueAt=r=>(hueBase+Math.max(0,Math.log(rView/r))/Math.log(1/FLAP)*5)%360;
+// ---------- turnos medidos (en ms, de la barra de concursantes del video) ----------
+// cada ficha arranca con el disco ENTERO: entra lanzada, da vueltas en sentido horario cortando una capa por vuelta
+// (la cámara se acerca para seguirla), se traba, X roja, la cámara se aleja mientras el disco se reconstruye girando, y entra la siguiente.
 // leyendas históricas (todas de hace siglos: dominio público); retratos propios dibujados con código
-const C=[{n:'LINCOLN',s:'1809',t0:0,t1:5.2,rEnd:.82,L:1},{n:'NAPOLEON',s:'1769',t0:5.2,t1:26,rEnd:.45,L:1},{n:'BEETHOVEN',s:'1770',t0:26,t1:38,rEnd:.28,L:1},
- {n:'DA VINCI',s:'1452',t0:38,t1:47,rEnd:.18,L:1},{n:'NEWTON',s:'1643',t0:47,t1:68,rEnd:.08,L:1},{n:'CLEOPATRA',s:'69 BC',t0:68,t1:84,rEnd:HOLE,L:1}];
-// cada turno, medido cuadro a cuadro: (1) la ficha entra lanzada desde afuera (arriba a la derecha) y cae en el escalón
-// que dejó la anterior (a las 3), (2) da vueltas en sentido horario comiéndose una capa por vuelta (espiral),
-// (3) frena y se queda trabada ~1 s, (4) X roja, la cámara se mete hacia el disco y gira para dejar el escalón a las 3,
-// cambia el color y entra la siguiente. La primera ya arranca cavando (gancho del primer cuadro).
-const REV=2.4,ENTER=.8,STUCK=1.1,TRANS=.9,SLOW=1.0;let rStart=[];
-{let r=1;C.forEach((c,i)=>{rStart.push(r);c.dig=c.t1-c.t0-(i?ENTER:0)-STUCK-(i<C.length-1?TRANS:0);if(i===C.length-1)c.dig=c.t1-c.t0-ENTER-.3;
- const laps=(c.dig-SLOW/2)/REV;c.th=(r-c.rEnd)/laps;r=c.rEnd})}
-// ---------- estado ----------
+const C=[{n:'LINCOLN',s:'1809',enter:-1,x:5.2,re:6.5,rEnd:.6},{n:'NAPOLEON',s:'1769',enter:6.5,x:21.7,re:22.4,rEnd:.3},{n:'BEETHOVEN',s:'1770',enter:22.4,x:33.3,re:34.6,rEnd:.17},
+ {n:'DA VINCI',s:'1452',enter:34.6,x:46.1,re:47.3,rEnd:.08},{n:'NEWTON',s:'1643',enter:47.3,x:66.0,re:67.4,rEnd:.045},{n:'CLEOPATRA',s:'69 BC',enter:67.4,x:83.8,re:84,rEnd:HOLE*1.15}];
+const ENTER=.75,STUCK=1.0,SLOW=.9;const bandR=()=>Math.pow(FLAP,Math.floor(lp));
+C.forEach(c=>{c.d0=c.enter<0?0:c.enter+ENTER;c.d1=c.x-(c===C[5]?0:STUCK);c.laps=Math.log(c.rEnd)/Math.log(FLAP)});
+// ángulo recorrido en el turno: velocidad pareja con frenada al final (para que llegue justo a su profundidad)
+function lapsAt(c,t){const D=c.d1-c.d0,u=Math.max(0,Math.min(D,t-c.d0)),eff=D-SLOW/2;let w=u<D-SLOW?u:(D-SLOW)+(u-(D-SLOW))-(u-(D-SLOW))**2/(2*SLOW);return c.laps*Math.min(1,w/eff)}
 let W,H,U,dpr,CX,CY;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H/2+U*.08}
 addEventListener('resize',()=>{if(!running){resize();DC=null}});resize();
-const DT=1/120;let viewRot=0,vrFrom=0,vrTo=0,phase='dig',pT=0,traveled=0,ex=0,ey=0,T=0,acc=0,running=false,last=0,ci=0,ang=0,front=1,zoom=1,debris=[],done=new Array(6).fill(0),ended=false,endT=0,flash=0,shake=0,lastRing=-1;
-function reset(){alive.fill(1);aliveN.fill(SG);T=0;acc=0;ci=0;ang=Math.PI*.5;viewRot=0;zoom=U*.40/(1+C[0].th*1.4);vrFrom=0;vrTo=0;phase='dig';pT=0;traveled=0;ex=0;ey=0;front=1;debris=[];done.fill(0);ended=false;flash=0;shake=0;lastRing=-1}
-function objR(){const c=C[ci];return front+c.th*.5}
-function eat(c){const rc=front+c.th*.5,half=c.th*.55/rc;
- for(let k=0;k<NR;k++){if(!aliveN[k])continue;if(rOut(k)<front)break; // se come todo lo que está del borde hacia afuera en ese ángulo: el surco queda limpio
-  const a0=Math.floor(((ang-half)/(2*Math.PI))*SG),a1=Math.floor(((ang+half)/(2*Math.PI))*SG);
-  for(let a=a0;a<=a1;a++){const j=((a%SG)+SG)%SG,id=k*SG+j;if(!alive[id])continue;alive[id]=0;aliveN[k]--;sChip(k);
-   if(debris.length<500){const th=(j+.5)/SG*2*Math.PI,rr=(rIn(k)+rOut(k))/2,sp=.5+Math.random()*1.1,tx=-Math.sin(th),ty=Math.cos(th);
-    debris.push({x:Math.cos(th)*rr,y:Math.sin(th)*rr,vx:(Math.cos(th)*sp*.6+tx*sp*.8+(Math.random()-.5)*.5)*rr,vy:(Math.sin(th)*sp*.6+ty*sp*.8+(Math.random()-.5)*.5)*rr,a:Math.random()*6,va:(Math.random()-.5)*14,k,l:.9+Math.random()*.7,s:(rOut(k)-rIn(k))*.8})}}
-  if(!aliveN[k]&&k>lastRing){lastRing=k;sRing(k)}}
- // todo lo que queda afuera de la espiral ya pasada también cae (no quedan restos flotando)
- for(let k=0;k<NR;k++){if(rIn(k)<front+c.th*1.02)break;if(!aliveN[k])continue;const lap=traveled>=2*Math.PI;if(lap){for(let j=0;j<SG;j++)alive[k*SG+j]=0;aliveN[k]=0}}}
-function step(){T+=DT;if(ended)return;const c=C[ci];pT+=DT;const rc=front+c.th*.5;
- if(phase==='enter'){ // lanzada desde arriba a la derecha, cae en el escalón de las 3
-  const e=Math.min(1,pT/ENTER),k=1-Math.pow(1-e,2),sx=rc*2.2,sy=-rc*2.4,tx=Math.cos(ang)*rc,ty=Math.sin(ang)*rc;
-  ex=sx+(tx-sx)*k;ey=sy+(ty-sy)*k-Math.sin(e*Math.PI)*rc*.35;if(e>=1){phase='dig';pT=0;shake=.4;sRing(3)}}
- else if(phase==='dig'){const sp=pT>c.dig-SLOW?Math.max(0,(c.dig-pT)/SLOW):1,dA=2*Math.PI/REV*sp*DT;ang+=dA;traveled+=dA;
-  front=Math.max(c.rEnd,rStart[ci]-c.th*traveled/(2*Math.PI));eat(c);
-  if(pT>=c.dig){if(ci===C.length-1){ended=true;endT=T;sWin();flash=1.4;done[ci]=2;aliveN.fill(0);alive.fill(0);return}phase='stuck';pT=0}}
- else if(phase==='stuck'){if(pT>=STUCK){done[ci]=1;sFail();shake=.5;phase='trans';pT=0;vrFrom=viewRot;let to=-ang;while(to-vrFrom>Math.PI)to-=2*Math.PI;while(to-vrFrom<-Math.PI)to+=2*Math.PI;vrTo=to}}
- else if(phase==='trans'){const e=Math.min(1,pT/TRANS),sm=e*e*(3-2*e);viewRot=vrFrom+(vrTo-vrFrom)*sm;
-  if(e>=1){ci++;phase='enter';pT=0;traveled=0;front=rStart[ci];const n=C[ci];ex=n.th*0;}}
- // cámara: sigue el borde que se cava; en el cambio de ficha se mete hacia el disco (zoom fuerte) y vuelve
- const cc=C[ci],zt=U*.40/(front+cc.th*1.4)*(phase==='trans'?1+.55*Math.sin(Math.min(1,pT/TRANS)*Math.PI):1);zoom+=(zt-zoom)*Math.min(1,DT*(phase==='trans'?6:3))}
+const DT=1/120;let T=0,acc=0,running=false,last=0,ci=0,phase='dig',lp=0,rItem=1,rView=1,zoom=1,debris=[],done=new Array(6).fill(0),ended=false,endT=0,flash=0,shake=0,ex=0,ey=0,chipAcc=0,rebuildFrom=0;
+const thOf=l=>l*2*Math.PI; // en el canvas el ángulo crece en sentido horario: 3 → 6 → 9 → 12
+function reset(){zoom=U*.43;T=0;acc=0;ci=0;phase='dig';lp=0;rItem=1;rView=1;hueBase=BASE[0];debris=[];done.fill(0);ended=false;flash=0;shake=0;DC=null}
+function step(){T+=DT;if(ended)return;const c=C[ci];
+ if(phase==='enter'){const e=Math.min(1,(T-c.enter)/ENTER),k=1-Math.pow(1-e,2);ex=1.9+(1-1.9)*k;ey=-2.1+(0-(-2.1))*k-Math.sin(e*Math.PI)*.3;if(e>=1){phase='dig';shake=.35}}
+ if(phase==='dig'){const nl=lapsAt(c,T),dl=nl-lp;lp=nl;rItem=Math.pow(FLAP,lp);
+  chipAcc+=dl*90;while(chipAcc>=1){chipAcc--;chip(c)}
+  if(T>=c.d1){if(ci===C.length-1){ended=true;endT=T;sWin();flash=1.4;done[ci]=2;return}phase='stuck';shake=.3}}
+ else if(phase==='stuck'){if(T>=c.x){done[ci]=1;sFail();shake=.5;phase='rebuild';rebuildFrom=lp}}
+ else if(phase==='rebuild'){const e=Math.min(1,(T-c.x)/(c.re-c.x)),sm=e*e*(3-2*e);lp=rebuildFrom*(1-sm);rItem=Math.pow(FLAP,lp);
+  hueBase=BASE[ci]+((BASE[ci+1]-BASE[ci]+540)%360-180)*sm;if(e>=1){ci++;hueBase=BASE[ci];lp=0;rItem=1;phase='enter';DC=null}}
+ // cámara: el borde que se corta se ve siempre del mismo tamaño (la pantalla se acerca, el disco no crece)
+ rView=Math.max(Math.pow(FLAP,lp)*1.05,HOLE*3.2);const zt=U*.43/rView;zoom=phase==='enter'?U*.43:zoom+(zt-zoom)*Math.min(1,DT*10)}
+// pedacitos de anillo que salen volando donde corta la ficha
+function chip(c){const th=thOf(lp),r=bandR()*(FLAP+Math.random()*(1-FLAP)),k=Math.max(0,Math.floor(Math.log(r)/Math.log(Q)));sChip(k);
+ if(debris.length<450){const sp=(.6+Math.random()*1.2)*rItem,tx=-Math.sin(th),ty=Math.cos(th);
+  debris.push({x:Math.cos(th)*r,y:Math.sin(th)*r,vx:Math.cos(th)*sp*.7+tx*sp*.9+(Math.random()-.5)*rItem*.5,vy:Math.sin(th)*sp*.7+ty*sp*.9+(Math.random()-.5)*rItem*.5,a:Math.random()*6,va:(Math.random()-.5)*14,h:hueAt(r),l:.8+Math.random()*.6,s:rItem*(.012+Math.random()*.02)})}}
 // ---------- dibujo ----------
 const W2S=(x,y)=>[CX+x*zoom,CY+y*zoom];
-// 60 fps: los anillos enteros (casi todos) se dibujan en una imagen guardada y se reusan escalándola;
-// solo se rehace si el zoom cambió más de 4% o si empezó a comerse un anillo nuevo. Los anillos a medio comer se dibujan en vivo.
-let DC=null,dcZ=0,dcKey='',dcH=-1;
-function diskCache(){const tp=2*Math.PI,key=Array.from(aliveN,(n,k)=>n===SG?1:0).join(''),hk=Math.round(hue(0));
- if(DC&&Math.abs(zoom/dcZ-1)<.04&&key===dcKey&&Math.abs(hk-dcH)<3)return;dcZ=zoom;dcKey=key;dcH=hk;
- const S=Math.ceil(Math.min(W,H)*1.1*dpr);if(!DC){DC=document.createElement('canvas')}DC.width=DC.height=S;const g=DC.getContext('2d'),m=S/2,z=zoom*dpr;
- for(let k=0;k<NR;k++){const ro=rOut(k)*z,ri=rIn(k)*z;if(ro<1)break;if(aliveN[k]!==SG)continue;g.fillStyle=`hsl(${hue(k)},95%,${48+(k%2)*5}%)`;g.beginPath();g.arc(m,m,ro,0,tp);g.arc(m,m,ri,0,tp,true);g.fill()}
- // separación de cada anillo + ladrillos alternados (como una pared): así se ve cada anillo, no solo el color
- for(let k=0;k<NR;k++){const ro=rOut(k)*z,ri=rIn(k)*z,th=ro-ri;if(ro<3*dpr)break;if(aliveN[k]!==SG)continue;
-  g.strokeStyle=k%5===0?'rgba(255,255,255,.7)':'rgba(0,0,0,.45)';g.lineWidth=Math.max(.6*dpr,th*(k%5===0?.1:.14));g.beginPath();g.arc(m,m,ro,0,tp);g.stroke();
-  if(th<2.2*dpr)continue;const nb=Math.max(24,Math.min(SG,Math.round(ro*tp/(th*2.2)))),off=(k%2)*.5;g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=Math.max(.5*dpr,th*.09);g.beginPath();
-  for(let j=0;j<nb;j++){const a=(j+off)/nb*tp,c=Math.cos(a),s=Math.sin(a);g.moveTo(m+c*(ri+th*.08),m+s*(ri+th*.08));g.lineTo(m+c*(ro-th*.08),m+s*(ro-th*.08))}g.stroke()}}
-function drawDisk(){const tp=2*Math.PI;diskCache();const sc=zoom/dcZ,S=DC.width/dpr*sc;cx.drawImage(DC,CX-S/2,CY-S/2,S,S);
- for(let k=0;k<NR;k++){const ro=rOut(k)*zoom,ri=rIn(k)*zoom;if(ro<1)break;if(!aliveN[k]||aliveN[k]===SG)continue;
-  cx.fillStyle=`hsl(${hue(k)},95%,${48+(k%2)*4}%)`;cx.beginPath();for(let j=0;j<SG;j++){if(!alive[k*SG+j])continue;const a=j/SG*tp,b=(j+1)/SG*tp;cx.moveTo(CX+Math.cos(a)*ri,CY+Math.sin(a)*ri);cx.arc(CX,CY,ro,a,b);cx.arc(CX,CY,ri,b,a,true);cx.closePath()}cx.fill()}}
-function skull(x,y,r){cx.fillStyle='#000';cx.beginPath();cx.arc(x,y,r*1.5,0,6.283);cx.fill();cx.strokeStyle=`hsl(${hue(NR-1)},90%,55%)`;cx.lineWidth=r*.15;cx.stroke();
+// los anillos se dibujan en una imagen guardada y se reusan escalándola (60 fps); se rehace cuando el zoom cambia >5%
+let DC=null,dcZ=0,dcH=0,dcV=1;
+function diskCache(){const tp=2*Math.PI;if(DC&&Math.abs(zoom/dcZ-1)<.05&&Math.abs(hueBase-dcH)<2)return;dcZ=zoom;dcH=hueBase;dcV=rView;
+ const S=Math.ceil(Math.hypot(W,H)*1.05*dpr);if(!DC)DC=document.createElement('canvas');if(DC.width!==S){DC.width=DC.height=S}const g=DC.getContext('2d'),m=S/2,z=zoom*dpr;g.clearRect(0,0,S,S);
+ for(let k=0;k<NR;k++){const ro=rOut(k)*z,ri=Math.max(HOLE*z,rIn(k)*z);if(ro>m*1.5)continue;if(ro<HOLE*z)break;const r=rOut(k);
+  g.fillStyle=`hsl(${hueAt(r)},92%,${47+(k%2)*5}%)`;g.beginPath();g.arc(m,m,ro,0,tp);g.arc(m,m,ri,0,tp,true);g.fill();
+  const th=ro-ri;g.strokeStyle=k%6===0?'rgba(255,255,255,.75)':'rgba(0,0,0,.4)';g.lineWidth=Math.max(.6*dpr,th*(k%6===0?.12:.13));g.beginPath();g.arc(m,m,ro,0,tp);g.stroke();
+  if(th>2.4*dpr){const nb=Math.max(24,Math.min(400,Math.round(ro*tp/(th*1.9)))),off=(k%2)*.5;g.strokeStyle='rgba(0,0,0,.38)';g.lineWidth=Math.max(.5*dpr,th*.08);g.beginPath();
+   for(let j=0;j<nb;j++){const a=(j+off)/nb*tp,c=Math.cos(a),s=Math.sin(a);g.moveTo(m+c*(ri+th*.1),m+s*(ri+th*.1));g.lineTo(m+c*(ro-th*.1),m+s*(ro-th*.1))}g.stroke()}}}
+function drawDisk(){diskCache();const sc=zoom/dcZ,S=DC.width/dpr*sc;cx.drawImage(DC,CX-S/2,CY-S/2,S,S);
+ // lo ya cortado (medido): anillo por anillo. Cada vuelta saca una capa entera (de las 3 hasta donde va la ficha);
+ // al completar la vuelta baja a la capa siguiente. Por eso se ven dos escalones: a las 3 y donde está la ficha.
+ if(lp>0){const n=Math.floor(lp),fr=lp-n,rA=Math.pow(FLAP,n)*zoom,rB=Math.pow(FLAP,n+1)*zoom,R2=Math.hypot(W,H);cx.fillStyle='#000';
+  cx.beginPath();cx.arc(CX,CY,R2,0,2*Math.PI);cx.arc(CX,CY,rA,0,2*Math.PI,true);cx.fill();
+  if(fr>0){cx.beginPath();cx.arc(CX,CY,rA+1,0,fr*2*Math.PI);cx.arc(CX,CY,rB,fr*2*Math.PI,0,true);cx.closePath();cx.fill()}}}
+function skull(x,y,r){cx.fillStyle='#000';cx.beginPath();cx.arc(x,y,r*1.5,0,6.283);cx.fill();cx.strokeStyle=`hsl(${hueBase},95%,55%)`;cx.lineWidth=r*.15;cx.stroke();
  cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y-r*.15,r*.72,0,6.283);cx.fill();cx.fillRect(x-r*.42,y+r*.3,r*.84,r*.45);
  cx.fillStyle='#000';cx.beginPath();cx.arc(x-r*.28,y-r*.12,r*.2,0,6.283);cx.arc(x+r*.28,y-r*.12,r*.2,0,6.283);cx.fill();cx.beginPath();cx.moveTo(x,y+r*.05);cx.lineTo(x-r*.1,y+r*.25);cx.lineTo(x+r*.1,y+r*.25);cx.fill();
  for(let i=-1;i<=1;i++)cx.fillRect(x+i*r*.22-r*.03,y+r*.42,r*.06,r*.3)}
@@ -164,16 +153,16 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  budget=6;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
  shake=Math.max(0,shake-dt*3);flash=Math.max(0,flash-dt*1.5);
  cx.save();cx.translate((Math.random()-.5)*shake*U*.01,(Math.random()-.5)*shake*U*.01);
- const c=C[Math.min(ci,C.length-1)],rc=front+c.th*.5;
- // guías blancas
- cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.5;cx.beginPath();cx.arc(CX,CY,(rc+c.th*.75)*zoom,0,6.283);cx.stroke();
- cx.strokeStyle='rgba(255,255,255,.45)';cx.beginPath();cx.arc(CX,CY,(rc+c.th*.75)*zoom*1.32,0,6.283);cx.stroke();
- cx.save();cx.translate(CX,CY);cx.rotate(viewRot);cx.translate(-CX,-CY);
+ const c=C[Math.min(ci,C.length-1)];
+ cx.save();
  drawDisk();
- for(const d of debris){d.x+=d.vx*dt;d.y+=d.vy*dt;d.a+=d.va*dt;d.l-=dt;const[sx,sy]=W2S(d.x,d.y),sz=Math.max(1.5,d.s*zoom);cx.save();cx.translate(sx,sy);cx.rotate(d.a);cx.globalAlpha=Math.min(1,d.l);cx.fillStyle=`hsl(${hue(d.k)},95%,55%)`;cx.beginPath();cx.moveTo(-sz,-sz*.6);cx.lineTo(sz,0);cx.lineTo(-sz,sz*.6);cx.fill();cx.restore()}cx.globalAlpha=1;debris=debris.filter(d=>d.l>0);
- skull(CX,CY,Math.max(6,HOLE*.55*zoom));
- if(!ended){const d=Math.max(c.th*zoom*1.05,U*.1),rp=front+d/zoom*.12;let px=Math.cos(ang)*rp,py=Math.sin(ang)*rp;if(phase==='enter'){px=ex;py=ey}
-  const[x,y]=W2S(px,py);drawObj(ci,x,y,d,0,phase==='dig'?traveled*2:phase==='enter'?pT*9:traveled*2)}
+ // guías blancas (como en el original)
+ cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.5;cx.beginPath();cx.arc(CX,CY,rView*zoom*1.22,0,6.283);cx.stroke();
+ cx.strokeStyle='rgba(255,255,255,.45)';cx.beginPath();cx.arc(CX,CY,rView*zoom*1.6,0,6.283);cx.stroke();
+ for(const d of debris){d.x+=d.vx*dt;d.y+=d.vy*dt;d.a+=d.va*dt;d.l-=dt;const[sx,sy]=W2S(d.x,d.y),sz=Math.max(1.5,d.s*zoom);cx.save();cx.translate(sx,sy);cx.rotate(d.a);cx.globalAlpha=Math.min(1,d.l);cx.fillStyle=`hsl(${d.h},92%,55%)`;cx.beginPath();cx.moveTo(-sz,-sz*.6);cx.lineTo(sz,0);cx.lineTo(-sz,sz*.6);cx.fill();cx.restore()}cx.globalAlpha=1;debris=debris.filter(d=>d.l>0);
+ skull(CX,CY,Math.max(5,HOLE*.6*zoom));
+ if(!ended&&phase!=='rebuild'){const d=U*.43*(1-FLAP)*1.05;let px,py;if(phase==='enter'){px=ex;py=ey;const[x,y]=[CX+px*U*.43,CY+py*U*.43];drawObj(ci,x,y,d,0,T*9)}
+  else{const th=thOf(lp),n=Math.floor(lp),rp=Math.pow(FLAP,n)*(1+FLAP)/2;const[x,y]=W2S(Math.cos(th)*rp,Math.sin(th)*rp);drawObj(ci,x,y,d,0,phase==='dig'?-lp*9:-lp*9+Math.sin(T*30)*.05)}}
  cx.restore();
  cx.restore();
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${Math.min(.8,flash*.4)})`;cx.fillRect(0,0,W,H)}
@@ -219,7 +208,7 @@ function playStep(st,t){const vol=V(),bar=Math.floor(st.beat/4),pos=(st.beat%4)*
 function musicTick(){if(!ac||quiet||!$('mus').checked||!mBus)return;const now=ac.currentTime,simNow=T;
  while(mSched<STEPS.length&&STEPS[mSched].t<simNow+.25){const st=STEPS[mSched];const at=now+(st.t-simNow);if(at>now-.02&&!ended)playStep(st,Math.max(now,at));mSched++}}
 requestAnimationFrame(frame);
-function setup(){resize();reset();CLOSE.length=0;for(let t=.6;t<84;t+=.6)CLOSE.push(t);buildSteps();mSched=0;if(ac)musicInit()}
+function setup(){resize();reset();CLOSE.length=0;for(let t=.6;t<85;t+=.6)CLOSE.push(t);buildSteps();mSched=0;if(ac)musicInit()}
 function start(){initAudio();ac.resume&&ac.resume();
  try{localStorage.setItem('rg2',JSON.stringify(Object.fromEntries(['t1','vol'].map(k=>[k,$(k).value]))))}catch(e){}
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
