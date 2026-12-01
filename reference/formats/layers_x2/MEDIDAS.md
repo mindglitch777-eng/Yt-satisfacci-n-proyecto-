@@ -12,3 +12,11 @@ Medido con OCR del contador a 10 fps y cuadros de la caja.
 ## Golpes medidos (s)
 0,3 · 1,3 · 2,5 · 3,8 · 5,2 · 7,0 · 9,6 · 13,0 · 17,6 · 24,2. Vuelve a empezar a los 29,8 (loop).
 La trayectoria es una parábola exacta entre golpes, que toca el techo y cae en esos segundos.
+
+## Mecánica correcta (corrección del usuario 01/12, medida a 15 fps)
+- No es un solo toque que rompe todo. La bola cae, toca la pila y la **va perforando hacia abajo capa por capa**: cada capa se rompe cuando la bola la cruza.
+- Pasada k: perfora 2^(k-1) capas. Duración medida: 64 capas ≈ 0,5 s; 512 ≈ 1,4 s (≈ 0,06·√N).
+- Al terminar **rebota hasta el techo** (el contador sube en ese momento) y en la bajada siguiente vuelve a perforar el doble.
+- Las mitades de cada capa rota **saltan hacia arriba** bisagradas en las paredes y después caen colgando (abanico).
+- Cada capa tiene su color según la profundidad: celeste → azul → violeta → rosa → rojo → amarillo → verde.
+- La cámara sigue a la bola con el ancho de la caja fijo (~74% de la pantalla).

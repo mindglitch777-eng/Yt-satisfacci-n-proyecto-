@@ -36,7 +36,7 @@ small{color:var(--muted)}
 <canvas id="c"></canvas>
 <div id="panel"><div class="box">
  <h1>Capas <b>×2</b></h1>
- <p class="hint">Copia medida del video "1 → 1024": una bola con brillo cae sobre una pila de capas finitas; cada golpe corta el doble de capas que el anterior (1, 2, 4… 512) y las capas cortadas quedan colgando de las paredes. La pila baja, la bola cae cada vez más lejos y la cámara se aleja. Golpes medidos: 0,3 · 1,3 · 2,5 · 3,8 · 5,2 · 7,0 · 9,6 · 13,0 · 17,6 · 24,2 s; vuelve a empezar a los 29,8 s (loop). Tocá <b>Empezar</b> y grabá.</p>
+ <p class="hint">Copia medida del video "1 → 1024": una bola con brillo cae sobre una pila de capas finitas; al tocar la pila la va perforando capa por capa hacia abajo; cuando rompió las que le tocan (1, 2, 4… 512) rebota hasta arriba y en la bajada siguiente perfora el doble. Las mitades rotas saltan y quedan colgando de las paredes. La pila baja, la bola cae cada vez más lejos y la cámara la sigue. Golpes medidos: 0,3 · 1,3 · 2,5 · 3,8 · 5,2 · 7,0 · 9,6 · 13,0 · 17,6 · 24,2 s; vuelve a empezar a los 29,8 s (loop). Tocá <b>Empezar</b> y grabá.</p>
  <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="mus" checked style="width:auto"> Música phonk propia (sin derechos)</label>
  <button id="go" type="button">▶ Empezar</button>
@@ -68,66 +68,63 @@ function sHit(k,n){const f=330*Math.pow(2,PENTA[k%10]/12);osc('sine',f,f,.35,.35
 function sSnap(){if(budget<=0)return;budget--;osc('square',2000+Math.random()*1500,900,.02,.025)}
 function sTop(){osc('sine',1400,1300,.04,.05)}
 
-// ---------- medido en el video (OCR del contador, 10 fps) ----------
+// ---------- medido en el video (OCR del contador a 10 fps + cuadros a 15 fps) ----------
+// La bola cae, y al tocar la pila la va PERFORANDO hacia abajo capa por capa (cada capa se rompe cuando la bola la cruza,
+// sus dos mitades saltan hacia arriba bisagradas en las paredes y después caen colgando). Cuando rompió las que le tocaban
+// (1, 2, 4… 512 = el contador) rebota hasta arriba y en la bajada siguiente vuelve a perforar el doble. El contador sube al rebotar.
 const HITS=[0.3,1.3,2.5,3.8,5.2,7.0,9.6,13.0,17.6,24.2],LOOP=29.8;
-// unidades: grosor de capa = 1. Hueco inicial 12 capas (sale de los tiempos: con gravedad constante los intervalos crecen como √profundidad)
-const BW=50,D0=12,BR=1.3,NL=1200;
-const surfAfter=k=>D0+(Math.pow(2,k)-1); // superficie después de k golpes
-const STAGE=[[0,'#0a3a4a','#46e0ff'],[5,'#141c66','#7d8dff'],[7,'#2a1260','#b48cff'],[8,'#5a2a2a','#ff9b7a'],[9,'#3a1046','#ff7ad8']];
-const BALLH=[178,235,262,285,310,330,350,20,45,195,265];
+const BW=50,D0=12,BR=1.3;
+const surfAfter=k=>D0+(Math.pow(2,k)-1); // superficie después de k pasadas
+const DRILL=k=>Math.min(1.45,.06*Math.sqrt(Math.pow(2,k-1))+.04); // duración de la perforación de la pasada k (64 capas ≈ 0,5 s; 512 ≈ 1,4 s)
+// color de cada capa según su profundidad (como el original: celeste, azul, violeta, rosa, rojo→amarillo→verde)
+function layerHue(i){if(i<31)return 190;if(i<127)return 228;if(i<255)return 262;if(i<511)return 296+(i-255)/256*30;if(i<1023)return(355+(i-511)/512*150)%360;return 165}
+const BALLH=[178,235,262,285,250,300,265,20,250,195,265];
 let W,H,U,dpr,camY=0;function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16)}
 addEventListener('resize',()=>{if(!running)resize()});resize();
-const DT=1/120;let T=0,acc=0,running=false,last=0,hk=0,ropes=[],trail=[],zoom=1,TOPY=0,flash=0,shake=0,surf=D0,bx=25,by=0;
-// trayectoria exacta: parábola de la superficie (antes del golpe) a la superficie nueva, tocando el techo, en los segundos medidos
-function seg(i){const a=i?HITS[i-1]:HITS[0]-.0,b=HITS[i],y1=i?surfAfter(i-1)-BR:BR,y2=surfAfter(i)-BR+ (i?0:0);
- if(i===0){return null}
- const A=y1-BR,B=(i<HITS.length?surfAfter(i-1+0)-BR:0);return null}
-function ballY(t){// devuelve y de la bola
- if(t<HITS[0]){const B=D0-BR-BR,tA=HITS[0],g=8*(surfAfter(1)-BR*2)/Math.pow(HITS[1]-HITS[0],2),td=Math.sqrt(2*B/g),t0=tA-td;if(t<t0)return BR;return BR+g/2*(t-t0)**2}
- let i=0;while(i<HITS.length-1&&t>=HITS[i+1])i++;
- const a=HITS[i],b=i<HITS.length-1?HITS[i+1]:LOOP+.6,y1=surfAfter(i)-BR,y2=i<HITS.length-1?surfAfter(i+1)-BR:surfAfter(i+1)-BR;
- // y1: donde rebotó (superficie antes del golpe i+1 = después de i golpes)… la bola rebota en la superficie que había al golpear
- const ya=(i?surfAfter(i):D0)-BR,yb=surfAfter(i+1)-BR,Aup=ya-BR,Bdn=yb-BR,g=Math.pow((Math.sqrt(2*Aup)+Math.sqrt(2*Bdn))/(b-a),2),tu=Math.sqrt(2*Aup/g);
- const u=t-a;return u<tu?ya-Math.sqrt(2*g*Aup)*u+g/2*u*u:BR+g/2*(u-tu)**2}
-function reset(){camY=0;T=0;acc=0;hk=0;ropes=[];trail=[];surf=D0;zoom=Math.min(W*.86/BW,H*.24/D0*1.5);flash=0;shake=0}
+const DT=1/120;let T=0,acc=0,running=false,last=0,hk=0,broken=0,ropes=[],trail=[],zoom=1,flash=0,shake=0,bx=25,by=0;
+// trayectoria: perforar (y baja de la superficie vieja a la nueva) → subir al techo y bajar (parábola exacta) → perforar…
+function ballY(t){const k=Math.min(HITS.length,Math.max(1,HITS.findIndex(h=>t<h)+1||HITS.length+1));
+ if(t<HITS[0]-DRILL(1)){const B=D0-2*BR,c=HITS[0]-DRILL(1),g=8*(surfAfter(1)-BR)/Math.pow(HITS[1]-DRILL(2)-HITS[0],2),t0=c-Math.sqrt(2*B/g);return t<t0?BR:BR+g/2*(t-t0)**2}
+ for(let i=0;i<=HITS.length;i++){const b=i<HITS.length?HITS[i]:LOOP+2,c=b-(i<HITS.length?DRILL(i+1):0),a=i?HITS[i-1]:-1;
+  if(t>=c&&t<b){const y0=surfAfter(i)-BR,y1=surfAfter(i+1)-BR,u=(t-c)/(b-c);return y0+(y1-y0)*(1-Math.pow(1-u,1.6))} // perforando
+  if(i&&t>=a&&t<c){const ys=surfAfter(i)-BR,A=ys-BR,g=8*A/Math.pow(c-a,2),u=t-a,h=(c-a)/2;return BR+g/2*(u-h)**2}} // sube al techo y vuelve
+ return BR}
+function reset(){camY=0;T=0;acc=0;hk=0;broken=0;ropes=[];trail=[];zoom=W*.74/BW;flash=0;shake=0}
 function step(){T+=DT;if(T>=LOOP){reset();return}
- bx=BW/2+BW*.3*Math.sin(T*1.1+.6);by=ballY(T);
- if(hk<HITS.length&&T>=HITS[hk]){const n=Math.pow(2,hk),top=surf;hk++;surf=surfAfter(hk);sHit(hk,n);flash=Math.min(1,.3+n/600);shake=Math.min(1.2,.3+n/300);
-  // las capas cortadas (de arriba hacia abajo) quedan colgando de cada pared
-  for(let j=0;j<n;j++){const y=top+j+.5;ropes.push({y,L:bx,side:-1,t0:T,ph:Math.random()*6},{y,L:BW-bx,side:1,t0:T,ph:Math.random()*6})}
-  for(let j=0;j<Math.min(n,40);j++)sSnap()}
- // cámara: muestra del techo hasta un poco debajo de la superficie; se aleja a medida que la pila baja
- const zt=Math.max(W*.56/BW,Math.min(W*.86/BW,H*.56/(surf+surf*.12+4)));zoom+=(zt-zoom)*Math.min(1,DT*2.5);
- // la cámara sigue a la bola (como en el original: con mucha pila, el techo o el piso quedan fuera de cuadro)
- const vh=(H*1.0-H*.38)/zoom,ct=Math.max(0,Math.min(by-vh*.42,surf+5-vh));camY+=(ct-camY)*Math.min(1,DT*12)}
+ bx=BW/2+BW*.28*Math.sin(T*1.1+.6);by=ballY(T);
+ // capas que la bola ya cruzó: se rompen de a una
+ while(broken<surfAfter(Math.min(10,hk+1))-D0&&by+BR>D0+broken+.2){const y=D0+broken+.5,h=layerHue(broken);broken++;
+  ropes.push({y,L:bx,side:-1,th:0,w:-(4+Math.random()*3),h},{y,L:BW-bx,side:1,th:0,w:-(4+Math.random()*3),h});sSnap();if(broken%8===0)shake=Math.min(.6,shake+.05)}
+ if(hk<HITS.length&&T>=HITS[hk]){hk++;sHit(hk,Math.pow(2,hk-1));flash=Math.min(1,.3+hk*.05)}
+ // mitades: saltan hacia arriba al romperse y después caen colgando (péndulo amortiguado, frenan en la pila)
+ const top=D0+broken;for(const r of ropes){const dy=top-r.y,rest=dy>=r.L?Math.PI/2:Math.asin(Math.max(0,dy/r.L));r.w+=(-(r.th-rest)*14-r.w*2.2)*DT;r.th+=r.w*DT;if(r.th>rest){r.th=rest;r.w=0}const up=-Math.min(1.1,Math.asin(Math.min(1,(r.y-1)/r.L)));if(r.th<up){r.th=up;r.w=Math.abs(r.w)*.3}}
+ // cámara: sigue a la bola (con mucha pila el techo o el fondo quedan fuera de cuadro)
+ const vh=(H-H*.38)/zoom,ct=Math.max(0,by-vh*.45);camY+=(ct-camY)*Math.min(1,DT*12)}
 // ---------- dibujo ----------
-function stageOf(k){let s=STAGE[0];for(const q of STAGE)if(k>=q[0])s=q;return s}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#040409';cx.fillRect(0,0,W,H);if(!running)return;
  budget=8;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
  flash=Math.max(0,flash-dt*2.5);shake=Math.max(0,shake-dt*3);
- const ox=W/2-BW*zoom/2+(Math.random()-.5)*shake*U*.01,oy=H*.38+(Math.random()-.5)*shake*U*.01,X=x=>ox+x*zoom,Y=y=>oy+(y-camY)*zoom,bot=H*1.02;
- const st=stageOf(hk);cx.save();cx.beginPath();cx.rect(0,H*.36-2,W,H);cx.clip();
- // caja (techo y paredes con degradé)
- const yt=Math.max(Y(0),H*.36);cx.fillStyle='#0b0c16';cx.fillRect(X(0),yt,BW*zoom,bot-yt);
- const gw=cx.createLinearGradient(0,Y(0),0,bot);gw.addColorStop(0,st[2]);gw.addColorStop(1,'#3b2cff');cx.strokeStyle=gw;cx.lineWidth=Math.max(1.5,U*.004);
+ const ox=W/2-BW*zoom/2+(Math.random()-.5)*shake*U*.008,oy=H*.38+(Math.random()-.5)*shake*U*.008,X=x=>ox+x*zoom,Y=y=>oy+(y-camY)*zoom,bot=H*1.02;
+ cx.save();cx.beginPath();cx.rect(0,H*.36-2,W,H);cx.clip();
+ const yt=Math.max(Y(0),H*.36),top=D0+broken,hc=layerHue(broken);
+ cx.fillStyle='#0b0c16';cx.fillRect(X(0),yt,BW*zoom,bot-yt);
+ // pila: cada capa con su color
+ const sy=Y(top);if(sy<bot){const g=cx.createLinearGradient(0,sy,0,bot);g.addColorStop(0,`hsl(${hc},70%,22%)`);g.addColorStop(1,'#05060c');cx.fillStyle=g;cx.fillRect(X(0),sy,BW*zoom,bot-sy);
+  cx.lineWidth=Math.max(.6,zoom*.2);for(let i=broken;i<broken+300;i++){const y=Y(D0+i);if(y>bot)break;cx.strokeStyle=`hsla(${layerHue(i)},90%,${62-Math.min(30,(i-broken)*.4)}%,.6)`;cx.beginPath();cx.moveTo(X(0),y);cx.lineTo(X(BW),y);cx.stroke()}
+  cx.strokeStyle=`hsl(${hc},95%,65%)`;cx.lineWidth=Math.max(1.5,zoom*.45);cx.beginPath();cx.moveTo(X(0),sy);cx.lineTo(X(BW),sy);cx.stroke()}
+ // mitades rotas (agrupadas por color para dibujar rápido)
+ const groups=new Map();for(const r of ropes){const y=Y(r.y);if(y>bot+40||y<H*.3-r.L*zoom)continue;const k=Math.round(r.h/6)*6;let a=groups.get(k);if(!a)groups.set(k,a=[]);a.push(r)}
+ cx.lineWidth=Math.max(.8,zoom*.22);
+ for(const[k,a] of groups){cx.strokeStyle=`hsla(${k},92%,66%,.9)`;cx.beginPath();for(const r of a){const ax=r.side<0?0:BW,c=Math.cos(r.th),s=Math.sin(r.th),ex=ax-r.side*r.L*c,ey=r.y+r.L*s,mx=ax-r.side*r.L*.5*Math.cos(r.th*.6),my=r.y+r.L*.5*Math.sin(r.th*.6)+(r.th<0?r.L*.05:0);
+   cx.moveTo(X(ax),Y(r.y));cx.quadraticCurveTo(X(mx),Y(my),X(ex),Y(ey))}cx.stroke()}
+ // paredes
+ const gw=cx.createLinearGradient(X(0),0,X(BW),0);gw.addColorStop(0,`hsl(${hc},95%,60%)`);gw.addColorStop(1,`hsl(${(hc+40)%360},95%,60%)`);cx.strokeStyle=gw;cx.lineWidth=Math.max(1.5,U*.004);
  cx.beginPath();if(Y(0)>=H*.36){cx.moveTo(X(0),bot);cx.lineTo(X(0),Y(0));cx.lineTo(X(BW),Y(0));cx.lineTo(X(BW),bot)}else{cx.moveTo(X(0),bot);cx.lineTo(X(0),yt);cx.moveTo(X(BW),yt);cx.lineTo(X(BW),bot)}cx.stroke();
- // pila de capas
- const sy=Y(surf);if(sy<bot){const g=cx.createLinearGradient(0,sy,0,bot);g.addColorStop(0,st[1]);g.addColorStop(1,'#05060c');cx.fillStyle=g;cx.fillRect(X(0),sy,BW*zoom,bot-sy);
-  const step=Math.max(1,Math.ceil(2.2/zoom));cx.strokeStyle=st[2];cx.globalAlpha=.55;cx.lineWidth=Math.max(.6,zoom*.22);cx.beginPath();
-  for(let y=surf;Y(y)<bot&&y<surf+400;y+=step){cx.moveTo(X(0),Y(y));cx.lineTo(X(BW),Y(y))}cx.stroke();cx.globalAlpha=1;
-  cx.strokeStyle=st[2];cx.lineWidth=Math.max(1.5,zoom*.5);cx.beginPath();cx.moveTo(X(0),sy);cx.lineTo(X(BW),sy);cx.stroke()}
- // capas cortadas colgando (péndulo amortiguado; no atraviesan la pila)
- cx.lineWidth=Math.max(.8,zoom*.25);let lastCol='';cx.beginPath();
- for(const r of ropes){const tau=T-r.t0,dy=surf-r.y,tm=dy>=r.L?Math.PI/2:Math.asin(Math.max(0,dy/r.L)),th=tm*(1-Math.exp(-2.6*tau)*Math.cos(4.2*tau+0*r.ph));
-  const ax=r.side<0?0:BW,ex=ax-r.side*r.L*Math.cos(th),ey=r.y+r.L*Math.sin(th),mx=(ax+ex)/2-r.side*r.L*.04*Math.sin(th),my=(r.y+ey)/2+r.L*.12*Math.sin(2*th);
-  if(Y(r.y)>bot+20)continue;cx.moveTo(X(ax),Y(r.y));cx.quadraticCurveTo(X(mx),Y(my),X(ex),Y(Math.min(ey,surf)))}
- cx.strokeStyle=st[2];cx.globalAlpha=.85;cx.stroke();cx.globalAlpha=1;
  // bola con estela
  const hue=BALLH[hk%BALLH.length];trail.push([bx,by]);if(trail.length>22)trail.shift();
  for(let i=0;i<trail.length;i++){const[tx,ty]=trail[i],k=i/trail.length;cx.fillStyle=`hsla(${hue},95%,60%,${k*.35})`;cx.beginPath();cx.arc(X(tx),Y(ty),Math.max(U*.016,BR*zoom)*(.3+k*.7),0,6.283);cx.fill()}
- const rb=Math.max(U*.016,BR*zoom);cx.shadowColor=`hsl(${hue},95%,60%)`;cx.shadowBlur=rb*4;cx.fillStyle=`hsl(${hue},95%,70%)`;cx.beginPath();cx.arc(X(bx),Y(by),rb,0,6.283);cx.fill();cx.shadowBlur=0;
- cx.restore();if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.08})`;cx.fillRect(0,0,W,H)}
- // contador
+ const rb=Math.max(U*.016,BR*zoom);cx.shadowColor=`hsl(${hue},95%,60%)`;cx.shadowBlur=rb*4;cx.fillStyle=`hsl(${hue},95%,72%)`;cx.beginPath();cx.arc(X(bx),Y(by),rb,0,6.283);cx.fill();cx.shadowBlur=0;
+ cx.restore();if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.06})`;cx.fillRect(0,0,W,H)}
  cx.font=`800 ${U*.06}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText(String(Math.pow(2,hk)),W/2,H*.31);cx.textAlign='left';
 }
 const CLOSE=[];
