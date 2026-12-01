@@ -11,3 +11,6 @@ Canciones de dominio público (Für Elise, Grieg, Korobeiniki, Himno a la alegr�
 
 ## Sonido = recompensa (corrección del usuario 01/12)
 Cada choque destapa un pedacito de la canción real, siguiendo desde donde quedó. El pedacito crece con cada choque (0,16 s + 0,03 s por choque, hasta 2,4 s): al principio son notas sueltas y después suena seguida. Es FOMO: querés seguir escuchando. Melodías con su ritmo real. Mezcla a -14 LUFS (render offline con `#render`).
+
+## Ajuste del usuario (01/12): más lento, que el ×2 se note y que la música aparezca al final
+Gravedad 1,25 R/s² (la medida). Pastilla ×2 de 0,26 R y sin espera entre duplicaciones: la cantidad crece de forma exponencial (2 a los 9 s, 8 a los 30, 32 a los 42, 64 al final). Cada choque destapa 0,2 s de canción, así que con pocas bolas se oyen notas sueltas y con muchas la canción suena entera. Con muchas bolas se achican y se dibujan menos hilos.

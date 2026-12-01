@@ -85,7 +85,7 @@ function playSeg(t0,len,at){const v=V()*1.0,t1=t0+len;
    g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol*v,when+.008);g.gain.setValueAtTime(vol*v*.8,when+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,when+dur+.12);
    o.connect(g);g.connect(master);o.start(when);o.stop(when+dur+.15)}}}}
 function note(){hitsN++;if(!ac||quiet)return;const now=ac.currentTime;if(realEnd-now>1.2)return;
- const len=Math.min(2.4,.16+hitsN*.03),at=Math.max(now,realEnd);playSeg(songT,len,at);songT=(songT+len)%SONGLEN;realEnd=at+len}
+ const len=.2,at=Math.max(now,realEnd);playSeg(songT,len,at);songT=(songT+len)%SONGLEN;realEnd=at+len}
 const sDup=()=>{osc('sine',880,1760,.18,.25);osc('triangle',1320,2640,.12,.12)};
 const sReveal=()=>{osc('sine',70,30,1.6,.8);noise(1.2,3000,300,.5,.5)};
 
@@ -93,7 +93,7 @@ const sReveal=()=>{osc('sine',70,30,1.6,.8);noise(1.2,3000,300,.5,.5)};
 let W,H,U,R,CX,CY,dpr;const D2R=Math.PI/180;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);R=U*.41;CX=W/2;CY=H/2-U*.04}
 addEventListener('resize',()=>{if(!running)resize()});resize();
-const G=2.6,BR0=.035,BRMAX=.11,GROW=1.015,PILLW=.17,PILLV=135,FIRSTDUP=41,END=61,MAXB=5;
+const G=1.25,BR0=.035,BRMAX=.11,GROW=1.015,PILLW=.26,PILLV=135,FIRSTDUP=9,END=61,MAXB=64;
 const DT=1/120;let balls=[],T=0,acc=0,running=false,last=0,pill=0,glow=0,ended=false,endT=0,flash=0;
 function newBall(x,y,vx,vy,r){balls.push({x,y,vx,vy,r,hits:[],cd:0,E:(vx*vx+vy*vy)/2+G*y})}
 function reset(st){lastDup=-9;balls=[];T=0;hitsN=0;songT=0;realEnd=0;pill=st.p;glow=0;ended=false;flash=0;newBall(st.x,st.y,st.vx,st.vy,BR0)}
@@ -104,16 +104,16 @@ function step(){T+=DT;pill+=PILLV*DT;glow=Math.max(0,glow-DT*3);if(ended)return;
  const add=[];
  for(const b of balls){const d=Math.hypot(b.x,b.y),m=1-b.r;
   if(d>m){const nx=b.x/d,ny=b.y/d;b.x=nx*m;b.y=ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;
-    b.hits.push([nx,ny]);if(b.hits.length>28)b.hits.shift();b.r=Math.min(BRMAX,b.r*GROW);note();glow=1;
+    b.hits.push([nx,ny]);if(b.hits.length>28)b.hits.shift();b.r=Math.min(BRMAX/Math.sqrt(Math.max(1,balls.length/3)),b.r*GROW);note();glow=1;
     // ¿tocó la pastilla ×2?
     const a=(Math.atan2(nx,-ny)/D2R+360)%360,pa=((pill%360)+360)%360,da=Math.abs(((a-pa+540)%360)-180);
-    if(da<PILLW/2/D2R*1.0+4&&b.cd<=0&&balls.length+add.length<MAXB&&!quietPick()&&T-lastDup>4){lastDup=T;b.cd=.6;const sp=Math.hypot(b.vx,b.vy),an=Math.atan2(b.vy,b.vx)+.5;
+    if(da<PILLW/2/D2R*1.0+4&&b.cd<=0&&balls.length+add.length<MAXB&&!quietPick()&&T-lastDup>.12){lastDup=T;b.cd=.6;const sp=Math.hypot(b.vx,b.vy),an=Math.atan2(b.vy,b.vx)+.5;
      add.push([b.x-nx*b.r*2.2,b.y-ny*b.r*2.2,Math.cos(an)*sp,Math.sin(an)*sp,b.r,b.hits.slice()]);b.dupFlash=1;sDup();flash=.4}}}}
  for(const b of balls){const v2=2*(b.E-G*b.y),sp=Math.hypot(b.vx,b.vy);if(v2>0&&sp>0){const k=Math.sqrt(v2)/sp;b.vx*=k;b.vy*=k}}
  for(const[x,y,vx,vy,r,h] of add){newBall(x,y,vx,vy,r);balls[balls.length-1].hits=h;balls[balls.length-1].cd=.6;balls[balls.length-1].E=balls[0].E}
  if(T>=END){ended=true;endT=T;sReveal();flash=1.2}}
 // la primera duplicación sale de la trayectoria natural: se elige el lanzamiento (simulando) que toca la pastilla por primera vez cerca de los 28 s
-let searching=false,lastDup=-9;const quietPick=()=>searching&&T<FIRSTDUP-1.5;
+let searching=false,lastDup=-9;const DUPGAP=1.0;const quietPick=()=>searching&&T<FIRSTDUP-1.5;
 function pickStart(){quiet=true;searching=true;let seed=77,best=null,be=1e9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let n=0;n<400;n++){const a=rnd()*6.283,v=.9+rnd()*.5,st={x:(rnd()-.5)*.6,y:.45+rnd()*.3,vx:Math.cos(a)*v,vy:-Math.abs(Math.sin(a))*v,p:rnd()*360};reset(st);
   let first=-1;searching=false;while(T<FIRSTDUP+4){step();if(balls.length>1){first=T;break}}searching=true;
@@ -129,7 +129,7 @@ function drawBall(b){const x=CX+b.x*R,y=CY+b.y*R,r=b.r*R;cx.save();cx.translate(
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
  if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;flash=Math.max(0,flash-dt*2);
  // hilos: de cada bola a los puntos donde chocó
- cx.lineWidth=1;cx.strokeStyle='rgba(90,150,255,.55)';cx.beginPath();for(const b of balls){const x=CX+b.x*R,y=CY+b.y*R;for(const[hx,hy] of b.hits){cx.moveTo(x,y);cx.lineTo(CX+hx*R,CY+hy*R)}}cx.stroke();
+ const kh=Math.max(3,Math.round(56/Math.max(2,balls.length)));cx.lineWidth=1;cx.strokeStyle=`rgba(90,150,255,${balls.length>16?.35:.55})`;cx.beginPath();for(const b of balls){const x=CX+b.x*R,y=CY+b.y*R;for(const[hx,hy] of b.hits.slice(-kh)){cx.moveTo(x,y);cx.lineTo(CX+hx*R,CY+hy*R)}}cx.stroke();
  // círculo (brilla en cada choque)
  cx.strokeStyle='#fff';cx.lineWidth=R*.012;cx.shadowColor='#fff';cx.shadowBlur=R*.08*glow;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();cx.shadowBlur=0;
  // pastilla ×2 que recorre el borde
@@ -155,7 +155,7 @@ $('go').addEventListener('click',start);
 if(/render/.test(location.hash)){(async()=>{resize();loadSong();START=pickStart()||{x:0,y:.6,vx:.8,vy:-.6,p:0};reset(START);const hits=[];let hn=0;
  quiet=true;while(T<62){step();if(hitsN>hn){hits.push(T);hn=hitsN}}quiet=false;
  ac=new OfflineAudioContext(1,44100*63,44100);master=ac.createGain();master.gain.value=.9;$('vol').value='.8';master.connect(ac.destination);
- hitsN=0;songT=0;realEnd=0;for(const th of hits){hitsN++;const now=th;if(realEnd-now>1.2)continue;const len=Math.min(2.4,.16+hitsN*.03),at=Math.max(now,realEnd);playSeg(songT,len,at);songT=(songT+len)%SONGLEN;realEnd=at+len}
+ hitsN=0;songT=0;realEnd=0;for(const th of hits){hitsN++;const now=th;if(realEnd-now>1.2)continue;const len=.2,at=Math.max(now,realEnd);playSeg(songT,len,at);songT=(songT+len)%SONGLEN;realEnd=at+len}
  const buf=await ac.startRendering(),L=buf.getChannelData(0),n=L.length,ab=new ArrayBuffer(44+n*2),dv=new DataView(ab),w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,44100,true);dv.setUint32(28,88200,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,L[i]))*32767,true);let bin='';const u=new Uint8Array(ab);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));window.__hits=hits.length;window.__wav=btoa(bin)})()}
