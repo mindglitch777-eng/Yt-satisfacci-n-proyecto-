@@ -1,0 +1,38 @@
+name: Arquitecto (formatos nuevos de la semana)
+on:
+  schedule:
+    - cron: "37 11 * * 6"       # sábado: propone, graba y abre un PR para aprobar desde el celular
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+concurrency: { group: escribe-en-main, cancel-in-progress: false }
+jobs:
+  arquitecto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+      - name: Proponer + juez
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          SEMANA=$(date -u +%G-W%V); echo "SEMANA=$SEMANA" >> $GITHUB_ENV
+          git checkout -b "arquitecto/$SEMANA"
+          export URL_IMAGENES="https://github.com/${{ github.repository }}/raw/arquitecto/$SEMANA/"
+          python -m architect.propose --escribir-combos
+      - name: Abrir el PR (mergear = aprobar)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          N=$(python -c "import json;print(len(json.load(open('architect/propuestas/$SEMANA/candidatos.json'))))")
+          if [ "$N" = "0" ]; then
+            echo "sin propuestas esta semana"; git stash -q; git checkout -q main; git stash pop -q || true
+            git add sistema/ESTADO.md; git commit -qm "Arquitecto $SEMANA: sin propuestas" && git pull -q --rebase && git push -q
+            exit 0
+          fi
+          gh release create "propuestas-$SEMANA" architect/propuestas/$SEMANA/*.mp4 --prerelease --title "Propuestas $SEMANA" --notes "MP4 de las propuestas del Arquitecto" || true
+          rm -f architect/propuestas/$SEMANA/*.mp4
+          git add architect/propuestas sistema/combos.json sistema/ESTADO.md
+          git commit -qm "Arquitecto: propuestas $SEMANA"
+          git push -q -u origin "arquitecto/$SEMANA"
+          printf '%s\n\n🎬 MP4: https://github.com/%s/releases/tag/propuestas-%s\n' "$(cat architect/propuestas/$SEMANA/PR.md)" "${{ github.repository }}" "$SEMANA" > body.md
+          gh api repos/${{ github.repository }}/pulls -f title="Formatos nuevos $SEMANA ($N para aprobar)" \
+            -f head="arquitecto/$SEMANA" -f base=main -F body=@body.md || echo "::warning::No se pudo abrir el PR. Activá Settings → Actions → General → Allow GitHub Actions to create and approve pull requests. La rama ya está subida."

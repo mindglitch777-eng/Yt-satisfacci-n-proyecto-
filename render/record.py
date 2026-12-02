@@ -1,108 +1,120 @@
 """Grabador: convierte un formato aprobado (página HTML) en un MP4 1080x1920 a 60 fps con audio a -14 LUFS.
 
-    python -m render.record capas_x2                  -> out/capas_x2_s1.mp4 (+ 6 cuadros de control)
-    python -m render.record capas_x2 --seed 7 --fps 60 -o out/x.mp4
+    python -m render.record capas_x2                       -> out/capas_x2_s1.mp4 + 6 cuadros + informe
+    python -m render.record capas_x2 --seed 7 --tono 90 --hook "Can 1 ball break *2048* layers?"
+    python -m render.record --genoma genoma.json -o out/x.mp4
 
-Graba con reloj virtual (cuadro a cuadro), así sale exacto aunque el runner sea lento.
+Graba con reloj virtual (cuadro a cuadro): sale exacto aunque el runner sea lento.
 No cambia física, tiempos ni diseño: la página se carga tal cual (ver render/recorder.mjs).
-Control de calidad: 6 cuadros (no negros), audio sin clipping y loudness en -14 LUFS. Si falla, sale con código 1.
+Lo que sí varía (genes): semilla, tono de color (si el formato lo permite), texto de gancho, perillas del panel
+(música sí/no) y window.__GENOME para las páginas que lean genes propios.
 """
-import argparse, json, os, subprocess, sys, time
+import argparse, json, os, subprocess, sys, tempfile, time
 import numpy as np
+from sistema.comun import ROOT, catalogo, config, sh
+from sistema import qc as QC
+from sistema.hook import dibujar
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 
 
-def run(cmd, **kw):
-    return subprocess.run(cmd, check=True, **kw)
-
-
-def ebur(path_or_args):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *path_or_args, "-af", "ebur128=peak=true", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    s = r.stderr[r.stderr.rfind("Summary:"):]
-    def val(k):
-        i = s.find(k)
-        return float(s[i + len(k):].split()[0]) if i >= 0 else None
-    return {"lufs": val("I:"), "true_peak_dbfs": val("Peak:")}
-
-
-def master_audio(raw, dur, out_wav):
-    """f32 crudo de la página -> recorte exacto a `dur`, -14 LUFS, pico verdadero <= -1 dBTP."""
+def master_audio(raw, dur, out_wav, lufs=-14.0):
+    """f32 crudo de la página -> recorte exacto a `dur`, -14 LUFS, pico verdadero < -1 dBTP."""
     x = np.fromfile(raw, dtype=np.float32).reshape(-1, 2)[: int(round(dur * SR))]
-    pre_peak = float(np.abs(x).max()) if len(x) else 0.0
+    if len(x) < int(round(dur * SR)):                       # página sin audio o más corta: completa con silencio
+        x = np.vstack([x, np.zeros((int(round(dur * SR)) - len(x), 2), np.float32)])
+    pico = float(np.abs(x).max()) if len(x) else 0.0
     tmp = out_wav + ".pre.wav"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", tmp], input=x.tobytes())
-    # 2 pasadas de loudnorm (lineal) para clavar -14 LUFS sin bombear
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1:LRA=20:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    m = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
-    af = (f"loudnorm=I=-14:TP=-2:LRA=20:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
-          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']},"
-          f"alimiter=limit=0.75:level=false,aresample={SR}")
-    run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", out_wav])
+    sh(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", tmp], input=x.tobytes())
+    if pico < 1e-4:                                         # silencio: no se normaliza (el QC lo marca)
+        os.replace(tmp, out_wav)
+        return pico
+    # ganancia hasta -14 LUFS + limitador; se mide sobre el AAC final (el AAC agrega picos en transitorios secos)
+    # y se repite: si el limitador comió volumen se sube la ganancia, si el AAC pasa de -1 dBTP se baja el techo.
+    from sistema.qc import ebur
+    gan, techo = 0.0, -2.0
+    for _ in range(6):
+        sh(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af",
+            f"volume={gan:.2f}dB,aresample=192000,alimiter=limit={10 ** (techo / 20):.4f}:attack=0.5:release=50:level=false,"
+            f"aresample={SR}", "-ar", str(SR), "-c:a", "pcm_s16le", out_wav])
+        sh(["ffmpeg", "-v", "error", "-y", "-i", out_wav, "-c:a", "aac", "-b:a", "192k", out_wav + ".m4a"])
+        med = ebur(out_wav + ".m4a")
+        os.remove(out_wav + ".m4a")
+        if med["lufs"] is None:
+            break
+        ok_l, ok_p = abs(med["lufs"] - lufs) <= 0.4, med["true_peak_dbfs"] <= -1.0
+        if ok_l and ok_p:
+            break
+        if not ok_p:
+            techo -= med["true_peak_dbfs"] + 1.2
+        gan += lufs - med["lufs"]
     os.remove(tmp)
-    return pre_peak
+    return pico
 
 
-def six_frames(mp4, dur, out_png):
-    times = [0.05, dur * .2, dur * .4, dur * .6, dur * .86, dur - 0.1]
-    ins = sum((["-ss", f"{t:.2f}", "-i", mp4] for t in times), [])
-    f = "".join(f"[{i}:v]scale=360:-1,trim=end_frame=1[v{i}];" for i in range(6))
-    f += "".join(f"[v{i}]" for i in range(6)) + "hstack=inputs=6"
-    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", f, "-frames:v", "1", out_png])
-    # brillo medio de cada cuadro (control "no negro")
-    lum = []
-    for t in times:
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1", "-vf", "scale=108:192,format=gray",
-                              "-f", "rawvideo", "-"], capture_output=True).stdout
-        lum.append(round(float(np.frombuffer(raw, np.uint8).mean()), 1))
-    return [round(t, 2) for t in times], lum
+def grabar(genoma, salida, workers=0, fps=60, dur=None):
+    """Graba un genoma. Devuelve el informe (con QC). No lanza excepción por QC: mirar informe['ok']."""
+    fmt = catalogo()[genoma["formato"]]
+    dur = dur or fmt["duracion"]
+    salida = os.path.abspath(salida)
+    os.makedirs(os.path.dirname(salida), exist_ok=True)
+    t0 = time.time()
+    with tempfile.TemporaryDirectory() as td:
+        overlay = None
+        if genoma.get("hook_texto") and fmt.get("hook_zona"):
+            overlay = os.path.join(td, "hook.png")
+            dibujar(genoma["hook_texto"], fmt["hook_zona"], overlay, genoma.get("acento", 0))
+        trabajo = {"html": os.path.join(ROOT, fmt["html"]), "dur": dur, "fps": fps, "seed": genoma.get("seed", 1),
+                   "inicio": fmt.get("inicio", "#go"), "controles": genoma.get("controles", {}),
+                   "genoma": genoma.get("pagina", {}), "video": os.path.join(td, "v.mp4"), "audio": os.path.join(td, "a.f32"),
+                   "eventos": os.path.join(td, "ev.json"), "workers": workers or os.cpu_count(),
+                   "filtro": f"hue=h={genoma['tono']}" if genoma.get("tono") and fmt.get("tono_ok") else None,
+                   "overlay": overlay}
+        jf = os.path.join(td, "trabajo.json")
+        json.dump(trabajo, open(jf, "w"))
+        r = subprocess.run(["node", os.path.join(ROOT, "render", "recorder.mjs"), jf], stderr=subprocess.PIPE, text=True)
+        sys.stderr.write(r.stderr)
+        errores_pagina = r.returncode == 3
+        if r.returncode not in (0, 3):
+            return {"ok": False, "error": "el grabador falló", "detalle": r.stderr[-800:], "genoma": genoma}
+        t_rec = time.time() - t0
+        wav = os.path.join(td, "a.wav")
+        pico = master_audio(trabajo["audio"], dur, wav, config()["qc"]["lufs"])
+        sh(["ffmpeg", "-v", "error", "-y", "-i", trabajo["video"], "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", "-movflags", "+faststart", salida])
+        eventos = json.load(open(trabajo["eventos"])) if os.path.exists(trabajo["eventos"]) else []
+    inf = QC.revisar(salida, dur, fps)
+    inf.update({"genoma": genoma, "mp4": salida, "seg_grabando": round(t_rec, 1), "seg_total": round(time.time() - t0, 1),
+                "pico_crudo": round(pico, 3), "eventos": eventos[:500]})
+    if errores_pagina:
+        inf["qc"]["pagina_sin_errores"] = False
+        inf["ok"] = False
+    json.dump(inf, open(salida[:-4] + ".json", "w"), indent=1, ensure_ascii=False)
+    return inf
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("fmt")
+    ap.add_argument("fmt", nargs="?")
+    ap.add_argument("--genoma", help="archivo JSON con el genoma completo")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--tono", type=int, default=0)
+    ap.add_argument("--hook")
+    ap.add_argument("--sin-musica", action="store_true")
     ap.add_argument("--fps", type=int, default=60)
-    ap.add_argument("--dur", type=float, help="por defecto la del formato (formats.json)")
+    ap.add_argument("--dur", type=float, help="por defecto la del formato (catalogo.json)")
     ap.add_argument("--workers", type=int, default=0, help="0 = un worker por núcleo")
     ap.add_argument("-o", "--out")
     a = ap.parse_args()
-    cfg = json.load(open(os.path.join(ROOT, "render", "formats.json")))[a.fmt]
-    dur = a.dur or cfg["duration"]
-    out = os.path.abspath(a.out or os.path.join(ROOT, "out", f"{a.fmt}_s{a.seed}.mp4"))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    vtmp, araw, wav = out + ".v.mp4", out + ".a.f32", out + ".a.wav"
-
-    t0 = time.time()
-    run(["node", os.path.join(ROOT, "render", "recorder.mjs"), os.path.join(ROOT, cfg["html"]), str(dur), str(a.fps),
-         str(a.seed), cfg.get("start", "#go"), vtmp, araw, str(a.workers or os.cpu_count())])
-    t_rec = time.time() - t0
-    pre_peak = master_audio(araw, dur, wav)
-    run(["ffmpeg", "-v", "error", "-y", "-i", vtmp, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", "-movflags", "+faststart", out])
-    for f in (vtmp, araw, wav):
-        os.remove(f)
-
-    png = out[:-4] + "_6cuadros.png"
-    times, lum = six_frames(out, dur, png)
-    loud = ebur(["-i", out])
-    nframes = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
-                                  "stream=nb_read_packets", "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip())
-    qc = {
-        "cuadros": nframes == round(dur * a.fps),
-        "no_negro": all(l > 3 for l in lum),
-        "sin_clipping": loud["true_peak_dbfs"] is not None and loud["true_peak_dbfs"] <= -0.5,
-        "lufs_-14": loud["lufs"] is not None and abs(loud["lufs"] + 14) <= 1.0,
-    }
-    rep = {"formato": a.fmt, "seed": a.seed, "mp4": out, "seg": dur, "fps": a.fps, "frames": nframes,
-           "seg_grabando": round(t_rec, 1), "seg_total": round(time.time() - t0, 1), "pico_crudo": round(pre_peak, 3),
-           **loud, "cuadros_control": png, "tiempos": times, "brillo": lum, "qc": qc, "ok": all(qc.values())}
-    json.dump(rep, open(out[:-4] + ".json", "w"), indent=1, ensure_ascii=False)
-    print(json.dumps(rep, indent=1, ensure_ascii=False))
-    sys.exit(0 if rep["ok"] else 1)
+    if a.genoma:
+        g = json.load(open(a.genoma))
+    else:
+        g = {"formato": a.fmt, "seed": a.seed, "tono": a.tono, "hook_texto": a.hook,
+             "controles": {"mus": False} if a.sin_musica else {}}
+    out = a.out or os.path.join(ROOT, "out", f"{g['formato']}_s{g['seed']}.mp4")
+    inf = grabar(g, out, a.workers, a.fps, a.dur)
+    print(json.dumps({k: v for k, v in inf.items() if k != "eventos"}, indent=1, ensure_ascii=False))
+    sys.exit(0 if inf.get("ok") else 1)
 
 
 if __name__ == "__main__":

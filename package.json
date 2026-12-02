@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Grabador de los formatos (Chromium headless con reloj virtual)",
+  "dependencies": { "playwright": "1.63.0" }
+}

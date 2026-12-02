@@ -1,6 +1,6 @@
 # BRAINROT PHYSICS — fábrica de Shorts satisfying 100% código
 
-> **PRIORIDAD ACTUAL (desde 01/12): construir el sistema de `SISTEMA.md` (grabar, variar y subir los 9 formatos aprobados).** `PLAN_10_FORMATOS.md` ya no rige.
+> **PRIORIDAD ACTUAL (desde 01/12): el sistema de `SISTEMA.md` ya está construido (02/12); se maneja con `MANUAL.md`.** Lo que queda para Claude Code: piezas que falten según `RADAR.md` y el paso 6 (desarmar formatos en piezas). Antes de tocar algo, correr `python -m sistema.simulacro`. `PLAN_10_FORMATOS.md` ya no rige.
 
 ## Objetivo
 Canal de YouTube Shorts que crece en **vistas y suscriptores** y llega a **monetizar** (YPP).

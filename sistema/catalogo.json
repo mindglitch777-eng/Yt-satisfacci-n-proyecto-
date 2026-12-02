@@ -1,0 +1,231 @@
+{
+ "_doc": "Formatos que la fábrica puede grabar. estado: activo (sale en la rotación) | pendiente (falta el alta: workflow 'Alta de formato'). Ver MANUAL.md.",
+ "capas_x2": {
+  "estado": "activo",
+  "html": "reference/formats/layers_x2/capas_x2.html",
+  "duracion": 40.0,
+  "inicio": "#go",
+  "controles": {
+   "mus": [
+    true,
+    false
+   ]
+  },
+  "tono_ok": true,
+  "hook_zona": [
+   0.05,
+   0.25
+  ],
+  "hooks": [
+   "Every hit breaks *DOUBLE* the layers",
+   "Can 1 ball break *2048* layers?",
+   "Watch it go *DEEPER* every time",
+   "1 → 2 → 4 → … → *2048*",
+   "How deep can 1 ball *drill*?",
+   "Each bounce = *×2* layers"
+  ],
+  "titulos": [
+   "Every hit breaks double the layers",
+   "1 ball vs 2048 layers",
+   "How deep can one ball go?",
+   "Each bounce doubles the damage",
+   "From 1 layer to 2048",
+   "The ball that drills to 2048"
+  ],
+  "mecanica": "A glowing ball drills through a stack of thin layers. Every pass breaks twice as many as the last one: 1, 2, 4… all the way to 2048.",
+  "serie": "Layers",
+  "tags": [
+   "layers",
+   "drill",
+   "2048",
+   "double"
+  ]
+ },
+ "prensa_x3": {
+  "estado": "pendiente",
+  "html": "reference/formats/press_15939/prensa_x3.html",
+  "duracion": 45.2,
+  "inicio": "#go",
+  "titulos": [
+   "Every crush = 3 more balls",
+   "The press never misses",
+   "1 ball vs the hydraulic press",
+   "How many balls can the press make?"
+  ],
+  "mecanica": "A hydraulic press slams down inside a box; every ball it crushes comes back as three.",
+  "serie": "Press",
+  "tags": [
+   "press",
+   "crush",
+   "x3"
+  ]
+ },
+ "mandibulas_x3": {
+  "estado": "pendiente",
+  "html": "reference/formats/jaws_circle_6239/mandibulas_x3.html",
+  "duracion": 44.0,
+  "inicio": "#go",
+  "titulos": [
+   "The jaws triple every ball",
+   "How many can it handle?",
+   "4 bars, 1 ball, thousands of copies"
+  ],
+  "mecanica": "Four spring-loaded bars snap shut inside a circle; every ball they catch comes back tripled.",
+  "serie": "Jaws",
+  "tags": [
+   "jaws",
+   "circle",
+   "x3"
+  ]
+ },
+ "sierra_x2": {
+  "estado": "pendiente",
+  "html": "reference/formats/saw_bimball/sierra_x2.html",
+  "duracion": 65.4,
+  "inicio": "#go",
+  "titulos": [
+   "Every cut doubles the balls",
+   "1 ball vs the saw",
+   "The saw never stops cutting"
+  ],
+  "mecanica": "A toothed blade swings between two ramps and cuts every ball it hits in two: 1 to 1,280.",
+  "serie": "Saw",
+  "tags": [
+   "saw",
+   "cut",
+   "double"
+  ]
+ },
+ "tijera_ritmo": {
+  "estado": "pendiente",
+  "html": "reference/formats/scissor_beat/tijera_ritmo.html",
+  "duracion": 27.5,
+  "inicio": "#go",
+  "controles": {
+   "mus": [
+    true,
+    false
+   ]
+  },
+  "titulos": [
+   "The scissors cut on the beat",
+   "Wait for the fast part",
+   "Every snip on the beat"
+  ],
+  "mecanica": "Two needles close like scissors on the beat, faster and faster, until everything explodes.",
+  "serie": "Scissors",
+  "tags": [
+   "scissors",
+   "beat",
+   "rhythm"
+  ]
+ },
+ "elipse_luz": {
+  "estado": "pendiente",
+  "html": "reference/formats/light_ellipse/elipse.html",
+  "duracion": 31.0,
+  "inicio": "#go",
+  "controles": {
+   "mus": [
+    true,
+    false
+   ]
+  },
+  "titulos": [
+   "Light splits at the focus",
+   "The ellipse of light",
+   "1 beam becomes hundreds"
+  ],
+  "mecanica": "A beam of light bounces inside an ellipse; every time it crosses a focus it splits.",
+  "serie": "Ellipse",
+  "tags": [
+   "ellipse",
+   "light",
+   "focus"
+  ]
+ },
+ "carrera_pisos": {
+  "estado": "pendiente",
+  "html": "reference/formats/race_floors/carrera_1M_100_1.html",
+  "duracion": 64.2,
+  "inicio": "#go",
+  "titulos": [
+   "1,000,000 vs 100 vs 1",
+   "Who reaches the bottom first?",
+   "Never bet against the 1"
+  ],
+  "mecanica": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.",
+  "serie": "Race",
+  "tags": [
+   "race",
+   "floors",
+   "who wins"
+  ]
+ },
+ "quien_llega": {
+  "estado": "pendiente",
+  "html": "reference/formats/reach_center/quien_llega.html",
+  "duracion": 60.0,
+  "inicio": "#go",
+  "controles": {
+   "mus": [
+    true,
+    false
+   ]
+  },
+  "titulos": [
+   "Which one can reach the center?",
+   "Who reaches the center first?",
+   "Phone vs coin vs glitter"
+  ],
+  "mecanica": "Six objects take turns eating through the rings of a disk. Which one reaches the center?",
+  "serie": "Reach the center",
+  "tags": [
+   "race",
+   "center",
+   "rings"
+  ]
+ },
+ "messi_prime": {
+  "estado": "pendiente",
+  "html": "reference/formats/dodge_box/messi_prime.html",
+  "duracion": 45.5,
+  "inicio": "#go",
+  "controles": {
+   "mus": [
+    true,
+    false
+   ]
+  },
+  "titulos": [
+   "This green ball keeps dodging",
+   "Can it dodge them all?",
+   "The ball that never gets caught"
+  ],
+  "mecanica": "Two golden L-bars crush everything in the box every 2.3 seconds, and one green ball keeps dodging.",
+  "serie": "Dodge",
+  "tags": [
+   "dodge",
+   "football",
+   "box"
+  ]
+ },
+ "cancion": {
+  "estado": "pendiente",
+  "html": "reference/formats/song_bounce/cancion.html",
+  "duracion": 61.0,
+  "inicio": "#go",
+  "titulos": [
+   "When did you recognize the song?",
+   "Every bounce plays a note",
+   "Can you name the song?"
+  ],
+  "mecanica": "Every bounce plays the next note of a public-domain song. When did you recognize it?",
+  "serie": "Song",
+  "tags": [
+   "song",
+   "bounce",
+   "music"
+  ]
+ }
+}

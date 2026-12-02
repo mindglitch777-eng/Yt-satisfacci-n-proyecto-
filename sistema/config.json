@@ -1,0 +1,15 @@
+{
+ "_doc": "Perillas del sistema. Todo lo demás se ajusta solo. Ver MANUAL.md.",
+ "videos_por_dia": 3,
+ "zona_horaria": "America/Argentina/Buenos_Aires",
+ "horarios_publicacion": ["12:07", "15:13", "18:21", "20:37", "22:49"],
+ "idioma": "en",
+ "antirrepeticion": {"ultimos": 50, "distancia_minima": 0.34, "max_mismo_formato_por_dia": 2, "intentos": 60},
+ "exploracion": 0.10,
+ "tonos": [0, 30, 60, 90, 150, 200, 260, 320],
+ "qc": {"lufs": -14.0, "tolerancia_lufs": 1.0, "pico_max_dbtp": -0.5, "brillo_min": 3, "movimiento_min": 0.15, "reintentos": 2},
+ "puntaje": {"peso_suscriptores": 0.5, "evaluar_a_las_horas": [48, 168]},
+ "arquitecto": {"candidatos_por_semana": 3, "usar_claude_si_hay_clave": true, "modelo_claude": "claude-opus-5-5"},
+ "radar": {"palabras": ["satisfying ball", "balls multiply", "physics simulation", "satisfying physics", "marble simulation"],
+           "dias": 14, "max_busquedas": 5}
+}

@@ -1,0 +1,137 @@
+"""APRENDIZAJE (diario): cómo le fue a cada video → pesos de cada pieza del genoma → reporte.
+
+    python -m growth.learn                 # lo que corre el workflow
+    python -m growth.learn --falso         # simula métricas (para probar sin YouTube)
+
+1. Para cada video subido, a las 48 h y a los 7 días, lee YouTube Analytics: vistas, retención (averageViewPercentage),
+   duración media, suscriptores ganados, likes y comentarios. Si el token no tiene permiso de Analytics, usa la Data API
+   (vistas, likes, comentarios) y avisa.
+2. Puntaje = retención × log10(vistas+1) + suscriptores × peso.
+3. Recalcula growth/weights.json DESDE CERO cada vez (idempotente): cada video arriba de la mediana es un "éxito"
+   para cada valor de gen que usó (Beta(a, b) por valor). El gerente elige con Thompson sampling sobre esos pesos.
+4. Escribe growth/REPORTE.md: qué piezas ganan, qué videos superaron 2× la mediana y qué probar.
+"""
+import argparse, os, datetime as dt, math, random, statistics
+from sistema.comun import (METRICAS, PESOS, D, anotar_estado, config, guardar, historial, leer)
+from sistema.genoma import genes_de
+
+CAMPOS = "views,averageViewPercentage,averageViewDuration,subscribersGained,likes,comments"
+
+
+def leer_analytics(ids_fechas, falso=False):
+    """{video_id: fecha_publicación} → {video_id: métricas}. Devuelve (datos, aviso)."""
+    if falso:
+        r = random.Random(7)
+        return {v: {"views": int(r.lognormvariate(7, 1.3)), "averageViewPercentage": r.uniform(40, 110),
+                    "subscribersGained": r.randint(0, 40), "likes": r.randint(0, 300), "comments": r.randint(0, 40)}
+                for v in ids_fechas}, None
+    from publish.upload import credenciales, hay_credenciales
+    if not hay_credenciales() or not ids_fechas:
+        return {}, None if ids_fechas == {} else "sin credenciales de YouTube: no se pueden leer métricas"
+    from googleapiclient.discovery import build
+    out, aviso = {}, None
+    try:
+        ya = build("youtubeAnalytics", "v2", credentials=credenciales(), cache_discovery=False)
+        hoy = dt.date.today().isoformat()
+        for vid, fecha in ids_fechas.items():
+            r = ya.reports().query(ids="channel==MINE", startDate=fecha[:10], endDate=hoy, metrics=CAMPOS,
+                                   filters=f"video=={vid}").execute()
+            fila = (r.get("rows") or [[0] * 6])[0]
+            out[vid] = dict(zip(CAMPOS.split(","), fila))
+        return out, None
+    except Exception as e:                                       # típico: el token no tiene el permiso de Analytics
+        aviso = f"Analytics no disponible ({str(e)[:120]}); uso la Data API (sin retención). Renová el token con tools/obtener_token.py"
+    yt = build("youtube", "v3", credentials=credenciales(), cache_discovery=False)
+    ids = list(ids_fechas)
+    for i in range(0, len(ids), 50):
+        for it in yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            s = it["statistics"]
+            out[it["id"]] = {"views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
+                             "comments": int(s.get("commentCount", 0)), "averageViewPercentage": None, "subscribersGained": 0}
+    return out, aviso
+
+
+def puntaje(m, cfg):
+    ret = (m.get("averageViewPercentage") or 50) / 100
+    return ret * math.log10((m.get("views") or 0) + 1) + (m.get("subscribersGained") or 0) * cfg["puntaje"]["peso_suscriptores"]
+
+
+def recalcular_pesos(hist, metr, cfg):
+    eval_ = []
+    for h in hist:
+        snaps = metr.get(h.get("video_id") or "", {})
+        if not snaps:
+            continue
+        ult = snaps[max(snaps, key=int)]
+        peso = 1.0 if int(max(snaps, key=int)) >= 168 else 0.5     # una lectura de 48 h vale la mitad que una de 7 días
+        eval_.append((h, puntaje(ult, cfg), peso, ult))
+    pesos = {}
+    if len(eval_) < 4:
+        return pesos, eval_, None
+    med = statistics.median(p for _, p, _, _ in eval_)
+    for h, p, w, _ in eval_:
+        for gen, val in genes_de(h["genoma"]):
+            ab = pesos.setdefault(gen, {}).setdefault(val, [1.0, 1.0])
+            ab[0 if p >= med else 1] += w
+    return pesos, eval_, med
+
+
+def reporte(pesos, eval_, med, avisos):
+    L = [f"# Reporte de crecimiento — {dt.date.today().isoformat()}", "",
+         f"Videos evaluados: **{len(eval_)}**" + (f" · puntaje mediano {med:.2f}" if med else ""), ""]
+    if med:
+        L += ["## Piezas que ganan (probabilidad de superar la mediana)", "", "| gen | valor | prob. | videos |", "|---|---|---|---|"]
+        filas = [(g, v, a / (a + b), a + b - 2) for g, vs in pesos.items() for v, (a, b) in vs.items()]
+        for g, v, pr, n in sorted(filas, key=lambda x: -x[2])[:15]:
+            L.append(f"| {g} | {v} | {pr:.0%} | {n:g} |")
+        L += ["", "## Videos que superaron 2× la mediana", ""]
+        top = [(h, p, m) for h, p, _, m in eval_ if p >= 2 * med]
+        L += [f"- [{h['titulo']}](https://youtube.com/shorts/{h['video_id']}) — {m.get('views')} vistas, "
+              f"retención {m.get('averageViewPercentage') or '?'}%" for h, p, m in top] or ["- Ninguno todavía."]
+        flojos = [(g, v) for g, v, pr, n in filas if n >= 6 and pr < .3]
+        poco = [(g, v) for g, v, pr, n in filas if n < 2]
+        L += ["", "## Qué probar", ""]
+        L += [f"- Bajar el uso de **{g}={v}** (rinde por debajo de la mediana en ≥6 videos)." for g, v in flojos[:5]]
+        L += [f"- Probar más **{g}={v}** (casi sin datos)." for g, v in poco[:5]]
+        if not flojos and not poco:
+            L.append("- Sin cambios: el sistema ya reparte bien. Lo que más suma ahora son formatos nuevos.")
+    else:
+        L.append("Todavía no hay suficientes videos con métricas (hacen falta 4 con al menos 48 h).")
+    L += [""] + [f"> ⚠️ {a}" for a in avisos]
+    return "\n".join(L) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--falso", action="store_true")
+    a = ap.parse_args()
+    cfg = config()
+    hist = historial()
+    metr = leer(METRICAS, {})
+    ahora = dt.datetime.now(dt.timezone.utc)
+    pedir = {}                                                # videos que cumplieron 48 h o 7 días y no tienen esa lectura
+    for h in hist:
+        if not h.get("video_id") or not h.get("publicar_en"):
+            continue
+        edad = (ahora - dt.datetime.fromisoformat(h["publicar_en"])).total_seconds() / 3600
+        for corte in cfg["puntaje"]["evaluar_a_las_horas"]:
+            if edad >= corte and str(corte) not in metr.get(h["video_id"], {}):
+                pedir[h["video_id"]] = (h["publicar_en"], corte)
+    datos, aviso = leer_analytics({v: f for v, (f, _) in pedir.items()}, a.falso)
+    for v, m in datos.items():
+        metr.setdefault(v, {})[str(pedir[v][1])] = {**m, "leido": ahora.isoformat(timespec="minutes")}
+    guardar(METRICAS, metr)
+    pesos, eval_, med = recalcular_pesos(hist, metr, cfg)
+    if pesos:
+        guardar(PESOS, pesos)
+    avisos = [aviso] if aviso else []
+    os.makedirs(D("growth"), exist_ok=True)
+    with open(D("growth", "REPORTE.md"), "w", encoding="utf-8") as f:
+        f.write(reporte(pesos, eval_, med, avisos))
+    anotar_estado("Aprendizaje", [f"- Última lectura: {ahora.isoformat(timespec='minutes')} · métricas nuevas: {len(datos)}"
+                                  f" · videos evaluados: {len(eval_)}"] + [f"- ⚠️ {x}" for x in avisos])
+    print(f"métricas nuevas: {len(datos)} · evaluados: {len(eval_)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,8 @@
 pymunk>=7
 skia-python>=138
 numpy
+scipy
+Pillow>=10
 google-api-python-client
 google-auth
-scipy
+anthropic
