@@ -21,6 +21,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 540, 'height': 960}, device_scale_factor=2)
     pg.add_init_script(INIT)
     pg.goto('file://' + os.path.abspath(page_path), wait_until='load'); pg.wait_for_timeout(1500)
+    if len(sys.argv) > 4: pg.evaluate(sys.argv[4])
     pg.evaluate("document.getElementById('go').click()")
     pg.wait_for_timeout(400)                      # start() usa setTimeout(250) real
     pg.evaluate("window.__t0=window.__vt")         # el audio arranca junto con el video
