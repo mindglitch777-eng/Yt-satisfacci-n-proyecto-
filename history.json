@@ -889,5 +889,104 @@
   ],
   "seconds": 31.0,
   "render_s": 36.2
+ },
+ {
+  "date": "2026-12-06",
+  "slot": 0,
+  "format": "slam",
+  "seed": 203230,
+  "chars": [
+   "tralalero",
+   "tungtung",
+   "cappuccina"
+  ],
+  "file": "release/2026-12-06_1_slam.mp4",
+  "title": "2 balls to 2048 #shorts",
+  "description": "A giant pendulum hammer squeezes the balls against the side blocks and doubles them, all the way to 2048.\n\nBrainrot colors in this one: TRALALERO, TUNGTUNG, CAPPUCCINA.\nPart 6 — which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sounds made by us.\n#satisfying #physics #brainrot",
+  "tags": [
+   "tungtung",
+   "2048",
+   "physics simulation",
+   "satisfying",
+   "giant hammer",
+   "multiply balls",
+   "satisfying video",
+   "brainrot",
+   "ball simulation",
+   "cappuccina",
+   "tralalero",
+   "shorts",
+   "oddly satisfying",
+   "asmr physics",
+   "pendulum"
+  ],
+  "seconds": 59.5,
+  "render_s": 56.5
+ },
+ {
+  "date": "2026-12-06",
+  "slot": 1,
+  "format": "iris",
+  "seed": 986547,
+  "chars": [
+   "tungtung",
+   "tralalero",
+   "cappuccina"
+  ],
+  "file": "release/2026-12-06_2_iris.mp4",
+  "title": "The shutter multiplies everything #shorts",
+  "description": "Seven curved blades close like a camera shutter; every ball caught in the center becomes 4.\n\nBrainrot colors in this one: TUNGTUNG, TRALALERO, CAPPUCCINA.\nPart 6 — which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sounds made by us.\n#satisfying #physics #brainrot",
+  "tags": [
+   "satisfying video",
+   "blades",
+   "cappuccina",
+   "shorts",
+   "brainrot",
+   "asmr physics",
+   "tralalero",
+   "satisfying",
+   "multiply balls",
+   "ball simulation",
+   "physics simulation",
+   "tungtung",
+   "iris",
+   "shutter",
+   "oddly satisfying"
+  ],
+  "seconds": 30.0,
+  "render_s": 21.4
+ },
+ {
+  "date": "2026-12-06",
+  "slot": 2,
+  "format": "two_cones",
+  "seed": 962808,
+  "chars": [
+   "tungtung",
+   "cappuccina",
+   "tralalero"
+  ],
+  "file": "release/2026-12-06_3_two_cones.mp4",
+  "title": "It gets faster… then drops #shorts",
+  "description": "Two needles spin in opposite directions, faster every hit, until the circle drops.\n\nBrainrot colors in this one: TUNGTUNG, CAPPUCCINA, TRALALERO.\nPart 6 — which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sounds made by us.\n#satisfying #physics #brainrot",
+  "tags": [
+   "brainrot",
+   "drop",
+   "physics simulation",
+   "asmr physics",
+   "shorts",
+   "satisfying",
+   "multiply balls",
+   "tralalero",
+   "oddly satisfying",
+   "needles",
+   "tungtung",
+   "cappuccina",
+   "ball simulation",
+   "satisfying video",
+   "beat"
+  ],
+  "seconds": 30.73,
+  "render_s": 29.9
  }
 ]
