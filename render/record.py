@@ -33,7 +33,7 @@ def master_audio(raw, dur, out_wav, lufs=-14.0):
     # y se repite: si el limitador comió volumen se sube la ganancia, si el AAC pasa de -1 dBTP se baja el techo.
     from sistema.qc import ebur
     gan, techo = 0.0, -2.0
-    for _ in range(6):
+    for _ in range(12):
         sh(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af",
             f"volume={gan:.2f}dB,aresample=192000,alimiter=limit={10 ** (techo / 20):.4f}:attack=0.5:release=50:level=false,"
             f"aresample={SR}", "-ar", str(SR), "-c:a", "pcm_s16le", out_wav])
@@ -47,7 +47,8 @@ def master_audio(raw, dur, out_wav, lufs=-14.0):
             break
         if not ok_p:
             techo -= med["true_peak_dbfs"] + 1.2
-        gan += lufs - med["lufs"]
+        # el limitador come parte de cada subida: con picos aislados hay que pasarse un poco para converger
+        gan += (lufs - med["lufs"]) * (1.4 if med["lufs"] < lufs else 1.0)
     os.remove(tmp)
     return pico
 

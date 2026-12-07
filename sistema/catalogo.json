@@ -41,7 +41,7 @@
   ]
  },
  "prensa_x3": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/press_15939/prensa_x3.html",
   "duracion": 45.2,
   "inicio": "#go",
@@ -60,7 +60,7 @@
   ]
  },
  "mandibulas_x3": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/jaws_circle_6239/mandibulas_x3.html",
   "duracion": 44.0,
   "inicio": "#go",
@@ -78,7 +78,7 @@
   ]
  },
  "sierra_x2": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/saw_bimball/sierra_x2.html",
   "duracion": 65.4,
   "inicio": "#go",
@@ -87,7 +87,7 @@
    "1 ball vs the saw",
    "The saw never stops cutting"
   ],
-  "mecanica": "A toothed blade swings between two ramps and cuts every ball it hits in two: 1 to 1,280.",
+  "mecanica": "A toothed blade swings between two ramps and cuts every ball it hits in two, until more than a thousand fill the circle.",
   "serie": "Saw",
   "tags": [
    "saw",
@@ -96,7 +96,7 @@
   ]
  },
  "tijera_ritmo": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/scissor_beat/tijera_ritmo.html",
   "duracion": 27.5,
   "inicio": "#go",
@@ -119,7 +119,7 @@
   ]
  },
  "elipse_luz": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/light_ellipse/elipse.html",
   "duracion": 31.0,
   "inicio": "#go",
@@ -142,7 +142,7 @@
   ]
  },
  "carrera_pisos": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/race_floors/carrera_1M_100_1.html",
   "duracion": 64.2,
   "inicio": "#go",
@@ -160,7 +160,7 @@
   ]
  },
  "quien_llega": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/reach_center/quien_llega.html",
   "duracion": 60.0,
   "inicio": "#go",
@@ -170,11 +170,11 @@
    ]
   },
   "titulos": [
-   "Which one can reach the center?",
+   "Which legend can reach the center?",
    "Who reaches the center first?",
-   "Phone vs coin vs glitter"
+   "Lincoln vs Napoleon vs Cleopatra"
   ],
-  "mecanica": "Six objects take turns eating through the rings of a disk. Which one reaches the center?",
+  "mecanica": "Six legends take turns eating through the rings of a disk, one layer per lap. Which one reaches the center?",
   "serie": "Reach the center",
   "tags": [
    "race",
@@ -183,7 +183,7 @@
   ]
  },
  "messi_prime": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/dodge_box/messi_prime.html",
   "duracion": 45.5,
   "inicio": "#go",
@@ -206,7 +206,7 @@
   ]
  },
  "cancion": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/song_bounce/cancion.html",
   "duracion": 61.0,
   "inicio": "#go",
