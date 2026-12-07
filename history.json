@@ -988,5 +988,104 @@
   ],
   "seconds": 30.73,
   "render_s": 29.9
+ },
+ {
+  "date": "2026-12-07",
+  "slot": 0,
+  "format": "crusher_jaws",
+  "seed": 613236,
+  "chars": [
+   "tungtung",
+   "tralalero",
+   "cappuccina"
+  ],
+  "file": "release/2026-12-07_1_crusher_jaws.mp4",
+  "title": "1 ball vs the crusher jaws #shorts",
+  "description": "Two gear-driven jaws take turns crushing whatever they grab, and every crushed ball comes back as 4.\n\nBrainrot colors in this one: TUNGTUNG, TRALALERO, CAPPUCCINA.\nPart 5 — which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sounds made by us.\n#satisfying #physics #brainrot",
+  "tags": [
+   "brainrot",
+   "jaws",
+   "crusher",
+   "satisfying video",
+   "physics simulation",
+   "cappuccina",
+   "oddly satisfying",
+   "tungtung",
+   "satisfying",
+   "multiply balls",
+   "shorts",
+   "asmr physics",
+   "gears",
+   "tralalero",
+   "ball simulation"
+  ],
+  "seconds": 31.5,
+  "render_s": 47.6
+ },
+ {
+  "date": "2026-12-07",
+  "slot": 1,
+  "format": "punch",
+  "seed": 15547,
+  "chars": [
+   "tralalero",
+   "tungtung",
+   "cappuccina"
+  ],
+  "file": "release/2026-12-07_2_punch.mp4",
+  "title": "Two hammers, one ball, endless copies #shorts",
+  "description": "Two spinning hammers clap together; whatever gets trapped between them doubles.\n\nBrainrot colors in this one: TRALALERO, TUNGTUNG, CAPPUCCINA.\nPart 5 — which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sounds made by us.\n#satisfying #physics #brainrot",
+  "tags": [
+   "oddly satisfying",
+   "refill",
+   "satisfying video",
+   "punch",
+   "tungtung",
+   "brainrot",
+   "satisfying",
+   "physics simulation",
+   "shorts",
+   "hammer",
+   "ball simulation",
+   "cappuccina",
+   "tralalero",
+   "asmr physics",
+   "multiply balls"
+  ],
+  "seconds": 59.5,
+  "render_s": 93.9
+ },
+ {
+  "date": "2026-12-07",
+  "slot": 2,
+  "format": "press",
+  "seed": 713039,
+  "chars": [
+   "cappuccina",
+   "tralalero",
+   "tungtung"
+  ],
+  "file": "release/2026-12-07_3_press.mp4",
+  "title": "The 4-bar press #shorts",
+  "description": "Four bars slide on X-shaped rails and crush the middle; every crushed ball becomes 4 more.\n\nBrainrot colors in this one: CAPPUCCINA, TRALALERO, TUNGTUNG.\nPart 5 — which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sounds made by us.\n#satisfying #physics #brainrot",
+  "tags": [
+   "press",
+   "shorts",
+   "crush",
+   "satisfying",
+   "satisfying video",
+   "ball simulation",
+   "asmr physics",
+   "physics simulation",
+   "oddly satisfying",
+   "hydraulic press",
+   "brainrot",
+   "cappuccina",
+   "tungtung",
+   "tralalero",
+   "multiply balls"
+  ],
+  "seconds": 31.0,
+  "render_s": 35.7
  }
 ]
