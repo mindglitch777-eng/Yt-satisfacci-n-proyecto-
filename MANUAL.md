@@ -16,7 +16,7 @@ Todo corre solo en GitHub Actions. Vos solo **mirás 3 archivos** y **apretás m
 2. `growth/REPORTE.md`: qué piezas ganan, qué videos superaron 2× la mediana y qué probar.
 3. `RADAR.md`: qué explota en el nicho y qué **pieza falta** (eso es lo único que pide una sesión con Claude Code).
 
-Si un workflow falla, GitHub te manda un mail.
+Si un workflow falla, GitHub te manda un mail. Las **Pruebas** (49) corren en cada cambio y el simulacro completo todas las noches.
 
 ## Lo que hacés vos
 - **Aprobar formatos nuevos (sábados):** abrir el PR → ver los 6 cuadros y el MP4 (link en el PR) → *Merge* = aprobado, *Close* = rechazado.
@@ -38,6 +38,7 @@ Si un workflow falla, GitHub te manda un mail.
 | `YT_API_KEY` | radar | el radar no corre |
 
 El refresh token tiene que tener permiso de **Analytics**: generalo con `python tools/obtener_token.py client_secret.json` en tu compu.
+**YouTube bloquea en privado los videos subidos por proyectos de API no verificados:** pedir la auditoría en https://support.google.com/youtube/contact/yt_api_form (mientras tanto se publican a mano).
 Además: Settings → Actions → General → **"Allow GitHub Actions to create and approve pull requests"** (para los PR del Arquitecto y del Alta).
 
 ## Escenarios que ya están resueltos
@@ -49,5 +50,6 @@ Además: Settings → Actions → General → **"Allow GitHub Actions to create 
 ## Probar todo sin YouTube ni Claude
 `python -m sistema.simulacro` (unos 2 min, en `out/simulacro/`, no toca nada real).
 
-## Cuándo sí hace falta Claude Code
-Solo para: una **pieza que falta** del radar (mecánica nueva), o desarmar formatos en **piezas** (paso 6) para que el Arquitecto haga híbridos.
+## Funcionamiento sin IA
+Ningún paso usa IA ni APIs pagas: solo código, YouTube Data/Analytics (gratis) y GitHub Actions (gratis en repo público).
+Claude Code solo se usa para construir las fases de `ARQUITECTURA_V3.md`.

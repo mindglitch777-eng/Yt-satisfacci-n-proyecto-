@@ -5,7 +5,7 @@
 
 Puntajes por video: velocidad = vistas/día; outlier = vistas / mediana del canal; canal nuevo explotando
 (< 60 días y un video > 1M). Para cada outlier adivina la mecánica por el título; si no está en las piezas
-que tenemos, la marca como "PIEZA QUE FALTA" (eso es lo único que necesita una sesión con Claude Code).
+que tenemos, la marca como "PIEZA QUE FALTA".
 Gasto de cuota: ~100 unidades por búsqueda (máx. config.radar.max_busquedas) + ~1 por cada 50 videos.
 """
 import argparse, datetime as dt, json, os, random, re, statistics, urllib.parse, urllib.request
@@ -130,7 +130,7 @@ def main():
     for i, v in enumerate(top, 1):
         L.append(f"| {i} | [{v['titulo'][:60]}]({v['url']}) | {v['canal']} | {v['vistas']:,} | {v['velocidad']:,} | "
                  f"{v['outlier'] or '–'}× | {', '.join(v['mecanicas']) or '?'}{' 🆕' if v['canal_nuevo_explota'] else ''} |")
-    L += ["", "## Piezas que faltan (para la próxima sesión con Claude Code)", ""]
+    L += ["", "## Piezas que faltan (mecánicas que todavía no tenemos)", ""]
     L += [f"- **{m}** — {len(vs)} outliers. Ej.: {vs[0]['url']} → grabar 2–3 de estos y subirlos a `reference/videos/raw/`."
           for m, vs in sorted(faltan.items(), key=lambda x: -len(x[1]))] or ["- Ninguna: todo lo que explota ya lo podemos hacer."]
     with open(D("RADAR.md"), "w", encoding="utf-8") as f:

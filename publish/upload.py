@@ -47,7 +47,7 @@ def subir(mp4, meta, publicar_en):
     except RefreshError as e:
         raise ErrorSubida("auth", f"el refresh token no sirve más: {e}")
     except HttpError as e:
-        txt = str(e)
+        txt = f"{e} {getattr(e, 'content', b'').decode(errors='ignore')}"   # el motivo real viene en el cuerpo JSON
         if "quotaExceeded" in txt or "uploadLimitExceeded" in txt or e.resp.status == 429:
             raise ErrorSubida("cuota", txt[:300])
         if e.resp.status in (401, 403):

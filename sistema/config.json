@@ -1,6 +1,6 @@
 {
  "_doc": "Perillas del sistema. Todo lo demás se ajusta solo. Ver MANUAL.md.",
- "videos_por_dia": 3,
+ "videos_por_dia": 5,
  "zona_horaria": "America/Argentina/Buenos_Aires",
  "horarios_publicacion": ["12:07", "15:13", "18:21", "20:37", "22:49"],
  "idioma": "en",

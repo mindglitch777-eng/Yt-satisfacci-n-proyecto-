@@ -11,7 +11,10 @@ HISTORIAL = D("history.json")
 PESOS = D("growth", "weights.json")
 METRICAS = D("growth", "metricas.json")
 ESTADO = D("sistema", "ESTADO.md")
-COMBOS = P("sistema", "combos.json")
+COMBOS = os.environ.get("SISTEMA_COMBOS", P("sistema", "combos.json"))
+# Catálogo y config también se pueden apuntar a otro archivo (pruebas): se leen en cada llamada.
+_catalogo = lambda: os.environ.get("SISTEMA_CATALOGO", P("sistema", "catalogo.json"))
+_config = lambda: os.environ.get("SISTEMA_CONFIG", P("sistema", "config.json"))
 
 
 def leer(path, defecto=None):
@@ -31,11 +34,11 @@ def guardar(path, data):
 
 
 def config():
-    return leer(P("sistema", "config.json"))
+    return leer(_config())
 
 
 def catalogo(solo_activos=False):
-    c = {k: v for k, v in leer(P("sistema", "catalogo.json")).items() if not k.startswith("_")}
+    c = {k: v for k, v in leer(_catalogo()).items() if not k.startswith("_")}
     return {k: v for k, v in c.items() if v.get("estado") == "activo"} if solo_activos else c
 
 

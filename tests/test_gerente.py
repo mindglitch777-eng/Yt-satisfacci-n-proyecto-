@@ -1,0 +1,102 @@
+"""Escenarios del Gerente con grabador y YouTube simulados (no graba ni sube de verdad)."""
+import datetime as dt, json, os, sys
+import pytest
+import render.record as REC
+from publish import upload as UP
+from sistema import gerente as GER
+from sistema.comun import ESTADO, HISTORIAL, leer
+
+
+class FalsoYouTube:
+    def __init__(self, fallar_en=None, tipo=None):
+        self.subidos, self.n, self.fallar_en, self.tipo = [], 0, fallar_en, tipo
+
+    def __call__(self, mp4, meta, cuando):
+        self.n += 1
+        if self.fallar_en and self.n >= self.fallar_en:
+            raise UP.ErrorSubida(self.tipo, "simulado")
+        assert cuando.tzinfo and os.path.exists(mp4)
+        self.subidos.append((mp4, meta["title"], cuando))
+        return f"VID{self.n}"
+
+
+def grabador(falla_qc=lambda g, n: False):
+    llamadas = []
+
+    def grabar(g, salida, workers=0, fps=60, dur=None):
+        llamadas.append(g)
+        os.makedirs(os.path.dirname(salida), exist_ok=True)
+        open(salida, "wb").write(b"mp4")
+        ok = not falla_qc(g, len(llamadas))
+        return {"ok": ok, "qc": {"lufs_ok": ok}, "lufs": -14.0, "true_peak_dbfs": -1.5, "seg_total": 1, "frames": 2400}
+    grabar.llamadas = llamadas
+    return grabar
+
+
+def correr(monkeypatch, *args, yt=None, grab=None, creds=True):
+    monkeypatch.setattr(REC, "grabar", grab or grabador())
+    monkeypatch.setattr(UP, "hay_credenciales", lambda: creds)
+    if yt:
+        monkeypatch.setattr(UP, "subir", yt)
+    monkeypatch.setattr(sys, "argv", ["gerente", "--salida", os.path.join(os.environ["SISTEMA_DATOS"], "release"), *args])
+    with pytest.raises(SystemExit) as e:
+        GER.main()
+    return e.value.code, leer(HISTORIAL, []), open(ESTADO).read()
+
+
+def test_dia_normal_sube_y_programa_en_orden(monkeypatch):
+    yt = FalsoYouTube()
+    code, hist, estado = correr(monkeypatch, "--n", "4", yt=yt)
+    assert code == 0 and [h["estado"] for h in hist] == ["subido"] * 4
+    horas = [c for _, _, c in yt.subidos]
+    assert horas == sorted(horas) and horas[0] > dt.datetime.now(dt.timezone.utc)
+    assert len({h["genoma"]["seed"] for h in hist}) == 4 and "Videos hechos: 4/4" in estado
+
+
+def test_sin_credenciales_quedan_en_release(monkeypatch):
+    code, hist, estado = correr(monkeypatch, "--n", "2", creds=False)
+    assert code == 0 and all(h["estado"] == "sin_subir" for h in hist)
+    assert "faltan los secrets de YouTube" in estado
+
+
+def test_cuota_agotada_corta_la_subida_y_no_pierde_videos(monkeypatch):
+    yt = FalsoYouTube(fallar_en=2, tipo="cuota")
+    code, hist, estado = correr(monkeypatch, "--n", "4", yt=yt)
+    assert [h["estado"] for h in hist] == ["subido", "sin_subir", "sin_subir", "sin_subir"]
+    assert yt.n == 2                                           # después de la cuota no reintenta en la misma corrida
+
+
+def test_token_vencido_avisa_como_renovarlo(monkeypatch):
+    code, hist, estado = correr(monkeypatch, "--n", "2", yt=FalsoYouTube(fallar_en=1, tipo="auth"))
+    assert "RENOVAR TOKEN" in estado and all(h["estado"] == "sin_subir" for h in hist)
+
+
+def test_pendientes_se_suben_en_la_corrida_siguiente(monkeypatch):
+    correr(monkeypatch, "--n", "2", creds=False)
+    yt = FalsoYouTube()
+    code, hist, estado = correr(monkeypatch, "--n", "1", yt=yt)
+    assert [h["estado"] for h in hist] == ["subido"] * 3 and "pendientes recuperados: 2" in estado
+
+
+def test_qc_que_falla_regraba_con_otra_semilla(monkeypatch):
+    grab = grabador(falla_qc=lambda g, n: n == 1)
+    code, hist, _ = correr(monkeypatch, "--n", "1", "--sin-subir", grab=grab)
+    a, b = grab.llamadas
+    assert code == 0 and a["seed"] != b["seed"] and a["formato"] == b["formato"]
+
+
+def test_qc_que_siempre_falla_saltea_y_sale_con_error(monkeypatch):
+    code, hist, estado = correr(monkeypatch, "--n", "2", "--sin-subir", grab=grabador(falla_qc=lambda g, n: True))
+    assert code == 1 and hist == [] and "ningún intento pasó" in estado
+
+
+def test_historial_se_guarda_despues_de_cada_video(monkeypatch):
+    def grab(g, salida, **k):
+        if len(leer(HISTORIAL, [])) == 1:
+            raise KeyboardInterrupt                          # se corta la corrida en el 2.º video
+        return grabador()(g, salida)
+    monkeypatch.setattr(REC, "grabar", grab)
+    monkeypatch.setattr(sys, "argv", ["gerente", "--n", "3", "--sin-subir", "--salida", os.path.join(os.environ["SISTEMA_DATOS"], "r")])
+    with pytest.raises(KeyboardInterrupt):
+        GER.main()
+    assert len(leer(HISTORIAL, [])) == 1
