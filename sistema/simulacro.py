@@ -1,4 +1,4 @@
-"""SIMULACRO: prueba todo el sistema de punta a punta sin YouTube ni Claude y sin tocar los datos reales.
+"""SIMULACRO: prueba todo el sistema de punta a punta sin YouTube y sin tocar los datos reales.
 
     python -m sistema.simulacro          (~2 min: graba videos de 3 s)
 
@@ -10,7 +10,7 @@ import datetime as dt, json, os, random, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIM = os.path.join(ROOT, "out", "simulacro")
 ENV = {**os.environ, "SISTEMA_DATOS": SIM}
-for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_API_KEY", "ANTHROPIC_API_KEY"):
+for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_API_KEY"):
     ENV.pop(k, None)
 fallas = []
 
@@ -78,7 +78,7 @@ def main():
     print(f"  hook válido: {ok_hook} · hooks inválidos rechazados: {not mal_hook} · bueno: {bueno or 'pasa'} · malo: {malo}")
     if not ok_hook or mal_hook or bueno or len(malo) != 2:
         fallas.append("juez")
-    paso("Arquitecto (sin clave de Claude: debe avisar y no romper)", ["architect.propose", "--dur", "3"])
+    paso("Arquitecto (sin piezas todavía: debe avisar y no romper)", ["architect.propose", "--dur", "3"])
     paso("Alta de un formato (capas_x2, 3 s)", ["sistema.alta", "capas_x2", "--dur", "3"])
 
     print("\n" + ("✅ SIMULACRO OK" if not fallas else f"❌ FALLÓ: {fallas}") + f"   (resultados en {SIM})")

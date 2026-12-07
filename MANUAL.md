@@ -36,7 +36,6 @@ Si un workflow falla, GitHub te manda un mail.
 |---|---|---|
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | subir y leer Analytics | los MP4 quedan en el Release y se suben solos cuando los cargues |
 | `YT_API_KEY` | radar | el radar no corre |
-| `ANTHROPIC_API_KEY` (opcional, centavos/semana) | ganchos y títulos nuevos del Arquitecto | el Arquitecto solo hace variantes |
 
 El refresh token tiene que tener permiso de **Analytics**: generalo con `python tools/obtener_token.py client_secret.json` en tu compu.
 Además: Settings → Actions → General → **"Allow GitHub Actions to create and approve pull requests"** (para los PR del Arquitecto y del Alta).

@@ -6,7 +6,7 @@
 
 Tipos de candidato (de más barato a más nuevo):
 1. VARIANTE: genes de página nuevos (para formatos que declaran "genes_pagina" en el catálogo: colores, ×2/×3, piel…).
-2. ÁNGULO: ganchos + títulos nuevos para un formato que rinde (con la API de Claude si hay clave; si no, se saltea).
+2. ÁNGULO: ganchos + títulos nuevos (motor de ideas por datos, sin IA: ver ARQUITECTURA_V3.md, se construye en la fase 2).
 3. HÍBRIDO: máquina de un formato + arena/regla/final de otro (se activa cuando existan piezas en architect/parts/).
 Elige según los pesos del aprendizaje (lo que rinde) + novedad, y deja `candidatos_por_semana`.
 
@@ -17,7 +17,6 @@ que los agrega a sistema/combos.json como "aprobado": MERGE = aprobado, CERRAR =
 import argparse, datetime as dt, itertools, json, os, random, re
 from sistema.comun import D, P, PESOS, anotar_estado, catalogo, combos, config, guardar, leer
 from sistema.hook import dibujar
-from architect.ideas import pedir
 
 REGLAS = leer(P("sistema", "REGLAS.json"))
 
@@ -58,16 +57,6 @@ def proponer(cfg, rng):
             pag = dict(zip(gp, vals))
             if pag not in vistos and any(v != gp[k][0] for k, v in pag.items()):
                 cands.append({"tipo": "variante", "formato": f, "pagina": pag, "novedad": 1.0})
-        # 2) ángulos nuevos (ganchos y títulos)
-        for idea in pedir(f, fmt, radar_tit, ganadores, modelo=cfg["arquitecto"]["modelo_claude"]) \
-                if cfg["arquitecto"]["usar_claude_si_hay_clave"] else []:
-            hooks = [h for h in idea["hooks"] if hook_valido(h, fmt.get("hook_zona"))]
-            tits = [t for t in idea["titulos"] if 10 <= len(t) <= 70]
-            if len(hooks) >= 2 and tits:
-                cands.append({"tipo": "angulo", "formato": f, "hooks": hooks, "titulos": tits, "angulo": idea["angulo"],
-                              "novedad": 0.7})
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        notas.append("sin ANTHROPIC_API_KEY: no hay ángulos nuevos (ganchos/títulos) esta semana")
     piezas = leer(P("architect", "parts", "index.json"), {})
     if not all(piezas.get(k) for k in ("maquinas", "arenas")):
         notas.append("híbridos en espera: faltan piezas en architect/parts/ (paso 6 de SISTEMA.md)")
