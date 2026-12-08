@@ -2,6 +2,11 @@
 
 > **PRIORIDAD ACTUAL (desde 07/12): construir `ARQUITECTURA_V3.md` por fases (cero IA en funcionamiento; nada de API de Claude). Manda sobre SISTEMA.md.** Se maneja con `MANUAL.md`. Lo que queda para Claude Code: piezas que falten según `RADAR.md` y el paso 6 (desarmar formatos en piezas). Antes de tocar algo, correr `python -m sistema.simulacro`. `PLAN_10_FORMATOS.md` ya no rige.
 
+## REGLA: arreglos sin pedir merge (usuario, 08/12/2026)
+- Bugs y arreglos de Claude Code: correr `python -m pytest -q` (y el simulacro si toca grabación o gerente);
+  si todo pasa, **commit y push directo a `main`**, sin PR y sin pedirle nada al usuario. Avisarle después qué se arregló.
+- Lo que sigue pasando por PR con merge humano: formatos nuevos (alta y arquitecto) y cambios de diseño o de reglas.
+
 ## Objetivo
 Canal de YouTube Shorts que crece en **vistas y suscriptores** y llega a **monetizar** (YPP).
 Videos de física "satisfying" generados por código, protagonizados por **brainrots como fichas**:
