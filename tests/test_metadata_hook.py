@@ -1,7 +1,7 @@
 import os
 import pytest
 from publish.metadata import hacer
-from sistema.hook import dibujar
+from sistema.hook import dibujar, palabras_de
 
 G = {"formato": "prensa", "combo": "base", "seed": 7, "titulo": 2}
 
@@ -24,3 +24,8 @@ def test_hook_entra_y_resalta(tmp_path):
 def test_hook_que_no_entra_falla(tmp_path):
     with pytest.raises(ValueError):
         dibujar(" ".join(["supercalifragilistic"] * 30), [0.05, 0.08], str(tmp_path / "h.png"))
+
+
+def test_hook_resaltado_con_signo_pegado_no_deja_asteriscos():
+    assert palabras_de("How deep can 1 ball *drill*?")[-1] == ("drill?", True)
+    assert all("*" not in w for w, _ in palabras_de("*Who* wins, *red*!"))

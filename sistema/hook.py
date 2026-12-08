@@ -32,9 +32,14 @@ def _lineas(palabras, f, ancho_max, d):
     return mejor[1] if mejor else None
 
 
+def palabras_de(texto):
+    """[(palabra sin asteriscos, resaltada)]. "*drill*?" → ("drill?", True)."""
+    return [(w.replace("*", ""), w.count("*") >= 2 or w.startswith("*")) for w in texto.split()]
+
+
 def dibujar(texto, zona, salida, acento=0):
     y0, y1 = zona[0] * H, zona[1] * H
-    palabras = [(w.strip("*"), w.startswith("*")) for w in texto.split()]
+    palabras = palabras_de(texto)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for tam in range(110, 30, -4):
