@@ -5,7 +5,9 @@
 ## REGLA: arreglos sin pedir merge (usuario, 08/12/2026)
 - Bugs y arreglos de Claude Code: correr `python -m pytest -q` (y el simulacro si toca grabación o gerente);
   si todo pasa, **commit y push directo a `main`**, sin PR y sin pedirle nada al usuario. Avisarle después qué se arregló.
-- Lo que sigue pasando por PR con merge humano: formatos nuevos (alta y arquitecto) y cambios de diseño o de reglas.
+- Autonomía total (usuario, 08/12): el arquitecto pone variantes A PRUEBA sin PR (`config.aprobacion_humana=false`),
+  la vara de satisfacción (`sistema/vara.py`, calibrada con los virales) filtra, y `growth/learn.py` aprueba o retira solo.
+  Cambios de Claude Code también van directo a `main` con pruebas y simulacro en verde.
 
 ## Objetivo
 Canal de YouTube Shorts que crece en **vistas y suscriptores** y llega a **monetizar** (YPP).

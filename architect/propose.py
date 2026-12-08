@@ -1,4 +1,5 @@
-"""ARQUITECTO (semanal): propone formatos nuevos, los graba, los juzga y los deja listos para aprobar con 1 toque.
+"""ARQUITECTO (semanal): propone variantes nuevas, las graba, las juzga y las pone A PRUEBA solo (sin humano).
+config.aprobacion_humana = true vuelve al modo PR (mergear = aprobar).
 
     python -m architect.propose                  # lo que corre el workflow de los sábados
     python -m architect.propose --sin-grabar     # solo propone (prueba)
@@ -10,9 +11,9 @@ Tipos de candidato (de más barato a más nuevo):
 3. HÍBRIDO: máquina de un formato + arena/regla/final de otro (se activa cuando existan piezas en architect/parts/).
 Elige según los pesos del aprendizaje (lo que rinde) + novedad, y deja `candidatos_por_semana`.
 
-Juez: graba cada candidato y lo rechaza si falla el QC o rompe sistema/REGLAS.json (duración, clímax, primer premio,
-hook de 3–8 palabras con 1–2 resaltadas). Los que pasan van a architect/propuestas/<semana>/ y el workflow abre un PR
-que los agrega a sistema/combos.json como "aprobado": MERGE = aprobado, CERRAR = rechazado.
+Juez: graba cada candidato y lo rechaza si falla el QC, rompe sistema/REGLAS.json (duración, clímax, primer premio,
+hook de 3–8 palabras con 1–2 resaltadas) o queda por debajo de la vara de satisfacción calibrada con los virales.
+Los que pasan entran a sistema/combos.json como "prueba"; growth/learn.py los aprueba o retira según retención.
 """
 import argparse, datetime as dt, itertools, json, os, random, re
 from sistema.comun import D, P, PESOS, anotar_estado, catalogo, combos, config, guardar, leer
@@ -37,6 +38,22 @@ def hook_valido(h, zona):
         return False
 
 
+def variantes(fmt):
+    """Combinaciones de perillas reales de la página (catálogo → genes_pagina), sin la de fábrica.
+    Los textos pueden usar {otra_perilla} para que el gancho diga la verdad (ej. "splits into {split}")."""
+    gp = fmt.get("genes_pagina") or {}
+    libres = {k: v for k, v in gp.items() if not (isinstance(v, str) and "{" in v)}
+    plantillas = {k: v for k, v in gp.items() if k not in libres}
+    out = []
+    for vals in itertools.product(*libres.values()):
+        ctl = dict(zip(libres, vals))
+        if all(v == libres[k][0] for k, v in ctl.items()):
+            continue                                   # igual al formato aprobado: no es variante
+        ctl.update({k: t.format(**ctl) for k, t in plantillas.items()})
+        out.append(ctl)
+    return out
+
+
 def peso_formato(pesos, f):
     a, b = pesos.get("formato", {}).get(f, [1, 1])
     return a / (a + b)
@@ -51,12 +68,13 @@ def proponer(cfg, rng):
     hoy = dt.date.today().isoformat()
     for f, fmt in cat.items():
         # 1) variantes de genes de página
-        gp = fmt.get("genes_pagina") or {}
-        vistos = [c.get("pagina") for c in existentes if c["formato"] == f]
-        for vals in itertools.product(*gp.values()):
-            pag = dict(zip(gp, vals))
-            if pag not in vistos and any(v != gp[k][0] for k, v in pag.items()):
-                cands.append({"tipo": "variante", "formato": f, "pagina": pag, "novedad": 1.0})
+        for ctl in variantes(fmt):
+            if ctl not in [c.get("ctl") for c in existentes if c["formato"] == f]:
+                c = {"tipo": "variante", "formato": f, "ctl": ctl,
+                     "controles_fijos": {k: [v] for k, v in ctl.items()}, "novedad": 1.0}
+                if fmt.get("titulos_variante"):          # títulos honestos: dicen el número real de la variante
+                    c["titulos"] = [t.format(**ctl) for t in fmt["titulos_variante"]]
+                cands.append(c)
     piezas = leer(P("architect", "parts", "index.json"), {})
     if not all(piezas.get(k) for k in ("maquinas", "arenas")):
         notas.append("híbridos en espera: faltan piezas en architect/parts/ (paso 6 de SISTEMA.md)")
@@ -92,6 +110,9 @@ def juzgar(c, inf):
     clim = [e["t"] for e in ev if e.get("tipo") == "climax"]
     if clim and not (REGLAS["climax_seg"][0] <= clim[0] <= REGLAS["climax_seg"][1]):
         fallas.append(f"clímax a los {clim[0]}s")
+    v = inf.get("vara")
+    if v and v["puntaje"] < v.get("umbral", 0):          # un formato nuevo tiene que estar a la altura de los virales
+        fallas.append(f"poco satisfactorio ({v['puntaje']} < {v['umbral']}): {'; '.join(v['fallas'][:3])}")
     return fallas
 
 
@@ -115,7 +136,8 @@ def main():
         from render.record import grabar
         fmt = catalogo()[c["formato"]]
         g = {"formato": c["formato"], "combo": c["id"], "seed": rng.randrange(1, 2 ** 31), "tono": 0,
-             "pagina": c.get("pagina", {}), "controles": {}, "titulo": 0}
+             "pagina": c.get("pagina", {}), "controles": {**{k: v[0] for k, v in fmt.get("controles", {}).items()},
+                                                          **(c.get("ctl") or {})}, "titulo": 0}
         if c.get("hooks") and fmt.get("hook_zona"):
             g["hook_texto"] = c["hooks"][0]
         inf = grabar(g, os.path.join(out, c["id"] + ".mp4"), dur=a.dur)
@@ -128,16 +150,21 @@ def main():
         else:
             aprobables.append(c)
     guardar(os.path.join(out, "candidatos.json"), aprobables)
-    if a.escribir_combos and aprobables:
+    humano = cfg.get("aprobacion_humana", False)
+    if (a.escribir_combos or not humano) and aprobables and not a.sin_grabar:
         from sistema.comun import COMBOS
-        nuevos = [{k: v for k, v in c.items() if k not in ("puntaje", "novedad", "juez")} | {"estado": "aprobado"} for c in aprobables]
+        estado = "aprobado" if humano else "prueba"   # sin humano: entra a prueba; el aprendizaje decide si queda
+        nuevos = [{k: v for k, v in c.items() if k not in ("puntaje", "novedad", "juez")} | {"estado": estado}
+                  for c in aprobables]
         guardar(COMBOS, combos(False) + nuevos)
     L = [f"## Arquitecto — propuestas de la semana {semana}", "",
-         "**Mergear este PR = aprobar.** Los aprobados entran solos en la rotación diaria. Cerrar = rechazar.", ""]
+         ("**Mergear este PR = aprobar.** Cerrar = rechazar." if humano else
+          "Pasaron juez + QC + vara de satisfacción → entran **a prueba** (máx. "
+          f"{cfg.get('pruebas_por_dia', 1)} por día). El aprendizaje las aprueba o retira solo según retención."), ""]
     for c in aprobables:
         L += [f"### {c['id']} ({c['tipo']})", f"- Formato: `{c['formato']}`"]
-        if c.get("pagina"):
-            L.append(f"- Genes de página: `{json.dumps(c['pagina'], ensure_ascii=False)}`")
+        if c.get("ctl"):
+            L.append(f"- Perillas: `{json.dumps(c['ctl'], ensure_ascii=False)}`")
         if c.get("hooks"):
             L += [f"- Ángulo: {c.get('angulo', '')}", f"- Ganchos: {' · '.join(c['hooks'])}", f"- Títulos: {' · '.join(c['titulos'])}"]
         if c.get("cuadros"):
@@ -146,7 +173,7 @@ def main():
     L += ["### Notas", ""] + [f"- {n}" for n in notas] if notas else []
     with open(os.path.join(out, "PR.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
-    anotar_estado("Arquitecto", [f"- Semana {semana}: {len(aprobables)} propuestas para aprobar"] + [f"- {n}" for n in notas])
+    anotar_estado("Arquitecto", [f"- Semana {semana}: {len(aprobables)} variantes " + ("para aprobar" if humano else "a prueba")] + [f"- {n}" for n in notas])
     print("\n".join(L))
 
 

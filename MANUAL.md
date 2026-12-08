@@ -53,3 +53,16 @@ Además: Settings → Actions → General → **"Allow GitHub Actions to create 
 ## Funcionamiento sin IA
 Ningún paso usa IA ni APIs pagas: solo código, YouTube Data/Analytics (gratis) y GitHub Actions (gratis en repo público).
 Claude Code solo se usa para construir las fases de `ARQUITECTURA_V3.md`.
+
+## Autonomía: cómo decide solo (desde 08/12/2026)
+1. **Vara de satisfacción** (`sistema/vara.py`): mide en cada MP4 el movimiento en el frame 1, los golpes por segundo,
+   la escalada de tensión, el momento del clímax, los huecos aburridos, el llenado visual y la variedad del ritmo.
+   Los rangos salen de los 16 virales de referencia y los 10 videos del canal (`python -m sistema.vara --calibrar`).
+   - Piso diario `qc.vara_piso` (0.6): por debajo, el video está roto y no se sube.
+   - Umbral para variantes nuevas (`vara_ref.json → umbral`, ≈0.79): hay que estar a la altura del 90% de los virales.
+2. **Arquitecto** (sábados): combina las perillas reales de cada página (`genes_pagina` del catálogo, con títulos que dicen
+   el número real), graba, juzga (QC + REGLAS + vara) y lo que pasa entra **a prueba** en `combos.json`.
+3. **Cupo**: como mucho `pruebas_por_dia` (1) de los 5 videos diarios es una variante a prueba.
+4. **Aprendizaje**: con ≥3 videos medidos, una variante que rinde ≥90% de su formato base queda **aprobada**;
+   si rinde <70% queda **retirada**; a los 6 videos se decide sí o sí (≥80% = aprobada). Umbrales en `config.pruebas`.
+5. ¿Querés volver a aprobar a mano? `"aprobacion_humana": true` en `sistema/config.json` y el arquitecto vuelve a abrir PRs.

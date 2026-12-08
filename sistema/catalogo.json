@@ -57,6 +57,28 @@
    "press",
    "crush",
    "x3"
+  ],
+  "genes_pagina": {
+   "split": [
+    3,
+    2,
+    4
+   ],
+   "target": [
+    15939,
+    9000,
+    24000
+   ],
+   "cap": [
+    900,
+    1300
+   ],
+   "t1": "Every ball *CRUSHED* splits into {split} ^SMALLER^ ones"
+  },
+  "titulos_variante": [
+   "Every crush = {split} more balls",
+   "1 ball vs the hydraulic press",
+   "How many balls can the press make?"
   ]
  },
  "mandibulas_x3": {
@@ -75,7 +97,18 @@
    "jaws",
    "circle",
    "x3"
-  ]
+  ],
+  "genes_pagina": {
+   "target": [
+    6239,
+    3500,
+    12000
+   ],
+   "cap": [
+    1000,
+    1400
+   ]
+  }
  },
  "sierra_x2": {
   "estado": "activo",
@@ -93,7 +126,18 @@
    "saw",
    "cut",
    "double"
-  ]
+  ],
+  "genes_pagina": {
+   "target": [
+    1280,
+    2048,
+    4096
+   ],
+   "cap": [
+    800,
+    1100
+   ]
+  }
  },
  "tijera_ritmo": {
   "estado": "activo",
@@ -116,7 +160,13 @@
    "scissors",
    "beat",
    "rhythm"
-  ]
+  ],
+  "genes_pagina": {
+   "cap": [
+    650,
+    900
+   ]
+  }
  },
  "elipse_luz": {
   "estado": "activo",
@@ -203,7 +253,13 @@
    "dodge",
    "football",
    "box"
-  ]
+  ],
+  "genes_pagina": {
+   "cap": [
+    700,
+    1000
+   ]
+  }
  },
  "cancion": {
   "estado": "activo",
@@ -221,6 +277,15 @@
    "song",
    "bounce",
    "music"
-  ]
+  ],
+  "genes_pagina": {
+   "song": [
+    "elise",
+    "king",
+    "koro",
+    "joy",
+    "can"
+   ]
+  }
  }
 }

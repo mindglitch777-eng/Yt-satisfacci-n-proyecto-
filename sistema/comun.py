@@ -43,8 +43,9 @@ def catalogo(solo_activos=False):
 
 
 def combos(solo_aprobados=True):
+    """solo_aprobados=True → los que están en rotación: "aprobado" y "prueba" (a prueba con cupo diario)."""
     c = leer(COMBOS, [])
-    return [x for x in c if x.get("estado") == "aprobado"] if solo_aprobados else c
+    return [x for x in c if x.get("estado") in ("aprobado", "prueba")] if solo_aprobados else c
 
 
 def historial():

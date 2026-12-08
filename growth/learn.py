@@ -76,6 +76,30 @@ def recalcular_pesos(hist, metr, cfg):
     return pesos, eval_, med
 
 
+def decidir_pruebas(combos_, eval_, cfg):
+    """Variantes "prueba" → "aprobado" o "retirado" según rindan contra su formato base. Sin humano.
+    Devuelve (combos actualizados, notas)."""
+    r = cfg.get("pruebas") or {"videos_min": 3, "aprobar_si": 0.9, "retirar_si": 0.7, "videos_max": 6, "decidir_max_en": 0.8}
+    notas = []
+    for c in combos_:
+        if c.get("estado") != "prueba":
+            continue
+        suyos = [p for h, p, _, _ in eval_ if h["genoma"].get("combo") == c["id"]]
+        base = [p for h, p, _, _ in eval_ if h["genoma"].get("formato") == c["formato"] and h["genoma"].get("combo") == "base"]
+        if len(suyos) < r["videos_min"] or not base:
+            continue
+        ratio = statistics.mean(suyos) / max(statistics.mean(base), 1e-9)
+        if ratio >= r["aprobar_si"] or (len(suyos) >= r["videos_max"] and ratio >= r["decidir_max_en"]):
+            c["estado"] = "aprobado"
+        elif ratio < r["retirar_si"] or len(suyos) >= r["videos_max"]:
+            c["estado"] = "retirado"
+        else:
+            continue
+        c["decidido"] = {"fecha": dt.date.today().isoformat(), "rinde_vs_base": round(ratio, 2), "videos": len(suyos)}
+        notas.append(f"variante {c['id']}: {c['estado'].upper()} (rinde {ratio:.0%} de su formato base en {len(suyos)} videos)")
+    return combos_, notas
+
+
 def reporte(pesos, eval_, med, avisos):
     L = [f"# Reporte de crecimiento — {dt.date.today().isoformat()}", "",
          f"Videos evaluados: **{len(eval_)}**" + (f" · puntaje mediano {med:.2f}" if med else ""), ""]
@@ -125,6 +149,11 @@ def main():
     if pesos:
         guardar(PESOS, pesos)
     avisos = [aviso] if aviso else []
+    from sistema.comun import COMBOS, combos
+    cs, notas = decidir_pruebas(combos(False), eval_, cfg)
+    if notas:
+        guardar(COMBOS, cs)
+        avisos += notas
     os.makedirs(D("growth"), exist_ok=True)
     with open(D("growth", "REPORTE.md"), "w", encoding="utf-8") as f:
         f.write(reporte(pesos, eval_, med, avisos))

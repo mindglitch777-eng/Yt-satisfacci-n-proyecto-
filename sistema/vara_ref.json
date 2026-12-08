@@ -1,0 +1,324 @@
+{
+ "_doc": "Rangos p10–p90 (+15%) medidos por sistema/vara.py --calibrar. No editar a mano.",
+ "rangos": {
+  "mov_inicio": [
+   0.34,
+   1000000000.0
+  ],
+  "eventos_seg": [
+   0.97,
+   7.24
+  ],
+  "escalada": [
+   0.32,
+   0.99
+  ],
+  "climax_rel": [
+   0.67,
+   1.0
+  ],
+  "hueco_max_s": [
+   0,
+   1.44
+  ],
+  "relleno": [
+   -5.57,
+   34.02
+  ],
+  "variedad_ritmo": [
+   0.36,
+   1.33
+  ]
+ },
+ "medidas": {
+  "reference/videos/raw/badbounce_hex_zones.mp4": {
+   "dur": 22.1,
+   "mov_inicio": 0.99,
+   "eventos_seg": 6.52,
+   "escalada": 0.38,
+   "climax_rel": 0.93,
+   "hueco_max_s": 0.0,
+   "relleno": 9.0,
+   "variedad_ritmo": 1.09
+  },
+  "reference/videos/raw/blend3dfy_ball_wave.mp4": {
+   "dur": 29.5,
+   "mov_inicio": 7.98,
+   "eventos_seg": 6.61,
+   "escalada": 0.89,
+   "climax_rel": 0.81,
+   "hueco_max_s": 0.3,
+   "relleno": 0.2,
+   "variedad_ritmo": 1.98
+  },
+  "reference/videos/raw/bongballs_duel_5.8M.mp4": {
+   "dur": 62.6,
+   "mov_inicio": 2.19,
+   "eventos_seg": 0.29,
+   "escalada": 0.73,
+   "climax_rel": 0.91,
+   "hueco_max_s": 2.2,
+   "relleno": 8.8,
+   "variedad_ritmo": 0.89
+  },
+  "reference/videos/raw/bongobeats_needles.mp4": {
+   "dur": 27.6,
+   "mov_inicio": 2.92,
+   "eventos_seg": 3.22,
+   "escalada": 0.64,
+   "climax_rel": 0.54,
+   "hueco_max_s": 0.0,
+   "relleno": 15.0,
+   "variedad_ritmo": 0.49
+  },
+  "reference/videos/raw/kingofpotatoes_merge.mp4": {
+   "dur": 36.9,
+   "mov_inicio": 10.33,
+   "eventos_seg": 2.85,
+   "escalada": 0.18,
+   "climax_rel": 0.93,
+   "hueco_max_s": 0.0,
+   "relleno": -2.3,
+   "variedad_ritmo": 1.22
+  },
+  "reference/videos/raw/neonbounce_bighammer_6.6M.mp4": {
+   "dur": 62.0,
+   "mov_inicio": 1.35,
+   "eventos_seg": 1.95,
+   "escalada": 0.9,
+   "climax_rel": 0.69,
+   "hueco_max_s": 0.0,
+   "relleno": 27.1,
+   "variedad_ritmo": 0.8
+  },
+  "reference/videos/raw/neonbounce_hammer_fill.mp4": {
+   "dur": 56.7,
+   "mov_inicio": 1.55,
+   "eventos_seg": 2.43,
+   "escalada": 0.8,
+   "climax_rel": 0.94,
+   "hueco_max_s": 0.0,
+   "relleno": 18.9,
+   "variedad_ritmo": 0.82
+  },
+  "reference/videos/raw/nexusboxlab_crusher_9.6M.mp4": {
+   "dur": 31.0,
+   "mov_inicio": 2.88,
+   "eventos_seg": 4.23,
+   "escalada": 0.9,
+   "climax_rel": 0.76,
+   "hueco_max_s": 0.1,
+   "relleno": 41.5,
+   "variedad_ritmo": 0.82
+  },
+  "reference/videos/raw/nexusboxlab_figure8_crusher.mp4": {
+   "dur": 20.4,
+   "mov_inicio": 1.6,
+   "eventos_seg": 3.19,
+   "escalada": 0.9,
+   "climax_rel": 0.72,
+   "hueco_max_s": 0.1,
+   "relleno": 6.8,
+   "variedad_ritmo": 1.47
+  },
+  "reference/videos/raw/nexusboxlab_press_x4.mp4": {
+   "dur": 29.1,
+   "mov_inicio": 2.07,
+   "eventos_seg": 3.33,
+   "escalada": 0.75,
+   "climax_rel": 0.95,
+   "hueco_max_s": 0.1,
+   "relleno": 22.5,
+   "variedad_ritmo": 1.21
+  },
+  "reference/videos/raw/satisfiedbounce_punch_refill.mp4": {
+   "dur": 46.7,
+   "mov_inicio": 5.43,
+   "eventos_seg": 3.32,
+   "escalada": 0.43,
+   "climax_rel": 0.92,
+   "hueco_max_s": 0.1,
+   "relleno": 9.9,
+   "variedad_ritmo": 0.72
+  },
+  "reference/videos/raw/satisfiedbounce_will_multiply.mp4": {
+   "dur": 60.9,
+   "mov_inicio": 0.79,
+   "eventos_seg": 1.72,
+   "escalada": 0.43,
+   "climax_rel": 0.97,
+   "hueco_max_s": 0.1,
+   "relleno": -4.7,
+   "variedad_ritmo": 0.92
+  },
+  "reference/videos/raw/splitworks_blades.mp4": {
+   "dur": 41.2,
+   "mov_inicio": 1.44,
+   "eventos_seg": 4.95,
+   "escalada": 0.89,
+   "climax_rel": 0.72,
+   "hueco_max_s": 0.0,
+   "relleno": 16.9,
+   "variedad_ritmo": 1.03
+  },
+  "reference/videos/raw/splitworks_iris_4.1M.mp4": {
+   "dur": 27.6,
+   "mov_inicio": 6.04,
+   "eventos_seg": 6.41,
+   "escalada": 0.92,
+   "climax_rel": 0.8,
+   "hueco_max_s": 0.0,
+   "relleno": 38.2,
+   "variedad_ritmo": 0.98
+  },
+  "reference/videos/raw/vfigures_polygons_spiral.mp4": {
+   "dur": 33.5,
+   "mov_inicio": 0.18,
+   "eventos_seg": 2.0,
+   "escalada": 0.9,
+   "climax_rel": 0.86,
+   "hueco_max_s": 0.6,
+   "relleno": -1.9,
+   "variedad_ritmo": 0.87
+  },
+  "reference/videos/raw/xbongobeats_2cones_5.3M.mp4": {
+   "dur": 30.0,
+   "mov_inicio": 2.37,
+   "eventos_seg": 2.7,
+   "escalada": 0.67,
+   "climax_rel": 0.78,
+   "hueco_max_s": 0.6,
+   "relleno": 17.7,
+   "variedad_ritmo": 0.47
+  },
+  "videos/2026-12-02/mandibulas_x3.mp4": {
+   "dur": 45.5,
+   "mov_inicio": 2.33,
+   "eventos_seg": 2.09,
+   "escalada": 0.83,
+   "climax_rel": 0.97,
+   "hueco_max_s": 1.1,
+   "relleno": 20.9,
+   "variedad_ritmo": 1.08
+  },
+  "videos/2026-12-02/prensa_x3.mp4": {
+   "dur": 47.0,
+   "mov_inicio": 1.52,
+   "eventos_seg": 1.81,
+   "escalada": 0.67,
+   "climax_rel": 0.95,
+   "hueco_max_s": 0.5,
+   "relleno": 31.8,
+   "variedad_ritmo": 1.1
+  },
+  "videos/2026-12-03/capas_x2.mp4": {
+   "dur": 39.9,
+   "mov_inicio": 1.07,
+   "eventos_seg": 5.64,
+   "escalada": 0.41,
+   "climax_rel": 0.83,
+   "hueco_max_s": 0.0,
+   "relleno": -0.1,
+   "variedad_ritmo": 0.46
+  },
+  "videos/2026-12-03/messi_prime.mp4": {
+   "dur": 45.4,
+   "mov_inicio": 1.76,
+   "eventos_seg": 5.73,
+   "escalada": 0.57,
+   "climax_rel": 0.88,
+   "hueco_max_s": 0.0,
+   "relleno": 9.6,
+   "variedad_ritmo": 0.47
+  },
+  "videos/2026-12-04/carrera.mp4": {
+   "dur": 66.0,
+   "mov_inicio": 9.52,
+   "eventos_seg": 1.38,
+   "escalada": 0.81,
+   "climax_rel": 0.96,
+   "hueco_max_s": 1.1,
+   "relleno": 6.6,
+   "variedad_ritmo": 0.92
+  },
+  "videos/2026-12-04/tijera.mp4": {
+   "dur": 29.0,
+   "mov_inicio": 2.79,
+   "eventos_seg": 2.38,
+   "escalada": 0.64,
+   "climax_rel": 0.91,
+   "hueco_max_s": 0.8,
+   "relleno": 17.3,
+   "variedad_ritmo": 0.47
+  },
+  "videos/2026-12-05/elipse.mp4": {
+   "dur": 33.0,
+   "mov_inicio": 0.09,
+   "eventos_seg": 6.52,
+   "escalada": 0.53,
+   "climax_rel": 0.35,
+   "hueco_max_s": 0.7,
+   "relleno": 8.3,
+   "variedad_ritmo": 0.42
+  },
+  "videos/2026-12-05/sierra.mp4": {
+   "dur": 66.5,
+   "mov_inicio": 0.13,
+   "eventos_seg": 1.67,
+   "escalada": 0.35,
+   "climax_rel": 0.98,
+   "hueco_max_s": 0.6,
+   "relleno": 9.2,
+   "variedad_ritmo": 1.02
+  },
+  "videos/2026-12-06/cancion_elise.mp4": {
+   "dur": 64.0,
+   "mov_inicio": 0.89,
+   "eventos_seg": 1.73,
+   "escalada": 0.96,
+   "climax_rel": 0.82,
+   "hueco_max_s": 2.3,
+   "relleno": 6.5,
+   "variedad_ritmo": 0.85
+  },
+  "videos/2026-12-06/cancion_tetris.mp4": {
+   "dur": 64.0,
+   "mov_inicio": 0.89,
+   "eventos_seg": 7.83,
+   "escalada": 0.94,
+   "climax_rel": 0.8,
+   "hueco_max_s": 1.4,
+   "relleno": 6.6,
+   "variedad_ritmo": 0.88
+  }
+ },
+ "puntajes_ref": {
+  "reference/videos/raw/badbounce_hex_zones.mp4": 1.0,
+  "reference/videos/raw/blend3dfy_ball_wave.mp4": 0.92,
+  "reference/videos/raw/bongballs_duel_5.8M.mp4": 0.71,
+  "reference/videos/raw/bongobeats_needles.mp4": 0.86,
+  "reference/videos/raw/kingofpotatoes_merge.mp4": 0.87,
+  "reference/videos/raw/neonbounce_bighammer_6.6M.mp4": 1.0,
+  "reference/videos/raw/neonbounce_hammer_fill.mp4": 1.0,
+  "reference/videos/raw/nexusboxlab_crusher_9.6M.mp4": 0.94,
+  "reference/videos/raw/nexusboxlab_figure8_crusher.mp4": 0.94,
+  "reference/videos/raw/nexusboxlab_press_x4.mp4": 1.0,
+  "reference/videos/raw/satisfiedbounce_punch_refill.mp4": 1.0,
+  "reference/videos/raw/satisfiedbounce_will_multiply.mp4": 1.0,
+  "reference/videos/raw/splitworks_blades.mp4": 1.0,
+  "reference/videos/raw/splitworks_iris_4.1M.mp4": 0.95,
+  "reference/videos/raw/vfigures_polygons_spiral.mp4": 0.85,
+  "reference/videos/raw/xbongobeats_2cones_5.3M.mp4": 1.0,
+  "videos/2026-12-02/mandibulas_x3.mp4": 1.0,
+  "videos/2026-12-02/prensa_x3.mp4": 1.0,
+  "videos/2026-12-03/capas_x2.mp4": 1.0,
+  "videos/2026-12-03/messi_prime.mp4": 1.0,
+  "videos/2026-12-04/carrera.mp4": 1.0,
+  "videos/2026-12-04/tijera.mp4": 1.0,
+  "videos/2026-12-05/elipse.mp4": 0.68,
+  "videos/2026-12-05/sierra.mp4": 0.83,
+  "videos/2026-12-06/cancion_elise.mp4": 0.8,
+  "videos/2026-12-06/cancion_tetris.mp4": 0.92
+ },
+ "umbral": 0.79
+}

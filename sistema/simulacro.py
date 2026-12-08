@@ -9,7 +9,8 @@ import datetime as dt, json, os, random, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIM = os.path.join(ROOT, "out", "simulacro")
-ENV = {**os.environ, "SISTEMA_DATOS": SIM}
+COMBOS_SIM = os.path.join(SIM, "combos.json")          # el arquitecto escribe solo: nunca tocar el combos.json real
+ENV = {**os.environ, "SISTEMA_DATOS": SIM, "SISTEMA_COMBOS": COMBOS_SIM}
 for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_API_KEY"):
     ENV.pop(k, None)
 fallas = []
@@ -28,7 +29,9 @@ def paso(nombre, cmd):
 def main():
     shutil.rmtree(SIM, ignore_errors=True)
     os.makedirs(SIM)
+    shutil.copy(os.path.join(ROOT, "sistema", "combos.json"), COMBOS_SIM)
     os.environ["SISTEMA_DATOS"] = SIM
+    os.environ["SISTEMA_COMBOS"] = COMBOS_SIM
     from sistema import genoma as G
     from sistema.comun import config, leer, guardar
     from sistema.gerente import horarios
@@ -78,7 +81,21 @@ def main():
     print(f"  hook válido: {ok_hook} · hooks inválidos rechazados: {not mal_hook} · bueno: {bueno or 'pasa'} · malo: {malo}")
     if not ok_hook or mal_hook or bueno or len(malo) != 2:
         fallas.append("juez")
-    paso("Arquitecto (sin piezas todavía: debe avisar y no romper)", ["architect.propose", "--dur", "3"])
+    real_antes = open(os.path.join(ROOT, "sistema", "combos.json")).read()
+    paso("Arquitecto: variantes de perillas reales → a prueba sin humano", ["architect.propose", "--dur", "3"])
+    pruebas = [c for c in leer(COMBOS_SIM, []) if c.get("estado") == "prueba"]
+    print(f"  variantes a prueba: {[c['id'] for c in pruebas]}")
+    if not pruebas:
+        fallas.append("el arquitecto no dejó variantes a prueba")
+    if open(os.path.join(ROOT, "sistema", "combos.json")).read() != real_antes:
+        fallas.append("el simulacro tocó el combos.json real")
+    hoy, rng = [], random.Random(7)
+    for _ in range(cfg["videos_por_dia"]):
+        hoy.append(G.elegir([], hoy, rng, cfg)[0])
+    n_p = sum(1 for g in hoy if g.get("prueba"))
+    print(f"  día simulado: {n_p} de {len(hoy)} videos son variantes a prueba (cupo {cfg.get('pruebas_por_dia', 1)})")
+    if n_p > cfg.get("pruebas_por_dia", 1):
+        fallas.append("se pasó el cupo de pruebas por día")
     paso("Alta de un formato (capas_x2, 3 s)", ["sistema.alta", "capas_x2", "--dur", "3"])
 
     print("\n" + ("✅ SIMULACRO OK" if not fallas else f"❌ FALLÓ: {fallas}") + f"   (resultados en {SIM})")

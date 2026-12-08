@@ -57,5 +57,10 @@ def revisar(mp4, dur, fps=60):
         "sin_clipping": loud["true_peak_dbfs"] is not None and loud["true_peak_dbfs"] <= c["pico_max_dbtp"],
         "lufs_ok": loud["lufs"] is not None and abs(loud["lufs"] - c["lufs"]) <= c["tolerancia_lufs"],
     }
+    vara = None
+    if dur >= 15:                                   # los clips de prueba de 3 s no tienen curva que medir
+        from sistema.vara import puntuar
+        vara = puntuar(mp4)
+        qc["satisfactorio"] = vara["puntaje"] >= c.get("vara_piso", 0.75)
     return {"seg": dur, "fps": fps, "frames": n, **loud, "cuadros_control": png, "tiempos": tiempos,
-            "brillo": brillo, "movimiento": mov, "qc": qc, "ok": all(qc.values())}
+            "brillo": brillo, "movimiento": mov, "vara": vara, "qc": qc, "ok": all(qc.values())}

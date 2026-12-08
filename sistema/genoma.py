@@ -55,6 +55,7 @@ def candidatos(rng, cfg):
     f, combo = rng.choice(bases)
     e = espacio(f, cat[f], cfg, combo)
     g = {"formato": f, "combo": combo["id"] if combo else "base", "seed": rng.randrange(1, 2 ** 31),
+         **({"prueba": True} if combo and combo.get("estado") == "prueba" else {}),
          **{k: rng.choice(v) for k, v in e.items() if not k.startswith("_")}}
     if g["hook"] is not None:
         g["hook_texto"] = e["_hooks"][g["hook"]]
@@ -82,6 +83,8 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None):
         for _ in range(ar["intentos"]):
             g = candidatos(rng, cfg)
             if g["seed"] in usados_seed:
+                continue
+            if g.get("prueba") and sum(1 for x in hoy_genomas if x.get("prueba")) >= cfg.get("pruebas_por_dia", 1):
                 continue
             if n_activos > 1:
                 if sum(1 for x in hoy_genomas if x["formato"] == g["formato"]) >= ar["max_mismo_formato_por_dia"]:
