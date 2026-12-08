@@ -1,0 +1,6 @@
+{
+ "_doc": "Semillas del radar. 'ids' se completa solo (resuelve 'por_nombre' una vez y agrega canales de outliers).",
+ "por_nombre": ["Ballistic Lab", "Bimball", "BONG simulation", "BongoBeats", "PhysicsPlayground", "RACERY", "SatisfiedBounce",
+                "Splitworks", "27Balls", "NexusBoxLab", "Neon Bounce", "Simula Lab"],
+ "ids": {}
+}

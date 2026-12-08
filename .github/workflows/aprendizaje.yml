@@ -1,0 +1,27 @@
+name: Aprendizaje (métricas → pesos)
+on:
+  schedule:
+    - cron: "43 8 * * *"        # antes de la fábrica: así elige con los pesos del día
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: escribe-en-main, cancel-in-progress: false }
+jobs:
+  aprender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy Pillow google-api-python-client google-auth
+      - name: Leer métricas y recalcular pesos
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m growth.learn
+      - run: |
+          git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
+          git add growth/ sistema/ESTADO.md
+          git commit -qm "Aprendizaje $(date -u +%Y-%m-%d)" || exit 0
+          git pull -q --rebase && git push -q

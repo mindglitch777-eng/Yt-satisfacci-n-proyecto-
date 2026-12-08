@@ -1,0 +1,31 @@
+name: Alta de formato (grabar y activar)
+on:
+  workflow_dispatch:
+    inputs:
+      formato: { description: "id del formato en sistema/catalogo.json (ej. prensa_x3)", required: true }
+permissions: { contents: write, pull-requests: write }
+jobs:
+  alta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+      - name: Grabar + QC
+        env: { F: "${{ inputs.formato }}" }
+        run: |
+          git checkout -b "alta/$F"
+          export URL_IMAGENES="https://github.com/${{ github.repository }}/raw/alta/$F/"
+          python -m sistema.alta "$F" --activar
+      - name: PR (mergear = activar)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", F: "${{ inputs.formato }}" }
+        run: |
+          ls alta/$F.mp4 >/dev/null 2>&1 || exit 1
+          TAG="alta-$F-${{ github.run_number }}"
+          gh release create "$TAG" alta/$F.mp4 --prerelease --title "Alta $F" --notes "Muestra del formato $F" || true
+          git add -f alta/${F}_6cuadros.png alta/${F}_PR.md sistema/catalogo.json
+          git commit -qm "Alta del formato $F"
+          git push -q -u origin "alta/$F" --force
+          printf '%s\n\n🎬 MP4: https://github.com/%s/releases/tag/%s\n' "$(cat alta/${F}_PR.md)" "${{ github.repository }}" "$TAG" > body.md
+          gh api repos/${{ github.repository }}/pulls -f title="Alta del formato $F" -f head="alta/$F" -f base=main -F body=@body.md || echo "::warning::No se pudo abrir el PR. Activá Settings → Actions → General → Allow GitHub Actions to create and approve pull requests. La rama ya está subida."

@@ -115,6 +115,11 @@ Calcula un **puntaje** = retención × log(vistas) + suscriptores ganados × pes
 
 Una vez por semana escribe `growth/REPORTE.md`: qué piezas ganan, qué videos superaron 2× la mediana y qué probar. Ese reporte, más el `RADAR.md`, es lo que el usuario lee desde el celular.
 
+## Estado de la construcción (02/12)
+Hecho y probado con `python -m sistema.simulacro`: grabador (`render/`), catálogo + genoma + anti-repetición + QC + Gerente (`sistema/`),
+metadatos y subida (`publish/`), aprendizaje (`growth/learn.py`), radar (`research/radar.py`), Arquitecto con juez (`architect/`)
+y los 5 workflows. Manejo diario: `MANUAL.md`. Falta: alta de los 8 formatos (workflow "Alta de formato") y el paso 6 (piezas → híbridos).
+
 ## Orden de construcción (cada paso se prueba antes del siguiente)
 1. **Grabador** (`render/record.py`) con Capas ×2 → mandar 6 cuadros y el MP4 al usuario → OK.
 2. Grabar los otros 8 formatos tal cual.

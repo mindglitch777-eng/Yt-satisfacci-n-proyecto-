@@ -1,0 +1,11 @@
+{
+ "_doc": "Leyes medidas en los virales (SISTEMA.md §2). El juez del Arquitecto rechaza candidatos que las rompen. Se recalculan al medir referencias nuevas.",
+ "duracion_seg": [20, 66],
+ "primer_premio_seg": [0.2, 10.5],
+ "casi_errores_antes_del_premio": [0, 3],
+ "climax_seg": [27, 66],
+ "ritmo_acelera_factor": [0.6, 1.0],
+ "hook_palabras": [3, 8],
+ "hook_resaltadas": [1, 2],
+ "lufs": -14
+}
