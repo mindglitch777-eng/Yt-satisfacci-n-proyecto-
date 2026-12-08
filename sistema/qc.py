@@ -1,6 +1,7 @@
 """Control de calidad de un MP4 terminado. Si algo falla, el video no se sube.
 Revisa: cantidad de cuadros, 6 cuadros no negros, que haya movimiento (nada congelado),
 loudness en -14 LUFS, sin clipping, que haya sonido. Deja la hoja de 6 cuadros al lado del MP4."""
+import re
 import subprocess
 import numpy as np
 from sistema.comun import config, sh
@@ -46,8 +47,8 @@ def revisar(mp4, dur, fps=60):
         mov.append(round(float(np.abs(a - b).mean()), 2))
     loud = ebur(mp4)
     n = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
-                        "stream=nb_read_packets", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout.strip()
-    n = int(n or 0)
+                        "stream=nb_read_packets", "-of", "default=nw=1:nk=1", mp4], capture_output=True, text=True).stdout
+    n = int((re.findall(r"\d+", n) or [0])[0])  # tolera "180", "180," o líneas extra según la versión de ffprobe
     qc = {
         "cuadros_completos": n == round(dur * fps),
         "no_negro": all(x > c["brillo_min"] for x in brillo),
