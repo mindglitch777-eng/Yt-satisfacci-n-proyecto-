@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "tipo": "variante",
+  "formato": "cancion",
+  "ctl": {
+   "song": "king"
+  },
+  "controles_fijos": {
+   "song": [
+    "king"
+   ]
+  },
+  "id": "cancion-variante-2026-12-08-1",
+  "creado": "2026-12-08",
+  "cuadros": "architect/propuestas/2026-W50/cancion-variante-2026-12-08-1_6cuadros.png",
+  "estado": "prueba"
+ },
+ {
+  "tipo": "variante",
+  "formato": "prensa_x3",
+  "ctl": {
+   "split": 3,
+   "target": 9000,
+   "cap": 900,
+   "t1": "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"
+  },
+  "controles_fijos": {
+   "split": [
+    3
+   ],
+   "target": [
+    9000
+   ],
+   "cap": [
+    900
+   ],
+   "t1": [
+    "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"
+   ]
+  },
+  "titulos": [
+   "Every crush = 3 more balls",
+   "1 ball vs the hydraulic press",
+   "How many balls can the press make?"
+  ],
+  "id": "prensa_x3-variante-2026-12-08-2",
+  "creado": "2026-12-08",
+  "cuadros": "architect/propuestas/2026-W50/prensa_x3-variante-2026-12-08-2_6cuadros.png",
+  "estado": "prueba"
+ },
+ {
+  "tipo": "variante",
+  "formato": "cancion",
+  "ctl": {
+   "song": "koro"
+  },
+  "controles_fijos": {
+   "song": [
+    "koro"
+   ]
+  },
+  "id": "cancion-variante-2026-12-08-3",
+  "creado": "2026-12-08",
+  "cuadros": "architect/propuestas/2026-W50/cancion-variante-2026-12-08-3_6cuadros.png",
+  "estado": "prueba"
+ }
+]

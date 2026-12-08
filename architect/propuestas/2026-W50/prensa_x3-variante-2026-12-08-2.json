@@ -1,0 +1,79 @@
+{
+ "seg": 45.2,
+ "fps": 60,
+ "frames": 2712,
+ "lufs": -14.3,
+ "true_peak_dbfs": -1.0,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/prensa_x3-variante-2026-12-08-2_6cuadros.png",
+ "tiempos": [
+  0.05,
+  9.04,
+  18.08,
+  27.12,
+  38.87,
+  45.1
+ ],
+ "brillo": [
+  15.1,
+  15.0,
+  18.5,
+  23.7,
+  70.4,
+  51.1
+ ],
+ "movimiento": [
+  0.52,
+  0.3,
+  6.12,
+  7.85,
+  20.68,
+  14.93
+ ],
+ "vara": {
+  "puntaje": 0.97,
+  "fallas": [
+   "relleno=34.6 (viral: -5.57–34.02)"
+  ],
+  "medidas": {
+   "dur": 45.2,
+   "mov_inicio": 1.49,
+   "eventos_seg": 1.66,
+   "escalada": 0.76,
+   "climax_rel": 0.97,
+   "hueco_max_s": 0.5,
+   "relleno": 34.6,
+   "variedad_ritmo": 1.1
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "satisfactorio": true
+ },
+ "ok": true,
+ "genoma": {
+  "formato": "prensa_x3",
+  "combo": "prensa_x3-variante-2026-12-08-2",
+  "seed": 1540498821,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "split": 3,
+   "target": 9000,
+   "cap": 900,
+   "t1": "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/prensa_x3-variante-2026-12-08-2.mp4",
+ "seg_grabando": 229.0,
+ "seg_total": 252.8,
+ "pico_crudo": 1.209,
+ "eventos": []
+}

@@ -1,0 +1,74 @@
+{
+ "seg": 61.0,
+ "fps": 60,
+ "frames": 3660,
+ "lufs": -13.7,
+ "true_peak_dbfs": -4.0,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/cancion-variante-2026-12-08-1_6cuadros.png",
+ "tiempos": [
+  0.05,
+  12.2,
+  24.4,
+  36.6,
+  52.46,
+  60.9
+ ],
+ "brillo": [
+  8.8,
+  10.3,
+  10.3,
+  11.8,
+  26.7,
+  12.7
+ ],
+ "movimiento": [
+  0.39,
+  2.31,
+  2.76,
+  3.99,
+  13.67,
+  4.83
+ ],
+ "vara": {
+  "puntaje": 1.0,
+  "fallas": [],
+  "medidas": {
+   "dur": 61.0,
+   "mov_inicio": 0.94,
+   "eventos_seg": 5.84,
+   "escalada": 0.96,
+   "climax_rel": 0.84,
+   "hueco_max_s": 0.3,
+   "relleno": 5.3,
+   "variedad_ritmo": 0.89
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "satisfactorio": true
+ },
+ "ok": true,
+ "genoma": {
+  "formato": "cancion",
+  "combo": "cancion-variante-2026-12-08-1",
+  "seed": 1116167041,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "song": "king"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/cancion-variante-2026-12-08-1.mp4",
+ "seg_grabando": 113.8,
+ "seg_total": 134.9,
+ "pico_crudo": 1.132,
+ "eventos": []
+}

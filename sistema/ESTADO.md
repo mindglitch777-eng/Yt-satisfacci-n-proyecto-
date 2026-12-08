@@ -8,3 +8,9 @@
   - From 1 layer to 2048 | Layers #1 #shorts → subido (2026-12-08T21:21 UTC)
 - Sin avisos.
 <!-- /Fábrica -->
+
+<!-- Arquitecto -->
+## Arquitecto
+- Semana 2026-W50: 3 variantes a prueba
+- híbridos en espera: faltan piezas en architect/parts/ (paso 6 de SISTEMA.md)
+<!-- /Arquitecto -->
