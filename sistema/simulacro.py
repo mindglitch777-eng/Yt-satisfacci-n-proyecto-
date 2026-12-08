@@ -54,7 +54,7 @@ def main():
         fallas.append("el gerente no anotó 2 videos")
     # simula que se subieron hace 8 días para que el aprendizaje los lea
     extra = []
-    for i in range(6):
+    for i in range(6 if h else 0):
         x = json.loads(json.dumps(h[i % len(h)]))
         x["video_id"], x["estado"] = f"SIM{i}", "subido"
         x["publicar_en"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=8 + i)).isoformat()
