@@ -1087,5 +1087,55 @@
   ],
   "seconds": 31.0,
   "render_s": 35.7
+ },
+ {
+  "fecha": "2026-12-08",
+  "slot": 0,
+  "formato": "capas_x2",
+  "serie": "Layers",
+  "parte": 1,
+  "genoma": {
+   "formato": "capas_x2",
+   "combo": "base",
+   "seed": 680154275,
+   "tono": 320,
+   "hook": 4,
+   "acento": 1,
+   "controles": {
+    "mus": false
+   },
+   "titulo": 4,
+   "hook_texto": "How deep can 1 ball *drill*?"
+  },
+  "meta": {
+   "title": "From 1 layer to 2048 | Layers #1 #shorts",
+   "description": "A glowing ball drills through a stack of thin layers. Every pass breaks twice as many as the last one: 1, 2, 4… all the way to 2048.\n\nLayers — part 1. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "layers",
+    "ball simulation",
+    "satisfying",
+    "satisfying video",
+    "drill",
+    "shorts",
+    "double",
+    "asmr physics",
+    "physics simulation",
+    "satisfying physics",
+    "2048",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "From 1 layer to 2048 | Layers #1 #shorts",
+  "archivo": "release/2026-12-08_1_capas_x2.mp4",
+  "release_tag": "videos-2026-12-08",
+  "publicar_en": "2026-12-08T21:21:00+00:00",
+  "video_id": "n6pb5oxaOkE",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 91.1,
+   "frames": 2400
+  }
  }
 ]
