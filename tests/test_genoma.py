@@ -52,9 +52,16 @@ def test_antirrepeticion_respeta_distancia_minima():
         if avisos[i]:                       # si se relajó, lo avisó: eso también está bien
             continue
         estrictos += 1
-        for prev in gs[:i]:
+        mismo = [p for p in gs[:i] if p["formato"] == g["formato"]][-config()["antirrepeticion"]["ventana_formato"]:]
+        for prev in mismo:                  # se compara contra los últimos videos de SU formato
             assert G.distancia(g, prev) >= umbral
     assert estrictos >= 10
+
+
+def test_rotacion_pareja_entre_formatos():
+    from collections import Counter
+    c = Counter(g["formato"] for g in elegir_n(30))
+    assert max(c.values()) - min(c.values()) <= config()["antirrepeticion"]["equilibrio"] + 1
 
 
 def test_sin_musica_nunca():

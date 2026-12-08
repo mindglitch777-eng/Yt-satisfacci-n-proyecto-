@@ -14,7 +14,9 @@
   "ultimos": 50,
   "distancia_minima": 0.34,
   "max_mismo_formato_por_dia": 2,
-  "intentos": 60
+  "intentos": 60,
+  "equilibrio": 2,
+  "ventana_formato": 4
  },
  "exploracion": 0.1,
  "tonos": [

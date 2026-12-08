@@ -79,7 +79,8 @@
    "Every crush = {split} more balls",
    "1 ball vs the hydraulic press",
    "How many balls can the press make?"
-  ]
+  ],
+  "tono_ok": true
  },
  "mandibulas_x3": {
   "estado": "activo",
@@ -108,7 +109,8 @@
     1000,
     1400
    ]
-  }
+  },
+  "tono_ok": true
  },
  "sierra_x2": {
   "estado": "activo",
@@ -137,7 +139,8 @@
     800,
     1100
    ]
-  }
+  },
+  "tono_ok": true
  },
  "tijera_ritmo": {
   "estado": "activo",
@@ -166,7 +169,8 @@
     650,
     900
    ]
-  }
+  },
+  "tono_ok": true
  },
  "elipse_luz": {
   "estado": "activo",
@@ -189,7 +193,8 @@
    "ellipse",
    "light",
    "focus"
-  ]
+  ],
+  "tono_ok": true
  },
  "carrera_pisos": {
   "estado": "activo",
@@ -207,7 +212,8 @@
    "race",
    "floors",
    "who wins"
-  ]
+  ],
+  "tono_ok": true
  },
  "quien_llega": {
   "estado": "activo",
@@ -286,6 +292,7 @@
     "joy",
     "can"
    ]
-  }
+  },
+  "tono_ok": true
  }
 }

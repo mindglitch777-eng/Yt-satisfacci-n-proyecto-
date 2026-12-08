@@ -22,6 +22,9 @@ def clave(g, gen):
 
 
 def distancia(a, b):
+    """0 = mismo video, 1 = nada en común. Otro formato = otro video (los índices de hook/título no se comparan entre formatos)."""
+    if clave(a, "formato") != clave(b, "formato"):
+        return 1.0
     return round(sum(w for gen, w in PESO_GEN.items() if clave(a, gen) != clave(b, gen)), 4)
 
 
@@ -46,10 +49,12 @@ def _beta(pesos, gen, valor, rng):
     return rng.betavariate(a, b)
 
 
-def candidatos(rng, cfg):
-    """Genera un genoma al azar dentro de lo permitido (formatos activos + variantes aprobadas)."""
+def candidatos(rng, cfg, formato=None):
+    """Genera un genoma al azar dentro de lo permitido (formatos activos + variantes en rotación); opcionalmente de un formato."""
     cat = catalogo(solo_activos=True)
     bases = [(f, None) for f in cat] + [(c["formato"], c) for c in combos() if c["formato"] in cat]
+    if formato:
+        bases = [b for b in bases if b[0] == formato]
     if not bases:
         raise RuntimeError("no hay formatos activos en sistema/catalogo.json")
     f, combo = rng.choice(bases)
@@ -69,38 +74,61 @@ def puntaje(g, pesos, rng):
 
 
 def elegir(hist, hoy_genomas, rng=None, cfg=None):
-    """Elige el próximo genoma. Devuelve (genoma, avisos)."""
+    """Elige el próximo genoma en 2 pasos. Devuelve (genoma, avisos).
+    1) FORMATO: no repetir el anterior, tope por día, rotación pareja (nadie se adelanta más de `equilibrio`
+       videos al menos usado) y, entre los habilitados, el que más rinde según el aprendizaje (Thompson).
+    2) VERSIÓN: dentro de ese formato, la combinación de genes más distinta de sus últimos `ventana_formato` videos
+       (la distancia mínima se relaja solo para ese formato si tiene pocas combinaciones)."""
     cfg = cfg or config()
     rng = rng or random.Random()
     ar = cfg["antirrepeticion"]
     pesos = leer(PESOS, {})
-    recientes = [h.get("genoma", h) for h in hist[-ar["ultimos"]:]] + hoy_genomas
-    usados_seed = {h.get("genoma", h).get("seed") for h in hist}
-    n_activos = len(catalogo(solo_activos=True))
-    avisos, umbral = [], ar["distancia_minima"]
-    while umbral >= 0:
-        validos = []
-        for _ in range(ar["intentos"]):
-            g = candidatos(rng, cfg)
-            if g["seed"] in usados_seed:
-                continue
-            if g.get("prueba") and sum(1 for x in hoy_genomas if x.get("prueba")) >= cfg.get("pruebas_por_dia", 1):
-                continue
-            if n_activos > 1:
-                if sum(1 for x in hoy_genomas if x["formato"] == g["formato"]) >= ar["max_mismo_formato_por_dia"]:
-                    continue
-                if recientes and clave(recientes[-1], "formato") == g["formato"]:
-                    continue
-            if all(distancia(g, r) >= umbral for r in recientes):
-                validos.append(g)
-        if validos:
-            if rng.random() < cfg["exploracion"]:
-                return rng.choice(validos), avisos
-            return max(validos, key=lambda g: puntaje(g, pesos, rng)), avisos
+    recientes, vistos = [], set()
+    for x in [h.get("genoma", h) for h in hist[-ar["ultimos"]:]] + hoy_genomas:   # hoy puede venir también en hist
+        k = x.get("seed") or id(x)
+        if k not in vistos:
+            vistos.add(k); recientes.append(x)
+    usados_seed = {h.get("genoma", h).get("seed") for h in hist} | {g.get("seed") for g in hoy_genomas}
+    activos = list(catalogo(solo_activos=True))
+    if not activos:
+        raise RuntimeError("no hay formatos activos en sistema/catalogo.json")
+    avisos = []
+    # 1) formato
+    usos = {f: sum(1 for r in recientes if clave(r, "formato") == f) for f in activos}
+    hoy_n = {f: sum(1 for g in hoy_genomas if g.get("formato") == f) for f in activos}
+    ultimo = clave(recientes[-1], "formato") if recientes else None
+    hab = [f for f in activos if len(activos) == 1 or (f != ultimo and hoy_n[f] < ar["max_mismo_formato_por_dia"])] or activos
+    tope = min(usos[f] for f in hab) + ar.get("equilibrio", 2)
+    hab = [f for f in hab if usos[f] <= tope]
+    if rng.random() < cfg["exploracion"]:
+        formato = rng.choice(hab)
+    else:
+        formato = max(hab, key=lambda f: _beta(pesos, "formato", f, rng) - 0.15 * (usos[f] - min(usos[x] for x in hab)))
+    # 2) versión dentro del formato
+    mismo = [r for r in recientes if clave(r, "formato") == formato][-ar.get("ventana_formato", 4):]
+    cupo_prueba = sum(1 for x in hoy_genomas if x.get("prueba")) < cfg.get("pruebas_por_dia", 1)
+    cands = []
+    for _ in range(ar["intentos"]):
+        g = candidatos(rng, cfg, formato)
+        if g["seed"] in usados_seed or (g.get("prueba") and not cupo_prueba):
+            continue
+        cands.append((min((distancia(g, r) for r in mismo), default=1.0), g))
+    if not cands:
+        raise RuntimeError(f"no se pudo armar un genoma de {formato}")
+    umbral = ar["distancia_minima"]
+    while True:
+        validos = [g for d, g in cands if d >= umbral]
+        if validos or umbral <= 0:
+            break
         umbral = round(umbral - 0.08, 2)
-        avisos.append(f"anti-repetición: pocas combinaciones libres, bajo la distancia mínima a {umbral} "
-                      f"(sumá formatos o hooks al catálogo)")
-    raise RuntimeError("no se pudo elegir un genoma")
+    if not validos:
+        validos = [max(cands, key=lambda x: x[0])[1]]
+    if umbral < ar["distancia_minima"]:
+        avisos.append(f"anti-repetición: {formato} tiene pocas combinaciones (distancia bajada a {max(umbral, 0)}); "
+                      f"sumale hooks, títulos o variantes")
+    if rng.random() < cfg["exploracion"]:
+        return rng.choice(validos), avisos
+    return max(validos, key=lambda g: puntaje(g, pesos, rng)), avisos
 
 
 def genes_de(g):
