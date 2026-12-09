@@ -28,3 +28,8 @@
 - Semana 2026-W50: 3 variantes a prueba
 - híbridos en espera: faltan piezas en architect/parts/ (paso 6 de SISTEMA.md)
 <!-- /Arquitecto -->
+
+<!-- Aprendizaje -->
+## Aprendizaje
+- Última lectura: 2026-12-09T23:43+00:00 · métricas nuevas: 0 · videos evaluados: 0
+<!-- /Aprendizaje -->
