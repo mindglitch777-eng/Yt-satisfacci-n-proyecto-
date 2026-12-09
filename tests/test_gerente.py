@@ -28,7 +28,9 @@ def grabador(falla_qc=lambda g, n: False):
         os.makedirs(os.path.dirname(salida), exist_ok=True)
         open(salida, "wb").write(b"mp4")
         ok = not falla_qc(g, len(llamadas))
-        return {"ok": ok, "qc": {"lufs_ok": ok}, "lufs": -14.0, "true_peak_dbfs": -1.5, "seg_total": 1, "frames": 2400}
+        vara_ok = not getattr(falla_qc, "vara", None) or g["formato"] != falla_qc.vara
+        ok = ok and vara_ok
+        return {"ok": ok, "qc": {"lufs_ok": ok, "satisfactorio": vara_ok}, "vara": {"puntaje": 0.44, "fallas": ["x"]}, "lufs": -14.0, "true_peak_dbfs": -1.5, "seg_total": 1, "frames": 2400}
     grabar.llamadas = llamadas
     return grabar
 
@@ -116,3 +118,17 @@ def test_completa_solo_los_horarios_libres(monkeypatch):
     correr(monkeypatch, "--n", "2", yt=yt)
     code, hist, _ = correr(monkeypatch, yt=yt)
     assert code == 0 and len(hist) == 5 and len({h["publicar_en"] for h in hist}) == 5
+
+
+def test_formato_flojo_en_la_vara_se_cambia_por_otro_sin_perder_el_horario(monkeypatch):
+    primero = {}
+    def falla(g, n):
+        primero.setdefault("f", g["formato"]); falla.vara = primero["f"]
+        return False
+    falla.vara = None
+    grab = grabador(falla_qc=falla)
+    code, hist, estado = correr(monkeypatch, "--n", "3", "--sin-subir", grab=grab)
+    flojo = primero["f"]
+    assert code == 0 and len(hist) == 3
+    assert sum(1 for g in grab.llamadas if g["formato"] == flojo) == 1      # no se insiste con otra semilla
+    assert all(h["formato"] != flojo for h in hist) and "vara " + flojo in estado

@@ -73,12 +73,13 @@ def puntaje(g, pesos, rng):
     return sum(w * _beta(pesos, gen, clave(g, gen), rng) for gen, w in PESO_GEN.items())
 
 
-def elegir(hist, hoy_genomas, rng=None, cfg=None):
+def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     """Elige el próximo genoma en 2 pasos. Devuelve (genoma, avisos).
     1) FORMATO: no repetir el anterior, tope por día, rotación pareja (nadie se adelanta más de `equilibrio`
        videos al menos usado) y, entre los habilitados, el que más rinde según el aprendizaje (Thompson).
     2) VERSIÓN: dentro de ese formato, la combinación de genes más distinta de sus últimos `ventana_formato` videos
-       (la distancia mínima se relaja solo para ese formato si tiene pocas combinaciones)."""
+       (la distancia mínima se relaja solo para ese formato si tiene pocas combinaciones).
+    `evitar`: formatos que hoy no pasaron la vara de satisfacción (no se insiste con ellos)."""
     cfg = cfg or config()
     rng = rng or random.Random()
     ar = cfg["antirrepeticion"]
@@ -90,6 +91,7 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None):
             vistos.add(k); recientes.append(x)
     usados_seed = {h.get("genoma", h).get("seed") for h in hist} | {g.get("seed") for g in hoy_genomas}
     activos = list(catalogo(solo_activos=True))
+    activos = [f for f in activos if f not in evitar] or activos
     if not activos:
         raise RuntimeError("no hay formatos activos en sistema/catalogo.json")
     avisos = []

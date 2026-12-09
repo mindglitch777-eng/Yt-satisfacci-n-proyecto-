@@ -100,11 +100,12 @@ def main():
         print("Los horarios de las próximas 24 h ya tienen video: nada que hacer.")
         sys.exit(0)
     hoy_genomas, cortar_subida = [], a.sin_subir
+    flojos = set()                  # formatos que hoy no pasaron la vara: no se insiste con otra semilla
     for i, cuando in enumerate(slots):
         g = None
         for intento in range(3 + cfg["qc"]["reintentos"]):
-            if g is None or intento >= 1 + cfg["qc"]["reintentos"]:
-                g, av = elegir(hist, hoy_genomas, rng, cfg)
+            if g is None or g["formato"] in flojos or intento >= 1 + cfg["qc"]["reintentos"]:
+                g, av = elegir(hist, hoy_genomas, rng, cfg, evitar=flojos)
                 avisos += av
             else:
                 g = {**g, "seed": rng.randrange(1, 2 ** 31)}          # mismo genoma, otra semilla
@@ -117,6 +118,10 @@ def main():
             if inf.get("ok"):
                 break
             fallidos.append({"genoma": g, "qc": inf.get("qc"), "error": inf.get("error")})
+            if (inf.get("qc") or {}).get("satisfactorio") is False:
+                flojos.add(g["formato"])   # la semilla no cambia la estructura del formato: probar otro
+                vara = inf.get("vara") or {}
+                avisos.append(f"vara {g['formato']}: {vara.get('puntaje')} {vara.get('fallas')}")
             avisos.append(f"QC falló en {g['formato']} (seed {g['seed']}): "
                           f"{[k for k, v in (inf.get('qc') or {}).items() if not v] or inf.get('error')}")
         else:
