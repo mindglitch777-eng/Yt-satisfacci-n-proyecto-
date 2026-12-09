@@ -20,16 +20,20 @@ from publish.metadata import hacer
 from publish import upload as UP
 
 
-def horarios(cfg, n, ahora):
+def horarios(cfg, n, ahora, ocupados=()):
+    """Horarios de las próximas 24 h que todavía no tienen video. Idempotente: si la fábrica corre 2 veces
+    (o GitHub se saltea un cron y corre el siguiente), nunca programa 2 videos en el mismo horario."""
     tz = ZoneInfo(cfg["zona_horaria"])
     ahora = ahora.astimezone(tz)
+    ocup = {dt.datetime.fromisoformat(o).astimezone(dt.timezone.utc).replace(second=0, microsecond=0) for o in ocupados if o}
     res = []
     for hhmm in cfg["horarios_publicacion"]:
         h, m = map(int, hhmm.split(":"))
         t = ahora.replace(hour=h, minute=m, second=0, microsecond=0)
         if t < ahora + dt.timedelta(minutes=30):
             t += dt.timedelta(days=1)
-        res.append(t)
+        if t.astimezone(dt.timezone.utc) not in ocup:
+            res.append(t)
     return sorted(res)[:n]
 
 
@@ -91,7 +95,10 @@ def main():
     ahora = dt.datetime.now(dt.timezone.utc)
     hoy = ahora.astimezone(ZoneInfo(cfg["zona_horaria"])).date().isoformat()
     rng = random.Random(f"{hoy}-{len(hist)}")
-    slots = horarios(cfg, n, ahora)
+    slots = horarios(cfg, n, ahora, [h.get("publicar_en") for h in hist if h.get("estado") in ("subido", "sin_subir")])
+    if not slots:
+        print("Los horarios de las próximas 24 h ya tienen video: nada que hacer.")
+        sys.exit(0)
     hoy_genomas, cortar_subida = [], a.sin_subir
     for i, cuando in enumerate(slots):
         g = None

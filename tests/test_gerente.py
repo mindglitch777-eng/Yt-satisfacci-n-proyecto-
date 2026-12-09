@@ -100,3 +100,19 @@ def test_historial_se_guarda_despues_de_cada_video(monkeypatch):
     with pytest.raises(KeyboardInterrupt):
         GER.main()
     assert len(leer(HISTORIAL, [])) == 1
+
+
+def test_correr_dos_veces_no_duplica_horarios(monkeypatch):
+    """Red de seguridad: varios crons por día. La 2.ª corrida no programa nada nuevo ni repite un horario."""
+    yt = FalsoYouTube()
+    correr(monkeypatch, yt=yt)
+    code, hist, _ = correr(monkeypatch, yt=yt)
+    assert code == 0 and len(hist) == 5 and len(yt.subidos) == 5
+    assert len({h["publicar_en"] for h in hist}) == 5
+
+
+def test_completa_solo_los_horarios_libres(monkeypatch):
+    yt = FalsoYouTube()
+    correr(monkeypatch, "--n", "2", yt=yt)
+    code, hist, _ = correr(monkeypatch, yt=yt)
+    assert code == 0 and len(hist) == 5 and len({h["publicar_en"] for h in hist}) == 5

@@ -2,6 +2,8 @@ name: Fábrica (videos del día)
 on:
   schedule:
     - cron: "17 9 * * *"        # 06:17 en Argentina: graba, revisa y programa los videos del día
+    - cron: "47 13 * * *"       # red de seguridad: si GitHub se salteó el anterior, completa los horarios libres
+    - cron: "27 19 * * *"       # (idempotente: si ya está todo programado, termina sin hacer nada)
   workflow_dispatch:
     inputs:
       n: { description: "Cuántos videos (vacío = config.videos_por_dia)", required: false }
