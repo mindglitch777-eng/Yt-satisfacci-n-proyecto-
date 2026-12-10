@@ -1469,5 +1469,58 @@
    "seg_total": 144.2,
    "frames": 2400
   }
+ },
+ {
+  "fecha": "2026-12-10",
+  "slot": 0,
+  "formato": "prensa_x3",
+  "serie": "Press",
+  "parte": 1,
+  "genoma": {
+   "formato": "prensa_x3",
+   "combo": "prensa_x3-variante-2026-12-08-2",
+   "seed": 1413387865,
+   "prueba": true,
+   "tono": 90,
+   "hook": null,
+   "acento": null,
+   "controles": {
+    "split": 3,
+    "target": 9000,
+    "cap": 900,
+    "t1": "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"
+   },
+   "titulo": 2,
+   "pagina": {}
+  },
+  "meta": {
+   "title": "How many balls can the press make? | Press #1 #shorts",
+   "description": "A hydraulic press slams down inside a box; every ball it crushes comes back as three.\n\nPress — part 1. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "x3",
+    "shorts",
+    "ball simulation",
+    "press",
+    "oddly satisfying",
+    "satisfying",
+    "asmr physics",
+    "satisfying video",
+    "physics simulation",
+    "crush"
+   ]
+  },
+  "titulo": "How many balls can the press make? | Press #1 #shorts",
+  "archivo": "release/2026-12-10_1_prensa_x3.mp4",
+  "release_tag": "videos-2026-12-10",
+  "publicar_en": "2026-12-11T01:49:00+00:00",
+  "video_id": "1-k-OJ4BviU",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 231.6,
+   "frames": 2712
+  }
  }
 ]
