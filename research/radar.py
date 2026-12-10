@@ -103,6 +103,30 @@ def analizar(videos, canales):
     return sorted(videos, key=lambda v: -(v["velocidad"] * (v["outlier"] or 1)))
 
 
+def sumar_referencias(top, falso=False, n=8):
+    """D7: las portadas de los mejores outliers pasan a reference/virales/radar/ + una línea en RADAR_REFS.md
+    (para armar la ficha hace falta sumarles los fotogramas 25/50/75 % y el análisis segundo a segundo)."""
+    carpeta = P("reference", "virales", "radar")
+    os.makedirs(carpeta, exist_ok=True)
+    indice = os.path.join(carpeta, "RADAR_REFS.md")
+    ya = open(indice, encoding="utf-8").read() if os.path.exists(indice) else "# Referencias nuevas del radar\n\n"
+    nuevas = []
+    for v in top[:n]:
+        if v["id"] in ya or (v["outlier"] or 0) < 3:
+            continue
+        if not falso:
+            try:
+                urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", os.path.join(carpeta, f"{v['id']}.jpg"))
+            except Exception:
+                continue
+        nuevas.append(f"- {dt.date.today().isoformat()} · [{v['titulo'][:70]}]({v['url']}) · {v['vistas']:,} vistas · "
+                      f"{v['outlier']}× · {', '.join(v['mecanicas']) or '?'}")
+    if nuevas:
+        with open(indice, "w", encoding="utf-8") as f:
+            f.write(ya + "\n".join(nuevas) + "\n")
+    return nuevas
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--falso", action="store_true")
@@ -121,6 +145,7 @@ def main():
         guardar(P("research", "canales.json"), can)
     semana = dt.date.today().strftime("%G-W%V")
     guardar(D("research", "radar", f"{semana}.json"), top)
+    refs = sumar_referencias(top, a.falso) if not a.falso else []
     faltan = {}
     for v in top:
         for m in v["falta"]:
@@ -135,7 +160,8 @@ def main():
           for m, vs in sorted(faltan.items(), key=lambda x: -len(x[1]))] or ["- Ninguna: todo lo que explota ya lo podemos hacer."]
     with open(D("RADAR.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
-    anotar_estado("Radar", [f"- Semana {semana}: {len(videos)} videos, piezas que faltan: {', '.join(faltan) or 'ninguna'}"])
+    anotar_estado("Radar", [f"- Semana {semana}: {len(videos)} videos, piezas que faltan: {', '.join(faltan) or 'ninguna'}"
+                            f" · referencias nuevas en reference/virales/radar/: {len(refs)}"])
     print(f"radar {semana}: {len(top)} outliers, faltan {list(faltan)}")
 
 

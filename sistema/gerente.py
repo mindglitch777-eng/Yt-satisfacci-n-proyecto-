@@ -20,6 +20,12 @@ from publish.metadata import hacer
 from publish import upload as UP
 
 
+# fallas que dependen del formato (otra semilla no las arregla) y fallas de ese genoma puntual (sección D2)
+DE_FORMATO = {"satisfactorio", "ficha_completa", "duracion_14_33", "evento_antes_3s", "gancho_y_contador",
+              "final_en_ultimo_15", "composicion_como_ref"}
+DE_GENOMA = {"huella_unica", "paleta_distinta"}
+
+
 def horarios(cfg, n, ahora, ocupados=()):
     """Horarios de las próximas 24 h que todavía no tienen video. Idempotente: si la fábrica corre 2 veces
     (o GitHub se saltea un cron y corre el siguiente), nunca programa 2 videos en el mismo horario."""
@@ -109,6 +115,12 @@ def main():
                 avisos += av
             else:
                 g = {**g, "seed": rng.randrange(1, 2 ** 31)}          # mismo genoma, otra semilla
+            serie = catalogo()[g["formato"]].get("serie", g["formato"])
+            parte = 1 + sum(1 for h in hist if h.get("serie") == serie)
+            piezas = (catalogo()[g["formato"]].get("viral") or {}).get("piezas_serie")
+            if piezas:                                                   # D5: Part N cambia una pieza y anuncia la próxima
+                g = {**g, "pagina": {**g.get("pagina", {}), "parte": parte, "pieza": piezas[(parte - 1) % len(piezas)],
+                                     "proxima": piezas[parte % len(piezas)]}}
             base = os.path.join(a.salida, f"{hoy}_{i + 1}_{g['formato']}")
             try:
                 from render.record import grabar
@@ -118,23 +130,27 @@ def main():
             if inf.get("ok"):
                 break
             fallidos.append({"genoma": g, "qc": inf.get("qc"), "error": inf.get("error")})
-            if (inf.get("qc") or {}).get("satisfactorio") is False:
+            g_f = g["formato"]
+            malos = {k for k, v in (inf.get("qc") or {}).items() if not v}
+            if malos & DE_FORMATO:
                 flojos.add(g["formato"])   # la semilla no cambia la estructura del formato: probar otro
                 vara = inf.get("vara") or {}
-                avisos.append(f"vara {g['formato']}: {vara.get('puntaje')} {vara.get('fallas')}")
+                if "satisfactorio" in malos:
+                    avisos.append(f"vara {g['formato']}: {vara.get('puntaje')} {vara.get('fallas')}")
+            elif malos and malos <= DE_GENOMA:
+                g = None                   # se ve igual a otro o repite paleta: otro genoma del mismo formato
+            avisos += [f"{g_f}: {n}" for n in inf.get("notas_virales", [])]
             avisos.append(f"QC falló en {g['formato']} (seed {g['seed']}): "
                           f"{[k for k, v in (inf.get('qc') or {}).items() if not v] or inf.get('error')}")
         else:
             avisos.append(f"slot {i + 1}: ningún intento pasó el control de calidad, se saltea")
             continue
         hoy_genomas.append(g)
-        serie = catalogo()[g["formato"]].get("serie", g["formato"])
-        parte = 1 + sum(1 for h in hist if h.get("serie") == serie)
         meta = hacer(g, parte)
         reg = {"fecha": hoy, "slot": i, "formato": g["formato"], "serie": serie, "parte": parte, "genoma": g, "meta": meta,
                "titulo": meta["title"], "archivo": os.path.relpath(base + ".mp4", ROOT), "release_tag": a.release_tag,
                "publicar_en": cuando.astimezone(dt.timezone.utc).isoformat(), "video_id": None, "estado": "sin_subir",
-               "qc": {k: inf.get(k) for k in ("lufs", "true_peak_dbfs", "seg_total", "frames")}}
+               "qc": {k: inf.get(k) for k in ("lufs", "true_peak_dbfs", "seg_total", "frames", "huella", "matiz", "matiz_fuerza")}}
         if not cortar_subida and UP.hay_credenciales():
             try:
                 reg["video_id"] = UP.subir(base + ".mp4", meta, cuando.astimezone(dt.timezone.utc))

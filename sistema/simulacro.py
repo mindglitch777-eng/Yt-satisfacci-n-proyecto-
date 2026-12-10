@@ -33,7 +33,7 @@ def main():
     os.environ["SISTEMA_DATOS"] = SIM
     os.environ["SISTEMA_COMBOS"] = COMBOS_SIM
     from sistema import genoma as G
-    from sistema.comun import config, leer, guardar
+    from sistema.comun import catalogo, config, leer, guardar
     from sistema.gerente import horarios
     cfg = config()
 
@@ -46,9 +46,10 @@ def main():
     print(f"  12 genomas, distancia mínima entre ellos {min(ds):.2f}, media {sum(ds) / len(ds):.2f}")
     if len({json.dumps(h["genoma"], sort_keys=True) for h in hist}) != 12:
         fallas.append("genomas repetidos")
-    hs = horarios(cfg, 5, dt.datetime.now(dt.timezone.utc))
+    n_h = len(cfg["horarios_publicacion"])
+    hs = horarios(cfg, n_h, dt.datetime.now(dt.timezone.utc))
     print(f"  horarios de hoy: {[h.strftime('%d %H:%M') for h in hs]}")
-    if len(hs) != 5 or hs != sorted(hs):
+    if len(hs) != n_h or hs != sorted(hs):
         fallas.append("horarios")
 
     paso("Gerente: 2 videos de 3 s, sin subir", ["sistema.gerente", "--simulacro"])
@@ -96,7 +97,19 @@ def main():
     print(f"  día simulado: {n_p} de {len(hoy)} videos son variantes a prueba (cupo {cfg.get('pruebas_por_dia', 1)})")
     if n_p > cfg.get("pruebas_por_dia", 1):
         fallas.append("se pasó el cupo de pruebas por día")
-    paso("Alta de un formato (capas_x2, 3 s)", ["sistema.alta", "capas_x2", "--dur", "3"])
+    from sistema.ficha import faltantes_ficha
+    cat = catalogo(solo_activos=True)
+    con_ficha = [f for f in cat if not faltantes_ficha(cat[f])]
+    sin_ficha = [f for f in cat if faltantes_ficha(cat[f])]
+    if con_ficha:
+        paso(f"Alta de un formato ({con_ficha[0]}, 3 s)", ["sistema.alta", con_ficha[0], "--dur", "3"])
+    if sin_ficha:                                         # D1: sin ficha viral el alta se niega
+        print(f"\n▶ D1: el alta rechaza un formato sin ficha ({sin_ficha[0]})")
+        r = subprocess.run([sys.executable, "-m", "sistema.alta", sin_ficha[0], "--dur", "3"], cwd=ROOT, env=ENV,
+                           capture_output=True, text=True)
+        print("  " + (r.stdout + r.stderr).strip()[-300:])
+        if r.returncode == 0 or "ficha viral" not in r.stdout + r.stderr:
+            fallas.append("D1: el alta aceptó un formato sin ficha")
 
     print("\n" + ("✅ SIMULACRO OK" if not fallas else f"❌ FALLÓ: {fallas}") + f"   (resultados en {SIM})")
     print(open(os.path.join(SIM, "sistema", "ESTADO.md")).read())

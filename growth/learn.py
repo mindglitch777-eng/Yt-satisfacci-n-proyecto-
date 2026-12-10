@@ -1,8 +1,10 @@
-"""APRENDIZAJE (diario): cómo le fue a cada video → pesos de cada pieza del genoma → reporte.
+"""APRENDIZAJE (cada 3 h): cómo le fue a cada video → pesos de cada pieza del genoma → reporte.
 
     python -m growth.learn                 # lo que corre el workflow
     python -m growth.learn --falso         # simula métricas (para probar sin YouTube)
 
+0. A las 6 h (Data API, casi en vivo): < 50 vistas → la combinación (formato+variante+gancho+título) va a
+   growth/combinaciones.json "lista_negra" y no se vuelve a elegir; > 1K → "ganadora" (se prefiere).
 1. Para cada video subido, a las 48 h y a los 7 días, lee YouTube Analytics: vistas, retención (averageViewPercentage),
    duración media, suscriptores ganados, likes y comentarios. Si el token no tiene permiso de Analytics, usa la Data API
    (vistas, likes, comentarios) y avisa.
@@ -12,8 +14,8 @@
 4. Escribe growth/REPORTE.md: qué piezas ganan, qué videos superaron 2× la mediana y qué probar.
 """
 import argparse, os, datetime as dt, math, random, statistics
-from sistema.comun import (METRICAS, PESOS, D, anotar_estado, config, guardar, historial, leer)
-from sistema.genoma import genes_de
+from sistema.comun import (COMBINACIONES, METRICAS, PESOS, D, anotar_estado, config, guardar, historial, leer)
+from sistema.genoma import combinacion, genes_de
 
 CAMPOS = "views,averageViewPercentage,averageViewDuration,subscribersGained,likes,comments"
 
@@ -51,6 +53,39 @@ def leer_analytics(ids_fechas, falso=False):
     return out, aviso
 
 
+def leer_vistas(ids, falso=False):
+    """Vistas al momento (Data API: casi en vivo; Analytics tarda ~2 días en tener datos)."""
+    if falso:
+        r = random.Random(len(ids))
+        return {v: int(r.lognormvariate(5, 1.5)) for v in ids}
+    from publish.upload import credenciales, hay_credenciales
+    if not ids or not hay_credenciales():
+        return {}
+    from googleapiclient.discovery import build
+    yt, out = build("youtube", "v3", credentials=credenciales(), cache_discovery=False), {}
+    for i in range(0, len(ids), 50):
+        for it in yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            out[it["id"]] = int(it["statistics"].get("viewCount", 0))
+    return out
+
+
+def clasificar_temprano(hist, metr, combs, cfg):
+    """D6: a las 6 h, < 50 vistas → la combinación va a lista negra; > 1K → ganadora. Devuelve notas."""
+    p, notas = cfg["puntaje"], []
+    negra, gan = set(combs.get("lista_negra", [])), set(combs.get("ganadoras", []))
+    for h in hist:
+        lec = metr.get(h.get("video_id") or "", {}).get(str(p.get("lectura_temprana_horas", 6)))
+        if not lec or "views" not in lec:
+            continue
+        k = combinacion(h["genoma"])
+        if lec["views"] < p.get("lista_negra_vistas", 50) and k not in negra and k not in gan:
+            negra.add(k); notas.append(f"lista negra: {k} ({lec['views']} vistas a las 6 h · «{h['titulo']}»)")
+        elif lec["views"] > p.get("ganadora_vistas", 1000) and k not in gan:
+            gan.add(k); negra.discard(k); notas.append(f"ganadora: {k} ({lec['views']} vistas a las 6 h · «{h['titulo']}»)")
+    combs["lista_negra"], combs["ganadoras"] = sorted(negra), sorted(gan)
+    return notas
+
+
 def puntaje(m, cfg):
     ret = (m.get("averageViewPercentage") or 50) / 100
     return ret * math.log10((m.get("views") or 0) + 1) + (m.get("subscribersGained") or 0) * cfg["puntaje"]["peso_suscriptores"]
@@ -62,8 +97,11 @@ def recalcular_pesos(hist, metr, cfg):
         snaps = metr.get(h.get("video_id") or "", {})
         if not snaps:
             continue
-        ult = snaps[max(snaps, key=int)]
-        peso = 1.0 if int(max(snaps, key=int)) >= 168 else 0.5     # una lectura de 48 h vale la mitad que una de 7 días
+        largas = {k: v for k, v in snaps.items() if int(k) >= 48}     # la lectura de 6 h solo decide lista negra/ganadora
+        if not largas:
+            continue
+        ult = largas[max(largas, key=int)]
+        peso = 1.0 if int(max(largas, key=int)) >= 168 else 0.5     # una lectura de 48 h vale la mitad que una de 7 días
         eval_.append((h, puntaje(ult, cfg), peso, ult))
     pesos = {}
     if len(eval_) < 4:
@@ -138,17 +176,27 @@ def main():
         if not h.get("video_id") or not h.get("publicar_en"):
             continue
         edad = (ahora - dt.datetime.fromisoformat(h["publicar_en"])).total_seconds() / 3600
-        for corte in cfg["puntaje"]["evaluar_a_las_horas"]:
+        for corte in [cfg["puntaje"].get("lectura_temprana_horas", 6)] + cfg["puntaje"]["evaluar_a_las_horas"]:
             if edad >= corte and str(corte) not in metr.get(h["video_id"], {}):
                 pedir[h["video_id"]] = (h["publicar_en"], corte)
+    temprano = str(cfg["puntaje"].get("lectura_temprana_horas", 6))
+    pedir_6h = [v for v, (_, c) in pedir.items() if str(c) == temprano]
+    pedir = {v: x for v, x in pedir.items() if str(x[1]) != temprano}
+    vistas = leer_vistas(pedir_6h, a.falso)
+    for v, n in vistas.items():
+        metr.setdefault(v, {})[temprano] = {"views": n, "leido": ahora.isoformat(timespec="minutes")}
     datos, aviso = leer_analytics({v: f for v, (f, _) in pedir.items()}, a.falso)
     for v, m in datos.items():
         metr.setdefault(v, {})[str(pedir[v][1])] = {**m, "leido": ahora.isoformat(timespec="minutes")}
     guardar(METRICAS, metr)
+    combs = leer(COMBINACIONES, {})
+    notas_6h = clasificar_temprano(hist, metr, combs, cfg)
+    if notas_6h:
+        guardar(COMBINACIONES, combs)
     pesos, eval_, med = recalcular_pesos(hist, metr, cfg)
     if pesos:
         guardar(PESOS, pesos)
-    avisos = [aviso] if aviso else []
+    avisos = ([aviso] if aviso else []) + notas_6h
     from sistema.comun import COMBOS, combos
     cs, notas = decidir_pruebas(combos(False), eval_, cfg)
     if notas:

@@ -4,7 +4,9 @@ import pytest
 import render.record as REC
 from publish import upload as UP
 from sistema import gerente as GER
-from sistema.comun import ESTADO, HISTORIAL, leer
+from sistema.comun import ESTADO, HISTORIAL, P, leer
+
+N_DIA = len(json.load(open(P('sistema', 'config.json')))['horarios_publicacion'])          # 2 por día (sección D4)
 
 
 class FalsoYouTube:
@@ -48,11 +50,12 @@ def correr(monkeypatch, *args, yt=None, grab=None, creds=True):
 
 def test_dia_normal_sube_y_programa_en_orden(monkeypatch):
     yt = FalsoYouTube()
-    code, hist, estado = correr(monkeypatch, "--n", "4", yt=yt)
-    assert code == 0 and [h["estado"] for h in hist] == ["subido"] * 4
+    code, hist, estado = correr(monkeypatch, yt=yt)
+    assert code == 0 and [h["estado"] for h in hist] == ["subido"] * N_DIA
     horas = [c for _, _, c in yt.subidos]
     assert horas == sorted(horas) and horas[0] > dt.datetime.now(dt.timezone.utc)
-    assert len({h["genoma"]["seed"] for h in hist}) == 4 and "Videos hechos: 4/4" in estado
+    assert len({h["genoma"]["seed"] for h in hist}) == N_DIA and f"Videos hechos: {N_DIA}/{N_DIA}" in estado
+    assert len({h["formato"] for h in hist}) == N_DIA                    # D4: formatos distintos en el día
 
 
 def test_sin_credenciales_quedan_en_release(monkeypatch):
@@ -63,8 +66,8 @@ def test_sin_credenciales_quedan_en_release(monkeypatch):
 
 def test_cuota_agotada_corta_la_subida_y_no_pierde_videos(monkeypatch):
     yt = FalsoYouTube(fallar_en=2, tipo="cuota")
-    code, hist, estado = correr(monkeypatch, "--n", "4", yt=yt)
-    assert [h["estado"] for h in hist] == ["subido", "sin_subir", "sin_subir", "sin_subir"]
+    code, hist, estado = correr(monkeypatch, yt=yt)
+    assert [h["estado"] for h in hist] == ["subido"] + ["sin_subir"] * (N_DIA - 1)
     assert yt.n == 2                                           # después de la cuota no reintenta en la misma corrida
 
 
@@ -109,15 +112,15 @@ def test_correr_dos_veces_no_duplica_horarios(monkeypatch):
     yt = FalsoYouTube()
     correr(monkeypatch, yt=yt)
     code, hist, _ = correr(monkeypatch, yt=yt)
-    assert code == 0 and len(hist) == 5 and len(yt.subidos) == 5
-    assert len({h["publicar_en"] for h in hist}) == 5
+    assert code == 0 and len(hist) == N_DIA and len(yt.subidos) == N_DIA
+    assert len({h["publicar_en"] for h in hist}) == N_DIA
 
 
 def test_completa_solo_los_horarios_libres(monkeypatch):
     yt = FalsoYouTube()
-    correr(monkeypatch, "--n", "2", yt=yt)
+    correr(monkeypatch, "--n", "1", yt=yt)
     code, hist, _ = correr(monkeypatch, yt=yt)
-    assert code == 0 and len(hist) == 5 and len({h["publicar_en"] for h in hist}) == 5
+    assert code == 0 and len(hist) == N_DIA and len({h["publicar_en"] for h in hist}) == N_DIA
 
 
 def test_formato_flojo_en_la_vara_se_cambia_por_otro_sin_perder_el_horario(monkeypatch):
@@ -127,8 +130,8 @@ def test_formato_flojo_en_la_vara_se_cambia_por_otro_sin_perder_el_horario(monke
         return False
     falla.vara = None
     grab = grabador(falla_qc=falla)
-    code, hist, estado = correr(monkeypatch, "--n", "3", "--sin-subir", grab=grab)
+    code, hist, estado = correr(monkeypatch, "--sin-subir", grab=grab)
     flojo = primero["f"]
-    assert code == 0 and len(hist) == 3
+    assert code == 0 and len(hist) == N_DIA
     assert sum(1 for g in grab.llamadas if g["formato"] == flojo) == 1      # no se insiste con otra semilla
     assert all(h["formato"] != flojo for h in hist) and "vara " + flojo in estado

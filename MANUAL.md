@@ -66,3 +66,13 @@ Claude Code solo se usa para construir las fases de `ARQUITECTURA_V3.md`.
 4. **Aprendizaje**: con ≥3 videos medidos, una variante que rinde ≥90% de su formato base queda **aprobada**;
    si rinde <70% queda **retirada**; a los 6 videos se decide sí o sí (≥80% = aprobada). Umbrales en `config.pruebas`.
 5. ¿Querés volver a aprobar a mano? `"aprobacion_humana": true` en `sistema/config.json` y el arquitecto vuelve a abrir PRs.
+
+## Reglas virales (sección D de `reference/virales/FORMATOS_VIRALES.md`)
+- **D1** `sistema/alta.py` no da de alta un formato sin ficha `viral` en el catálogo: `ref` (captura en `reference/virales/`), `timeline`, `ganchos` (2 líneas), `contador` con meta y `final`.
+- **D2** QC extra (`sistema/ficha.py`): 14–33 s · evento antes del seg 3 · gancho + contador con meta · final en el último 15 % · pHash distinto de lo publicado · paleta a ≥ 60° de los últimos 5 del formato. La página lo cuenta con `window.__ev('hud'|'evento'|'final', {...})`.
+- **D3** Cada video deja `release/qc_<formato>.jpg` (referencia arriba, nuestro video abajo, mismos momentos) y se mide la composición (fondo, ancho y alto de la arena). Si no se parece, se rehace con otro formato.
+- **D4** 2 videos por día (12:07 y 20:37), de formatos distintos; el mismo formato, máx. 1 vez cada 3 días.
+- **D5** Formatos con `viral.piezas_serie`: "PART N" cambia una pieza y anuncia la próxima.
+- **D6** El aprendizaje corre cada 3 h: a las 6 h, < 50 vistas → la combinación va a `growth/combinaciones.json` (lista negra); > 1K → ganadora.
+- **D7** El radar semanal busca con las 5 frases de la sección D7 y guarda portadas nuevas en `reference/virales/radar/`.
+- Transición: `config.qc.virales.modo = "solo_con_ficha"` (los formatos sin ficha siguen con el QC viejo) → pasa a `"estricto"` cuando todos tengan ficha.

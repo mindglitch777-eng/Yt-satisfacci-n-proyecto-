@@ -1,22 +1,20 @@
 {
  "_doc": "Perillas del sistema. Todo lo demás se ajusta solo. Ver MANUAL.md.",
- "videos_por_dia": 5,
+ "videos_por_dia": 2,
  "zona_horaria": "America/Argentina/Buenos_Aires",
  "horarios_publicacion": [
   "12:07",
-  "15:13",
-  "18:21",
-  "20:37",
-  "22:49"
+  "20:37"
  ],
  "idioma": "en",
  "antirrepeticion": {
   "ultimos": 50,
   "distancia_minima": 0.34,
-  "max_mismo_formato_por_dia": 2,
+  "max_mismo_formato_por_dia": 1,
   "intentos": 60,
   "equilibrio": 2,
-  "ventana_formato": 4
+  "ventana_formato": 4,
+  "dias_entre_mismo_formato": 3
  },
  "exploracion": 0.1,
  "tonos": [
@@ -36,25 +34,41 @@
   "brillo_min": 3,
   "movimiento_min": 0.15,
   "reintentos": 2,
-  "vara_piso": 0.6
+  "vara_piso": 0.6,
+  "virales": {
+   "_doc": "Sección D de reference/virales/FORMATOS_VIRALES.md. modo: 'estricto' (todo formato) o 'solo_con_ficha' (transición: los formatos sin ficha viral siguen con el QC viejo).",
+   "modo": "solo_con_ficha",
+   "duracion": [
+    14,
+    33
+   ],
+   "primer_evento_s": 3.0,
+   "final_ultimo": 0.15,
+   "huella_bits": 6,
+   "paleta_grados": 60,
+   "matiz_fuerza_min": 0.35
+  }
  },
  "puntaje": {
   "peso_suscriptores": 0.5,
   "evaluar_a_las_horas": [
    48,
    168
-  ]
+  ],
+  "lectura_temprana_horas": 6,
+  "lista_negra_vistas": 50,
+  "ganadora_vistas": 1000
  },
  "arquitecto": {
   "candidatos_por_semana": 3
  },
  "radar": {
   "palabras": [
-   "satisfying ball",
-   "balls multiply",
-   "physics simulation",
-   "satisfying physics",
-   "marble simulation"
+   "satisfying ball physics simulation",
+   "bouncing ball inside circle escape",
+   "marble race countries battle",
+   "every hit doubles the balls",
+   "brainrot ball battle physics"
   ],
   "dias": 14,
   "max_busquedas": 5

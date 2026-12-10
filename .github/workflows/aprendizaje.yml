@@ -1,7 +1,7 @@
 name: Aprendizaje (métricas → pesos)
 on:
   schedule:
-    - cron: "43 8 * * *"        # antes de la fábrica: así elige con los pesos del día
+    - cron: "43 */3 * * *"      # cada 3 h: la lectura de las 6 h (lista negra / ganadoras) llega a tiempo
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: escribe-en-main, cancel-in-progress: false }

@@ -1,7 +1,8 @@
 // Graba una página aprobada cuadro a cuadro con reloj virtual (no depende de la velocidad del runner).
 // No toca la página: antes de que cargue reemplaza el reloj (requestAnimationFrame/performance.now),
 // Math.random (semilla) y AudioContext (por un OfflineAudioContext cuyo currentTime es el tiempo virtual),
-// y deja window.__GENOME (genes que la página puede leer si quiere) y window.__EVENTS (eventos que la página puede anotar).
+// y deja window.__GENOME (genes que la página puede leer si quiere) y window.__EVENTS / window.__ev(tipo, datos)
+// (eventos con su segundo de video: los usa el QC viral, ver sistema/ficha.py).
 // Uso: node render/recorder.mjs trabajo.json
 //   {html, dur, fps, seed, inicio, controles:{id:valor}, genoma:{}, video, audio, eventos, workers, filtro, overlay}
 // En paralelo: cada worker repite la simulación desde 0 sin capturar (~0,2 ms/cuadro) y graba solo su tramo.
@@ -31,6 +32,8 @@ const init = `(() => {
   window.cancelAnimationFrame = id => { cbs = cbs.filter(c => c[0] !== id); };
   performance.now = () => vnow;
   window.__atime = 0;
+  // la página anota lo que muestra: __ev('hud', {l1, l2, contador, meta}) · __ev('evento', {que}) · __ev('final', {texto})
+  window.__ev = (tipo, datos) => window.__EVENTS.push({ t: Math.max(0, Math.round(vnow - 1000) / 1000), tipo, ...(datos || {}) });
   window.__tick = ms => { vnow = ms; const l = cbs; cbs = []; for (const [, cb] of l) cb(ms); };
   function VAC() {
     if (window.__ac) return window.__ac;

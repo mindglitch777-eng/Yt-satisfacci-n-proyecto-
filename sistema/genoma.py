@@ -5,8 +5,8 @@ Genes: formato, combo (variante aprobada por el Arquitecto), tono, hook, acento,
 - Anti-repetición: se descarta todo genoma a menos de `distancia_minima` de alguno de los últimos N publicados.
 - Elección: Thompson sampling sobre growth/weights.json (lo que retuvo sale más) + exploración pura.
 """
-import itertools, json, random
-from sistema.comun import catalogo, combos, config, leer, PESOS
+import datetime as dt, itertools, json, random
+from sistema.comun import catalogo, combos, config, hoy_local, leer, COMBINACIONES, PESOS
 
 PESO_GEN = {"formato": .30, "combo": .20, "tono": .12, "hook": .14, "controles": .10, "titulo": .08, "acento": .06}
 
@@ -30,6 +30,9 @@ def distancia(a, b):
 
 def espacio(fmt_id, fmt, cfg, combo=None):
     """Todos los valores posibles de cada gen para un formato (o una variante aprobada)."""
+    ganchos = (fmt.get("viral") or {}).get("ganchos")
+    if ganchos and not fmt.get("hook_zona"):            # formato viral: la página dibuja el gancho de 2 líneas
+        fmt = {**fmt, "hooks": [" / ".join(x) for x in ganchos], "hook_zona": "pagina"}
     hooks = (combo or {}).get("hooks") or fmt.get("hooks") or []
     titulos = (combo or {}).get("titulos") or fmt.get("titulos") or []
     ctl = {**fmt.get("controles", {}), **(combo or {}).get("controles_fijos", {})}
@@ -37,7 +40,7 @@ def espacio(fmt_id, fmt, cfg, combo=None):
     return {
         "tono": cfg["tonos"] if fmt.get("tono_ok") else [0],
         "hook": list(range(len(hooks))) if fmt.get("hook_zona") and hooks else [None],
-        "acento": list(range(6)) if fmt.get("hook_zona") and hooks else [None],
+        "acento": list(range(6)) if fmt.get("hook_zona") not in (None, "pagina") and hooks else [None],
         "controles": [dict(zip(ctl, vs)) for vs in itertools.product(*ctl.values())] or [{}],
         "titulo": list(range(max(1, len(titulos)))),
         "_hooks": hooks, "_titulos": titulos,
@@ -62,10 +65,14 @@ def candidatos(rng, cfg, formato=None):
     g = {"formato": f, "combo": combo["id"] if combo else "base", "seed": rng.randrange(1, 2 ** 31),
          **({"prueba": True} if combo and combo.get("estado") == "prueba" else {}),
          **{k: rng.choice(v) for k, v in e.items() if not k.startswith("_")}}
-    if g["hook"] is not None:
-        g["hook_texto"] = e["_hooks"][g["hook"]]
+    ganchos = (cat[f].get("viral") or {}).get("ganchos")
     if combo:
         g["pagina"] = combo.get("pagina", {})
+    if g["hook"] is not None and ganchos and not cat[f].get("hook_zona"):
+        g["acento"] = None
+        g["pagina"] = {**g.get("pagina", {}), "l1": ganchos[g["hook"]][0], "l2": ganchos[g["hook"]][1]}
+    elif g["hook"] is not None:
+        g["hook_texto"] = e["_hooks"][g["hook"]]
     return g
 
 
@@ -99,7 +106,23 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     usos = {f: sum(1 for r in recientes if clave(r, "formato") == f) for f in activos}
     hoy_n = {f: sum(1 for g in hoy_genomas if g.get("formato") == f) for f in activos}
     ultimo = clave(recientes[-1], "formato") if recientes else None
-    hab = [f for f in activos if len(activos) == 1 or (f != ultimo and hoy_n[f] < ar["max_mismo_formato_por_dia"])] or activos
+    hab = [f for f in activos if f != ultimo] or activos
+    hab = [f for f in hab if hoy_n[f] < ar["max_mismo_formato_por_dia"]] or hab
+    dias = ar.get("dias_entre_mismo_formato", 0)               # D4: el mismo formato, máx. 1 vez cada N días
+    if dias:
+        hoy = hoy_local(cfg).date()
+        ult = {}
+        for h in hist:
+            if h.get("fecha") and h.get("estado") in ("subido", "sin_subir", None):
+                f = clave(h.get("genoma", h), "formato")
+                ult[f] = max(ult.get(f, ""), h["fecha"])
+        libres = [f for f in hab if (f not in ult or (hoy - dt.date.fromisoformat(ult[f])).days >= dias)]
+        if libres:
+            hab = libres
+        else:
+            hab = sorted(hab, key=lambda f: ult.get(f, ""))[:1]
+            avisos.append(f"rotación: no hay formato libre hace {dias} días; uso el que hace más que no sale ({hab[0]}). "
+                          f"Hacen falta más formatos activos")
     tope = min(usos[f] for f in hab) + ar.get("equilibrio", 2)
     hab = [f for f in hab if usos[f] <= tope]
     if rng.random() < cfg["exploracion"]:
@@ -109,14 +132,30 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     # 2) versión dentro del formato
     mismo = [r for r in recientes if clave(r, "formato") == formato][-ar.get("ventana_formato", 4):]
     cupo_prueba = sum(1 for x in hoy_genomas if x.get("prueba")) < cfg.get("pruebas_por_dia", 1)
-    cands = []
+    combs = leer(COMBINACIONES, {})
+    negra, ganadoras = set(combs.get("lista_negra", [])), set(combs.get("ganadoras", []))
+    tonos_prev = [r.get("tono") for r in [x for x in recientes if clave(x, "formato") == formato][-5:] if r.get("tono") is not None]
+    grados = cfg.get("qc", {}).get("virales", {}).get("paleta_grados", 60)
+    cands, descartes = [], {"negra": 0, "paleta": 0}
     for _ in range(ar["intentos"]):
         g = candidatos(rng, cfg, formato)
         if g["seed"] in usados_seed or (g.get("prueba") and not cupo_prueba):
             continue
+        if combinacion(g) in negra:                              # D6: < 50 vistas a las 6 h
+            descartes["negra"] += 1
+            continue
+        g["_paleta_ok"] = all(_dif(g.get("tono") or 0, t) >= grados for t in tonos_prev)
         cands.append((min((distancia(g, r) for r in mismo), default=1.0), g))
     if not cands:
-        raise RuntimeError(f"no se pudo armar un genoma de {formato}")
+        raise RuntimeError(f"no se pudo armar un genoma de {formato}" + (" (todo en lista negra)" if descartes["negra"] else ""))
+    if any(g["_paleta_ok"] for _, g in cands):                  # D2: paleta a ≥ 60° de los últimos 5 del formato
+        cands = [(d, g) for d, g in cands if g["_paleta_ok"]]
+    elif catalogo()[formato].get("tono_ok"):
+        avisos.append(f"paleta: {formato} no tiene un tono a ≥{grados}° de sus últimos 5; sumá tonos en config.json")
+    for _, g in cands:
+        g.pop("_paleta_ok", None)
+        if combinacion(g) in ganadoras:
+            g["ganadora"] = True
     umbral = ar["distancia_minima"]
     while True:
         validos = [g for d, g in cands if d >= umbral]
@@ -130,7 +169,17 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
                       f"sumale hooks, títulos o variantes")
     if rng.random() < cfg["exploracion"]:
         return rng.choice(validos), avisos
-    return max(validos, key=lambda g: puntaje(g, pesos, rng)), avisos
+    return max(validos, key=lambda g: puntaje(g, pesos, rng) + (0.5 if g.get("ganadora") else 0)), avisos
+
+
+def combinacion(g):
+    """Clave de una combinación para la lista negra / ganadoras (sección D6): formato + variante + gancho + título."""
+    return "|".join(clave(g, k) for k in ("formato", "combo", "hook", "titulo"))
+
+
+def _dif(a, b):
+    d = abs(float(a) - float(b)) % 360
+    return min(d, 360 - d)
 
 
 def genes_de(g):

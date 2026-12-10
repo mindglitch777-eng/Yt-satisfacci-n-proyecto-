@@ -8,7 +8,7 @@ from tests.conftest import CATALOGO, formato, poner_catalogo
 def elegir_n(n, seed=1, hist=None, avisos=None):
     rng, hist, hoy = random.Random(seed), list(hist or []), []
     for _ in range(n):
-        g, av = G.elegir(hist, hoy[-5:], rng)
+        g, av = G.elegir(hist, hoy[-2:], rng)
         hoy.append(g)
         hist.append({"genoma": g})
         if avisos is not None:
@@ -36,7 +36,7 @@ def test_nunca_repite_semilla_ni_formato_seguido():
 
 def test_tope_por_dia_del_mismo_formato():
     rng, hoy = random.Random(3), []
-    for _ in range(5):
+    for _ in range(3):
         g, _ = G.elegir([], hoy, rng)
         hoy.append(g)
     tope = config()["antirrepeticion"]["max_mismo_formato_por_dia"]

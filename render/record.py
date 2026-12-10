@@ -85,6 +85,15 @@ def grabar(genoma, salida, workers=0, fps=60, dur=None):
             "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", "-movflags", "+faststart", salida])
         eventos = json.load(open(trabajo["eventos"])) if os.path.exists(trabajo["eventos"]) else []
     inf = QC.revisar(salida, dur, fps)
+    modo = config()["qc"].get("virales", {}).get("modo", "estricto")
+    if (modo == "estricto" or fmt.get("viral")) and dur > 5:  # reglas virales (sección D, ver sistema/ficha.py);
+                                                             # los clips de prueba de 3 s solo prueban la tubería
+        from sistema import ficha
+        qv, extra, notas = ficha.revisar(salida, dur, genoma["formato"], fmt, eventos)
+        inf["qc"].update(qv)
+        inf.update(extra)
+        inf["notas_virales"] = notas
+        inf["ok"] = all(inf["qc"].values())
     inf.update({"genoma": genoma, "mp4": salida, "seg_grabando": round(t_rec, 1), "seg_total": round(time.time() - t0, 1),
                 "pico_crudo": round(pico, 3), "eventos": eventos[:500]})
     if errores_pagina:

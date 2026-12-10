@@ -10,6 +10,7 @@ D = lambda *a: os.path.join(DATOS, *a)
 HISTORIAL = D("history.json")
 PESOS = D("growth", "weights.json")
 METRICAS = D("growth", "metricas.json")
+COMBINACIONES = D("growth", "combinaciones.json")     # lista negra (< 50 vistas a las 6 h) y ganadoras (> 1K)
 ESTADO = D("sistema", "ESTADO.md")
 COMBOS = os.environ.get("SISTEMA_COMBOS", P("sistema", "combos.json"))
 # Catálogo y config también se pueden apuntar a otro archivo (pruebas): se leen en cada llamada.
