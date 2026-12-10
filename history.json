@@ -1325,5 +1325,149 @@
    "seg_total": 172.6,
    "frames": 2640
   }
+ },
+ {
+  "fecha": "2026-12-09",
+  "slot": 0,
+  "formato": "messi_prime",
+  "serie": "Dodge",
+  "parte": 2,
+  "genoma": {
+   "formato": "messi_prime",
+   "combo": "base",
+   "seed": 1531093363,
+   "tono": 0,
+   "hook": null,
+   "acento": null,
+   "controles": {
+    "mus": false
+   },
+   "titulo": 2
+  },
+  "meta": {
+   "title": "The ball that never gets caught | Dodge #2 #shorts",
+   "description": "Two golden L-bars crush everything in the box every 2.3 seconds, and one green ball keeps dodging.\n\nDodge — part 2. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "football",
+    "asmr physics",
+    "ball simulation",
+    "satisfying physics",
+    "box",
+    "oddly satisfying",
+    "satisfying",
+    "physics simulation",
+    "dodge",
+    "shorts",
+    "satisfying video"
+   ]
+  },
+  "titulo": "The ball that never gets caught | Dodge #2 #shorts",
+  "archivo": "release/2026-12-09_1_messi_prime.mp4",
+  "release_tag": "videos-2026-12-10",
+  "publicar_en": "2026-12-10T18:13:00+00:00",
+  "video_id": "SMqoVddhvME",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -3.7,
+   "seg_total": 125.5,
+   "frames": 2730
+  }
+ },
+ {
+  "fecha": "2026-12-09",
+  "slot": 1,
+  "formato": "cancion",
+  "serie": "Song",
+  "parte": 1,
+  "genoma": {
+   "formato": "cancion",
+   "combo": "base",
+   "seed": 1107566594,
+   "tono": 200,
+   "hook": null,
+   "acento": null,
+   "controles": {},
+   "titulo": 0
+  },
+  "meta": {
+   "title": "When did you recognize the song? | Song #1 #shorts",
+   "description": "Every bounce plays the next note of a public-domain song. When did you recognize it?\n\nSong — part 1. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "asmr physics",
+    "ball simulation",
+    "music",
+    "satisfying",
+    "oddly satisfying",
+    "satisfying physics",
+    "physics simulation",
+    "song",
+    "shorts",
+    "satisfying video",
+    "bounce"
+   ]
+  },
+  "titulo": "When did you recognize the song? | Song #1 #shorts",
+  "archivo": "release/2026-12-09_2_cancion.mp4",
+  "release_tag": "videos-2026-12-10",
+  "publicar_en": "2026-12-10T21:21:00+00:00",
+  "video_id": "oQSICwoHs-I",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -4.0,
+   "seg_total": 198.5,
+   "frames": 3660
+  }
+ },
+ {
+  "fecha": "2026-12-09",
+  "slot": 2,
+  "formato": "capas_x2",
+  "serie": "Layers",
+  "parte": 2,
+  "genoma": {
+   "formato": "capas_x2",
+   "combo": "base",
+   "seed": 1561853021,
+   "tono": 200,
+   "hook": 2,
+   "acento": 5,
+   "controles": {
+    "mus": false
+   },
+   "titulo": 2,
+   "hook_texto": "Watch it go *DEEPER* every time"
+  },
+  "meta": {
+   "title": "How deep can one ball go? | Layers #2 #shorts",
+   "description": "A glowing ball drills through a stack of thin layers. Every pass breaks twice as many as the last one: 1, 2, 4… all the way to 2048.\n\nLayers — part 2. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "drill",
+    "satisfying physics",
+    "physics simulation",
+    "satisfying",
+    "oddly satisfying",
+    "ball simulation",
+    "shorts",
+    "2048",
+    "double",
+    "asmr physics",
+    "layers"
+   ]
+  },
+  "titulo": "How deep can one ball go? | Layers #2 #shorts",
+  "archivo": "release/2026-12-09_3_capas_x2.mp4",
+  "release_tag": "videos-2026-12-10",
+  "publicar_en": "2026-12-10T23:37:00+00:00",
+  "video_id": "cSrX_iZr3LA",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 144.2,
+   "frames": 2400
+  }
  }
 ]
