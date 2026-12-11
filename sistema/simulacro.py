@@ -102,7 +102,9 @@ def main():
     con_ficha = [f for f in cat if not faltantes_ficha(cat[f])]
     sin_ficha = [f for f in cat if faltantes_ficha(cat[f])]
     if con_ficha:
-        paso(f"Alta de un formato ({con_ficha[0]}, 3 s)", ["sistema.alta", con_ficha[0], "--dur", "3"])
+        # clip de 3 s: hace falta un formato que ya se mueva fuerte en los primeros segundos (la sierra arranca lenta)
+        alta_f = next((f for f in ("tijera_ritmo", "versus_mult", "gancho_meta") if f in con_ficha), con_ficha[0])
+        paso(f"Alta de un formato ({alta_f}, 3 s)", ["sistema.alta", alta_f, "--dur", "3"])
     if sin_ficha:                                         # D1: sin ficha viral el alta se niega
         print(f"\n▶ D1: el alta rechaza un formato sin ficha ({sin_ficha[0]})")
         r = subprocess.run([sys.executable, "-m", "sistema.alta", sin_ficha[0], "--dur", "3"], cwd=ROOT, env=ENV,

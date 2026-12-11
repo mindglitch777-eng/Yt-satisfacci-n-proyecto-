@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Prensa que se multiplica</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F5 (reference/virales/FORMATOS_VIRALES.md · 0cgvIqzQrlc, 3.9M, 25 s; variante giratoria 44-4eTYghh4):
+   círculo blanco (80 % del ancho), prensas hidráulicas arriba y abajo (cilindro gris, vástago plateado, placa con franjas
+   amarillo/negro). Sin gravedad. Golpe cada 1,0–1,2 s hacia la línea central; lo que queda entre placas explota en bolas de
+   color nuevo que salen de costado. Pistones: 0–7 s 1 par · 8–13 s 2 · 14–16 s 3 · 17–19 s 4 · 20–24 s 6.
+   Regla permanente de prensas (CLAUDE.md): la bola nunca se escurre; los golpes 1 y 2 la casi-tocan por su trayectoria
+   natural (lanzamiento elegido por simulación previa, paso fijo) y el 3 la aplasta. Al final, explosión. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#ffd400;color:#210;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Prensa que se multiplica</h1>
+ <label>Modo <select id="modo"><option>columnas</option><option>giratoria</option></select></label>
+ <label>Meta <input type="number" id="meta" value="5000"></label>
+ <label>Toneladas <input type="text" id="ton" value="100"></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+const META=()=>+(GEN.meta||$('meta').value)||5000;
+const MODO=()=>String(GEN.modo||$('modo').value);
+const TON=()=>String(GEN.ton||$('ton').value||'100');
+// ---------- audio: silbido hidráulico al subir, golpe metálico grave, crujido al aplastar, pops ----------
+let ac,master,verb,quiet=false,budget=0;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();const len=ac.sampleRate*1.1,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.18;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+function noise(dur,f1,f2,vol,q=1){if(!ac||quiet)return;const t=ac.currentTime,n=ac.sampleRate*dur,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource();s.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const g=ac.createGain();g.gain.value=vol*V();s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t)}
+function osc(type,f1,f2,dur,vol){if(!ac||quiet)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+const PENTA=[0,2,4,7,9];
+const sThud=k=>{osc('sine',105,36,.45,Math.min(1,.55+k*.06));noise(.25,900,160,.45,.8);osc('square',620,480,.05,.06)};
+const sHiss=()=>noise(.45,500,2800,.06,.7);
+const sCrunch=n=>{noise(.16,3400,600,Math.min(.8,.28+n*.01),1.4);osc('square',210,55,.12,.12)};
+function sPop(g){if(quiet||budget<=0)return;budget--;const k=(Math.random()*5)|0,f=392*Math.pow(2,(PENTA[k]+12*((g%3)*.5))/12);osc('triangle',f*1.5,f,.09,.11)}
+function sTick(v){if(quiet||budget<=0)return;budget--;osc('sine',1500+Math.random()*900,800,.025,Math.min(.06,v/R*.03))}
+const sBoom=()=>{osc('sine',72,24,1.8,1);noise(1.6,2200,100,1,.5)};
+// ---------- línea de tiempo ----------
+const S=[];{let t=.55;while(t<23.7){S.push(+t.toFixed(3));t+=S.length<3?1.05:1.12-.16*(t/24)}}   // golpes (instante de máximo cierre)
+const DOWN=.2,HOLD=.06,UP=.5,END=24.1;
+const PARES=[[0,1],[7.4,2],[13.4,3],[16.4,4],[19.4,6]];                    // pares de pistones según la referencia
+const KF=[[0,1],[2.7,1],[6,8],[10,500],[15,1300],[20,2500],[23.5,5000]];
+function curva(t){const m=META()/5000;if(t>=KF[KF.length-1][0])return META();for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const[a,ca]=KF[i-1],[b,cb]=KF[i],k=(t-a)/(b-a);
+ return Math.max(1,ca*Math.pow(cb/ca,k)*(ca>1?m:1))}return META()}
+const COLS=['#7FE3D0','#B8E23A','#9B3FD9','#2FC8E8','#3B4BE0','#F08A24','#E84FA8','#E2373D','#4ADE80','#FFD23F'];
+// ---------- geometría ----------
+let W,H,U,CX,CY,R,r0,PT,GC,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.5;R=U*.4;r0=R*.0235;PT=R*.05;GC=r0*1.15}
+addEventListener('resize',()=>{if(!running)resize()});
+const CAP=()=>Math.floor(.8/((r0/R)**2))|0;                                 // tope físico: llena todo el círculo
+const DT=1/180;
+let T=0,acc=0,running=false,last=0,balls=[],cols=[],nCols=0,count=1,gen=0,sIdx=0,crushed=-1,touched=false,fin=-1,boom=-1,flash=0,shake=0,crushOn=false;
+function theta(){return MODO()==='giratoria'?.6+.02*T:0}
+function layout(n){if(MODO()==='giratoria')return[{u:0,hw:R*.58,D:R*.7}];
+ if(n===1)return[{u:0,hw:R*.46,D:R*.68}];const sp=2*R*.95/n,out=[];
+ for(let i=0;i<n;i++){const u=(i-(n-1)/2)*sp;out.push({u,hw:sp*.43,D:Math.max(R*.24,R*.68*(1-(u/R)**2))})}return out}
+function relayout(n){const nuevas=layout(n),usadas=new Set();
+ for(const c of nuevas){let best=null,bd=1e9;for(const o of cols){if(usadas.has(o))continue;const d=Math.abs(o.u-c.u);if(d<bd){bd=d;best=o}}
+  if(best){usadas.add(best);c.u0=best.u;c.hw0=best.hw;c.D0=best.D;c.a=1}else{c.u0=c.u;c.hw0=c.hw;c.D0=c.D;c.a=0}c.k=0;c.since=T+.3;c.U=c.u0;c.HW=c.hw0;c.DD=c.D0}
+ cols=nuevas;nCols=n}
+function face(c,t){if(t<c.since)return c.DD;for(let i=Math.max(0,sIdx-2);i<S.length;i++){const s=S[i];if(s-DOWN<c.since)continue;const d=t-s;
+  if(d<-DOWN)break;if(d<0){const k=1+d/DOWN;return c.DD-(c.DD-GC)*k*k}if(d<HOLD)return GC;if(d<HOLD+UP){const k=(d-HOLD)/UP;return GC+(c.DD-GC)*(1-(1-k)*(1-k))}}return c.DD}
+function newBall(x,y,vx,vy,g,r){balls.push({x,y,vx,vy,g,r:r||r0*Math.max(1,1.9-g*.18)})}
+function reset(st){balls=[];T=0;acc=0;count=1;gen=0;sIdx=0;crushed=-1;touched=false;fin=-1;boom=-1;flash=0;shake=0;cols=[];relayout(1);for(const c of cols){c.k=1;c.a=1;c.since=-9}
+ newBall(CX+st.x*R,CY+st.y*R,st.vx*R,st.vy*R,0,r0*2.1)}
+const loc=(x,y,th)=>{const c=Math.cos(th),s=Math.sin(th),dx=x-CX,dy=y-CY;return[dx*c+dy*s,-dx*s+dy*c]};
+const glo=(u,v,th)=>{const c=Math.cos(th),s=Math.sin(th);return[CX+u*c-v*s,CY+u*s+v*c]};
+const rotv=(vx,vy,th)=>{const c=Math.cos(th),s=Math.sin(th);return[vx*c+vy*s,-vx*s+vy*c]};
+const rotb=(vu,vv,th)=>{const c=Math.cos(th),s=Math.sin(th);return[vu*c-vv*s,vu*s+vv*c]};
+function plates(b,th){for(const c of cols){if(c.a<1)continue;const f=c.F,fv=c.FV;let[u,v]=loc(b.x,b.y,th);const du=u-c.U;if(Math.abs(du)>c.HW+b.r)continue;
+  for(const s of[-1,1]){const sv=s*v;if(sv<f-b.r||sv>f+PT+b.r)continue;
+   let[vu,vv]=rotv(b.vx,b.vy,th);
+   if(Math.abs(du)<c.HW){v=s*(f-b.r);if(s*vv>fv)vv=s*Math.min(fv,-Math.abs(vv)*.6)}else{u=c.U+Math.sign(du)*(c.HW+b.r);vu=Math.sign(du)*Math.abs(vu)}
+   [b.x,b.y]=glo(u,v,th);[b.vx,b.vy]=rotb(vu,vv,th);if(T<S[2]-.25)touched=true}}}
+function aplastar(th){const L=[];for(const b of balls){const[u,v]=loc(b.x,b.y,th);for(const c of cols){if(c.a<1||c.since>S[sIdx]-DOWN)continue;if(Math.abs(u-c.U)<c.HW&&Math.abs(v)<GC+b.r*1.05){L.push([b,u>c.U?1:-1]);break}}}
+ if(!L.length)return;if(crushed<0)crushed=T;
+ const want=Math.max(count+Math.min(2*L.length,4),Math.round(curva(T+.2))),add=Math.min(want,META())-count;if(add<=0&&count>=META())return;
+ gen++;count=Math.min(META(),count+Math.max(0,add));sCrunch(L.length);flash=Math.max(flash,.35);shake=Math.max(shake,.25+Math.min(.4,L.length*.01));
+ const libres=Math.max(0,CAP()-balls.length),fis=Math.min(libres,Math.max(0,add)),porBola=Math.floor(fis/L.length),resto=fis-porBola*L.length;
+ L.forEach(([b,side],i)=>{const k=porBola+(i<resto?1:0),[u,v]=loc(b.x,b.y,th);b.g=gen;b.r=r0*Math.max(1,1.9-gen*.18);
+  let[vu,vv]=[side*R*(1.3+Math.random()*.6),(Math.random()-.5)*R*.4];[b.vx,b.vy]=rotb(vu,vv,th);
+  for(let j=0;j<k;j++){const sd=j%2?side:-side,uu=u+sd*b.r*(1+j*.15),vv2=v+(Math.random()-.5)*GC*1.4,[x,y]=glo(uu,vv2,th),[vx,vy]=rotb(sd*R*(1.1+Math.random()*1.1),(Math.random()-.5)*R*.6,th);newBall(x,y,vx,vy,gen)}
+  sPop(gen)});
+ if(!quiet&&window.__ev)window.__ev('evento',{que:'crush',n:count})}
+function explotar(){boom=T;sBoom();flash=1.2;shake=1.5;for(const b of balls){const a=Math.atan2(b.y-CY,b.x-CX)+(Math.random()-.5)*.6,s=R*(1.5+Math.random()*2.5);b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s}}
+function step(){T+=DT;const th=theta();
+ // pares de pistones según la línea de tiempo (el cambio se hace con las placas arriba)
+ let nT=1;for(const[t,n] of PARES)if(T>=t)nT=n;
+ if(nT!==nCols&&boom<0){const s=S[sIdx];if(s===undefined||T<s-DOWN-.32||T>s+HOLD+UP)relayout(nT)}
+ for(const c of cols){if(c.k<1){c.k=Math.min(1,c.k+DT/.3);const e=c.k*c.k*(3-2*c.k);c.U=c.u0+(c.u-c.u0)*e;c.HW=c.hw0+(c.hw-c.hw0)*e;c.DD=c.D0+(c.D-c.D0)*e;if(c.a<1)c.a=Math.min(1,c.a+DT/.3)}
+  const f=face(c,T);c.FV=(f-(c.F??f))/DT;c.F=f}
+ if(sIdx<S.length&&T>=S[sIdx]){if(boom<0){aplastar(th);if(!quiet){sThud(cols.length)}}sIdx++}
+ if(!quiet&&sIdx>0&&Math.abs(T-(S[sIdx-1]+HOLD))<DT/2&&boom<0)sHiss();
+ if(boom<0&&T>=END){if(!quiet)explotar()}
+ const k=boom<0?.9:0;
+ for(const b of balls){b.vx+=-(b.x-CX)*k*DT;b.vy+=-(b.y-CY)*k*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;const dmp=balls.length>400?.997:.9993;b.vx*=dmp;b.vy*=dmp}
+ if(balls.length>1&&boom<0){const cs=r0*4.4,grid=new Map();for(const b of balls){const kk=((b.x/cs)|0)*4096+((b.y/cs)|0);let q=grid.get(kk);if(!q)grid.set(kk,q=[]);q.push(b)}
+  for(const[kk,a] of grid){const gx=Math.floor(kk/4096),gy=kk-gx*4096;for(let ox=0;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){if(ox===0&&oy<0)continue;const o=ox||oy?grid.get((gx+ox)*4096+gy+oy):a;if(!o)continue;
+   for(let i=0;i<a.length;i++){const p=a[i];for(let j=(o===a?i+1:0);j<o.length;j++){const q=o[j],dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
+    const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pen=(rr-d)*.5;p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;
+    if(vn<0){const im=vn*.6;p.vx+=im*nx;p.vy+=im*ny;q.vx-=im*nx;q.vy-=im*ny;if(-vn>R*.8)sTick(-vn)}}}}}}
+ for(const b of balls){if(boom<0){plates(b,th);const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy),m=R-b.r;
+  if(d>m){const nx=dx/d,ny=dy/d;b.x=CX+nx*m;b.y=CY+ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.9*vn*nx;b.vy-=1.9*vn*ny}}}}
+ if(boom>=0)balls=balls.filter(b=>Math.abs(b.x-CX)<W&&Math.abs(b.y-CY)<H)}
+// lanzamiento inicial elegido por simulación previa: golpes 1 y 2 la casi-tocan (pasa junto al borde de la placa), el 3 la aplasta
+function pickStart(){quiet=true;let seed=4242+((GEN.seed|0)*7919),best=null,bs=-1e9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let n=0;n<2500;n++){const a=rnd()*6.283,rr=.2+rnd()*.55,sp=.35+rnd()*.9,da=rnd()*6.283,c={x:Math.cos(a)*rr,y:Math.sin(a)*rr,vx:Math.cos(da)*sp,vy:Math.sin(da)*sp};
+  reset(c);const near=[9,9];let ok=true;
+  while(T<S[2]+.15&&crushed<0){step();if(touched){ok=false;break}const b=balls[0],[u,v]=loc(b.x,b.y,theta()),col=cols[0];
+   for(let i=0;i<2;i++)if(T>S[i]-.12&&T<S[i]+.04&&Math.abs(v)<col.F){near[i]=Math.min(near[i],Math.max(0,Math.abs(u-col.U)-col.HW-b.r)/b.r)}}
+  if(!ok||crushed<0||crushed<S[2]-.05||near[0]>2.2||near[1]>2.2)continue;
+  const sc=-Math.abs(near[0]-.5)-Math.abs(near[1]-.5);if(sc>bs){bs=sc;best=c}}
+ quiet=false;return best||{x:.5,y:0,vx:-.5,vy:.1}}
+// ---------- dibujo ----------
+const SPR=new Map();
+function sprite(c,r){const key=c+'|'+Math.round(r*2);let s=SPR.get(key);if(s)return s;const sz=Math.ceil(r*2+4),o=document.createElement('canvas');o.width=o.height=sz;const g=o.getContext('2d'),m=sz/2;
+ const gr=g.createRadialGradient(m-r*.35,m-r*.4,r*.08,m,m,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,c);gr.addColorStop(1,'rgba(0,0,0,.55)');
+ g.fillStyle=c;g.beginPath();g.arc(m,m,r,0,6.283);g.fill();g.fillStyle=gr;g.fill();SPR.set(key,s={o,s:sz});return s}
+function hazard(x,y,w,h){cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.fillStyle='#ffd400';cx.fillRect(x,y,w,h);cx.fillStyle='#1a1a1a';
+ for(let i=-h;i<w;i+=h*1.6){cx.beginPath();cx.moveTo(x+i,y+h);cx.lineTo(x+i+h*.7,y);cx.lineTo(x+i+h*1.1,y);cx.lineTo(x+i+h*.4,y+h);cx.fill()}cx.restore()}
+function columna(c){const off=(1-c.a)*R*1.3,cw=Math.min(R*.34,c.HW*1.25),cyl0=R*1.13,cyl1=R*1.6;
+ for(const s of[-1,1]){const f=c.F+off;
+  // vástago
+  const ra=f+PT,rb=cyl0+off,gr=cx.createLinearGradient(c.U-R*.025,0,c.U+R*.025,0);gr.addColorStop(0,'#8d9097');gr.addColorStop(.5,'#f2f3f5');gr.addColorStop(1,'#7a7d84');
+  cx.fillStyle=gr;cx.fillRect(c.U-R*.022,s<0?-rb:ra,R*.044,rb-ra);
+  // cilindro
+  const y0=s<0?-cyl1-off:cyl0+off,g2=cx.createLinearGradient(c.U-cw/2,0,c.U+cw/2,0);g2.addColorStop(0,'#25272b');g2.addColorStop(.45,'#4a4d53');g2.addColorStop(1,'#1d1f22');
+  cx.fillStyle=g2;cx.beginPath();cx.roundRect(c.U-cw/2,y0,cw,cyl1-cyl0,R*.03);cx.fill();cx.fillStyle='#9a9ca2';
+  for(const[ax,ay] of[[-.38,.08],[.38,.08],[-.38,.92],[.38,.92]]){cx.beginPath();cx.arc(c.U+ax*cw,y0+ay*(cyl1-cyl0),R*.008,0,6.283);cx.fill()}
+  if(c.u===0||cols.length===1){const lw=cw*.8,lh=R*.07,ly=y0+(cyl1-cyl0)*(s<0?.5:.5)-lh/2;cx.fillStyle='#ffd400';cx.fillRect(c.U-lw/2,ly,lw,lh);cx.fillStyle='#111';
+   cx.font=`900 ${lh*.7}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(TON()+' TON',c.U,ly+lh/2)}
+  // placa: acero con franja de peligro del lado de afuera
+  const py=s<0?-(f+PT):f;cx.fillStyle='#6f727a';cx.fillRect(c.U-c.HW,py,c.HW*2,PT);cx.fillStyle='#a9acb3';cx.fillRect(c.U-c.HW,s<0?py+PT*.82:py,c.HW*2,PT*.18);
+  hazard(c.U-c.HW,s<0?py:py+PT*.5,c.HW*2,PT*.5)}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=6;acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ const th=theta();cx.save();if(shake>0){cx.translate((Math.random()-.5)*shake*U*.02,(Math.random()-.5)*shake*U*.02);shake=Math.max(0,shake-dt*3)}
+ for(const b of balls){const sp=sprite(COLS[b.g%COLS.length],b.r);cx.drawImage(sp.o,b.x-sp.s/2,b.y-sp.s/2)}
+ if(boom<0){cx.strokeStyle='#fff';cx.lineWidth=U*.005;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke()}
+ cx.save();cx.translate(CX,CY);cx.rotate(th);for(const c of cols)columna(c);cx.restore();
+ if(flash>0){cx.globalAlpha=Math.min(.6,flash*.35);cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.globalAlpha=1;flash=Math.max(0,flash-dt*3)}
+ cx.restore();
+ window.__hudMeta=META();window.__hudN=Math.max(1,count);if(boom>=0)window.__hudFin=true;window.__hudVars={ton:TON()}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset({x:0,y:0,vx:0,vy:0});const st=pickStart();reset(st);running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

@@ -42,7 +42,7 @@
   "pausado_por": "reemplazado por F2 (pisos con número) / F3 (versus), sección B"
  },
  "prensa_x3": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/press_15939/prensa_x3.html",
   "duracion": 25.5,
   "inicio": "#go",
@@ -114,7 +114,8 @@
    "y2": 0.125,
    "yc": 0.86,
    "pendiente": "pistones que se multiplican (1→2→3→4→6 pares) y variantes giratoria/diagonal: se hacen con F5"
-  }
+  },
+  "pausado_por": "reemplazado por prensa_multi (F5, misma referencia 0cgvIqzQrlc)"
  },
  "mandibulas_x3": {
   "estado": "pausado",
@@ -475,7 +476,7 @@
   "pausado_por": "falta la captura reference/virales/RBeO-2XIskE.jpg (D1); después: ≤ 20 s con anillos de fondo"
  },
  "gancho_meta": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/gancho_meta/gancho_meta.html",
   "duracion": 30.0,
   "inicio": "#go",
@@ -538,7 +539,7 @@
   }
  },
  "pisos_numeros": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/pisos_numeros/pisos_numeros.html",
   "duracion": 21.5,
   "inicio": "#go",
@@ -594,7 +595,7 @@
   }
  },
  "versus_mult": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/versus_mult/versus_mult.html",
   "duracion": 17.0,
   "inicio": "#go",
@@ -644,6 +645,140 @@
    "y1": 0.09,
    "y2": 0.13,
    "yl": 0.175
+  }
+ },
+ "prensa_multi": {
+  "estado": "pendiente",
+  "html": "reference/formats/prensa_multi/prensa_multi.html",
+  "duracion": 26.5,
+  "inicio": "#go",
+  "titulos": [
+   "I crushed one ball into {meta} pieces 💥",
+   "1 ball vs a {ton} TON press… then the presses multiply 🤯",
+   "The presses keep multiplying… can 1 ball become {meta}? 😱"
+  ],
+  "mecanica": "A hydraulic press crushes one ball inside a circle; every crush turns it into more balls, and the presses multiply from 1 to 6 pairs.",
+  "serie": "Press",
+  "tags": [
+   "press",
+   "hydraulic",
+   "crush",
+   "multiply",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "modo": [
+    "columnas"
+   ],
+   "meta": [
+    5000,
+    3000
+   ],
+   "ton": [
+    "100",
+    "1000"
+   ]
+  },
+  "viral": {
+   "ref": "0cgvIqzQrlc",
+   "timeline": {
+    "0.55": "golpe 1 (casi la toca)",
+    "1.6": "golpe 2 (casi)",
+    "2.65": "golpe 3: primer aplastado",
+    "7.4": "2 pares",
+    "10": 500,
+    "13.4": "3 pares",
+    "16.4": "4 pares",
+    "19.4": "6 pares",
+    "20": 2500,
+    "23.5": "meta",
+    "24.1": "explosión"
+   },
+   "ganchos": [
+    [
+     "*{ton} TON PRESS*",
+     "1 ball → ^{meta}^?"
+    ],
+    [
+     "Every *CRUSH* = more balls",
+     "Can it reach ^{meta}^?"
+    ],
+    [
+     "The presses *MULTIPLY*",
+     "Can 1 ball become {meta}?"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "meta": 5000,
+   "final": "{n} BALLS!",
+   "final_color": "#FFE169",
+   "y1": 0.072,
+   "y2": 0.112,
+   "yc": 0.93
+  }
+ },
+ "prensa_giratoria": {
+  "estado": "pendiente",
+  "html": "reference/formats/prensa_multi/prensa_multi.html",
+  "duracion": 26.5,
+  "inicio": "#go",
+  "titulos": [
+   "1 ball vs a spinning {ton} TON press 💥",
+   "The press spins… can 1 ball become {meta}? 🤯",
+   "I crushed one ball into {meta} pieces (spinning press) 😱"
+  ],
+  "mecanica": "A spinning hydraulic press crushes one ball inside a circle; every crush turns it into more balls.",
+  "serie": "Spinning Press",
+  "tags": [
+   "press",
+   "spinning",
+   "crush",
+   "multiply",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "modo": [
+    "giratoria"
+   ],
+   "meta": [
+    5000,
+    3000
+   ],
+   "ton": [
+    "100",
+    "1000"
+   ]
+  },
+  "viral": {
+   "ref": "44-4eTYghh4",
+   "timeline": {
+    "0.55": "golpe 1 (casi)",
+    "1.6": "golpe 2 (casi)",
+    "2.65": "primer aplastado",
+    "10": 500,
+    "20": 2500,
+    "23.5": "meta",
+    "24.1": "explosión"
+   },
+   "ganchos": [
+    [
+     "*{ton} TON SPINNING PRESS*",
+     "1 ball → ^{meta}^?"
+    ],
+    [
+     "The press *SPINS*",
+     "Can 1 ball become {meta}?"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "meta": 5000,
+   "final": "{n} BALLS!",
+   "final_color": "#FFE169",
+   "y1": 0.072,
+   "y2": 0.112,
+   "yc": 0.93
   }
  }
 }

@@ -74,13 +74,18 @@ def _chico(img):
 
 
 # ---------- D3: composición ----------
-def rasgos(img):
-    """Rasgos de composición de un cuadro: fondo, extensión de la arena, tinta arriba (gancho) y abajo (contador)."""
+def rasgos(img, bandas=()):
+    """Rasgos de composición de un cuadro: fondo, extensión de la arena, tinta arriba (gancho) y abajo (contador).
+    `bandas` = filas (fracción de alto) donde el HUD escribe texto: no cuentan como arena (la regla D obliga a
+    tener gancho y contador aunque la referencia no los tenga)."""
     g = _chico(img).mean(axis=2) if img.shape[:2] != (H, W) else img.mean(axis=2)
     tinta = g > 45
-    medio = tinta[int(H * .22):int(H * .70)]
+    arena = tinta.copy()
+    for y in bandas:
+        arena[max(0, int(H * (y - .03))):int(H * (y + .03))] = False
+    medio = arena[int(H * .22):int(H * .70)]
     cols = np.where(medio.mean(axis=0) > 0.04)[0]
-    filas = np.where(tinta[:, int(W * .15):int(W * .85)].mean(axis=1) > 0.04)[0]
+    filas = np.where(arena[:, int(W * .15):int(W * .85)].mean(axis=1) > 0.04)[0]
     return {"fondo": float(np.percentile(g, 30)),
             "ancho": float((cols[-1] - cols[0] + 1) / W) if len(cols) else 0.0,
             "alto": float((filas[-1] - filas[0] + 1) / H) if len(filas) else 0.0,
@@ -88,14 +93,14 @@ def rasgos(img):
             "tinta_abajo": float(tinta[int(H * .66):int(H * .84)].mean())}
 
 
-def composicion(mp4, dur, ref, tol=0.15):
+def composicion(mp4, dur, ref, tol=0.15, bandas=()):
     """Compara la composición del video con la captura al 25/50/75 %. Devuelve (ok, detalle)."""
     ref_p = paneles_ref(ref)
     det, ok = {}, True
     for e in ("25", "50", "75"):
         if e not in ref_p:
             continue
-        a, b = rasgos(_rgb(mp4, dur * int(e) / 100)), rasgos(_chico(ref_p[e]))
+        a, b = rasgos(_rgb(mp4, dur * int(e) / 100), bandas), rasgos(_chico(ref_p[e]), bandas)
         malos = []
         if a["fondo"] > 40:
             malos.append(f"fondo claro ({a['fondo']:.0f})")
@@ -221,7 +226,9 @@ def revisar(mp4, dur, formato, fmt, eventos, hist=None):
         notas.append(f"paleta a {dif_angulo(extra['matiz'], cerca[-1]['qc']['matiz']):.0f}° de un video reciente de {formato}")
     ref = (fmt.get("viral") or {}).get("ref")
     if ref and os.path.exists(os.path.join(VIRALES, f"{ref}.jpg")):
-        ok, det = composicion(mp4, dur, ref)
+        v = fmt.get("viral") or {}
+        bandas = [v.get("y1", .09), v.get("y2", .135)] + ([v.get("yc", .74)] if v.get("contador") else [])
+        ok, det = composicion(mp4, dur, ref, bandas=bandas)
         qc["composicion_como_ref"] = ok
         extra["composicion"] = det
         if not ok:
