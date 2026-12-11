@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparar
+      - name: Fotos de famosos que falten (si falla, la batalla de famosos queda afuera)
+        run: python -m research.famosos || true
       - name: Gerente (elige, graba, controla, sube)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -39,6 +41,6 @@ jobs:
       - name: Guardar historial y estado
         if: always()
         run: |
-          git add history.json sistema/ESTADO.md
+          git add history.json sistema/ESTADO.md assets/famosos 2>/dev/null || git add history.json sistema/ESTADO.md
           git commit -qm "Fábrica: videos del $(date -u +%Y-%m-%d)" || exit 0
           git pull -q --rebase && git push -q

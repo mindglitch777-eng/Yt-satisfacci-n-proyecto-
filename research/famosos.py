@@ -1,0 +1,127 @@
+"""Fotos de famosos para la batalla (corre en GitHub Actions, que tiene internet).
+
+Baja la foto principal del artículo de Wikipedia de cada famoso (API REST de Wikipedia: estable y sin claves),
+la recorta en cuadrado centrado en la cara (tercio superior), la achica a 256 px y calcula un color para sus hilos.
+Escribe:
+  assets/famosos/<KEY>.jpg
+  assets/famosos/indice.js     → window.__FAMOSOS con las fotos embebidas (file:// no deja usar fetch y ensucia el canvas)
+  assets/famosos/creditos.json → de dónde salió cada foto (va a la descripción del video)
+
+    python -m research.famosos              # baja solo las que faltan
+    python -m research.famosos --todas      # vuelve a bajar todas
+"""
+import argparse, io, json, os, sys, time, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "assets", "famosos")
+UA = "brainrot-physics-bot/1.0 (GitHub Actions; contact via repository issues)"
+
+# grupo → [(KEY, nombre en pantalla, artículo de Wikipedia en inglés)]
+LISTA = {
+    "futbol": [("MESSI", "MESSI", "Lionel_Messi"), ("RONALDO", "RONALDO", "Cristiano_Ronaldo"),
+               ("NEYMAR", "NEYMAR", "Neymar"), ("MBAPPE", "MBAPPÉ", "Kylian_Mbappé"),
+               ("HAALAND", "HAALAND", "Erling_Haaland"), ("VINI", "VINI JR", "Vinícius_Júnior"),
+               ("YAMAL", "YAMAL", "Lamine_Yamal"), ("BELLINGHAM", "BELLINGHAM", "Jude_Bellingham")],
+    "musica": [("TAYLOR", "TAYLOR SWIFT", "Taylor_Swift"), ("BADBUNNY", "BAD BUNNY", "Bad_Bunny"),
+               ("SHAKIRA", "SHAKIRA", "Shakira"), ("DRAKE", "DRAKE", "Drake_(musician)"),
+               ("WEEKND", "THE WEEKND", "The_Weeknd"), ("BILLIE", "BILLIE EILISH", "Billie_Eilish"),
+               ("SHEERAN", "ED SHEERAN", "Ed_Sheeran"), ("KAROLG", "KAROL G", "Karol_G")],
+    "internet": [("MRBEAST", "MRBEAST", "MrBeast"), ("SPEED", "SPEED", "IShowSpeed"),
+                 ("KAICENAT", "KAI CENAT", "Kai_Cenat"), ("IBAI", "IBAI", "Ibai_Llanos"),
+                 ("PEWDS", "PEWDIEPIE", "PewDiePie"), ("KSI", "KSI", "KSI"),
+                 ("ELON", "ELON MUSK", "Elon_Musk"), ("ROCK", "THE ROCK", "Dwayne_Johnson")],
+}
+
+
+def _get(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,image/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def url_foto(articulo):
+    """URL de la foto principal del artículo (la original si existe, si no la miniatura)."""
+    d = json.loads(_get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(articulo)))
+    img = d.get("originalimage") or d.get("thumbnail") or {}
+    if not img.get("source"):
+        raise RuntimeError(f"{articulo}: el artículo no tiene foto")
+    src = img["source"]
+    # las originales pueden pesar varios MB: pedimos una versión de 800 px por el servicio de miniaturas
+    if "/commons/" in src and "/thumb/" not in src:
+        nombre = src.rsplit("/", 1)[-1]
+        base = src.replace("/commons/", "/commons/thumb/")
+        src = f"{base}/800px-{nombre}" + (".jpg" if nombre.lower().endswith((".tif", ".tiff")) else "")
+    return src, d.get("content_urls", {}).get("desktop", {}).get("page", "")
+
+
+def recortar(datos, lado=256):
+    """Cuadrado centrado en la cara: las fotos de Wikipedia son retratos, la cara cae en el tercio superior."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(datos)).convert("RGB")
+    w, h = im.size
+    s = min(w, h)
+    x0 = (w - s) // 2
+    y0 = 0 if h <= w else int(min(h - s, max(0, h * 0.30 - s / 2)))
+    im = im.crop((x0, y0, x0 + s, y0 + s)).resize((lado, lado), Image.LANCZOS)
+    return im
+
+
+def color_de(im):
+    """Color de los hilos: el tono más saturado y frecuente de la foto (aclarado para que se vea sobre negro)."""
+    import colorsys
+    pal = im.resize((48, 48)).quantize(colors=8).convert("RGB")
+    cuenta = pal.getcolors(48 * 48) or []
+    mejor, pmax = (255, 255, 255), -1
+    for n, (r, g, b) in cuenta:
+        hh, ll, ss = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        p = n * (ss ** 1.5) * (1 if .15 < ll < .85 else .2)
+        if p > pmax:
+            pmax, mejor = p, (hh, ll, ss)
+    if pmax <= 0:
+        return "#FFFFFF"
+    hh, ll, ss = mejor
+    r, g, b = colorsys.hls_to_rgb(hh, max(.6, ll), max(.65, ss))
+    return "#%02X%02X%02X" % (int(r * 255), int(g * 255), int(b * 255))
+
+
+def indice(creditos):
+    import base64
+    img = lambda k: "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(DIR, k + ".jpg"), "rb").read()).decode()
+    # las fotos van embebidas: una imagen file:// "ensucia" el canvas y el grabador no puede leer los cuadros
+    grupos = {g: [{"k": k, "n": n, "c": creditos[k]["color"], "img": img(k)} for k, n, _ in L
+                  if k in creditos and os.path.exists(os.path.join(DIR, k + ".jpg"))] for g, L in LISTA.items()}
+    js = "// generado por research/famosos.py\nwindow.__FAMOSOS=" + json.dumps({"grupos": grupos}, ensure_ascii=False) + ";\n"
+    open(os.path.join(DIR, "indice.js"), "w").write(js)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--todas", action="store_true")
+    a = ap.parse_args(argv)
+    os.makedirs(DIR, exist_ok=True)
+    cpath = os.path.join(DIR, "creditos.json")
+    creditos = json.load(open(cpath)) if os.path.exists(cpath) else {}
+    fallas = []
+    for grupo, L in LISTA.items():
+        for key, nombre, art in L:
+            jpg = os.path.join(DIR, key + ".jpg")
+            if os.path.exists(jpg) and key in creditos and not a.todas:
+                continue
+            try:
+                src, pagina = url_foto(art)
+                im = recortar(_get(src, 60))
+                im.save(jpg, quality=90)
+                creditos[key] = {"nombre": nombre, "grupo": grupo, "foto": src, "articulo": pagina, "color": color_de(im)}
+                print(f"✓ {key}  {src}")
+                time.sleep(0.5)
+            except Exception as e:  # una foto que falla no frena las demás
+                fallas.append(f"{key}: {e}")
+                print(f"✗ {key}: {e}", file=sys.stderr)
+    json.dump(creditos, open(cpath, "w"), ensure_ascii=False, indent=1)
+    indice(creditos)
+    print(f"{len(creditos)} fotos listas, {len(fallas)} fallas")
+    return 0 if creditos else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

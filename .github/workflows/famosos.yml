@@ -1,0 +1,25 @@
+name: Fotos de famosos
+on:
+  workflow_dispatch:
+    inputs:
+      todas: { description: "Volver a bajar todas (true/false)", required: false, default: "false" }
+  schedule:
+    - cron: "41 11 1 * *"       # día 1 de cada mes: completa las que falten
+permissions: { contents: write }
+concurrency: { group: escribe-en-main, cancel-in-progress: false }
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q Pillow
+      - name: Bajar fotos (Wikipedia)
+        run: python -m research.famosos $([ "${{ inputs.todas }}" = "true" ] && echo --todas)
+      - run: |
+          git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
+          git add assets/famosos
+          git commit -qm "Fotos de famosos $(date -u +%Y-%m-%d)" || exit 0
+          git pull -q --rebase && git push -q

@@ -37,6 +37,8 @@ def hacer(genoma, parte):
     desc = (f"{mecanica}\n\n{serie} — part {parte}. {r.choice(CTA)}\n\n"
             "100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n"
             "#satisfying #physics #shorts")
+    if fmt.get("creditos"):   # fotos de terceros (batalla de famosos): se acredita la fuente
+        desc += "\n\nPhotos: Wikipedia / Wikimedia Commons (main photo of each person's article). Fan-made, not affiliated with or endorsed by the people shown."
     tags = BASE_TAGS + fmt.get("tags", []) + (combo or {}).get("tags", [])
     r.shuffle(tags)
     return {"title": f"{titulo} #shorts"[:100], "description": desc[:4900], "tags": list(dict.fromkeys(tags))[:15]}

@@ -1216,5 +1216,71 @@
    "y2": 0.14,
    "yc": 0.84
   }
+ },
+ "batalla_famosos": {
+  "estado": "pendiente",
+  "html": "reference/formats/banderas/banderas.html",
+  "duracion": 31.0,
+  "inicio": "#go",
+  "titulos": [
+   "Which celebrity survives? 🏆",
+   "Only 1 survives… who's your pick? 👇",
+   "You picked them: who wins? ⭐"
+  ],
+  "mecanica": "Famous faces bounce inside a circle tied by elastic strings. When two crash, one explodes. The last one standing wins.",
+  "serie": "Celebrity Battle",
+  "tags": [
+   "celebrities",
+   "football",
+   "who wins",
+   "battle",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "grupo": [
+    "famosos_futbol",
+    "famosos_musica",
+    "famosos_internet"
+   ],
+   "n": [
+    "6",
+    "4",
+    "8"
+   ]
+  },
+  "viral": {
+   "ref": "RnLN12A-bP4",
+   "timeline": {
+    "1.0": "cae el 1.º",
+    "3.7": "2.º",
+    "5.7": "3.º",
+    "18": "4.º",
+    "27.8": "queda 1 → WINS!",
+    "29": "pedido de países en comentarios"
+   },
+   "ganchos": [
+    [
+     "*WHO*",
+     "SURVIVES?"
+    ],
+    [
+     "*YOU PICKED THEM*",
+     "Who wins?"
+    ],
+    [
+     "Only ^ONE^",
+     "*SURVIVES*"
+    ]
+   ],
+   "contador": "Left: {n} / {meta}",
+   "meta": 6,
+   "final": "{ganador} WINS!",
+   "final_color": "#FFD23F",
+   "y1": 0.09,
+   "y2": 0.14,
+   "yc": 0.84
+  },
+  "creditos": "assets/famosos/creditos.json"
  }
 }

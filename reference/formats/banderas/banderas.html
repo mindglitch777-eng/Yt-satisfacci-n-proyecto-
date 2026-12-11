@@ -22,9 +22,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </head>
 <body>
 <canvas id="c"></canvas>
+<script src="../../../assets/famosos/indice.js"></script>
 <div id="panel">
  <h1 style="margin:0">¿Qué bandera sobrevive?</h1>
- <label>Grupo <select id="grupo"><option>sudamerica</option><option>europa</option><option>mundo</option><option>brainrot</option></select></label>
+ <label>Grupo <select id="grupo"><option>sudamerica</option><option>europa</option><option>mundo</option><option>brainrot</option><option>famosos_futbol</option><option>famosos_musica</option><option>famosos_internet</option></select></label>
  <label>Participantes <select id="n"><option>6</option><option>4</option><option>8</option></select></label>
  <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <button id="go" type="button">▶ Empezar</button>
@@ -93,8 +94,15 @@ const BRAINROTS={
 };
 for(const k in BRAINROTS)FLAGS[k]=BRAINROTS[k];
 const GRUPOS={brainrot:['TRA','TUN','CAP','BOM','PAT','BAN','LIR','TRI'],sudamerica:['ARG','BRA','COL','URU','CHI','PER','MEX','ESP'],europa:['GER','FRA','ITA','ESP','POR','ENG','NED','BEL'],mundo:['BRA','ARG','FRA','GER','JPN','USA','MEX','ESP']};
+// famosos: fotos de assets/famosos (las baja research/famosos.py en GitHub Actions); sin fotos, el grupo no existe
+const FAM=((window.__FAMOSOS||{}).grupos)||{};
+for(const g in FAM){if(FAM[g].length<4)continue;GRUPOS['famosos_'+g]=FAM[g].map(f=>f.k);
+ for(const f of FAM[g]){const im=new Image();im.src=f.img;
+  FLAGS[f.k]=[f.n,f.c,g2=>{g2.fillStyle='#2A2A30';g2.fillRect(-1,-1,2,2);if(im.complete&&im.naturalWidth)g2.drawImage(im,-1,-1,2,2)},'ceramica']}}
+const GRANDE=()=>GRUPO()==='brainrot'||GRUPO().startsWith('famosos_');
 const N=()=>Math.max(4,Math.min(8,parseInt(GEN.n||$('n').value)||6));
 const GRUPO=()=>GRUPOS[GEN.grupo||$('grupo').value]?(GEN.grupo||$('grupo').value):'sudamerica';
+if(String(GEN.grupo||'').startsWith('famosos_')&&!GRUPOS[GEN.grupo])throw new Error('faltan las fotos de '+GEN.grupo+' (correr research.famosos)');   // nunca banderas con título de famosos
 // ---------- audio: punteo de cuerda por toque al borde (nota por disco), estallido al caer, acorde final ----------
 let ac,master,verb,budget=0;
 function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -121,7 +129,7 @@ function agenda(n){const k=n-1,out=[];for(let i=0;i<k;i++){const x=i*(REF.length
 // ---------- geometría ----------
 let W,H,U,CX,CY,R,RD,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);CX=W/2;CY=H*.53;R=U*.425;RD=R*(GRUPO()==="brainrot"?.14:.075)}
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.53;R=U*.425;RD=R*(GRANDE()?.14:.075)}
 addEventListener('resize',()=>{if(!running)resize()});
 const DT=1/240;
 let T=0,acc=0,running=false,last=0,discos=[],dust=[],agen=[],ei=0,fin=-1,ganador=null;
@@ -141,7 +149,7 @@ function vivos(){return discos.filter(d=>d.vivo)}
 function eliminar(d){d.vivo=false;estallido();for(let i=0;i<70;i++){const a=rnd()*6.283,s=R*(.2+rnd()*1.6);dust.push({x:d.x,y:d.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.7+rnd()*.9})}
  ei++;if(window.__ev)window.__ev('evento',{que:'cae',pais:d.code,quedan:vivos().length});
  const vv=vivos();if(vv.length===1){ganador=vv[0];fin=T;triunfo()}}
-function step(){T+=DT;const vv=vivos(),objetivo=R*(GRUPO()==='brainrot'?.6+.9*Math.min(1,T/27):1.0+.5*Math.min(1,T/27))*(1+1.1*(1-Math.max(3,vv.length)/N()));   // quedan menos → más rápido (la tensión sube)
+function step(){T+=DT;const vv=vivos(),objetivo=R*(GRANDE()?.6+.9*Math.min(1,T/27):1.0+.5*Math.min(1,T/27))*(1+1.1*(1-Math.max(3,vv.length)/N()));   // quedan menos → más rápido (la tensión sube)
  // atracción suave si la eliminación agendada se demora (la víctima busca a su vecino más cercano)
  if(fin<0&&ei<agen.length&&T>agen[ei]-.9){const v=vv.reduce((b,d)=>!b||d.rank<b.rank?d:b,null),o=vv.reduce((b,d)=>d===v?b:(!b||Math.hypot(d.x-v.x,d.y-v.y)<Math.hypot(b.x-v.x,b.y-v.y)?d:b),null);
   if(v&&o){const dx=o.x-v.x,dy=o.y-v.y,l=Math.hypot(dx,dy)||1,w=Math.min(.06,(T-agen[ei]+.9)*.03);   // se buscan girando su dirección (sin órbitas)
@@ -172,7 +180,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  for(const d of discos)if(d.vivo&&d!==ganador)disco(d);
  if(ganador){const k=Math.min(1,(T-fin)/.6);disco(ganador,1+.5*k*k*(3-2*k));cx.strokeStyle='#FFD23F';cx.globalAlpha=.6+.4*Math.sin(T*8);cx.lineWidth=U*.008;cx.beginPath();cx.arc(ganador.x,ganador.y,RD*1.6*(1+.5*k),0,6.283);cx.stroke();cx.globalAlpha=1;
   if(T-fin>1.2){const a=Math.min(1,(T-fin-1.2)*3);cx.globalAlpha=a;cx.textAlign='center';cx.textBaseline='middle';cx.font=`900 ${U*.05}px Inter,sans-serif`;cx.lineWidth=U*.01;cx.strokeStyle='#000';
-   const t1='Pick the next '+N()+(GRUPO()==='brainrot'?' brainrots 👇':' flags 👇');cx.strokeText(t1,W/2,H*.89);cx.fillStyle='#fff';cx.fillText(t1,W/2,H*.89);cx.globalAlpha=1}}
+   const t1='Pick the next '+N()+(GRUPO()==='brainrot'?' brainrots 👇':GRUPO().startsWith('famosos_')?' stars 👇':' flags 👇');cx.strokeText(t1,W/2,H*.89);cx.fillStyle='#fff';cx.fillText(t1,W/2,H*.89);cx.globalAlpha=1}}
  // barra de quiénes quedan (banderitas chicas)
  const vv=discos,bw=RD*.95,gap=RD*.35,x0=W/2-(vv.length*bw*2+(vv.length-1)*gap)/2+bw;
  vv.forEach((d,i)=>{const x=x0+i*(bw*2+gap),y=H*.235;cx.save();cx.globalAlpha=d.vivo?1:.25;cx.translate(x,y);cx.beginPath();cx.arc(0,0,bw,0,6.283);cx.clip();cx.scale(bw,bw);FLAGS[d.code][2](cx);cx.restore();
