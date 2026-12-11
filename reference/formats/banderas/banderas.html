@@ -127,9 +127,9 @@ function triunfo(){budget=99;[0,4,7,12,16,19,24].forEach((s,i)=>setTimeout(()=>{
 const REF=[1.0,3.7,5.7,18.0,27.8];                                  // 6 participantes (referencia comprimida a 30 s)
 function agenda(n){const k=n-1,out=[];for(let i=0;i<k;i++){const x=i*(REF.length-1)/Math.max(1,k-1),j=Math.min(REF.length-2,Math.floor(x)),f=x-j;out.push(REF[j]+(REF[j+1]-REF[j])*f)}return out}
 // ---------- geometría ----------
-let W,H,U,CX,CY,R,RD,dpr;
+let W,H,U,CX,CY,R,RD,RD0,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);CX=W/2;CY=H*.53;R=U*.425;RD=R*(GRANDE()?.14:.075)}
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.53;R=U*.425;RD=RD0=R*(GRANDE()?.13:.075)}
 addEventListener('resize',()=>{if(!running)resize()});
 const DT=1/240;
 let T=0,acc=0,running=false,last=0,discos=[],dust=[],agen=[],ei=0,fin=-1,ganador=null;
@@ -149,7 +149,8 @@ function vivos(){return discos.filter(d=>d.vivo)}
 function eliminar(d){d.vivo=false;estallido();for(let i=0;i<70;i++){const a=rnd()*6.283,s=R*(.2+rnd()*1.6);dust.push({x:d.x,y:d.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.7+rnd()*.9})}
  ei++;if(window.__ev)window.__ev('evento',{que:'cae',pais:d.code,quedan:vivos().length});
  const vv=vivos();if(vv.length===1){ganador=vv[0];fin=T;triunfo()}}
-function step(){T+=DT;const vv=vivos(),objetivo=R*(GRANDE()?.6+.9*Math.min(1,T/27):1.0+.5*Math.min(1,T/27))*(1+1.1*(1-Math.max(3,vv.length)/N()));   // quedan menos → más rápido (la tensión sube)
+function step(){T+=DT;if(GRANDE())RD=RD0*(1+.55*(1-vivos().length/N()));   // los que sobreviven crecen (más protagonismo al final)
+ const vv=vivos(),objetivo=R*(GRANDE()?.42+1.1*Math.pow(Math.min(1,T/27),1.3):1.0+.5*Math.min(1,T/27))*(1+1.1*(1-Math.max(3,vv.length)/N()));   // quedan menos → más rápido (la tensión sube)
  // atracción suave si la eliminación agendada se demora (la víctima busca a su vecino más cercano)
  if(fin<0&&ei<agen.length&&T>agen[ei]-.9){const v=vv.reduce((b,d)=>!b||d.rank<b.rank?d:b,null),o=vv.reduce((b,d)=>d===v?b:(!b||Math.hypot(d.x-v.x,d.y-v.y)<Math.hypot(b.x-v.x,b.y-v.y)?d:b),null);
   if(v&&o){const dx=o.x-v.x,dy=o.y-v.y,l=Math.hypot(dx,dy)||1,w=Math.min(.06,(T-agen[ei]+.9)*.03);   // se buscan girando su dirección (sin órbitas)
