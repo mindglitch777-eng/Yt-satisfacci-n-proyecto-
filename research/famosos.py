@@ -10,7 +10,7 @@ Escribe:
     python -m research.famosos              # baja solo las que faltan
     python -m research.famosos --todas      # vuelve a bajar todas
 """
-import argparse, io, json, os, sys, time, urllib.parse, urllib.request
+import argparse, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "assets", "famosos")
@@ -41,10 +41,17 @@ LISTA = {
 }
 
 
-def _get(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,image/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def _get(url, timeout=30, intentos=4):
+    """GET con reintentos: Wikipedia corta con 429 si se le pide rápido."""
+    for i in range(intentos):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,image/*"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == intentos - 1:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def url_foto(articulo):
@@ -154,7 +161,7 @@ def main(argv=None):
                 im.save(jpg, quality=90)
                 creditos[key] = {"nombre": nombre, "grupo": grupo, "foto": src, "articulo": pagina, "color": color_de(im)}
                 print(f"✓ {key}  {src}")
-                time.sleep(0.5)
+                time.sleep(1.0)
             except Exception as e:  # una foto que falla no frena las demás
                 fallas.append(f"{key}: {e}")
                 print(f"✗ {key}: {e}", file=sys.stderr)
