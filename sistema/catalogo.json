@@ -967,7 +967,7 @@
   }
  },
  "espiral_madera": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/espiral_madera/espiral_madera.html",
   "duracion": 23.5,
   "inicio": "#go",
@@ -1027,6 +1027,68 @@
    "y1": 0.075,
    "y2": 0.12,
    "yc": 0.79
+  }
+ },
+ "rebote_acelera": {
+  "estado": "pendiente",
+  "html": "reference/formats/rebote_acelera/rebote_acelera.html",
+  "duracion": 28.5,
+  "inicio": "#go",
+  "titulos": [
+   "Every bounce +5% faster… infinite bounces in 26 s? 🤯",
+   "What happens when speed never stops growing? 😱",
+   "+{pct}% speed per bounce ⚡"
+  ],
+  "mecanica": "Every bounce makes the ball 5% faster. The gaps between bounces shrink so fast that their sum is finite: infinite bounces in 26 seconds.",
+  "serie": "Faster",
+  "tags": [
+   "bounce",
+   "speed",
+   "infinity",
+   "math",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "pct": [
+    "5",
+    "8",
+    "3"
+   ],
+   "nb": [
+    "2",
+    "3"
+   ]
+  },
+  "viral": {
+   "ref": "7CqVXBbgkf4",
+   "timeline": {
+    "0.5": "primer rebote",
+    "10": "~×1.6",
+    "20": "~×3, tono casi continuo",
+    "26": "∞ rebotes → silencio + bombo",
+    "27.5": "fundido a negro",
+    "28": "vuelve al inicio (loop)"
+   },
+   "ganchos": [
+    [
+     "Every bounce: *+{pct}%* speed",
+     "What happens at ^26 seconds^?"
+    ],
+    [
+     "*+{pct}%* PER BOUNCE",
+     "Can it bounce ^forever^?"
+    ]
+   ],
+   "contador": "bounces {n} · speed ×{vel}",
+   "meta": 26,
+   "barra": false,
+   "final": "∞ BOUNCES!",
+   "final_color": "#4ADE80",
+   "y1": 0.09,
+   "y2": 0.135,
+   "yc": 0.735,
+   "contador_libre": true
   }
  }
 }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cada rebote más rápido</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F10 (reference/virales/FORMATOS_VIRALES.md · 7CqVXBbgkf4, 4.4M, 48 s): círculo blanco de 2 px (72 % del ancho),
+   2 bolas (verde #4ADE80, violeta #A855F7) que no chocan entre sí; cada rebote multiplica la velocidad ×1,05.
+   En un círculo todas las cuerdas de una bola miden lo mismo, así que los tiempos entre rebotes son una serie geométrica
+   que SUMA un número finito: infinitos rebotes en T∞ segundos (la referencia: 49 s; nosotros 26 s). Se calcula de forma
+   analítica (nada de pasos de física): el final cae exacto. Cerca de T∞ el sonido se vuelve un tono continuo → silencio
+   corto → bombo grave y fundido a negro; después vuelve el primer cuadro (loop). */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#63D2FF;color:#012;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">+5% por rebote</h1>
+ <label>% por rebote <select id="pct"><option>5</option><option>8</option><option>3</option></select></label>
+ <label>Bolas <select id="nb"><option>2</option><option>3</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+let seed=1+((GEN.seed|0)*7919+String(GEN.pct||'').length*131)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const PCT=()=>Math.max(2,Math.min(10,parseFloat(GEN.pct||$('pct').value)||5)),RT=()=>1+PCT()/100;
+const NB=()=>Math.max(2,Math.min(3,parseInt(GEN.nb||$('nb').value)||2));
+const TINF=26,T_FIN_VIDEO=28;                       // infinitos rebotes a los 26 s; loop a los 28 s
+const COLS=['#4ADE80','#A855F7','#38BDF8'];
+// ---------- audio ----------
+let ac,master,verb,tono=null,ultP=-9;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.5,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.25;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;const PENTA=[0,2,4,7,9];
+function ping(k,bi){if(!ac)return;const t=ac.currentTime;if(t-ultP<.04)return;ultP=t;
+ const paso=Math.min(24,Math.floor(k/2.2)),f=220*(bi?1.5:1)*Math.pow(2,(PENTA[paso%5]+12*Math.floor(paso/5))/12),vol=(.08+.22*Math.min(1,T/TINF))*V();
+ for(const[m,a,d] of[[1,1,.5],[2,.35,.25],[4.1,.12,.08]]){const o=ac.createOscillator(),g=ac.createGain();o.type=m===1?'triangle':'sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+d+.02)}}
+function tonoSet(rate){if(!ac)return;const t=ac.currentTime;
+ if(!tono){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o2.type='sine';const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(master);g.gain.value=0;o.start();o2.start();tono={o,o2,g}}
+ const fq=Math.min(1400,90+rate*6);tono.o.frequency.setTargetAtTime(fq,t,.03);tono.o2.frequency.setTargetAtTime(fq/2,t,.03);
+ tono.g.gain.setTargetAtTime(Math.min(.12,.02+rate/900)*V(),t,.05)}
+function tonoOff(){if(tono){tono.g.gain.setTargetAtTime(0,ac.currentTime,.008)}}
+function acorde(){if(!ac)return;const t=ac.currentTime;[0,7,12,16,19].forEach((s,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=262*Math.pow(2,s/12);
+ g.gain.setValueAtTime(0,t+i*.07);g.gain.linearRampToValueAtTime(.14*V(),t+i*.07+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.07+1.6);o.connect(g);g.connect(master);g.connect(verb);o.start(t+i*.07);o.stop(t+i*.07+1.7)})}
+function bombo(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(32,t+.9);
+ g.gain.setValueAtTime(.9*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+1.7);
+ const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5);
+ n.buffer=b;const gn=ac.createGain();gn.gain.value=.35*V();n.connect(gn);gn.connect(master);n.start(t)}
+// ---------- geometría ----------
+let W,H,U,CX,CY,R,RB,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.47;R=U*.36;RB=U*.016}
+addEventListener('resize',()=>{if(!running)resize()});
+// bola: rebota en puntos φ0 + k·θ; el rebote k ocurre en t_k (t_1 = t1, luego gaps g0·r^-j); t_∞ = TINF
+let T=0,running=false,last=0,bolas=[],tk0=0,boomT=-1,silencio=-1,hits=[],acordeOk=false;
+function tiempo(b,k){if(k<=0)return 0;const r=RT();return b.t1+b.g0*(1-Math.pow(r,-(k-1)))/(r-1)}   // t_k
+function reset(){T=0;boomT=-1;silencio=-1;hits=[];acordeOk=false;tonoOff();const r=RT(),n=NB();
+ bolas=[];for(let i=0;i<n;i++){const th=1.9+rnd()*1.6+(i?.35*i:0),t1=.45+i*.28+rnd()*.2;
+  bolas.push({th,phi:rnd()*6.283,t1,g0:(TINF-t1)*(r-1),k:0,c:COLS[i],seg:[]})}}
+function bpos(b,t){// posición sobre la cuerda vigente
+ const r=RT();let k=b.k;while(k<4000&&tiempo(b,k+1)<=t)k++;
+ const a0=b.phi+(k-1)*b.th,a1=b.phi+k*b.th,ta=k?tiempo(b,k):-(b.t1),tb=tiempo(b,k+1),u=Math.max(0,Math.min(1,(t-ta)/((tb-ta)||1)));
+ const x0=CX+Math.cos(a0)*(R-RB),y0=CY+Math.sin(a0)*(R-RB),x1=CX+Math.cos(a1)*(R-RB),y1=CY+Math.sin(a1)*(R-RB);
+ return{k,x:x0+(x1-x0)*u,y:y0+(y1-y0)*u,x0,y0}}
+function update(){
+ if(T<TINF-.02){let maxRate=0;
+  for(const [bi,b] of bolas.entries()){const p=bpos(b,T);if(p.k>b.k){for(let j=b.k+1;j<=p.k;j++){ping(j,bi);b.seg.push(b.phi+(j-1)*b.th);hits.push({x:p.x0,y:p.y0,t:T,c:b.c})}
+    if(b.k<1&&p.k>=1&&window.__ev)window.__ev('evento',{que:'rebote',n:1});if(Math.floor(p.k/10)>Math.floor(b.k/10)&&window.__ev)window.__ev('evento',{que:'rebotes',n:p.k});b.k=p.k}
+   const gap=tiempo(b,b.k+1)-tiempo(b,b.k);maxRate=Math.max(maxRate,1/gap)}
+  if(maxRate>22)tonoSet(maxRate)}
+ else if(silencio<0){silencio=T;tonoOff();if(window.__ev)window.__ev('evento',{que:'infinito'})}
+ if(silencio>=0&&boomT<0&&T>=silencio+.3){boomT=T;bombo()}
+ if(boomT>=0&&!acordeOk&&T>=boomT+.8){acordeOk=true;acorde()}
+ hits=hits.filter(h=>T-h.t<.5)}
+// ---------- dibujo ----------
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ T+=dt;if(T>=T_FIN_VIDEO){reset();window.__hudFin=false}update();
+ const fade=boomT<0?1:Math.max(0,1-(T-boomT)/1.1),fin=boomT>=0;
+ cx.globalAlpha=fade;
+ cx.strokeStyle='#F2F2F2';cx.lineWidth=U*.004;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();
+ const r=RT(),ahora=Math.min(T,TINF-.0005);
+ for(const b of bolas){const p=bpos(b,ahora);
+  // cuerdas ya recorridas: dibujan una estrella (string art) que se densifica al acelerar
+  const n=Math.min(b.seg.length,220);cx.strokeStyle=b.c;cx.lineWidth=Math.max(1,U*.0018);
+  cx.globalAlpha=fade*Math.min(.5,.12+n/400);cx.beginPath();for(let j=b.seg.length-n;j<b.seg.length;j++){const a=b.seg[j],a2=a+b.th;cx.moveTo(CX+Math.cos(a)*(R-RB),CY+Math.sin(a)*(R-RB));cx.lineTo(CX+Math.cos(a2)*(R-RB),CY+Math.sin(a2)*(R-RB))}cx.stroke();
+  // estela desde el último punto de rebote
+  cx.globalAlpha=fade*.85;cx.lineWidth=U*.0035;cx.beginPath();cx.moveTo(p.x0,p.y0);cx.lineTo(p.x,p.y);cx.stroke();
+  cx.globalAlpha=fade;cx.save();cx.shadowColor=b.c;cx.shadowBlur=U*.03;cx.fillStyle=b.c;cx.beginPath();cx.arc(p.x,p.y,RB,0,6.283);cx.fill();cx.restore();
+  cx.strokeStyle='#fff';cx.lineWidth=U*.004;cx.beginPath();cx.arc(p.x,p.y,RB*.55,0,6.283);cx.stroke()}
+ for(const h of hits){const k=(T-h.t)/.5;cx.globalAlpha=fade*(1-k)*.8;cx.strokeStyle=h.c;cx.lineWidth=U*.004;cx.beginPath();cx.arc(h.x,h.y,RB*(1+k*2.5),0,6.283);cx.stroke()}
+ // texto de la serie geométrica (monoespaciado, gris) como en la referencia
+ cx.globalAlpha=fade;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#BDBDBD';cx.font=`600 ${U*.034}px ui-monospace,Menlo,Consolas,monospace`;
+ const b0=bolas[0],g=j=>(b0.g0*Math.pow(r,-j)).toFixed(2);
+ cx.fillText(`every bounce: speed × ${r.toFixed(2)}`,W/2,H*.785);
+ cx.fillText(`gaps ${g(0)} + ${g(1)} + ${g(2)} + … = ${TINF.toFixed(1)} s`,W/2,H*.815);
+ cx.globalAlpha=1;
+ if(fin&&T-boomT>.15){const a=Math.min(1,(T-boomT-.15)*3);cx.globalAlpha=a;cx.fillStyle='#fff';cx.font=`900 ${U*.05}px Inter,sans-serif`;
+  cx.fillText(`∞ bounces in ${TINF} seconds`,W/2,H*.47);cx.globalAlpha=1}
+ const k=bolas[0].k,vel=Math.pow(r,k);
+ window.__hudMeta=TINF;window.__hudN=k;window.__hudVars={vel:vel<100?vel.toFixed(1):'∞',pct:PCT()};if(fin)window.__hudFin=true}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>
