@@ -40,18 +40,29 @@ def _get(url, timeout=30):
 
 
 def url_foto(articulo):
-    """URL de la foto principal del artículo (la original si existe, si no la miniatura)."""
+    """URLs candidatas de la foto principal del artículo, de mejor a peor: miniatura estándar de 500 px
+    (Wikimedia solo acepta tamaños de su lista: https://w.wiki/GHai), la miniatura del artículo y la original."""
     d = json.loads(_get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(articulo)))
-    img = d.get("originalimage") or d.get("thumbnail") or {}
-    if not img.get("source"):
+    orig, thumb = (d.get("originalimage") or {}).get("source"), (d.get("thumbnail") or {}).get("source")
+    if not (orig or thumb):
         raise RuntimeError(f"{articulo}: el artículo no tiene foto")
-    src = img["source"]
-    # las originales pueden pesar varios MB: pedimos una versión de 800 px por el servicio de miniaturas
-    if "/commons/" in src and "/thumb/" not in src:
-        nombre = src.rsplit("/", 1)[-1]
-        base = src.replace("/commons/", "/commons/thumb/")
-        src = f"{base}/800px-{nombre}" + (".jpg" if nombre.lower().endswith((".tif", ".tiff")) else "")
-    return src, d.get("content_urls", {}).get("desktop", {}).get("page", "")
+    cands = []
+    if orig and "/commons/" in orig and "/thumb/" not in orig:
+        nombre = orig.rsplit("/", 1)[-1]
+        cands.append(orig.replace("/commons/", "/commons/thumb/") + f"/500px-{nombre}"
+                     + (".jpg" if nombre.lower().endswith((".tif", ".tiff", ".svg")) else ""))
+    cands += [u for u in (thumb, orig) if u]
+    return cands, d.get("content_urls", {}).get("desktop", {}).get("page", "")
+
+
+def bajar(cands):
+    err = None
+    for u in cands:
+        try:
+            return u, _get(u, 60)
+        except Exception as e:
+            err = e
+    raise err
 
 
 def recortar(datos, lado=256):
@@ -108,8 +119,9 @@ def main(argv=None):
             if os.path.exists(jpg) and key in creditos and not a.todas:
                 continue
             try:
-                src, pagina = url_foto(art)
-                im = recortar(_get(src, 60))
+                cands, pagina = url_foto(art)
+                src, datos = bajar(cands)
+                im = recortar(datos)
                 im.save(jpg, quality=90)
                 creditos[key] = {"nombre": nombre, "grupo": grupo, "foto": src, "articulo": pagina, "color": color_de(im)}
                 print(f"✓ {key}  {src}")
