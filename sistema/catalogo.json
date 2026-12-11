@@ -782,7 +782,7 @@
   }
  },
  "banderas": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/banderas/banderas.html",
   "duracion": 31.0,
   "inicio": "#go",
@@ -844,6 +844,63 @@
    "y1": 0.09,
    "y2": 0.14,
    "yc": 0.84
+  }
+ },
+ "camino_pared": {
+  "estado": "pendiente",
+  "html": "reference/formats/camino_pared/camino_pared.html",
+  "duracion": 14.5,
+  "inicio": "#go",
+  "titulos": [
+   "Its path becomes a wall every bounce 🤯",
+   "How small can its space get? 😱",
+   "Every bounce cuts its own space… how far can it go? 🔥"
+  ],
+  "mecanica": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?",
+  "serie": "Path Wall",
+  "tags": [
+   "bounce",
+   "geometry",
+   "space",
+   "satisfying",
+   "loop"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "forma": [
+    "circulo",
+    "hexagono",
+    "cuadrado"
+   ]
+  },
+  "viral": {
+   "ref": "crUEnD_spGs",
+   "timeline": {
+    "3": "28,5 %",
+    "6": "2,53 %",
+    "9": "0,189 %",
+    "12": "0,0357 %",
+    "12.2": "final",
+    "13": "se limpia y vuelve a empezar (loop)"
+   },
+   "ganchos": [
+    [
+     "Its !path! becomes a *wall* every bounce",
+     "How small can its !space! get?"
+    ],
+    [
+     "Every *BOUNCE* cuts its space",
+     "How small can it ^get^?"
+    ]
+   ],
+   "contador": "Space left: {esp}%",
+   "contador_libre": true,
+   "meta": 100,
+   "final": "Only {esp}% left!",
+   "final_color": "#FFD23F",
+   "y1": 0.11,
+   "y2": 0.15,
+   "yc": 0.745
   }
  }
 }

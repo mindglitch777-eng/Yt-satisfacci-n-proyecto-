@@ -36,7 +36,7 @@ def faltantes_ficha(fmt):
     ganchos = v.get("ganchos") or []
     if not ganchos or any(len(g) != 2 or not all(g) for g in ganchos):
         falta.append("gancho de 2 líneas")
-    if not v.get("contador") or "/" not in v["contador"]:
+    if not v.get("contador") or ("/" not in v["contador"] and not v.get("contador_libre")):
         falta.append("contador con meta (ej. 'Balls: {n} / 300')")
     if not v.get("final"):
         falta.append("texto final")

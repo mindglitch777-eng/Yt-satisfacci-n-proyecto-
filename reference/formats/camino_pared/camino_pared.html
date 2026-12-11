@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>El camino se vuelve pared</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F6 (reference/virales/FORMATOS_VIRALES.md · crUEnD_spGs, 992K en 6 días, 14 s): círculo (75 % del ancho,
+   centro al 45 %), borde celeste, fondo #080F16. La bola va recta a velocidad constante; en cada rebote la recta que
+   acaba de recorrer corta el área y el pedazo de afuera queda pintado de un color pastel. La cámara se acerca para que
+   el espacio que queda siga llenando el círculo, y la bola se ve cada vez más grande. Contador "Space left: X%"
+   (más decimales cerca de 0). Timeline: 3 s 28,5 % · 6 s 2,53 % · 9 s 0,189 % · 12 s 0,0357 % · 13 s se limpia y
+   vuelve a empezar (loop perfecto). Física exacta: intersección rayo–polígono, sin pasos que atraviesen paredes. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#080F16;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#FFD23F;color:#210;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">El camino se vuelve pared</h1>
+ <label>Forma <select id="forma"><option>circulo</option><option>hexagono</option><option>cuadrado</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+const FORMA=()=>String(GEN.forma||$('forma').value);
+let seed=7+((GEN.seed|0)*7919)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// ---------- audio: marimba que sube de tono con cada rebote ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.1,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;const PENTA=[0,2,4,7,9];
+function marimba(k,vol){if(!ac)return;const f=196*Math.pow(2,(PENTA[k%5]+12*Math.floor(k/5))/12),t=ac.currentTime;
+ for(const[m,a] of[[1,1],[3.98,.25],[9.9,.05]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=Math.min(6000,f*m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*V(),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.35/m**.3);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+.4)}}
+function barrido(){if(!ac)return;const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.7,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(5000,t+.7);
+ const g=ac.createGain();g.gain.value=.25*V();n.connect(f);f.connect(g);g.connect(master);g.connect(verb);n.start(t)}
+// ---------- geometría ----------
+let W,H,U,CX,CY,R,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.45;R=U*.4}
+addEventListener('resize',()=>{if(!running)resize()});
+// el mundo es un círculo de radio 1; la cámara hace zoom sobre lo que queda
+function poligonoInicial(){const f=FORMA(),n=f==='hexagono'?6:f==='cuadrado'?4:160,a0=f==='cuadrado'?Math.PI/4:-Math.PI/2,P=[];for(let i=0;i<n;i++){const a=a0+i/n*6.283;P.push([Math.cos(a),Math.sin(a)])}return P}
+function area(P){let s=0;for(let i=0;i<P.length;i++){const[a,b]=P[i],[c,d]=P[(i+1)%P.length];s+=a*d-b*c}return Math.abs(s)/2}
+function cortar(P,px,py,nx,ny){const out=[],fuera=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],da=(A[0]-px)*nx+(A[1]-py)*ny,db=(B[0]-px)*nx+(B[1]-py)*ny;
+  if(da>=0)out.push(A);else fuera.push(A);if((da>=0)!==(db>=0)){const t=da/(da-db),Q=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];out.push(Q);fuera.push(Q)}}return[out,fuera]}
+// ---------- línea de tiempo (Pacer: la velocidad se ajusta para seguir la curva de la referencia) ----------
+const KF=[[0,0],[3,Math.log(.285)],[6,Math.log(.0253)],[9,Math.log(.00189)],[12,Math.log(.000357)]],T_FIN=12.2,T_LOOP=13.0;
+function objetivo(t){if(t>=12)return KF[4][1]+(t-12)*-.6;for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const[a,la]=KF[i-1],[b,lb]=KF[i];return la+(lb-la)*(t-a)/(b-a)}}
+const PAST=['#7FA8FF','#F48CF4','#9BF08A','#8EE6F5','#FFB27A','#C5F25E','#B08CFF','#FF9AA8','#F5E46A','#6BE3C0'];
+const BOLA=['#FF5A6E','#7CF08A','#FFE55C','#6FD8FF','#FF9A4D'];
+let viejos=[],T=0,acc=0,running=false,last=0,P,A0,pieces,ball,cam,rebotes,fin=-1,flash=0,inicio;
+function reset(){T=0;acc=0;fin=-1;flash=0;arrancar()}
+function arrancar(){P=poligonoInicial();A0=area(P);pieces=[];rebotes=0;const a=-1.05;
+ ball={x:.08,y:.22,vx:Math.cos(a),vy:Math.sin(a),lx:.08,ly:.22,col:0};cam={x:0,y:0,s:R}}
+function frac(){return area(P)/A0}
+// rayo desde la bola: distancia hasta la pared y normal de esa pared
+function golpe(x,y,vx,vy){let best=1e9,nx=0,ny=0;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],ex=B[0]-A[0],ey=B[1]-A[1],den=vx*ey-vy*ex;if(Math.abs(den)<1e-14)continue;
+  const t=((A[0]-x)*ey-(A[1]-y)*ex)/den,u=((A[0]-x)*vy-(A[1]-y)*vx)/den;if(t>1e-12&&u>=-1e-9&&u<=1+1e-9&&t<best){best=t;const l=Math.hypot(ex,ey);nx=ey/l;ny=-ex/l}}return[best,nx,ny]}
+function orient(){let s=0;for(let i=0;i<P.length;i++){const[a,b]=P[i],[c,d]=P[(i+1)%P.length];s+=a*d-b*c}return Math.sign(s)||1}
+function rho0(){let m=0;const c=centro();for(const[a,b] of P)m=Math.max(m,Math.hypot(a-c[0],b-c[1]));return m}
+function centroide(){let A=0,x=0,y=0;for(let i=0;i<P.length;i++){const[a,b]=P[i],[c,d]=P[(i+1)%P.length],k=a*d-c*b;A+=k;x+=(a+c)*k;y+=(b+d)*k}return Math.abs(A)<1e-30?centro():[x/(3*A),y/(3*A)]}
+function centro(){let mx=0,my=0;for(const[a,b] of P){mx+=a;my+=b}return[mx/P.length,my/P.length]}
+// devuelve la normal hacia afuera de la pared que deja al punto afuera (o null si está adentro)
+function fuera_de(x,y){const o=orient();let peor=null,pv=0;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],ex=B[0]-A[0],ey=B[1]-A[1],l=Math.hypot(ex,ey);if(l<1e-15)continue;
+  const nx=o*ey/l,ny=-o*ex/l,d=(x-A[0])*nx+(y-A[1])*ny;if(d>pv){pv=d;peor=[nx,ny]}}return peor}
+function mover(dist){if(fuera_de(ball.x,ball.y)){const c=centro();ball.x=c[0]+(ball.x-c[0])*.98;ball.y=c[1]+(ball.y-c[1])*.98}let guard=0;while(dist>0&&guard++<20){const[t,nx0,ny0]=golpe(ball.x,ball.y,ball.vx,ball.vy);
+  if(t>dist){ball.x+=ball.vx*dist;ball.y+=ball.vy*dist;return}
+  ball.x+=ball.vx*t;ball.y+=ball.vy*t;dist-=t;let nx=nx0,ny=ny0;if(nx*ball.vx+ny*ball.vy<0){nx=-nx;ny=-ny}
+  const vn=ball.vx*nx+ball.vy*ny;ball.vx-=2*vn*nx;ball.vy-=2*vn*ny;
+  // el camino recién hecho se vuelve pared: corta por la recta (último rebote → este) y se queda el lado hacia donde sale la bola
+  const dx=ball.x-ball.lx,dy=ball.y-ball.ly,l=Math.hypot(dx,dy);
+  if(l>1e-9){let cnx=-dy/l,cny=dx/l;let[dentro,fuera]=cortar(P,ball.x,ball.y,cnx,cny);
+   if(area(fuera)>area(dentro)){[dentro,fuera]=[fuera,dentro];cnx=-cnx;cny=-cny}          // queda el pedazo grande; el chico se pinta
+   if(dentro.length>=3&&fuera.length>=3&&area(dentro)>1e-16){P=dentro;pieces.push({P:fuera,c:PAST[pieces.length%PAST.length],t:T});if(pieces.length>140)pieces.shift();
+    const vc=ball.vx*cnx+ball.vy*cny;if(vc<0){ball.vx-=2*vc*cnx;ball.vy-=2*vc*cny}}}        // si iba hacia lo cortado, rebota en su propio camino (ya es pared)
+  // desde un vértice puede quedar apuntando afuera por la otra pared: rebota también en esa (siempre hacia adentro)
+  for(let k=0;k<4;k++){const e=fuera_de(ball.x+ball.vx*1e-7*rho0(),ball.y+ball.vy*1e-7*rho0());if(!e)break;const vn=ball.vx*e[0]+ball.vy*e[1];if(vn>0){ball.vx-=2*vn*e[0];ball.vy-=2*vn*e[1]}else break}
+  ball.lx=ball.x;ball.ly=ball.y;rebotes++;ball.col=rebotes%BOLA.length;
+  if(fin<0&&T<T_LOOP){const k=Math.min(1,T/12);marimba(Math.min(24,rebotes),.1+.34*k);if(k>.45)marimba(Math.min(29,rebotes+5),.06+.2*k);if(window.__ev)window.__ev('evento',{que:'rebote',espacio:frac()})}
+  ball.x+=ball.vx*1e-9;ball.y+=ball.vy*1e-9}}
+const DT=1/240;
+function step(){T+=DT;
+ if(T>=T_LOOP&&T-DT<T_LOOP){viejos=pieces.map(p=>({...p,cam:{...cam}}));barrido();arrancar()}                 // loop: se limpia y vuelve al cuadro 1
+ if(fin<0&&T>=T_FIN){fin=T;[0,4,7,12,16].forEach((s,i)=>setTimeout(()=>marimba(10+[0,2,4,5,7][i],.5),i*60))}
+ // cámara: el espacio que queda ocupa el círculo
+ const[mx,my]=centroide();let rho=0;for(const[a,b] of P)rho=Math.max(rho,Math.hypot(a-mx,b-my));
+ const sT=R*.92/rho,k=Math.min(1,DT*4);cam.s=Math.exp(Math.log(cam.s)+(Math.log(sT)-Math.log(cam.s))*k);cam.x+=(mx-cam.x)*k;cam.y+=(my-cam.y)*k;
+ // velocidad en pantalla casi constante, ajustada por el Pacer
+ const L=Math.log(Math.max(1e-12,frac())),f=Math.max(.3,Math.min(3,Math.exp(1.3*(L-objetivo(Math.min(T,12.9))))));
+ mover(U*1.05*f*DT/cam.s)}
+// ---------- dibujo ----------
+const W2S=(x,y)=>[CX+(x-cam.x)*cam.s,CY+(y-cam.y)*cam.s];
+function poly(Q){cx.beginPath();Q.forEach(([x,y],i)=>{const[a,b]=W2S(x,y);i?cx.lineTo(a,b):cx.moveTo(a,b)});cx.closePath()}
+function pct(){const p=frac()*100;return p>=10?p.toFixed(1):p>=1?p.toFixed(2):p>=.1?p.toFixed(3):p.toFixed(4)}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#080F16';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ cx.save();cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.clip();cx.fillStyle='#0d1620';cx.fillRect(CX-R,CY-R,2*R,2*R);
+ // pedazos cortados: pastel con degradé
+ for(const p of pieces){poly(p.P);const g=cx.createLinearGradient(CX-R,CY-R,CX+R,CY+R);g.addColorStop(0,p.c);g.addColorStop(1,'#ffffff');cx.globalAlpha=.92;cx.fillStyle=p.c;cx.fill();cx.globalAlpha=.25;cx.fillStyle=g;cx.fill();cx.globalAlpha=1}
+ poly(P);cx.fillStyle='#10171e';cx.fill();
+ // loop: los pedazos del ciclo anterior se desvanecen sobre el círculo limpio
+ if(viejos.length&&T<T_LOOP+.5){const a=1-(T-T_LOOP)/.5,c0=cam;cx.globalAlpha=Math.max(0,a);for(const p of viejos){cam=p.cam;poly(p.P);cx.fillStyle=p.c;cx.fill()}cam=c0;cx.globalAlpha=1}
+ // el camino que se está haciendo
+ const[lx,ly]=W2S(ball.lx,ball.ly),[bx,by]=W2S(ball.x,ball.y),col=BOLA[ball.col];cx.strokeStyle=col;cx.lineWidth=U*.004;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(bx,by);cx.stroke();
+ const fr=frac(),rs=R*Math.min(.17,.028+.036*Math.max(0,-Math.log10(fr)));
+ const gl=cx.createRadialGradient(bx,by,0,bx,by,rs*3);gl.addColorStop(0,col+'88');gl.addColorStop(1,col+'00');cx.fillStyle=gl;cx.fillRect(bx-rs*3,by-rs*3,rs*6,rs*6);
+ cx.fillStyle=col;cx.beginPath();cx.arc(bx,by,rs,0,6.283);cx.fill();cx.fillStyle='rgba(255,255,255,.55)';cx.beginPath();cx.arc(bx-rs*.3,by-rs*.3,rs*.35,0,6.283);cx.fill();
+ cx.restore();
+ cx.strokeStyle='#5EC8FF';cx.lineWidth=U*.007;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();
+ if(flash>0){cx.globalAlpha=flash*.35;cx.fillStyle='#fff';cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.fill();cx.globalAlpha=1;flash=Math.max(0,flash-dt*7)}
+ window.__hudMeta=100;window.__hudN=fr*100;window.__hudVars={esp:pct()};if(fin>=0&&T<T_LOOP)window.__hudFin=true;else if(T>=T_LOOP)window.__hudFin=false}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

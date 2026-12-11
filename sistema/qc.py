@@ -58,7 +58,7 @@ def revisar(mp4, dur, fps=60):
         "lufs_ok": loud["lufs"] is not None and abs(loud["lufs"] - c["lufs"]) <= c["tolerancia_lufs"],
     }
     vara = None
-    if dur >= 15:                                   # los clips de prueba de 3 s no tienen curva que medir
+    if dur >= 10:                                   # los clips de prueba de 3 s no tienen curva que medir (mínimo viral: 14 s)
         from sistema.vara import puntuar
         vara = puntuar(mp4)
         qc["satisfactorio"] = vara["puntaje"] >= c.get("vara_piso", 0.75)

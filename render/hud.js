@@ -37,6 +37,7 @@
     const cx = cv.getContext('2d'); const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight;
     const t = window.__atime || 0, n = window.__hudN || 0, U = Math.min(W, H * 9 / 16);
     if (!hudOK) { hudOK = true; window.__ev && window.__ev('hud', { l1: tpl(C.l1, n), l2: tpl(C.l2, n), contador: tpl(C.contador, n), meta: META() }); }
+    if (window.__hudFin === false && finT !== null) finT = null;          // formatos en loop: vuelve el contador
     if (window.__hudFin && finT === null) { finT = t; window.__ev && window.__ev('final', { texto: tpl(C.final, n) }); }
     cx.save();
     linea(cx, tpl(C.l1, n), W / 2, H * (C.y1 || .09), U * .085);
