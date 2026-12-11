@@ -1522,5 +1522,124 @@
    "seg_total": 231.6,
    "frames": 2712
   }
+ },
+ {
+  "fecha": "2026-12-10",
+  "slot": 0,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 1,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 237122215,
+   "tono": 30,
+   "hook": 2,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 2,
+   "pagina": {
+    "l1": "Never bet against *1 BALL*",
+    "l2": "Who breaks all 12 floors first?"
+   }
+  },
+  "meta": {
+   "title": "Who breaks all 12 floors first? 🏁 | Race #1 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 1. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "ball simulation",
+    "physics simulation",
+    "satisfying video",
+    "satisfying",
+    "race",
+    "satisfying physics",
+    "who wins",
+    "asmr physics",
+    "floors",
+    "oddly satisfying",
+    "shorts"
+   ]
+  },
+  "titulo": "Who breaks all 12 floors first? 🏁 | Race #1 #shorts",
+  "archivo": "release/2026-12-10_1_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-11",
+  "publicar_en": "2026-12-11T15:07:00+00:00",
+  "video_id": "495gS7wiDJs",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.5,
+   "seg_total": 211.4,
+   "frames": 1980,
+   "huella": [
+    "43d114ae0137cf2f",
+    "439114df066a633f",
+    "43b5044b36be625b"
+   ],
+   "matiz": 249.8,
+   "matiz_fuerza": 0.4
+  }
+ },
+ {
+  "fecha": "2026-12-10",
+  "slot": 1,
+  "formato": "elipse_luz",
+  "serie": "Ellipse",
+  "parte": 1,
+  "genoma": {
+   "formato": "elipse_luz",
+   "combo": "base",
+   "seed": 1454815132,
+   "tono": 200,
+   "hook": 2,
+   "acento": null,
+   "controles": {
+    "mus": false
+   },
+   "titulo": 0,
+   "pagina": {
+    "l1": "Will *EVERY* ball hit the gold dot?",
+    "l2": "Fibonacci: 1, 2, 3, 5, 8…"
+   }
+  },
+  "meta": {
+   "title": "Will they all hit the same point? 🎯 | Ellipse #1 #shorts",
+   "description": "Every ball starts at one focus of an ellipse. By geometry, every single one passes through the other focus at the same instant — and each time they meet, the count grows by Fibonacci up to 377.\n\nEllipse — part 1. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "ellipse",
+    "focus",
+    "ball simulation",
+    "shorts",
+    "physics simulation",
+    "light",
+    "satisfying physics",
+    "satisfying",
+    "asmr physics",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Will they all hit the same point? 🎯 | Ellipse #1 #shorts",
+  "archivo": "release/2026-12-10_2_elipse_luz.mp4",
+  "release_tag": "videos-2026-12-11",
+  "publicar_en": "2026-12-11T23:37:00+00:00",
+  "video_id": "Ok47AMSZFl0",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 89.5,
+   "frames": 1590,
+   "huella": [
+    "41c2dad2703c373d",
+    "44c33bf0743c1e3c",
+    "4cc53333e16c9c3c"
+   ],
+   "matiz": 48.7,
+   "matiz_fuerza": 0.535
+  }
  }
 ]

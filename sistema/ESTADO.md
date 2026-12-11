@@ -2,10 +2,11 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-10T08:31+00:00 (235 s)
-- Videos hechos: 1/5 · subidos ahora: 1 · pendientes recuperados: 0
-- Formatos activos: capas_x2, prensa_x3, mandibulas_x3, sierra_x2, tijera_ritmo, elipse_luz, carrera_pisos, quien_llega, messi_prime, cancion
-  - How many balls can the press make? | Press #1 #shorts → subido (2026-12-11T01:49 UTC)
+- Última corrida: 2026-12-11T02:38+00:00 (307 s)
+- Videos hechos: 2/2 · subidos ahora: 2 · pendientes recuperados: 0
+- Formatos activos: sierra_x2, tijera_ritmo, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_multi, prensa_giratoria, banderas
+  - Who breaks all 12 floors first? 🏁 | Race #1 #shorts → subido (2026-12-11T15:07 UTC)
+  - Will they all hit the same point? 🎯 | Ellipse #1 #shorts → subido (2026-12-11T23:37 UTC)
 - Sin avisos.
 <!-- /Fábrica -->
 
