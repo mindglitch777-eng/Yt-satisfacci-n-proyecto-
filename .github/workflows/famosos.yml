@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q Pillow
+      - run: pip install -q Pillow "opencv-python-headless<5"
       - name: Bajar fotos (Wikipedia)
         run: python -m research.famosos $([ "${{ inputs.todas }}" = "true" ] && echo --todas)
       - run: |
