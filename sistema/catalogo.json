@@ -1030,7 +1030,7 @@
   }
  },
  "rebote_acelera": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/rebote_acelera/rebote_acelera.html",
   "duracion": 28.5,
   "inicio": "#go",
@@ -1092,7 +1092,7 @@
   }
  },
  "escape_anillos": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/escape_anillos/escape_anillos.html",
   "duracion": 26.0,
   "inicio": "#go",
@@ -1152,6 +1152,69 @@
    "y2": 0.14,
    "yc": 0.5,
    "contador_libre": true
+  }
+ },
+ "batalla_brainrot": {
+  "estado": "pendiente",
+  "html": "reference/formats/banderas/banderas.html",
+  "duracion": 31.0,
+  "inicio": "#go",
+  "titulos": [
+   "Which brainrot survives? 🧠",
+   "Tralalero vs Tung Tung vs Cappuccina… only 1 survives 🏆",
+   "You picked them: which brainrot wins? 👇"
+  ],
+  "mecanica": "Brainrot characters bounce inside a circle tied by elastic strings. When two crash, one explodes. The last brainrot standing wins.",
+  "serie": "Brainrot Battle",
+  "tags": [
+   "brainrot",
+   "tralalero tralala",
+   "tung tung sahur",
+   "battle",
+   "who wins"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "grupo": [
+    "brainrot"
+   ],
+   "n": [
+    "6",
+    "4",
+    "8"
+   ]
+  },
+  "viral": {
+   "ref": "RnLN12A-bP4",
+   "timeline": {
+    "1.0": "cae el 1.º",
+    "3.7": "2.º",
+    "5.7": "3.º",
+    "18": "4.º",
+    "27.8": "queda 1 → WINS!",
+    "29": "pedido de países en comentarios"
+   },
+   "ganchos": [
+    [
+     "*WHICH BRAINROT*",
+     "SURVIVES?"
+    ],
+    [
+     "*YOU PICKED THEM*",
+     "Which brainrot wins?"
+    ],
+    [
+     "Only ^ONE^ brainrot",
+     "*SURVIVES*"
+    ]
+   ],
+   "contador": "Brainrots left: {n} / {meta}",
+   "meta": 6,
+   "final": "{ganador} WINS!",
+   "final_color": "#FFD23F",
+   "y1": 0.09,
+   "y2": 0.14,
+   "yc": 0.84
   }
  }
 }
