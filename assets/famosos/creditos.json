@@ -166,5 +166,110 @@
   "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dwayne_Johnson-1764_%284x5_cropped_with_moderate_headroom%29.jpg/330px-Dwayne_Johnson-1764_%284x5_cropped_with_moderate_headroom%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "articulo": "https://en.wikipedia.org/wiki/Dwayne_Johnson",
   "color": "#DB7D56"
+ },
+ "LEBRON": {
+  "nombre": "LEBRON",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/LeBron_James_%2851959977144%29_%28cropped2%29.jpg/330px-LeBron_James_%2851959977144%29_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/LeBron_James",
+  "color": "#EDC844"
+ },
+ "CURRY": {
+  "nombre": "CURRY",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Stephen_Curry%2C_Olympic_Games_2024_%28cropped%29.jpg/330px-Stephen_Curry%2C_Olympic_Games_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Stephen_Curry",
+  "color": "#86DDEC"
+ },
+ "DURANT": {
+  "nombre": "DURANT",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kevin_Durant%2C_Paris_2024_%28cropped%29.jpg/330px-Kevin_Durant%2C_Paris_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Kevin_Durant",
+  "color": "#E6BB8A"
+ },
+ "GIANNIS": {
+  "nombre": "GIANNIS",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg/330px-Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+  "color": "#D9BEF1"
+ },
+ "JOKIC": {
+  "nombre": "JOKIĆ",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Nikola_Jokic_free_throw_%28cropped%29.jpg/330px-Nikola_Jokic_free_throw_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+  "color": "#E29879"
+ },
+ "DONCIC": {
+  "nombre": "DONČIĆ",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Luka_Don%C4%8Di%C4%87_and_Marines%2C_2026_%28cropped%29.jpg/330px-Luka_Don%C4%8Di%C4%87_and_Marines%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87",
+  "color": "#5691DB"
+ },
+ "WEMBY": {
+  "nombre": "WEMBANYAMA",
+  "grupo": "nba",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Victor_Wembanyama_San_Antonio_Spurs_2024.jpg/330px-Victor_Wembanyama_San_Antonio_Spurs_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+  "color": "#DFA96C"
+ },
+ "ZENDAYA": {
+  "nombre": "ZENDAYA",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Zendaya-byPhilipRomano.jpg/330px-Zendaya-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Zendaya",
+  "color": "#DB8156"
+ },
+ "HOLLAND": {
+  "nombre": "TOM HOLLAND",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/330px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Tom_Holland",
+  "color": "#E6AB8A"
+ },
+ "RYANR": {
+  "nombre": "RYAN REYNOLDS",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg/330px-Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Ryan_Reynolds",
+  "color": "#E37A81"
+ },
+ "MARGOT": {
+  "nombre": "MARGOT ROBBIE",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Margot_Robbie_Wuthering_Heights_premiere_%28cropped%29.jpg/330px-Margot_Robbie_Wuthering_Heights_premiere_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Margot_Robbie",
+  "color": "#DB9356"
+ },
+ "KEANU": {
+  "nombre": "KEANU",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Keanu_Reeves_at_TIFF_2025_02_%28Cropped%29.jpg/330px-Keanu_Reeves_at_TIFF_2025_02_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Keanu_Reeves",
+  "color": "#EEB3AB"
+ },
+ "TIMOTHEE": {
+  "nombre": "TIMOTHÉE",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Timoth%C3%A9e_Chalamet-63482_%28cropped%29.jpg/330px-Timoth%C3%A9e_Chalamet-63482_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Timoth%C3%A9e_Chalamet",
+  "color": "#33C0FE"
+ },
+ "SYDNEY": {
+  "nombre": "SYDNEY SWEENEY",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sydney_Sweeney_at_the_2024_Toronto_International_Film_Festival_01_%283x4_cropped_and_rotated%29.jpg/330px-Sydney_Sweeney_at_the_2024_Toronto_International_Film_Festival_01_%283x4_cropped_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Sydney_Sweeney",
+  "color": "#56A0DB"
+ },
+ "PEDRO": {
+  "nombre": "PEDRO PASCAL",
+  "grupo": "actores",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg/330px-Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Pedro_Pascal",
+  "color": "#54D2DD"
  }
 }
