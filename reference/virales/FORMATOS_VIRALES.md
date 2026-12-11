@@ -138,6 +138,7 @@ Capturas: `reference/virales/<videoId>.jpg` (portada + fotogramas al 25 %, 50 % 
 ### F12 · Bola que escapa / arena que se achica
 - **Referencias:** s40lTUhdIPM "Will the ball escape?" 2.2M · pGibhTDxZv4 "Escaping Arena" 970K · TQHPOdKc5uw "Shrinking Arena" 784K · `s40lTUhdIPM.jpg`
 - **Regla (deducida de la captura, sin análisis segundo a segundo: mirarla antes de programar):** anillos concéntricos de colores con un hueco que gira; cada vez que la bola sale por el hueco, el anillo se rompe y suma 1 al contador central. Versión inversa: la arena se achica cada 3 s.
+- **Regla real (vista en la captura, 12/12):** cientos de anillos finos arcoíris que llenan toda la pantalla y cuyos colores corren con el tiempo; la bola-cometa nace en el núcleo negro, con el contador en el centro (anillos que faltan: 906 → 642 → 90). Cada choque rompe un pedacito de anillo, y así cava un túnel irregular que se ensancha hasta salir. Implementado en `reference/formats/escape_anillos/`.
 - **Variables:** cantidad de anillos (50–300), paleta arcoíris, bola con bandera o brainrot.
 
 ---

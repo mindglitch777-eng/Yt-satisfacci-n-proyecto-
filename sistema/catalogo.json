@@ -1090,5 +1090,68 @@
    "yc": 0.735,
    "contador_libre": true
   }
+ },
+ "escape_anillos": {
+  "estado": "pendiente",
+  "html": "reference/formats/escape_anillos/escape_anillos.html",
+  "duracion": 26.0,
+  "inicio": "#go",
+  "titulos": [
+   "Will the ball escape? 🌈",
+   "1 ball vs 100 rings… can it break out? 😱",
+   "It digs through every ring 💥"
+  ],
+  "mecanica": "A ball is trapped inside 100 rainbow rings. Every hit breaks a small piece of a ring, so it slowly digs a tunnel. Can it escape?",
+  "serie": "Escape",
+  "tags": [
+   "escape",
+   "rings",
+   "rainbow",
+   "balls",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "anillos": [
+    "100",
+    "80",
+    "130"
+   ],
+   "pal": [
+    "arcoiris",
+    "fuego",
+    "hielo"
+   ]
+  },
+  "viral": {
+   "ref": "s40lTUhdIPM",
+   "timeline": {
+    "0.3": "la bola sale del núcleo",
+    "7": "16 anillos atravesados",
+    "12": "38",
+    "16": "62",
+    "20.5": "escapa → los anillos estallan",
+    "24.7": "vuelven a crecer (loop)"
+   },
+   "ganchos": [
+    [
+     "Will the ball",
+     "*ESCAPE*?"
+    ],
+    [
+     "*1 BALL* vs ^{meta}^ rings",
+     "Can it break out?"
+    ]
+   ],
+   "contador": "{n}",
+   "meta": 100,
+   "barra": false,
+   "final": "ESCAPED!",
+   "final_color": "#FFFFFF",
+   "y1": 0.09,
+   "y2": 0.14,
+   "yc": 0.5,
+   "contador_libre": true
+  }
  }
 }

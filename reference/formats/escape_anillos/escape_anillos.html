@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>¿La bola escapa?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F12 (reference/virales/FORMATOS_VIRALES.md · s40lTUhdIPM "Will the ball escape?", 2.2M): la captura manda sobre
+   lo deducido en la ficha. Cientos de anillos concéntricos finos en arcoíris que llenan toda la pantalla; una bola blanca
+   tipo cometa nace en el núcleo negro (contador grande en el centro = anillos que faltan). Cada choque rompe un pedacito
+   de anillo (celda) y la bola rebota: así cava túneles irregulares hasta salir por el borde. Pacer: si va atrasada, el
+   rebote se inclina hacia afuera (taladro); nunca teletransporta. Al escapar, todos los anillos estallan; loop. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#63D2FF;color:#012;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">¿La bola escapa?</h1>
+ <label>Anillos <select id="na"><option>100</option><option>80</option><option>130</option></select></label>
+ <label>Paleta <select id="pal"><option>arcoiris</option><option>fuego</option><option>hielo</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+let seed=1+((GEN.seed|0)*7919+String(GEN.pal||'').length*131)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NA=()=>Math.max(50,Math.min(160,parseInt(GEN.anillos||$('na').value)||100));
+const PAL=()=>GEN.pal||$('pal').value;
+function colorAnillo(i){const p=PAL(),d=Math.floor(T*14);i+=d/8;
+ if(p==='fuego'){const h=(10+((Math.floor(i)*7)%60));return`hsl(${h},100%,${45+((Math.floor(i)*3)%14)}%)`}
+ if(p==='hielo'){const h=170+((Math.floor(i)*6)%90);return`hsl(${h},90%,${46+((Math.floor(i)*5)%14)}%)`}
+ return`hsl(${(60+i*8)%360},95%,56%)`}
+// Pacer: anillos atravesados en el tiempo (escape a los 20,5 s)
+const KF=[[0,0],[2.5,3],[7,16],[12,38],[16,62],[19,86],[20.5,100]];
+function curva(t){const m=NA()/100;for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const[a,x]=KF[i-1],[b,y]=KF[i];return(x+(y-x)*(t-a)/(b-a))*m}return NA()}
+// ---------- audio ----------
+let ac,master,verb,ultC=-9,ultD=-9;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.3,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.22;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;const PENTA=[0,2,4,7,9];
+function nota(f,vol,d,tipo='triangle'){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);
+ g.gain.linearRampToValueAtTime(vol,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+d+.02)}
+function crack(i){if(!ac)return;const t=ac.currentTime,frente=i>=esc;if(t-ultC<(frente?.07:.16))return;ultC=t;const k=Math.min(1,T/20)*(frente?1.5:.6);
+ const paso=i%15,f=330*Math.pow(2,(PENTA[paso%5]+12*Math.floor(paso/5))/12);nota(f,(.09+.16*k)*V(),.12);nota(f*3.01,(.02+.05*k)*V(),.04,'sine')}
+function ding(e){if(!ac)return;const t=ac.currentTime;if(t-ultD<.12)return;ultD=t;const k=Math.min(1,T/20),paso=Math.min(19,Math.floor(e/5));
+ nota(392*Math.pow(2,(PENTA[paso%5]+12*Math.floor(paso/5))/12),(.08+.2*k)*V(),.45,'sine')}
+function escape(){if(!ac)return;const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*1.4,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(4000,t+1.2);
+ const g=ac.createGain();g.gain.value=.5*V();n.connect(f);f.connect(g);g.connect(master);g.connect(verb);n.start(t);
+ const o=ac.createOscillator(),go=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(35,t+.7);go.gain.setValueAtTime(.7*V(),t);go.gain.exponentialRampToValueAtTime(.0001,t+.9);
+ o.connect(go);go.connect(master);o.start(t);o.stop(t+1);[0,4,7,12,16,19].forEach((s,i)=>setTimeout(()=>nota(262*Math.pow(2,s/12),.16*V(),2,'sine'),i*80))}
+// ---------- geometría: anillos divididos en celdas (arcos de ~12 px) ----------
+let W,H,U,CX,CY,R0,RMAX,DR,dpr,ANI=[],NB=[];
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.5;R0=U*.12;RMAX=Math.hypot(W/2,H/2)*1.01;DR=(RMAX-R0)/NA()}
+addEventListener('resize',()=>{if(!running)resize()});
+const rAn=i=>R0+(i+.5)*DR;
+const DT=1/240;
+let T=0,acc=0,running=false,last=0,b=null,esc=0,rotos=0,fin=-1,parts=[],cola=[],regrow=-1,arp=0;
+function reset(){T=0;acc=0;esc=0;rotos=0;fin=-1;parts=[];cola=[];regrow=-1;arp=0;const n=NA();ANI=[];NB=[];
+ for(let i=0;i<n;i++){const m=Math.max(24,Math.round(6.283*rAn(i)/(U*.011)));NB.push(m);ANI.push(new Uint8Array(m).fill(1))}
+ const a=rnd()*6.283;b={x:CX,y:CY,vx:Math.cos(a),vy:Math.sin(a),r:U*.013}}
+function celda(x,y){const dx=x-CX,dy=y-CY,r=Math.hypot(dx,dy);if(r<R0)return null;const i=Math.floor((r-R0)/DR);if(i>=ANI.length)return{i,j:0,fuera:true};
+ let a=Math.atan2(dy,dx);if(a<0)a+=6.283;return{i,j:Math.floor(a/6.283*NB[i])%NB[i]}}
+function romper(i,j){const A=ANI[i];if(!A[j])return;A[j]=0;rotos++;crack(i);
+ // borde irregular: a veces se lleva una celda vecina
+ const ancho=rnd()<.5?1:(rnd()<.6?2:3);for(let q=1;q<=ancho;q++)for(const sg of[1,-1])if(rnd()<.7){const k=(j+sg*q+NB[i]*4)%NB[i];if(A[k]){A[k]=0;rotos++}}
+ for(const di of[1,-1])if(rnd()<.3&&i+di>=0&&i+di<ANI.length){const m=NB[i+di],k=Math.floor(j/NB[i]*m);if(ANI[i+di][k]){ANI[i+di][k]=0;rotos++}}
+ const ang=(j+.5)/NB[i]*6.283,rr=rAn(i);for(let q=0;q<3;q++){const s=U*(.05+rnd()*.15),d=ang+(rnd()-.5)*2;parts.push({x:CX+Math.cos(ang)*rr,y:CY+Math.sin(ang)*rr,vx:Math.cos(d)*s,vy:Math.sin(d)*s,l:.3+rnd()*.3,c:colorAnillo(i)})}}
+function step(){T+=DT;if(fin>=0){b.x+=b.vx*DT;b.y+=b.vy*DT;return}
+ const obj=curva(T),lag=obj-esc,vel=U*(1.3+1.1*Math.min(1,T/20))*(lag>3?1.25:1);
+ const sp=Math.hypot(b.vx,b.vy)||1;b.vx=b.vx/sp*vel;b.vy=b.vy/sp*vel;
+ const n=Math.max(1,Math.ceil(vel*DT/(DR*.35)));
+ for(let s=0;s<n;s++){const ux=b.vx/vel,uy=b.vy/vel,nx=b.x+b.vx*DT/n,ny=b.y+b.vy*DT/n,fx=nx+ux*b.r,fy=ny+uy*b.r;
+  const c=celda(fx,fy),c0=celda(b.x+ux*b.r,b.y+uy*b.r);
+  if(c&&!c.fuera&&ANI[c.i][c.j]){romper(c.i,c.j);
+   const dx=b.x-CX,dy=b.y-CY,r=Math.hypot(dx,dy)||1,rx=dx/r,ry=dy/r;
+   if(c0&&!c0.fuera&&c0.i===c.i){const tx=-ry,ty=rx,vt=b.vx*tx+b.vy*ty;b.vx-=2*vt*tx;b.vy-=2*vt*ty}     // choque de costado
+   else{const vr=b.vx*rx+b.vy*ry;b.vx-=2*vr*rx;b.vy-=2*vr*ry}                                              // choque de frente
+   // Pacer: atrasada → el rebote se inclina hacia afuera (taladro); adelantada → más azar
+   const w=Math.max(0,Math.min(.7,lag/7)),jit=(rnd()-.5)*(lag<0?1.6:.9);let a=Math.atan2(b.vy,b.vx)+jit;
+   let ox=Math.cos(a)*(1-w)+rx*w,oy=Math.sin(a)*(1-w)+ry*w;const l=Math.hypot(ox,oy)||1;b.vx=ox/l*vel;b.vy=oy/l*vel;break}
+  b.x=nx;b.y=ny}
+ cola.push([b.x,b.y]);if(cola.length>26)cola.shift();
+ const r=Math.hypot(b.x-CX,b.y-CY),e=Math.max(esc,Math.min(ANI.length,Math.floor((r-b.r-R0)/DR)));
+ if(e>esc){for(let q=esc+1;q<=e;q++)if(q%Math.max(1,Math.round(NA()/100*2))===0)ding(q);
+  if(esc===0&&window.__ev)window.__ev('evento',{que:'primer_anillo'});if(Math.floor(e/10)>Math.floor(esc/10)&&window.__ev)window.__ev('evento',{que:'anillos',n:e});esc=e}
+ if(esc>=ANI.length&&fin<0){fin=T;escape();if(window.__ev)window.__ev('evento',{que:'escapa'});
+  for(let i=0;i<ANI.length;i+=2)for(let q=0;q<4;q++){const a=rnd()*6.283,rr=rAn(i);parts.push({x:CX+Math.cos(a)*rr,y:CY+Math.sin(a)*rr,vx:Math.cos(a)*U*(.3+rnd()*.8),vy:Math.sin(a)*U*(.3+rnd()*.8),l:.8+rnd()*.8,c:colorAnillo(i)})}}
+ if(T<1&&!ANI._ev&&window.__ev){ANI._ev=1;window.__ev('evento',{que:'sale'})}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.l-=dt}parts=parts.filter(p=>p.l>0);
+ // anillos: tras escapar se desvanecen y vuelven a crecer desde el centro (loop)
+ const tras=fin<0?0:T-fin,alfa=fin<0?1:Math.max(0,1-tras/.5),crece=fin<0?0:Math.max(0,Math.min(1,(tras-2.6)/1.6));
+ if(crece>0&&ac){const q=Math.floor(crece*10);if(q>arp){arp=q;const paso=q+3;nota(330*Math.pow(2,(PENTA[paso%5]+12*Math.floor(paso/5))/12),.14*V(),.5,'sine')}}
+ cx.lineWidth=Math.max(1.5,DR*.27);
+ for(let i=0;i<ANI.length;i++){const A=ANI[i],m=NB[i],rr=rAn(i);cx.strokeStyle=colorAnillo(i);
+  if(crece>0){if(i/ANI.length<crece){cx.globalAlpha=1;cx.beginPath();cx.arc(CX,CY,rr,0,6.283);cx.stroke()}continue}
+  cx.globalAlpha=alfa;if(alfa<=0)continue;cx.beginPath();let j0=-1;
+  for(let j=0;j<=m;j++){const viva=j<m&&A[j];if(viva&&j0<0)j0=j;if(!viva&&j0>=0){cx.moveTo(CX+Math.cos(j0/m*6.283)*rr,CY+Math.sin(j0/m*6.283)*rr);cx.arc(CX,CY,rr,j0/m*6.283,j/m*6.283);j0=-1}}
+  cx.stroke()}
+ cx.globalAlpha=1;
+ for(const p of parts){cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle=p.c;cx.fillRect(p.x-U*.004,p.y-U*.004,U*.008,U*.008)}cx.globalAlpha=1;
+ // núcleo negro con borde
+ cx.fillStyle='#000';cx.beginPath();cx.arc(CX,CY,R0-DR*.2,0,6.283);cx.fill();
+ // bola cometa
+ if(crece===0){cx.strokeStyle='rgba(255,255,255,.9)';cx.lineCap='round';for(let k=1;k<cola.length;k++){const[a1,b1]=cola[k-1],[a2,b2]=cola[k];cx.globalAlpha=k/cola.length*.9;cx.lineWidth=b.r*2*k/cola.length;cx.beginPath();cx.moveTo(a1,b1);cx.lineTo(a2,b2);cx.stroke()}
+  cx.globalAlpha=1;cx.lineCap='butt';cx.save();cx.shadowColor='#fff';cx.shadowBlur=U*.03;cx.fillStyle='#fff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.283);cx.fill();cx.restore()}
+ else if(crece>=1){reset();window.__hudFin=false}
+ window.__hudMeta=ANI.length;window.__hudN=Math.max(0,ANI.length-esc);if(fin>=0&&crece===0)window.__hudFin=true}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>
