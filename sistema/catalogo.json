@@ -902,5 +902,68 @@
    "y2": 0.15,
    "yc": 0.745
   }
+ },
+ "anillo_multi": {
+  "estado": "pendiente",
+  "html": "reference/formats/anillo_multi/anillo_multi.html",
+  "duracion": 27.0,
+  "inicio": "#go",
+  "titulos": [
+   "Every bounce makes a new ball 🤯",
+   "How many balls can this ring handle? 😱",
+   "1 ball → {meta}… until the ring breaks 💥"
+  ],
+  "mecanica": "No gravity, no collisions: every time a ball touches the ring, a new ball is born right there. How many can the ring handle?",
+  "serie": "Ring",
+  "tags": [
+   "ring",
+   "multiply",
+   "balls",
+   "overload",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "meta": [
+    60000,
+    30000
+   ],
+   "paleta": [
+    "atardecer",
+    "neon",
+    "hielo"
+   ]
+  },
+  "viral": {
+   "ref": "cBCdpwC4dr8",
+   "timeline": {
+    "1": 2,
+    "3": 4,
+    "5": 16,
+    "10": 110,
+    "15": 1400,
+    "20": 16600,
+    "24": "60000 → OVERLOAD",
+    "25.5": "el anillo revienta"
+   },
+   "ganchos": [
+    [
+     "Every *BOUNCE* makes a ^NEW^ ball",
+     "How many can this ring !HANDLE!?"
+    ],
+    [
+     "*1 BALL* → ^{meta}^?",
+     "Every bounce makes a new one"
+    ]
+   ],
+   "contador": "{n} BALLS / {meta}",
+   "meta": 60000,
+   "barra": true,
+   "final": "OVERLOAD!  {n}",
+   "final_color": "#FF3B30",
+   "y1": 0.075,
+   "y2": 0.115,
+   "yc": 0.72
+  }
  }
 }
