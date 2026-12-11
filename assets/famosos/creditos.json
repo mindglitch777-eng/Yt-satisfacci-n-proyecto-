@@ -5,5 +5,166 @@
   "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2023-11-16_Gala_de_los_Latin_Grammy%2C_15.jpg/1920px-2023-11-16_Gala_de_los_Latin_Grammy%2C_15.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "articulo": "https://en.wikipedia.org/wiki/Karol_G",
   "color": "#DB7856"
+ },
+ "MESSI": {
+  "nombre": "MESSI",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/330px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Lionel_Messi",
+  "color": "#DB8456"
+ },
+ "RONALDO": {
+  "nombre": "RONALDO",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/330px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+  "color": "#7CD2E3"
+ },
+ "NEYMAR": {
+  "nombre": "NEYMAR",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg/330px-Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Neymar",
+  "color": "#568FDB"
+ },
+ "MBAPPE": {
+  "nombre": "MBAPPÉ",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/330px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
+  "color": "#568BDB"
+ },
+ "HAALAND": {
+  "nombre": "HAALAND",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/330px-Erling_Braut_Haaland_Norway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Erling_Haaland",
+  "color": "#F9385C"
+ },
+ "VINI": {
+  "nombre": "VINI JR",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg/330px-Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior",
+  "color": "#F8E7A1"
+ },
+ "YAMAL": {
+  "nombre": "YAMAL",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg/330px-Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Lamine_Yamal",
+  "color": "#DB8656"
+ },
+ "BELLINGHAM": {
+  "nombre": "BELLINGHAM",
+  "grupo": "futbol",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg/330px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Jude_Bellingham",
+  "color": "#5686DB"
+ },
+ "TAYLOR": {
+  "nombre": "TAYLOR SWIFT",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/330px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Taylor_Swift",
+  "color": "#E7AD8E"
+ },
+ "BADBUNNY": {
+  "nombre": "BAD BUNNY",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bad_Bunny_2019_by_Glenn_Francis_%28cropped%29.jpg/330px-Bad_Bunny_2019_by_Glenn_Francis_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Bad_Bunny",
+  "color": "#F4878D"
+ },
+ "SHAKIRA": {
+  "nombre": "SHAKIRA",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg/330px-2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Shakira",
+  "color": "#DB7F56"
+ },
+ "DRAKE": {
+  "nombre": "DRAKE",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Drake_at_The_Carter_Effect_2017_%2836818935200%29_%28cropped%29.jpg/330px-Drake_at_The_Carter_Effect_2017_%2836818935200%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Drake_(musician)",
+  "color": "#DB7C56"
+ },
+ "WEEKND": {
+  "nombre": "THE WEEKND",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/The_Weeknd_Portrait_by_Brian_Ziff.jpg/330px-The_Weeknd_Portrait_by_Brian_Ziff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/The_Weeknd",
+  "color": "#F2E97B"
+ },
+ "BILLIE": {
+  "nombre": "BILLIE EILISH",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/BillieEilishO2140725-39_-_54665577407_%28cropped%29.jpg/330px-BillieEilishO2140725-39_-_54665577407_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Billie_Eilish",
+  "color": "#DB5663"
+ },
+ "SHEERAN": {
+  "nombre": "ED SHEERAN",
+  "grupo": "musica",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Ed_Sheeran_2022_%283x4_crop%29.jpg/330px-Ed_Sheeran_2022_%283x4_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Ed_Sheeran",
+  "color": "#DB7C56"
+ },
+ "MRBEAST": {
+  "nombre": "MRBEAST",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/MrBeast_in_2026_%28cropped_4%29.png/330px-MrBeast_in_2026_%28cropped_4%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/MrBeast",
+  "color": "#77A2E2"
+ },
+ "SPEED": {
+  "nombre": "SPEED",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/IShowSpeed_at_Chinatown_%28Portrait%29_04.jpg/330px-IShowSpeed_at_Chinatown_%28Portrait%29_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/IShowSpeed",
+  "color": "#DB7856"
+ },
+ "KAICENAT": {
+  "nombre": "KAI CENAT",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kai_Cenat_July_2025.jpg/330px-Kai_Cenat_July_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Kai_Cenat",
+  "color": "#E6A88C"
+ },
+ "IBAI": {
+  "nombre": "IBAI",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/As%C3%AD_fue_la_Presentaci%C3%B3n_de_la_Velada_del_A%C3%B1o_5_24.jpg/330px-As%C3%AD_fue_la_Presentaci%C3%B3n_de_la_Velada_del_A%C3%B1o_5_24.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Ibai_Llanos",
+  "color": "#E3B07C"
+ },
+ "PEWDS": {
+  "nombre": "PEWDIEPIE",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Pewdiepie_head_shot_%283x4_cropped%29.jpg/330px-Pewdiepie_head_shot_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/PewDiePie",
+  "color": "#F0CDB9"
+ },
+ "KSI": {
+  "nombre": "KSI",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/KSI_in_2024_%282%29.png/330px-KSI_in_2024_%282%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/KSI",
+  "color": "#F1D3BD"
+ },
+ "ELON": {
+  "nombre": "ELON MUSK",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Elon_Musk",
+  "color": "#EEBBAF"
+ },
+ "ROCK": {
+  "nombre": "THE ROCK",
+  "grupo": "internet",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dwayne_Johnson-1764_%284x5_cropped_with_moderate_headroom%29.jpg/330px-Dwayne_Johnson-1764_%284x5_cropped_with_moderate_headroom%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "articulo": "https://en.wikipedia.org/wiki/Dwayne_Johnson",
+  "color": "#DB7D56"
  }
 }
