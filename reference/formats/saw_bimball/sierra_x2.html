@@ -81,7 +81,7 @@ const sBoom=()=>{osc('sine',70,25,1.6,.9);noise(1.4,2200,120,.9,.5)};
 let W,H,U,R,CX,CY,HX,HY,HR,dpr;const D2R=Math.PI/180;
 let BAT=2.6;const RAMP=53,BHALF=17,BL=.9,BR=.041,SIDE=RAMP-BHALF,SPEED=1.55; // medido: sin gravedad, la bola va siempre a 1.55 R/s // rampas a ±53° del eje vertical; cuchilla de ±15°, largo 0.9 R
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);R=U*.402;CX=W/2;CY=H/2-U*.17;HX=CX;HY=CY+R*.855;HR=R*.17}
+ U=Math.min(W,H*9/16);R=U*.402;CX=W/2;CY=H/2-U*.05;HX=CX;HY=CY+R*.855;HR=R*.17}
 addEventListener('resize',()=>{if(!running){resize();SPR=[]}});resize();
 const dirOf=a=>[Math.sin(a*D2R),-Math.cos(a*D2R)];
 
@@ -155,7 +155,7 @@ function step(){T+=DT;const a=bladeAng(T);om=(a-ang)/DT;ang=a;
  if(sq.length)crush(sq);
  if(T>=END)explode()}
 let lastCut=-9;
-function crush(list){const cap=+$('cap').value,set=new Set(list);if(crushedAt<0)crushedAt=T;
+function crush(list){const cap=+$('cap').value,set=new Set(list);if(crushedAt<0)crushedAt=T;if(!quiet&&window.__ev)__ev('evento',{que:'cut'});
  if(T-lastCut>.3){sCut(list.length);shake=Math.max(shake,.8);flash=.8}lastCut=T;
  balls=balls.filter(b=>!set.has(b));const lead=om>=0?1:-1;
  list.forEach((b,i)=>{if(!full&&balls.length+2+(list.length-i-1)>cap)full=true;const per=full?1:2;count+=1;
@@ -240,6 +240,9 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  cx.restore();
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.06})`;cx.fillRect(0,0,W,H)}
  richLine($('t1').value,CY-R*1.25,R*.14);
+ // HUD viral (render/hud.js): Balls: X / meta → FULL! (meta = 500 · 800 · 1600 según el objetivo)
+ {const meta=Math.round(+$('target').value*500/1280/100)*100;window.__hudMeta=meta;window.__hudN=Math.min(Math.round(shown),meta);if(shown>=meta)window.__hudFin=true}
+ if(window.__HUDCFG)return;
  const ct=Math.round(shown).toLocaleString('en-US')+' BALLS';cx.font=`${R*.17}px 'Lilita One',Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
  cx.lineJoin='round';cx.lineWidth=R*.045;cx.strokeStyle='#000';cx.strokeText(ct,W/2,CY+R*1.25);cx.fillStyle='#fff';cx.fillText(ct,W/2,CY+R*1.25);cx.textAlign='left';
 }

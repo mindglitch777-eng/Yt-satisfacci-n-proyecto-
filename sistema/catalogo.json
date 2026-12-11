@@ -1,7 +1,7 @@
 {
  "_doc": "Formatos que la fábrica puede grabar. estado: activo (sale en la rotación) | pendiente (falta el alta: workflow 'Alta de formato'). Ver MANUAL.md.",
  "capas_x2": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/layers_x2/capas_x2.html",
   "duracion": 40.0,
   "inicio": "#go",
@@ -38,18 +38,18 @@
    "drill",
    "2048",
    "double"
-  ]
+  ],
+  "pausado_por": "reemplazado por F2 (pisos con número) / F3 (versus), sección B"
  },
  "prensa_x3": {
   "estado": "activo",
   "html": "reference/formats/press_15939/prensa_x3.html",
-  "duracion": 45.2,
+  "duracion": 25.5,
   "inicio": "#go",
   "titulos": [
-   "Every crush = 3 more balls",
-   "The press never misses",
-   "1 ball vs the hydraulic press",
-   "How many balls can the press make?"
+   "1 ball vs the hydraulic press 💥",
+   "Every crush = more balls. Can it reach the goal? 🤯",
+   "The press never misses 😱"
   ],
   "mecanica": "A hydraulic press slams down inside a box; every ball it crushes comes back as three.",
   "serie": "Press",
@@ -72,18 +72,52 @@
    "cap": [
     900,
     1300
-   ],
-   "t1": "Every ball *CRUSHED* splits into {split} ^SMALLER^ ones"
+   ]
   },
   "titulos_variante": [
    "Every crush = {split} more balls",
    "1 ball vs the hydraulic press",
    "How many balls can the press make?"
   ],
-  "tono_ok": true
+  "tono_ok": true,
+  "viral": {
+   "ref": "0cgvIqzQrlc",
+   "timeline": {
+    "2.5": "primer aplastado (3.er golpe)",
+    "5": 35,
+    "10": 500,
+    "20": 2500,
+    "22.7": "meta"
+   },
+   "ganchos": [
+    [
+     "Every *CRUSH* = ^{split}^ more balls",
+     "Can it reach {meta}?"
+    ],
+    [
+     "*1 BALL vs THE PRESS*",
+     "How many will it make?"
+    ],
+    [
+     "The press *NEVER* misses",
+     "Can 1 ball become {meta}?"
+    ],
+    [
+     "*100 TON PRESS*",
+     "1 ball → {meta}?"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "final": "{n} BALLS!",
+   "final_color": "#FFE169",
+   "y1": 0.08,
+   "y2": 0.125,
+   "yc": 0.86,
+   "pendiente": "pistones que se multiplican (1→2→3→4→6 pares) y variantes giratoria/diagonal: se hacen con F5"
+  }
  },
  "mandibulas_x3": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/jaws_circle_6239/mandibulas_x3.html",
   "duracion": 44.0,
   "inicio": "#go",
@@ -110,17 +144,18 @@
     1400
    ]
   },
-  "tono_ok": true
+  "tono_ok": true,
+  "pausado_por": "sin ficha viral (no está en FORMATOS_VIRALES.md): hace falta referencia + timeline"
  },
  "sierra_x2": {
   "estado": "activo",
   "html": "reference/formats/saw_bimball/sierra_x2.html",
-  "duracion": 65.4,
+  "duracion": 32.7,
   "inicio": "#go",
   "titulos": [
-   "Every cut doubles the balls",
-   "1 ball vs the saw",
-   "The saw never stops cutting"
+   "Can 1 ball become 500? 🪚",
+   "1 ball vs the saw: can it fill the circle? 😱",
+   "Every cut = 2 balls 🤯"
   ],
   "mecanica": "A toothed blade swings between two ramps and cuts every ball it hits in two, until more than a thousand fill the circle.",
   "serie": "Saw",
@@ -140,22 +175,60 @@
     1100
    ]
   },
-  "tono_ok": true
+  "tono_ok": true,
+  "velocidad": 2.0,
+  "viral": {
+   "ref": "rwWCg6b863Q",
+   "timeline": {
+    "2.3": 2,
+    "12": 9,
+    "20": 40,
+    "26": 200,
+    "28.7": 500
+   },
+   "ganchos": [
+    [
+     "*THE SAW*",
+     "Can 1 ball become {meta}?"
+    ],
+    [
+     "Every *CUT* makes ^2^ balls",
+     "Can 1 ball become {meta}?"
+    ],
+    [
+     "*1 BALL vs THE SAW*",
+     "Can it become {meta}?"
+    ],
+    [
+     "*THE SAW NEVER STOPS*",
+     "Can 1 ball become {meta}?"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "meta": 500,
+   "final": "FULL!  {n} / {meta}",
+   "y1": 0.095,
+   "y2": 0.14,
+   "yc": 0.775
+  }
  },
  "tijera_ritmo": {
   "estado": "activo",
   "html": "reference/formats/scissor_beat/tijera_ritmo.html",
-  "duracion": 27.5,
+  "duracion": 23.0,
   "inicio": "#go",
   "controles": {
    "mus": [
     false
+   ],
+   "cap": [
+    500
    ]
   },
   "titulos": [
-   "The scissors cut on the beat",
-   "Wait for the fast part",
-   "Every snip on the beat"
+   "Can 1 ball become 500? ✂️",
+   "The scissors: 1 ball → 500 😱",
+   "Every snip = 2 balls. Can it reach 500? 🤯"
   ],
   "mecanica": "Two needles close like scissors on the beat, faster and faster, until everything explodes.",
   "serie": "Scissors",
@@ -164,18 +237,46 @@
    "beat",
    "rhythm"
   ],
-  "genes_pagina": {
-   "cap": [
-    650,
-    900
-   ]
-  },
-  "tono_ok": true
+  "tono_ok": true,
+  "viral": {
+   "ref": "Ri4HGItEqTk",
+   "timeline": {
+    "0.9": 2,
+    "5.5": 30,
+    "12.5": 125,
+    "17.5": 330,
+    "20": 500
+   },
+   "ganchos": [
+    [
+     "*SEASON 2: THE SCISSORS*",
+     "Can 1 ball become 500?"
+    ],
+    [
+     "*THE SCISSORS*",
+     "Can 1 ball become 500?"
+    ],
+    [
+     "Every *SNIP* makes ^2^ balls",
+     "Can 1 ball become 500?"
+    ],
+    [
+     "*1 BALL vs THE SCISSORS*",
+     "Can it become 500?"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "meta": 500,
+   "final": "FULL!  {n} / {meta}",
+   "y1": 0.095,
+   "y2": 0.14,
+   "yc": 0.775
+  }
  },
  "elipse_luz": {
   "estado": "activo",
   "html": "reference/formats/light_ellipse/elipse.html",
-  "duracion": 31.0,
+  "duracion": 26.5,
   "inicio": "#go",
   "controles": {
    "mus": [
@@ -183,28 +284,59 @@
    ]
   },
   "titulos": [
-   "Light splits at the focus",
-   "The ellipse of light",
-   "1 beam becomes hundreds"
+   "Will they all hit the same point? 🎯",
+   "377 balls, 1 ellipse – every single one hits 🤯",
+   "The ellipse never misses ✨"
   ],
-  "mecanica": "A beam of light bounces inside an ellipse; every time it crosses a focus it splits.",
+  "mecanica": "Every ball starts at one focus of an ellipse. By geometry, every single one passes through the other focus at the same instant — and each time they meet, the count grows by Fibonacci up to 377.",
   "serie": "Ellipse",
   "tags": [
    "ellipse",
    "light",
    "focus"
   ],
-  "tono_ok": true
+  "tono_ok": true,
+  "viral": {
+   "ref": "pK5TgMQsWRQ",
+   "timeline": {
+    "1.0": 2,
+    "6.8": 8,
+    "12.4": 34,
+    "16.5": 89,
+    "20.6": 377
+   },
+   "ganchos": [
+    [
+     "Will they *ALL* hit the same point?",
+     "Every ball starts at the ^same spot^"
+    ],
+    [
+     "*377 balls*, one ellipse",
+     "Will they ALL hit the same point?"
+    ],
+    [
+     "Will *EVERY* ball hit the gold dot?",
+     "Fibonacci: 1, 2, 3, 5, 8…"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "meta": 377,
+   "final": "Yes! All {n}, every time!",
+   "final_color": "#FFE66D",
+   "y1": 0.085,
+   "y2": 0.128,
+   "yc": 0.18
+  }
  },
  "carrera_pisos": {
   "estado": "activo",
   "html": "reference/formats/race_floors/carrera_1M_100_1.html",
-  "duracion": 64.2,
+  "duracion": 33.0,
   "inicio": "#go",
   "titulos": [
-   "1,000,000 vs 100 vs 1",
-   "Who reaches the bottom first?",
-   "Never bet against the 1"
+   "1,000,000 vs 100 vs 1 – which will win? 😱",
+   "Never bet against 1 ball 🤯",
+   "Who breaks all 12 floors first? 🏁"
   ],
   "mecanica": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.",
   "serie": "Race",
@@ -213,10 +345,54 @@
    "floors",
    "who wins"
   ],
-  "tono_ok": true
+  "tono_ok": true,
+  "velocidad": 2.05,
+  "controles": {
+   "t1": [
+    ""
+   ],
+   "t2": [
+    ""
+   ]
+  },
+  "viral": {
+   "ref": "LkSwrtUFvfk",
+   "timeline": {
+    "0.15": "1M rompe el piso 2",
+    "0.5": "100 rompe el piso 2",
+    "10": "1 bola rompe el piso 2",
+    "23": "cámara lenta",
+    "31.3": "gana la bola sola"
+   },
+   "ganchos": [
+    [
+     "*1,000,000* vs ^100^ vs !1!",
+     "Which will win?"
+    ],
+    [
+     "Which will *WIN*?",
+     "1,000,000 vs 100 vs 1"
+    ],
+    [
+     "Never bet against *1 BALL*",
+     "Who breaks all 12 floors first?"
+    ],
+    [
+     "*1 ball* vs ^1,000,000^",
+     "Who reaches the bottom first?"
+    ]
+   ],
+   "contador": "Floors broken: {n} / {meta}",
+   "meta": 12,
+   "final": "WINNER: 1 BALL!",
+   "final_color": "#FF4D5E",
+   "y1": 0.075,
+   "y2": 0.12,
+   "yc": 0.935
+  }
  },
  "quien_llega": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/reach_center/quien_llega.html",
   "duracion": 60.0,
   "inicio": "#go",
@@ -236,10 +412,11 @@
    "race",
    "center",
    "rings"
-  ]
+  ],
+  "pausado_por": "sin ficha viral (no está en FORMATOS_VIRALES.md) y no pasa la vara"
  },
  "messi_prime": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/dodge_box/messi_prime.html",
   "duracion": 45.5,
   "inicio": "#go",
@@ -265,10 +442,11 @@
     700,
     1000
    ]
-  }
+  },
+  "pausado_por": "pasa a eliminación con banderas o brainrots (F8), sección B"
  },
  "cancion": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/song_bounce/cancion.html",
   "duracion": 61.0,
   "inicio": "#go",
@@ -293,6 +471,179 @@
     "can"
    ]
   },
-  "tono_ok": true
+  "tono_ok": true,
+  "pausado_por": "falta la captura reference/virales/RBeO-2XIskE.jpg (D1); después: ≤ 20 s con anillos de fondo"
+ },
+ "gancho_meta": {
+  "estado": "pendiente",
+  "html": "reference/formats/gancho_meta/gancho_meta.html",
+  "duracion": 30.0,
+  "inicio": "#go",
+  "titulos": [
+   "Can 1 ball become 300? 🤯",
+   "1 ball, 1 spinning hook… can it fill the circle? 😱",
+   "Part {parte}: can it reach 300? 🔥"
+  ],
+  "mecanica": "A gear spins two curved hooks inside a circle. Every ball the hook scoops into the gear comes out multiplied. Can 1 ball become 300?",
+  "serie": "Hooks",
+  "tags": [
+   "hook",
+   "gear",
+   "multiply",
+   "300",
+   "part"
+  ],
+  "tono_ok": true,
+  "genes_pagina": {
+   "meta": [
+    300,
+    500
+   ]
+  },
+  "viral": {
+   "ref": "rwWCg6b863Q",
+   "timeline": {
+    "4.9": 4,
+    "9.8": 31,
+    "14.7": 100,
+    "19.6": 220,
+    "22.5": "300 → FULL!",
+    "25.5": "se abre y se vacía",
+    "25.7": "PART N+1 + Subscribe"
+   },
+   "ganchos": [
+    [
+     "*PART {parte}*",
+     "Can 1 ball become {meta}?"
+    ],
+    [
+     "*PART {parte}: {pieza}*",
+     "Can 1 ball become {meta}?"
+    ]
+   ],
+   "contador": "Balls: {n} / {meta}",
+   "meta": 300,
+   "final": "FULL!  {n} / {meta}",
+   "final_color": "#7BE05A",
+   "piezas_serie": [
+    "1 HOOK",
+    "2 HOOKS",
+    "3 HOOKS",
+    "4 HOOKS"
+   ],
+   "fin_cartel_s": 3.2,
+   "y1": 0.097,
+   "y2": 0.15,
+   "yc": 0.78
+  }
+ },
+ "pisos_numeros": {
+  "estado": "pendiente",
+  "html": "reference/formats/pisos_numeros/pisos_numeros.html",
+  "duracion": 21.5,
+  "inicio": "#go",
+  "titulos": [
+   "Can one ball break every floor? 🤯",
+   "1 ball vs 177,147 hits… can it break them all? 😱",
+   "Every bounce counts… can it reach the bottom? 🔥"
+  ],
+  "mecanica": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.",
+  "serie": "Floors",
+  "tags": [
+   "floors",
+   "bounce",
+   "numbers",
+   "satisfying",
+   "break"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "base": [
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "viral": {
+   "ref": "6TUsg6RNO6c",
+   "timeline": {
+    "0.8": "rompe el 1.º",
+    "2.2": "2.º",
+    "5": "4.º",
+    "9.5": "6.º",
+    "15.6": "10.º",
+    "18.7": "último → final"
+   },
+   "ganchos": [
+    [
+     "Can *ONE* ball break",
+     "*EVERY* floor?"
+    ],
+    [
+     "Can it break",
+     "^ALL {meta}^ floors?"
+    ]
+   ],
+   "contador": "Floors broken: {n} / {meta}",
+   "meta": 11,
+   "final": "ALL {meta} FLOORS BROKEN!",
+   "final_color": "#FFD23F",
+   "y1": 0.075,
+   "y2": 0.125,
+   "yc": 0.952
+  }
+ },
+ "versus_mult": {
+  "estado": "pendiente",
+  "html": "reference/formats/versus_mult/versus_mult.html",
+  "duracion": 17.0,
+  "inicio": "#go",
+  "titulos": [
+   "×4 vs ×5 – who breaks all lines first? 🤯",
+   "×5 looks faster… but who really wins? 😱",
+   "Bigger multiplier, slower ball? ×4 vs ×5 🔥"
+  ],
+  "mecanica": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.",
+  "serie": "Versus",
+  "tags": [
+   "versus",
+   "multiply",
+   "x4",
+   "x5",
+   "race"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "par": [
+    "4,5",
+    "3,4",
+    "2,3"
+   ]
+  },
+  "viral": {
+   "ref": "gTFQ-HVPAGU",
+   "timeline": {
+    "1.2": "primer golpe (×4 y ×5)",
+    "10": "×5 adelante (3125 vs 1024)",
+    "13.5": "×4 borra todo de un golpe → WINNER!"
+   },
+   "ganchos": [
+    [
+     "*WHO BREAKS ALL*",
+     "*LINES FIRST?*"
+    ],
+    [
+     "*×{a} vs ×{b}*",
+     "Who breaks all lines first?"
+    ]
+   ],
+   "contador": "×{a} vs ×{b}: {n} / {meta}",
+   "meta": 2,
+   "final": "WINNER!",
+   "final_color": "#FFD13B",
+   "y1": 0.09,
+   "y2": 0.13,
+   "yl": 0.175
+  }
  }
 }

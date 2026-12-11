@@ -4,7 +4,8 @@
 // y deja window.__GENOME (genes que la página puede leer si quiere) y window.__EVENTS / window.__ev(tipo, datos)
 // (eventos con su segundo de video: los usa el QC viral, ver sistema/ficha.py).
 // Uso: node render/recorder.mjs trabajo.json
-//   {html, dur, fps, seed, inicio, controles:{id:valor}, genoma:{}, video, audio, eventos, workers, filtro, overlay}
+//   {html, dur, fps, seed, inicio, controles:{id:valor}, genoma:{}, video, audio, eventos, workers, filtro, overlay,
+//    velocidad (reloj de la página × N), hud (config de render/hud.js)}
 // En paralelo: cada worker repite la simulación desde 0 sin capturar (~0,2 ms/cuadro) y graba solo su tramo.
 // Como reloj y azar son deterministas, los cuadros son idénticos a una grabación en serie.
 // El último worker recorre toda la línea de tiempo: su OfflineAudioContext tiene todo el audio.
@@ -16,7 +17,7 @@ import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const J = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const DUR = J.dur, FPS = J.fps || 60, W = 1080, H = 1920, SR = 48000, BATCH = 20;
+const DUR = J.dur, FPS = J.fps || 60, VEL = J.velocidad || 1, W = 1080, H = 1920, SR = 48000, BATCH = 20;
 const N = Math.round(DUR * FPS), WK = Math.max(1, J.workers || os.cpus().length);
 
 const init = `(() => {
@@ -33,7 +34,7 @@ const init = `(() => {
   performance.now = () => vnow;
   window.__atime = 0;
   // la página anota lo que muestra: __ev('hud', {l1, l2, contador, meta}) · __ev('evento', {que}) · __ev('final', {texto})
-  window.__ev = (tipo, datos) => window.__EVENTS.push({ t: Math.max(0, Math.round(vnow - 1000) / 1000), tipo, ...(datos || {}) });
+  window.__ev = (tipo, datos) => window.__EVENTS.push({ t: Math.round((window.__atime || 0) * 1000) / 1000, tipo, ...(datos || {}) });
   window.__tick = ms => { vnow = ms; const l = cbs; cbs = []; for (const [, cb] of l) cb(ms); };
   function VAC() {
     if (window.__ac) return window.__ac;
@@ -52,6 +53,10 @@ async function worker(k, f0, f1, segOut, ultimo) {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     page.on('pageerror', e => errores.push(e.message));
     await page.addInitScript(init);
+    if (J.hud) {                                   // HUD viral común (render/hud.js): gancho, contador, final, PART N
+      await page.addInitScript(`window.__HUDCFG = ${JSON.stringify(J.hud)};`);
+      await page.addInitScript({ path: path.join(path.dirname(new URL(import.meta.url).pathname), 'hud.js') });
+    }
     await page.goto('file://' + path.resolve(J.html), { waitUntil: 'load' });
     await page.evaluate(async ctl => {
       for (const w of [500, 700, 800, 900]) await document.fonts.load(`${w} 40px Inter`).catch(() => {});
@@ -64,15 +69,16 @@ async function worker(k, f0, f1, segOut, ultimo) {
     }, J.controles);
     await page.click(J.inicio || '#go');
     await page.waitForTimeout(600); // la página arranca con un setTimeout real; el reloj virtual sigue quieto
-    const step = (i0, n, cap) => page.evaluate(({ i0, n, fps, cap }) => {
+    const step = (i0, n, cap) => page.evaluate(({ i0, n, fps, cap, vel }) => {
       const cv = document.querySelector('canvas'), out = [];
       for (let i = i0; i < i0 + n; i++) {
         window.__atime = i / fps;            // el audio programado en este cuadro suena en t = i/fps
-        window.__tick(1000 + i * 1000 / fps);
+        window.__tick(1000 + i * 1000 / fps * vel);   // velocidad > 1: la página corre más rápido (acorta sin tocar su física)
+        if (window.__hudDraw) window.__hudDraw();
         if (cap) out.push(cv.toDataURL('image/jpeg', 0.95).slice(23));
       }
       return out;
-    }, { i0, n, fps: FPS, cap });
+    }, { i0, n, fps: FPS, cap, vel: VEL });
     for (let i = 0; i < f0; i += 600) await step(i, Math.min(600, f0 - i), false);   // avance rápido sin capturar
     const args = ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-'];
     if (J.overlay) args.push('-i', J.overlay);

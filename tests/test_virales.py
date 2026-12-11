@@ -30,14 +30,14 @@ def test_paneles_de_las_capturas():
 
 
 EV_OK = [{"t": 0, "tipo": "hud", "l1": "PART 1", "l2": "Can 1 ball become 300?", "contador": "Balls: 1 / 300", "meta": 300},
-         {"t": 1.2, "tipo": "evento", "que": "x4"}, {"t": 18.0, "tipo": "final", "texto": "FULL!"}]
+         {"t": 1.2, "tipo": "evento", "que": "x4"}, {"t": 15.0, "tipo": "final", "texto": "FULL!"}]
 
 
 def test_d2_eventos_bien_y_mal(mp4):
     qc, extra, _ = F.revisar(mp4, 20, "f", {"viral": FICHA}, EV_OK, hist=[])
     assert qc["duracion_14_33"] and qc["evento_antes_3s"] and qc["gancho_y_contador"] and qc["final_en_ultimo_15"]
     assert len(extra["huella"]) == 3 and os.path.exists(extra["lado_a_lado"])
-    tarde = [EV_OK[0], {"t": 4.0, "tipo": "evento"}, {"t": 10.0, "tipo": "final", "texto": "FULL!"}]
+    tarde = [EV_OK[0], {"t": 4.0, "tipo": "evento"}, {"t": 39.5, "tipo": "final", "texto": "FULL!"}]
     qc, _, _ = F.revisar(mp4, 40, "f", {"viral": FICHA}, tarde, hist=[])
     assert not qc["duracion_14_33"] and not qc["evento_antes_3s"] and not qc["final_en_ultimo_15"]
     qc, _, _ = F.revisar(mp4, 20, "f", {"viral": FICHA}, [{"t": 0, "tipo": "hud", "l1": "x", "contador": "n"}], hist=[])

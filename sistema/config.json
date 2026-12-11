@@ -37,7 +37,7 @@
   "vara_piso": 0.6,
   "virales": {
    "_doc": "Sección D de reference/virales/FORMATOS_VIRALES.md. modo: 'estricto' (todo formato) o 'solo_con_ficha' (transición: los formatos sin ficha viral siguen con el QC viejo).",
-   "modo": "solo_con_ficha",
+   "modo": "estricto",
    "duracion": [
     14,
     33
@@ -46,7 +46,8 @@
    "final_ultimo": 0.15,
    "huella_bits": 6,
    "paleta_grados": 60,
-   "matiz_fuerza_min": 0.35
+   "matiz_fuerza_min": 0.35,
+   "final_desde": 0.55
   }
  },
  "puntaje": {

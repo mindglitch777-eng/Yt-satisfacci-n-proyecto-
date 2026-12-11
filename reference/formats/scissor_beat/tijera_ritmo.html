@@ -107,7 +107,7 @@ const sBoom=()=>{osc('sine',70,25,1.6,.9);noise(1.4,2400,150,.9,.5)};
 let W,H,U,R,CX,CY,dpr;const D2R=Math.PI/180;
 const BR=.04,CONE0=.5,CONE1=.96,CONEW=.15;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);R=U*.40;CX=W/2;CY=H/2-U*.05}
+ U=Math.min(W,H*9/16);R=U*.44;CX=W/2;CY=H/2-U*.05}
 addEventListener('resize',()=>{if(!running)resize()});resize();
 const dirOf=a=>[Math.sin(a*D2R),-Math.cos(a*D2R)],angOf=(x,y)=>(Math.atan2(x-CX,-(y-CY))/D2R+360)%360,wrap=a=>((a+540)%360)-180;
 
@@ -173,6 +173,7 @@ function snap(){gen++;const col=gen;sSnap(gen);ringCol=GCOL[gen%GCOL.length];rin
  for(const p of balls){const dx=p.x-CX,dy=p.y-CY,rho=Math.hypot(dx,dy);if(rho>R*CONE1+p.r)continue;
   const da=Math.abs(wrap(angOf(p.x,p.y)-target));if(da<SPREAD*CAPT||rho<R*.06)hit.push(p)}
  if(!hit.length)return;
+ window.__ev&&__ev('evento',{que:'split'});
  // ritmo medido del original (cuántas bolas hay a cada segundo): se parten primero las que quedaron más apretadas en el centro de la cuña
  hit.sort((p,q)=>Math.abs(wrap(angOf(p.x,p.y)-target))-Math.abs(wrap(angOf(q.x,q.y)-target)));
  const allow=Math.max(1,Math.round(refCount(T)*(+$('cap').value/REFMAX)-balls.length));hit.length=Math.min(hit.length,allow);
@@ -206,6 +207,7 @@ function richLine(s,y,size){if(!s)return;cx.font=`${size}px 'Lilita One',Inter,s
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
  cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
  budget=7;if(!window.__freeze)acc+=dt;musicTick();let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ {const cap=+$('cap').value;window.__hudN=Math.min(balls.length,cap);if(balls.length>=cap)window.__hudFin=true} // HUD viral: Balls: X / meta
  for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=dt}sparks=sparks.filter(s=>s.l>0);
  flash=Math.max(0,flash-dt*4);shake=Math.max(0,shake-dt*3);ringT=Math.max(0,ringT-dt*1.2);
  cx.save();cx.translate((Math.random()-.5)*shake*R*.02,(Math.random()-.5)*shake*R*.02);

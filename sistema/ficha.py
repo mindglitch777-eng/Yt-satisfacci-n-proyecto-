@@ -2,7 +2,7 @@
 
 D1  ficha completa: referencia (captura en reference/virales/) + timeline + gancho de 2 líneas + contador con meta.
 D2  QC: duración 14–33 s · un evento antes del segundo 3 · gancho y contador con meta presentes ·
-    evento y texto final en el último 15 % · huella visual (pHash) distinta de lo publicado ·
+    texto final en el último 15 % (aparece después del 55 % y queda ≥ 0,8 s en pantalla) · huella visual (pHash) distinta de lo publicado ·
     paleta a ≥ 60° de los últimos 5 del mismo formato.
 D3  lado a lado: cuadros al 25/50/75 % junto a la captura de referencia (qc_<formato>.jpg) + composición medida
     (fondo oscuro, ancho y alto de la arena). Si no se parece, se rehace.
@@ -202,7 +202,9 @@ def revisar(mp4, dur, formato, fmt, eventos, hist=None):
     hud = next((e for e in evs if e.get("tipo") == "hud"), {})
     qc["gancho_y_contador"] = bool(hud.get("l1") and hud.get("l2") and hud.get("contador") and hud.get("meta"))
     fin = [e for e in evs if e.get("tipo") == "final" and e.get("texto")]
-    qc["final_en_ultimo_15"] = bool(fin) and dur * (1 - r.get("final_ultimo", .15)) - 0.05 <= fin[0]["t"] <= dur
+    # el texto final tiene que estar en pantalla durante todo el último 15 % (FULL! puede llegar antes: rwWCg6b863Q lo
+    # muestra al 70 %), pero no antes de la mitad: el clímax no se regala
+    qc["final_en_ultimo_15"] = bool(fin) and dur * r.get("final_desde", .55) <= fin[0]["t"] <= dur - r.get("final_visible_s", .8)
     extra = {"huella": huella(mp4, dur)}
     extra["matiz"], extra["matiz_fuerza"] = matiz(mp4, dur)
     pub = [h for h in hist if h.get("estado") in ("subido", "sin_subir") and (h.get("qc") or {}).get("huella")]

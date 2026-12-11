@@ -53,8 +53,10 @@ def test_catalogo_real_titulos_de_variante_coinciden_con_la_perilla():
         for ctl in variantes(fmt):
             for t in fmt.get("titulos_variante", []):
                 assert "{" not in t.format(**ctl)
-            if "split" in ctl:
+            if "split" in ctl and "t1" in ctl:            # formatos viejos: gancho dibujado por la página
                 assert str(ctl["split"]) in ctl["t1"]
+        for g in (fmt.get("viral") or {}).get("ganchos", []):  # formatos virales: el HUD completa {split}/{meta}
+            assert len(g) == 2
 
 
 def test_juez_rechaza_lo_poco_satisfactorio():

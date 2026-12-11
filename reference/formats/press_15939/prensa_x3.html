@@ -94,7 +94,10 @@ addEventListener('resize',()=>{if(!running)resize()});resize();
 
 // ---------- tiempos medidos (segundo en que la prensa llega abajo) ----------
 const REFC=[1,1,3,9,21,49,109,239,408,852,1760,3130,5450,8837,13645,15939];
-const SLAMS=[2.2,6.4,10.4,14.2,17.7,21.1,24.4,27.5,30.5,33.4,36.2,38.6,41.2,43.1,44.3],END=45.2;
+// ritmo viral (FORMATOS_VIRALES.md, B: 0cgvIqzQrlc): golpe cada 1,25 s que acelera a 1,0 s; 25 s en total.
+// la curva medida del contador (REFC) se reparte sobre los golpes nuevos.
+const SLAMS=[];{let t=.9;while(t<23.4){SLAMS.push(+t.toFixed(3));t+=SLAMS.length<3?.95:1.2-.2*(t/23.4)}}const END=24.3; // 1.º y 2.º golpe casi la tocan, el 3.º (2,8 s) la aplasta
+const refAt=i=>REFC[Math.min(REFC.length-1,Math.round(Math.max(0,i)*(REFC.length-1)/(SLAMS.length-1)))];
 // un ciclo: baja en 0.33P, queda abajo 0.1P, sube en 0.38P (P = tiempo hasta el golpe siguiente)
 const ease=k=>.7*k+.3*(1-Math.cos(Math.PI*k))/2;
 function plateY(t){for(let i=0;i<SLAMS.length;i++){const tb=SLAMS[i],P=i<SLAMS.length-1?SLAMS[i+1]-tb:1.9,Pp=i?tb-SLAMS[i-1]:4.2,d=.33*Pp,h=.1*P,u=.38*P;
@@ -109,7 +112,7 @@ let balls=[],sparks=[],shards=[],count=1,shown=1,gen=0,T=0,acc=0,slamIdx=0,ended
  plate={y:0,vy:0},crushOn=false,touched=false,crushedAt=-1,full=false,slamBoosted=-1,trail=[];
 const G=()=>BW*2.3,rMin=()=>Math.sqrt(1.0*.92/(Math.PI*+$('cap').value))*BW;
 function newBall(x,y,r,vx,vy,g){balls.push({x,y,r,vx,vy,g,h:HUES[g%HUES.length]+Math.random()*14-7,sq:0})}
-function reset(c){balls=[];sparks=[];shards=[];count=1;shown=1;gen=0;T=0;acc=0;slamIdx=0;ended=false;flash=0;shake=0;crushOn=false;touched=false;crushedAt=-1;full=false;slamBoosted=-1;trail=[];
+function reset(c){lastCrunch=-9;balls=[];sparks=[];shards=[];count=1;shown=1;gen=0;T=0;acc=0;slamIdx=0;ended=false;flash=0;shake=0;crushOn=false;touched=false;crushedAt=-1;full=false;slamBoosted=-1;trail=[];
  plate.y=B.rest;plate.vy=0;newBall(c.x,c.y,BW*.0385,c.vx,c.vy,0)}
 
 // la caja es convexa: cada lado es un semiplano (nada puede quedar afuera aunque lo empujen fuerte)
@@ -154,6 +157,7 @@ function step(){T+=DT;const py=plateY(T);plate.vy=(py-plate.y)/DT;plate.y=py;
 let lastCrunch=-9;
 function crush(list){const split=+$('split').value,cap=+$('cap').value,set=new Set(list);
  if(crushedAt<0)crushedAt=T;
+ if(!quiet&&window.__ev&&T-lastCrunch>.3)__ev('evento',{que:'crush'});
  if(T-lastCrunch>.3){gen++;sCrunch(list.length);shake=1;flash=1}lastCrunch=T;
  balls=balls.filter(b=>!set.has(b));const rm=rMin();
  list.forEach((b,i)=>{const side=b.x<W/2?-1:1;
@@ -165,7 +169,7 @@ function crush(list){const split=+$('split').value,cap=+$('cap').value,set=new S
   if(sparks.length<300)for(let k=0;k<2;k++)sparks.push({x:side<0?B.fl:B.fr,y:B.floor-BW*.04,vx:side*BW*(.3+Math.random()),vy:-BW*Math.random()*.9,l:.35})})
  // con la caja llena el contador sigue creciendo en la misma curva del video hasta el número final
  // (curva medida en el video, golpe por golpe, escalada al número final elegido)
- if(full&&slamBoosted!==slamIdx){slamBoosted=slamIdx;const k=+$('target').value/15939,ref=REFC[Math.min(REFC.length-1,slamIdx-1)]*k;
+ if(full&&slamBoosted!==slamIdx){slamBoosted=slamIdx;const k=+$('target').value/15939,ref=refAt(slamIdx-1)*k;
   count=Math.max(count+list.length*(split-1),Math.round(ref))}
 }
 function explode(){if(ended)return;ended=true;count=Math.max(count,full?+$('target').value:count);sBoom();shake=1.6;flash=1.3;
@@ -178,7 +182,7 @@ function explode(){if(ended)return;ended=true;count=Math.max(count,full?+$('targ
 // pasa cerca del borde de la placa en los golpes 1 y 2 sin que la toque, y queda debajo en el 3.
 let START=null;
 function pickStart(){quiet=true;let seed=12345,best=null,bs=-1e9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let n=0;n<600;n++){const c={x:B.l+BW*(.08+rnd()*.84),y:B.top+BW*(.15+rnd()*.5),vx:BW*(rnd()<.5?-1:1)*(.35+rnd()*.9),vy:-BW*rnd()*1.2};
+ for(let n=0;n<1500;n++){const c={x:B.l+BW*(.08+rnd()*.84),y:B.top+BW*(.15+rnd()*.6),vx:BW*(rnd()<.5?-1:1)*(.35+rnd()*.9),vy:BW*(rnd()*1.6-1.2)};
   reset(c);const near=[9,9];let ok=true,minSpeed=1e9;
   while(T<SLAMS[2]+.6&&crushedAt<0){step();if(touched){ok=false;break}const b=balls[0];
    for(let i=0;i<2;i++)if(T>SLAMS[i]-.5&&T<SLAMS[i]+.1){const gap=b.x<W/2?B.fl-(b.x+b.r):(b.x-b.r)-B.fr;if(b.y>plate.y)near[i]=Math.min(near[i],Math.max(0,gap)/b.r)}
@@ -222,6 +226,9 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  for(const s of shards){if(s.l<=0)continue;cx.save();cx.translate(s.x,s.y);cx.rotate(s.a);cx.fillStyle='#8dff2a';cx.fillRect(-BW*.025,-BW*.005,BW*.05,BW*.01);cx.restore()}
  cx.restore();
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.08})`;cx.fillRect(0,0,W,H)}
+ // HUD viral (render/hud.js): Balls: X / meta → final al llegar a la meta (último golpe)
+ {const meta=+$('target').value;window.__hudMeta=meta;window.__hudVars={split:+$('split').value};window.__hudN=Math.min(Math.round(shown),meta);if(slamIdx>=SLAMS.length&&count>=meta)window.__hudFin=true}
+ if(window.__HUDCFG)return;
  richLine($('t1').value,B.top-BW*.233,BW*.041);richLine($('t2').value,B.top-BW*.17,BW*.066);
  cx.font=`900 ${BW*.066}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
  cx.fillText('Balls: '+Math.round(shown).toLocaleString('en-US'),W/2,B.floor+BW*.113);cx.textAlign='left';

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gancho con meta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F4 (reference/virales/FORMATOS_VIRALES.md · rwWCg6b863Q, 7.4M, serie ThinkFast):
+   círculo blanco fino (85 % del ancho), engranaje gris en el centro con ganchos curvos que giran en sentido horario
+   a 0,5 vueltas/s. Gravedad suave. Lo que la cuchara del gancho lleva hasta el engranaje se multiplica (nueva
+   generación = nuevo color). Contador Balls: X / 300 → FULL! 300 / 300 verde; después el círculo se abre y se
+   vacía y se anuncia la parte siguiente (eso lo dibuja render/hud.js). Sonido: madera/marimba, sin música. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#7BE05A;color:#021;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Gancho giratorio · meta</h1>
+ <label>Ganchos <input type="number" id="hooks" min="1" max="4" value="2"></label>
+ <label>Meta <input type="number" id="meta" value="300"></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+// ---------- audio: marimba/madera por choque (sube de tono con la cantidad), pop en cada multiplicación ----------
+let ac,master,verb,budget=0;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);verb=ac.createConvolver();const len=ac.sampleRate*.9,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.18;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+function mallet(f,vol,dur=.22){if(!ac)return;const t=ac.currentTime;for(const[m,a] of[[1,1],[3.98,.28],[9.9,.06]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*V(),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dur/m**.3);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+dur+.02)}}
+function thud(vol){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(50,t+.2);
+ g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
+const PENTA=[0,2,4,7,9];const nota=k=>262*Math.pow(2,(PENTA[k%5]+12*Math.floor(k/5))/12);
+function sClack(v,n){if(budget<=0||v<60)return;budget--;mallet(nota(3+((Math.random()*6)|0)+Math.min(8,Math.floor(n/45))),Math.min(.22,.04+v/3000))}
+function sPop(k){mallet(nota(8+k%10),.35,.35);mallet(nota(12+k%10),.12,.25);thud(.25)}
+function sFull(){[0,4,7,12,16].forEach((s,i)=>setTimeout(()=>mallet(523*Math.pow(2,s/12),.35,.8),i*70));thud(.7)}
+// ---------- geometría (medida en la captura: círculo 85 % del ancho, centro al 47 % de la altura) ----------
+let W,H,U,R,CX,CY,r0,GR,HW,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);R=U*.425;CX=W/2;CY=H*.47;GR=R*.085;HW=R*.032;r0=R*Math.sqrt(.78/META())}
+addEventListener('resize',()=>{if(!running)resize()});
+const META=()=>+(GEN.meta||$('meta').value)||300;
+const NHOOK=()=>Math.max(1,Math.min(4,parseInt(String(GEN.pieza||'').match(/\d+/)?.[0]||$('hooks').value)||2));
+// ---------- línea de tiempo (sección C, F4: 5 s 4 · 10 s 31 · 15 s 100 · 20 s 220 · 23 s 300, comprimida a FULL = 22,5 s) ----------
+const KF=[[0,1],[4.9,4],[9.8,31],[14.7,100],[19.6,220],[22.5,300]],T_FULL=22.5,T_OPEN=25.5;
+function curva(t){const m=META()/300;if(t>=KF[KF.length-1][0])return META();for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const[a,ca]=KF[i-1],[b,cb]=KF[i],k=(t-a)/(b-a);
+ return Math.max(1,ca*Math.pow(cb/ca,k)*(i>1?m:1))}return META()}
+const COLS=['#F4A52C','#9B3FD9','#2FD3D0','#E2373D','#3B5BE0','#7BE05A','#E84FA8','#FFD23F'];
+// ---------- física (paso fijo) ----------
+const DT=1/240,OMEGA=Math.PI;   // 0,5 vueltas/s en sentido horario (en pantalla, ángulo creciente = horario)
+let HK={},balls=[],T=0,acc=0,running=false,last=0,ang=0,gen=0,count=1,full=-1,opened=false,fx=[],hookSegs=[];
+function hooks(){hookSegs=[];const n=NHOOK(),rho=R*.47,sw=3.3;HK={n,rho,sw};
+ for(let h=0;h<n;h++){const phi=ang+h*2*Math.PI/n,hx=CX+Math.cos(phi)*rho,hy=CY+Math.sin(phi)*rho,pts=[];
+  for(let i=0;i<=16;i++){const a=phi+Math.PI-sw*i/16;pts.push([hx+Math.cos(a)*rho,hy+Math.sin(a)*rho])}
+  for(let i=0;i<16;i++)hookSegs.push({a:pts[i],b:pts[i+1],i,h})}}
+function newBall(x,y,vx,vy,g){balls.push({x,y,vx,vy,r:r0*(.92+Math.random()*.16),g,hookT:-9,cool:0})}
+function reset(){balls=[];T=0;acc=0;ang=-.35;gen=0;count=1;full=-1;opened=false;fx=[];hooks();
+ // la primera bola ya viaja dentro de la cuchara del gancho 0, cerca del engranaje: el primer x2 llega antes del seg 3
+ newBall(CX,CY+R*.5,0,0,0);balls[0].ride={h:0,u:.95};balls[0].x=arcPos(balls[0])[0];balls[0].y=arcPos(balls[0])[1]}
+function collideSeg(b,s){const ax=s.a[0],ay=s.a[1],dx=s.b[0]-ax,dy=s.b[1]-ay,L2=dx*dx+dy*dy;let t=((b.x-ax)*dx+(b.y-ay)*dy)/L2;t=t<0?0:t>1?1:t;
+ const px=ax+dx*t,py=ay+dy*t;let nx=b.x-px,ny=b.y-py,d=Math.hypot(nx,ny),m=b.r+HW;if(d>=m||d===0)return false;nx/=d;ny/=d;b.x+=nx*(m-d);b.y+=ny*(m-d);
+ const svx=-OMEGA*(py-CY),svy=OMEGA*(px-CX),rvx=b.vx-svx,rvy=b.vy-svy,vn=rvx*nx+rvy*ny;
+ if(vn<0){b.vx-=1.25*vn*nx;b.vy-=1.25*vn*ny;sClack(-vn,balls.length)}
+ // cinta: la cuchara atrapa lo que toca y lo lleva por el arco hasta el engranaje
+ if(!b.ride&&b.cool<=0&&s.i>=2)b.ride={h:s.h,u:(s.i+t)/16};b.hookT=T;return true}
+function multiplicar(b){const want=Math.max(gen?0:1,Math.round(curva(T+.35))-count);if(want<=0||full>=0)return;gen++;const n=Math.min(want,60),base=Math.atan2(b.y-CY,b.x-CX)+Math.PI/2;
+ b.g=gen;b.cool=.8;{const o=Math.atan2(b.y-CY,b.x-CX);b.vx=Math.cos(o)*R*1.4;b.vy=Math.sin(o)*R*1.4-R*.5}for(let k=0;k<n;k++){const a=base+(k-(n-1)/2)*.22,d=GR+r0*(1.6+.9*Math.floor(k/6));
+  newBall(CX+Math.cos(a)*d,CY+Math.sin(a)*d,Math.cos(a)*R*.9+b.vx*.3,Math.sin(a)*R*.9+b.vy*.3,gen);balls[balls.length-1].cool=.8}
+ count+=n;sPop(gen);fx.push({x:CX,y:CY,l:.35,c:COLS[gen%COLS.length]});if(window.__ev)window.__ev('evento',{que:'x'+(n+1),n:count});
+ if(count>=META()&&full<0){full=T;count=META();sFull()}}
+function arcPos(b){const phi=ang+b.ride.h*2*Math.PI/HK.n,hx=CX+Math.cos(phi)*HK.rho,hy=CY+Math.sin(phi)*HK.rho,a=phi+Math.PI-HK.sw*b.ride.u,rr=HK.rho-(b.r+HW)*Math.min(1,b.ride.u*6);
+ return[hx+Math.cos(a)*rr,hy+Math.sin(a)*rr]}
+function rideStep(b){b.ride.u-=DT*.85;const[x,y]=arcPos(b);b.vx=(x-b.x)/DT;b.vy=(y-b.y)/DT;b.x=x;b.y=y;b.hookT=T;
+ if(b.ride.u<=.04){b.ride=null;b.cool=1;const o=Math.atan2(b.y-CY,b.x-CX)+(Math.random()-.5);b.vx=Math.cos(o)*R*1.3;b.vy=Math.sin(o)*R*1.3-R*.4;multiplicar(b)}}
+function step(){T+=DT;ang+=OMEGA*DT;hooks();const g=R*1.6;
+ for(const b of balls){b.vy+=g*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;b.vx*=.9995;b.vy*=.9995;b.cool=Math.max(0,b.cool-DT)}
+ // bola-bola (grilla)
+ const cs=r0*2.4,grid=new Map();for(const b of balls){const k=((b.x/cs)|0)*4096+((b.y/cs)|0);let q=grid.get(k);if(!q)grid.set(k,q=[]);q.push(b)}
+ for(const[k,a] of grid){const gx=Math.floor(k/4096),gy=k-gx*4096;for(let ox=0;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){if(ox===0&&oy<0)continue;const o=ox||oy?grid.get((gx+ox)*4096+gy+oy):a;if(!o)continue;
+  for(let i=0;i<a.length;i++){const p=a[i];for(let j=(o===a?i+1:0);j<o.length;j++){const q=o[j],dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
+   const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pen=(rr-d)*.5;p.x-=nx*pen;p.y-=ny*pen;q.x+=nx*pen;q.y+=ny*pen;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;
+   if(vn<0){const im=vn*.65;p.vx+=im*nx;p.vy+=im*ny;q.vx-=im*nx;q.vy-=im*ny;if(-vn>R*.5)sClack(-vn,balls.length)}}}}}
+ for(const b of balls){if(b.ride){rideStep(b);continue}for(const s of hookSegs)collideSeg(b,s);
+  // engranaje
+  let dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);if(d<GR+b.r&&d>0){const nx=dx/d,ny=dy/d;b.x=CX+nx*(GR+b.r);b.y=CY+ny*(GR+b.r);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.3*vn*nx;b.vy-=1.3*vn*ny}
+}
+  // aro (se abre abajo al final y se vacía)
+  dx=b.x-CX;dy=b.y-CY;d=Math.hypot(dx,dy);const m=R-b.r;
+  if(d>m){const a=Math.atan2(dy,dx),abierto=opened&&Math.abs(a-Math.PI/2)<.55;if(!abierto){const nx=dx/d,ny=dy/d;b.x=CX+nx*m;b.y=CY+ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.45*vn*nx;b.vy-=1.45*vn*ny;sClack(vn,balls.length)}}}}
+ if(full>=0&&!opened&&T>=T_OPEN)opened=true;
+ if(opened)balls=balls.filter(b=>b.y<H+R*.2)}
+// ---------- dibujo ----------
+const SPR=new Map();
+function sprite(c,r){const key=c+'|'+Math.round(r);let s=SPR.get(key);if(s)return s;const sz=Math.ceil(r*2+4),o=document.createElement('canvas');o.width=o.height=sz;const g=o.getContext('2d'),m=sz/2;
+ const gr=g.createRadialGradient(m-r*.35,m-r*.4,r*.08,m,m,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.28,c);gr.addColorStop(1,'rgba(0,0,0,.6)');
+ g.fillStyle=c;g.beginPath();g.arc(m,m,r,0,6.283);g.fill();g.fillStyle=gr;g.fill();SPR.set(key,s={o,s:sz});return s}
+function drawGear(){const n=10;cx.save();cx.translate(CX,CY);cx.rotate(ang);cx.fillStyle='#9a9aa0';cx.beginPath();
+ for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283,rr=i%2?GR*1.18:GR*.92;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill();
+ cx.fillStyle='#55565c';cx.beginPath();cx.arc(0,0,GR*.62,0,6.283);cx.fill();cx.fillStyle='#d0d0d6';cx.beginPath();cx.arc(0,0,GR*.28,0,6.283);cx.fill();
+ for(let i=0;i<6;i++){const a=i/6*6.283;cx.fillStyle='#2a2b30';cx.beginPath();cx.arc(Math.cos(a)*GR*.45,Math.sin(a)*GR*.45,GR*.07,0,6.283);cx.fill()}cx.restore()}
+function drawHooks(){cx.lineCap='round';cx.lineJoin='round';for(const w of[[HW*2+R*.012,'#5d5e64'],[HW*2,'#b9bac0']]){cx.lineWidth=w[0];cx.strokeStyle=w[1];
+  const n=NHOOK();for(let h=0;h<n;h++){cx.beginPath();const segs=hookSegs.filter(s=>s.h===h);cx.moveTo(...segs[0].a);for(const s of segs)cx.lineTo(...s.b);cx.stroke()}}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=6;acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ // aro blanco fino (con la puerta de abajo abierta al final)
+ cx.strokeStyle='#ffffff';cx.lineWidth=U*.005;cx.beginPath();if(opened){cx.arc(CX,CY,R,Math.PI/2+.55,Math.PI/2-.55+2*Math.PI)}else cx.arc(CX,CY,R,0,6.283);cx.stroke();
+ for(const b of balls){const sp=sprite(COLS[b.g%COLS.length],b.r);cx.drawImage(sp.o,b.x-sp.s/2,b.y-sp.s/2)}
+ drawHooks();drawGear();
+ for(const f of fx){f.l-=dt;const k=Math.max(0,f.l/.35),g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,GR*3);g.addColorStop(0,`rgba(255,255,255,${.7*k})`);g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(f.x-GR*3,f.y-GR*3,GR*6,GR*6)}
+ fx=fx.filter(f=>f.l>0);
+ window.__hudMeta=META();window.__hudN=full>=0?META():Math.min(count,META());if(full>=0)window.__hudFin=true;   // HUD viral: Balls: X / meta → FULL!
+}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

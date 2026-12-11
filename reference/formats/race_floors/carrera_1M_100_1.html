@@ -103,7 +103,7 @@ function spawn(c,n,fresh){const yb=lineY(c,c.floor);for(let k=0;k<n;k++){const s
  const sat=[];for(let q=0;q<SAT;q++)sat.push([(Math.random()-.5)*c.w*.07,(Math.random()-.5)*c.w*.07]);
  c.balls.push({sat,s:.6+Math.random()*.8,x:src?src.x:c.x+r+Math.random()*(c.w-2*r),y:src?src.y:c.top+r+Math.random()*(yb-c.top-2*r),vx:Math.cos(a),vy:Math.sin(a),r})}}
 function speed(c){return c.h*(c.count===1?.19:.55)*(slowOn?.45:1)}
-function breakFloor(c,i){sBreak(i,c.floor);c.flashL=1;shake=Math.max(shake,.35);flash=Math.max(flash,.4);
+function breakFloor(c,i){sBreak(i,c.floor);if(!quiet&&window.__ev)__ev('evento',{que:'floor'});c.flashL=1;shake=Math.max(shake,.35);flash=Math.max(flash,.4);
  c.floor++;if(c.floor<=FLOORS)c.count*=c.d.mult;const want=Math.min(CAP,c.count);
  for(const b of c.balls){b.vy=Math.abs(b.vy)+.4;const l=Math.hypot(b.vx,b.vy);b.vx/=l;b.vy/=l}
  if(want>c.balls.length)spawn(c,want-c.balls.length,false);
@@ -136,6 +136,7 @@ function fit(s,x,y,size,col,maxw,w=900){cx.font=`${w} ${size}px Inter,sans-serif
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
  cx.fillStyle='#05060a';cx.fillRect(0,0,W,H);if(!running)return;
  budget=6;if(!window.__freeze)acc+=dt;let n=0;while(acc>=DT&&n<8){acc-=DT;step();n++}if(n>=8)acc=0;
+ window.__hudN=Math.max(...C.map(c=>Math.min(c.floor-1,FLOORS)));if(ended)window.__hudFin=true; // HUD viral: pisos rotos del que va primero
  flash=Math.max(0,flash-dt*3);shake=Math.max(0,shake-dt*3);
  if(slowOn){const g=cx.createRadialGradient(W/2,H/2,U*.3,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(150,20,40,.45)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
  cx.save();cx.translate((Math.random()-.5)*shake*U*.012,(Math.random()-.5)*shake*U*.012);

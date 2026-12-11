@@ -53,6 +53,20 @@ def master_audio(raw, dur, out_wav, lufs=-14.0):
     return pico
 
 
+def hud_cfg(fmt, genoma):
+    """Config del HUD viral común (render/hud.js) desde la ficha del formato + los genes de este video."""
+    v = fmt.get("viral")
+    if not v or not v.get("hud", True):
+        return None
+    pag = genoma.get("pagina", {})
+    g = v["ganchos"][genoma["hook"]] if genoma.get("hook") is not None and genoma["hook"] < len(v["ganchos"]) else v["ganchos"][0]
+    meta = pag.get("meta") or v.get("meta")
+    return {"l1": pag.get("l1", g[0]), "l2": pag.get("l2", g[1]), "contador": v["contador"], "meta": meta,
+            "final": v["final"], "final_color": v.get("final_color", "#4ADE80"), "barra": v.get("barra", False),
+            "parte": pag.get("parte"), "pieza": pag.get("pieza"), "proxima": pag.get("proxima"),
+            **{k: v[k] for k in ("y1", "y2", "yc", "yl", "fin_cartel_s") if k in v}}
+
+
 def grabar(genoma, salida, workers=0, fps=60, dur=None):
     """Graba un genoma. Devuelve el informe (con QC). No lanza excepción por QC: mirar informe['ok']."""
     fmt = catalogo()[genoma["formato"]]
@@ -70,7 +84,7 @@ def grabar(genoma, salida, workers=0, fps=60, dur=None):
                    "genoma": genoma.get("pagina", {}), "video": os.path.join(td, "v.mp4"), "audio": os.path.join(td, "a.f32"),
                    "eventos": os.path.join(td, "ev.json"), "workers": workers or os.cpu_count(),
                    "filtro": f"hue=h={genoma['tono']}" if genoma.get("tono") and fmt.get("tono_ok") else None,
-                   "overlay": overlay}
+                   "overlay": overlay, "velocidad": fmt.get("velocidad", 1), "hud": hud_cfg(fmt, genoma)}
         jf = os.path.join(td, "trabajo.json")
         json.dump(trabajo, open(jf, "w"))
         r = subprocess.run(["node", os.path.join(ROOT, "render", "recorder.mjs"), jf], stderr=subprocess.PIPE, text=True)

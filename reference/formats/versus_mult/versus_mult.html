@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Versus de multiplicadores</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F3 (reference/virales/FORMATOS_VIRALES.md · gTFQ-HVPAGU, 2M en 4 días, 24 s): pantalla partida en 2 cámaras.
+   1 bola por lado con gravedad; cada golpe a la pila de líneas borra "poder" líneas (que salen como rayos curvos) y
+   multiplica el poder (×4: 1→4→16…; ×5: 1→5→25…). Las dos pilas tienen las mismas líneas. El ×5 parece ganar (borra más
+   al principio), pero su pila baja más, la bola cae de más alto y rebota más lento: gana el ×4 con un último golpe enorme.
+   Todo sale de la física (altura del rebote fija, caída cada vez más larga), nada de azar. WINNER! amarillo / 2ND gris. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#FFD13B;color:#210;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Versus ×A vs ×B</h1>
+ <label>Par <select id="par"><option value="4,5">×4 vs ×5</option><option value="2,3">×2 vs ×3</option><option value="3,4">×3 vs ×4</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+// ---------- audio ----------
+let ac,master,budget=0;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp)}
+const V=()=>+$('vol').value;
+function tone(f,vol,dur,type='sine',pan=0){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(master)}else g.connect(master);o.start(t);o.stop(t+dur+.02)}
+function clack(lado,k=0){if(budget<=0)return;budget--;tone(1400+lado*260+k*90,.1+.025*k,.05,'square',lado?.5:-.5)}
+function hit(lado,k){const v=.12+.06*k;tone(220*Math.pow(2,k/5),v,.5,'triangle',lado?.5:-.5);tone(440*Math.pow(2,k/5),v*.45,.3,'sine',lado?.5:-.5)}
+function lluvia(lado,n){const m=Math.min(22,3+Math.round(Math.log2(n+1)*1.8));for(let i=0;i<m;i++)setTimeout(()=>{if(budget>0){budget--;tone(2200+Math.random()*1800,.05,.04,'triangle',lado?.5:-.5)}},i*22)}
+function fanfarria(){[0,4,7,12].forEach((s,i)=>setTimeout(()=>tone(523*Math.pow(2,s/12),.32,.7,'triangle'),i*90))}
+// ---------- reglas ----------
+const PAR=()=>String(GEN.par||$('par').value).split(',').map(Number);
+// líneas por pila = todo lo que borra el multiplicador chico hasta su golpe 8 (×4: 1+4+…+16384 = 21845)
+const LINEAS=()=>{const a=PAR()[0];let s=0,p=1;for(let i=0;i<8;i++){s+=p;p*=a}return s};
+const COLS=['#C9A227','#B07CF0','#8E5BEA','#3BC8D8','#2AA6E0','#E0457B','#FFD13B','#7BE05A'];
+// ---------- geometría ----------
+let W,H,U,CW,GAP,TOP,BOT,APEX,S0,BR,G,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);GAP=U*.025;CW=(U*.975-GAP)/2;TOP=H*.27;BOT=H*.985;APEX=TOP+H*.04;S0=TOP+(BOT-TOP)*.36;BR=U*.018;G=H*.5}
+addEventListener('resize',()=>{if(!running)resize()});
+const DT=1/240;
+let T=0,acc=0,running=false,last=0,L=[],rays=[],fin=-1,gan=-1;
+function colX(i){const x0=(W-(CW*2+GAP))/2;return x0+i*(CW+GAP)}
+function topPila(s){return BOT-(s.rest/s.total)*(BOT-S0)}
+function reset(){const [a,b]=PAR(),tot=LINEAS();T=0;acc=0;fin=-1;gan=-1;rays=[];
+ L=[a,b].map((m,i)=>({m,i,total:tot,rest:tot,pow:1,shown:1,hits:0,vis:BOT-S0,ball:{x:colX(i)+CW*(i?.7:.3),y:APEX+(S0-APEX)*.45,vx:CW*(i?-1.35:1.35),vy:Math.sqrt(2*G*(S0-APEX)*.45)},done:-1}))}
+function golpe(s){if(fin>=0){clack(s.i);return}const quita=Math.min(s.rest,s.pow);s.rest-=quita;s.shown=s.pow;s.hits++;hit(s.i,s.hits);lluvia(s.i,quita);
+ const y=topPila(s),n=Math.min(70,6+Math.round(Math.sqrt(quita)*1.4)),col=COLS[Math.min(COLS.length-1,s.hits)];
+ const sp=Math.min(H*.25,(quita/s.total)*(BOT-S0)+H*.01);
+ for(let k=0;k<n;k++){const side=k%2?1:-1,ax=side<0?colX(s.i):colX(s.i)+CW;
+  rays.push({ax,ay:y+sp*(k/n),side:-side,len:CW*(.55+Math.random()*.45),age:-k*.012,col,l:2.4})}
+ if(window.__ev)window.__ev('evento',{que:'x'+s.m,lado:s.i,n:s.pow});
+ s.pow*=s.m;
+ if(s.rest<=0){s.done=T;if(gan<0){gan=s.i;fin=T;fanfarria()}}}
+function step(){T+=DT;
+ for(const s of L){const b=s.ball,x0=colX(s.i);
+  // con ganador las bolas siguen rebotando, pero ya no borran: la otra queda 2ND con su número
+  b.vy+=G*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;
+  if(b.x<x0+BR){b.x=x0+BR;b.vx=Math.abs(b.vx);clack(s.i,s.hits)}if(b.x>x0+CW-BR){b.x=x0+CW-BR;b.vx=-Math.abs(b.vx);clack(s.i,s.hits)}
+  const y=topPila(s);
+  if(b.y>y-BR&&b.vy>0){b.y=y-BR;b.vy=-Math.sqrt(2*G*Math.max(BR,y-BR-APEX));golpe(s)}}
+ for(const r of rays){r.age+=DT;r.l-=DT}
+ rays=rays.filter(r=>r.l>0)}
+// ---------- dibujo ----------
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#07060b';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=5;acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ for(const s of L){const x=colX(s.i);s.vis+=((BOT-topPila(s))-s.vis)*Math.min(1,dt*9);
+  cx.fillStyle='#0d0c14';cx.fillRect(x,TOP,CW,BOT-TOP);cx.strokeStyle='rgba(255,255,255,.38)';cx.lineWidth=Math.max(1.5,U*.004);cx.strokeRect(x,TOP,CW,BOT-TOP);
+  // pila de líneas finas
+  const col=COLS[Math.min(COLS.length-1,s.hits)],yt=BOT-s.vis;cx.globalAlpha=.28;cx.fillStyle=col;cx.fillRect(x,yt,CW,s.vis);cx.globalAlpha=.75;cx.strokeStyle=col;cx.lineWidth=1;
+  cx.beginPath();for(let y=yt;y<BOT;y+=H*.0062){cx.moveTo(x,y);cx.lineTo(x+CW,y)}cx.stroke();cx.globalAlpha=1}
+ // rayos curvos (las líneas borradas salen despedidas)
+ cx.lineWidth=Math.max(1,U*.0018);for(const r of rays){if(r.age<0)continue;const th=Math.min(1.5,r.age*2.6),ay=r.ay-r.age*r.age*H*.09,ex=r.ax+r.side*r.len*Math.cos(th),ey=ay-r.len*Math.sin(th);
+  cx.globalAlpha=Math.min(1,r.l*.8)*.8;cx.strokeStyle=r.col;cx.beginPath();cx.moveTo(r.ax,ay);cx.quadraticCurveTo(r.ax+r.side*r.len*.5*Math.cos(th*.6),ay-r.len*.5*Math.sin(th*.6),ex,ey);cx.stroke()}cx.globalAlpha=1;
+ for(const s of L){const b=s.ball;cx.fillStyle='rgba(255,170,210,.25)';cx.beginPath();cx.arc(b.x,b.y,BR*1.9,0,6.283);cx.fill();cx.fillStyle='#FFC6DE';cx.beginPath();cx.arc(b.x,b.y,BR,0,6.283);cx.fill()}
+ window.__hudLados=L.map(s=>({titulo:'×'+s.m,n:s.shown,x:(colX(s.i)+CW/2)/W,cartel:gan<0?null:(gan===s.i?'WINNER!':'2ND'),cartel_color:gan===s.i?'#FFD13B':'#9A9AA0'}));
+ window.__hudVars={a:L[0].m,b:L[1].m};if(fin>=0)window.__hudFin=true}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pisos con números</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F2 (reference/virales/FORMATOS_VIRALES.md · 6TUsg6RNO6c, 1.4M, 19 s): rectángulo vertical con borde neón,
+   pila de pisos numerados (2, 9, 27 … 177147) en arcoíris. 1 bola con gravedad rebota sobre el piso activo; cada golpe
+   le resta al número. En 0 el piso estalla en triángulos y el techo (del color del piso activo) baja: la cámara se achica
+   y la bola rebota cada vez más rápido. Timeline: 0,8 s rompe el 1.º · 2,2 s el 2.º · 5 s el 4.º · 9,5 s el 6.º ·
+   15,6 s el 10.º · 18,7 s el último. Sonido: blip agudo por golpe, golpe grave al romper, zumbido final. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#FFD23F;color:#210;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Pisos con números</h1>
+ <label>Base <select id="base"><option>3</option><option>4</option><option>5</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+// ---------- audio ----------
+let ac,master,budget=0,hum=null;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp)}
+const V=()=>+$('vol').value;
+function blip(f,vol){if(!ac||budget<=0)return;budget--;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.002);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(master);o.start(t);o.stop(t+.11)}
+function boom(k){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(170-k*6,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);
+ g.gain.setValueAtTime(.8*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5);
+ const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);
+ n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2400+k*300;const gn=ac.createGain();gn.gain.value=.5*V();n.connect(f);f.connect(gn);gn.connect(master);n.start(t)}
+function zumbido(){if(!ac)return;const t=ac.currentTime;for(const[f,v] of[[55,.5],[110,.25],[165.4,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(300,t);lp.frequency.linearRampToValueAtTime(1400,t+1.2);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*V()*.5,t+.25);g.gain.linearRampToValueAtTime(0,t+2.6);o.connect(lp);lp.connect(g);g.connect(master);o.start(t);o.stop(t+2.7)}}
+// ---------- pisos y línea de tiempo ----------
+const BASE=()=>Math.max(3,Math.min(5,parseInt(GEN.base||$('base').value)||3));
+const NPISOS=()=>({3:11,4:9,5:8})[BASE()];
+const RAINBOW=['#FF2D3C','#FF6A1A','#FFB21A','#E8E11E','#9BE21E','#2BD65A','#1ED6B0','#1EC8F0','#2D7BFF','#6A4BFF','#A83CF0'];
+const REF_T=[[1,.8],[2,2.2],[4,5],[6,9.5],[10,15.6],[11,18.7]];          // piso que se rompe → segundo (referencia, 11 pisos)
+function tRompe(k){const N=NPISOS(),x=k*11/N;for(let i=1;i<REF_T.length;i++)if(x<=REF_T[i][0]){const[a,ta]=REF_T[i-1],[b,tb]=REF_T[i];return ta+(tb-ta)*(x-a)/(b-a)}return 18.7}
+function valor(k){const B=BASE();return k===1?B-1:Math.pow(B,k)}          // 2, 9, 27, 81 … (base 3)
+// ---------- geometría ----------
+let W,H,U,BX,BW,BT,BB,FH,BR,G,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);BW=U*.86;BX=(W-BW)/2;BT=H*.19;BB=H*.9;FH=(BB-BT)*.066;BR=U*.026;G=H*2.6}
+addEventListener('resize',()=>{if(!running)resize()});
+const DT=1/240;
+let T=0,acc=0,running=false,last=0,pisos=[],act=0,ball,techo,techoObj,shards=[],golpes=[],fin=-1,flash=0;
+function topPiso(i){return BB-(NPISOS()-i)*FH}                       // y superior del piso i (0 = el de arriba)
+function camaraObj(k){const libre=topPiso(k)-BT;return Math.max(FH*1.35,libre*Math.pow(.62,k))} // alto de la cámara tras romper k pisos
+function reset(){const N=NPISOS();pisos=[];for(let i=0;i<N;i++){const v=valor(i+1);pisos.push({v,rest:v,col:RAINBOW[Math.round(i*(RAINBOW.length-1)/Math.max(1,N-1))],shake:0})}
+ act=0;T=0;acc=0;fin=-1;shards=[];golpes=[];flash=0;techo=BT;techoObj=BT;
+ // la bola arranca cayendo, cerca del primer piso: el primer golpe llega al toque
+ ball={x:BX+BW*.62,y:topPiso(0)-FH*2.6,vx:BW*.55,vy:H*.35}}
+function vActivo(){return act<pisos.length?pisos[act].rest:0}
+function golpe(){const p=pisos[act];golpes.push(T);
+ // daño por golpe: lo justo para que el piso caiga en su segundo de la referencia (ritmo medido, no azar)
+ const per=golpes.length>1?Math.max(.06,golpes[golpes.length-1]-golpes[golpes.length-2]):.35,quedan=Math.max(1,Math.floor((tRompe(act+1)-T)/per)+1);
+ const dmg=Math.max(1,Math.ceil(p.rest/quedan));p.rest=Math.max(0,p.rest-dmg);p.shake=1;
+ blip(700*Math.pow(2,act/6)*(1+(1-p.rest/p.v)*.25),.16);
+ if(p.rest<=0)romper()}
+function romper(){const p=pisos[act],y=topPiso(act);boom(act);flash=1;
+ for(let i=0;i<46;i++){const a=-Math.PI*Math.random(),s=H*(.25+Math.random()*.7);
+  shards.push({x:BX+Math.random()*BW,y:y+FH*Math.random(),vx:Math.cos(a)*s*.8,vy:Math.sin(a)*s,r:FH*(.12+Math.random()*.22),rot:Math.random()*6,vr:(Math.random()-.5)*14,col:p.col,l:1.1+Math.random()*.6})}
+ act++;if(window.__ev)window.__ev('evento',{que:'piso',n:act});
+ if(act>=pisos.length){fin=T;techoObj=BB;zumbido();return}
+ techoObj=topPiso(act)-camaraObj(act)}
+function step(){T+=DT;
+ techo+=(techoObj-techo)*Math.min(1,DT*7);
+ if(fin>=0)return;
+ const b=ball;b.vy+=G*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;
+ if(b.x<BX+BR){b.x=BX+BR;b.vx=Math.abs(b.vx)}if(b.x>BX+BW-BR){b.x=BX+BW-BR;b.vx=-Math.abs(b.vx)}
+ const piso=topPiso(act);
+ if(b.y>piso-BR&&b.vy>0){b.y=piso-BR;const cam=piso-Math.max(techo,BT);b.vy=-Math.sqrt(2*G*Math.max(FH*.6,cam-2*BR)*.93);golpe()}
+ if(b.y<techo+BR){b.y=techo+BR;if(b.vy<0)b.vy=-b.vy*.9}
+ for(const s of shards){s.vy+=G*.55*DT;s.x+=s.vx*DT;s.y+=s.vy*DT;s.rot+=s.vr*DT;s.l-=DT}
+ shards=shards.filter(s=>s.l>0)}
+// ---------- dibujo ----------
+function rrect(x,y,w,h){cx.beginPath();cx.rect(x,y,w,h)}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=4;acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ cx.fillStyle='#08080a';cx.fillRect(BX,BT,BW,BB-BT);
+ // techo de color (el color del piso activo) que baja
+ const colT=act<pisos.length?pisos[act].col:pisos[pisos.length-1].col;
+ if(techo>BT+1){cx.globalAlpha=.55;cx.fillStyle=colT;cx.fillRect(BX,BT,BW,techo-BT);cx.globalAlpha=1;
+  cx.strokeStyle=colT;cx.lineWidth=U*.012;cx.globalAlpha=.35;cx.beginPath();cx.moveTo(BX,techo);cx.lineTo(BX+BW,techo);cx.stroke();cx.globalAlpha=1;
+  cx.lineWidth=U*.005;cx.beginPath();cx.moveTo(BX,techo);cx.lineTo(BX+BW,techo);cx.stroke()}
+ // pisos
+ cx.textAlign='center';cx.textBaseline='middle';
+ for(let i=act;i<pisos.length;i++){const p=pisos[i],y=topPiso(i),sh=p.shake*FH*.08*Math.sin(T*90);p.shake=Math.max(0,p.shake-dt*6);
+  cx.globalAlpha=.32;cx.fillStyle=p.col;cx.fillRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;
+  cx.strokeStyle=p.col;cx.lineWidth=U*.011;cx.globalAlpha=.3;cx.strokeRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;cx.lineWidth=U*.0045;cx.strokeRect(BX+2,y+2+sh,BW-4,FH-4);
+  const txt=Math.round(p.rest).toLocaleString('en-US').replace(/,/g,'');cx.font=`900 ${FH*.62}px Inter,sans-serif`;
+  cx.lineWidth=FH*.12;cx.strokeStyle='rgba(0,0,0,.8)';cx.strokeText(txt,W/2,y+FH/2+sh);cx.fillStyle='#fff';cx.fillText(txt,W/2,y+FH/2+sh)}
+ // triángulos
+ for(const s of shards){cx.save();cx.translate(s.x,s.y);cx.rotate(s.rot);cx.globalAlpha=Math.min(1,s.l*1.5);cx.fillStyle=s.col;cx.beginPath();
+  cx.moveTo(s.r,0);cx.lineTo(-s.r*.6,s.r*.8);cx.lineTo(-s.r*.6,-s.r*.8);cx.closePath();cx.fill();cx.restore()}cx.globalAlpha=1;
+ if(flash>0){cx.globalAlpha=flash*.25;cx.fillStyle='#fff';cx.fillRect(BX,BT,BW,BB-BT);cx.globalAlpha=1;flash=Math.max(0,flash-dt*5)}
+ // bola rosa neón con estela
+ if(fin<0){const b=ball;cx.globalAlpha=.25;cx.fillStyle='#FF3FA8';cx.beginPath();cx.arc(b.x,b.y,BR*1.9,0,6.283);cx.fill();cx.globalAlpha=1;
+  cx.fillStyle='#FF3FA8';cx.beginPath();cx.arc(b.x,b.y,BR,0,6.283);cx.fill();cx.fillStyle='#7a0f45';cx.beginPath();cx.arc(b.x,b.y,BR*.55,0,6.283);cx.fill()}
+ // borde neón doble
+ cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=U*.012;cx.strokeRect(BX,BT,BW,BB-BT);cx.strokeStyle='#fff';cx.lineWidth=U*.004;cx.strokeRect(BX,BT,BW,BB-BT);
+ window.__hudMeta=pisos.length;window.__hudN=act;if(fin>=0)window.__hudFin=true;
+ window.__hudVars={base:BASE(),ultimo:valor(pisos.length)}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>
