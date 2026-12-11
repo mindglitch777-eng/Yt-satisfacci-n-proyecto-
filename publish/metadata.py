@@ -1,6 +1,7 @@
 """Título, descripción y tags honestos y variados para cada video (sin clickbait falso).
 Todo sale del catálogo (o de la variante aprobada): la mecánica real del video, su serie numerada y un CTA."""
 import random
+import re
 from sistema.comun import catalogo, combos
 
 BASE_TAGS = ["satisfying", "physics simulation", "satisfying video", "oddly satisfying", "ball simulation",
@@ -10,15 +11,28 @@ CTA = ["Which machine should come next? Tell me in the comments.", "Subscribe to
        "Should the next one be ×3? Comment below."]
 
 
+def rellenar(texto, vals):
+    """Reemplaza {clave} con los genes del video; None si queda alguna sin valor (ese título no se usa)."""
+    faltan = [k for k in re.findall(r"\{(\w+)\}", texto) if vals.get(k) is None]
+    if faltan:
+        return None
+    return re.sub(r"\{(\w+)\}", lambda m: (f"{int(v):,}" if str(v := vals[m.group(1)]).isdigit() else str(v)), texto)
+
+
 def hacer(genoma, parte):
     fmt = catalogo()[genoma["formato"]]
     combo = next((c for c in combos(False) if c["id"] == genoma.get("combo")), None)
     titulos = (combo or {}).get("titulos") or fmt["titulos"]
     r = random.Random(genoma["seed"])
     serie = (combo or {}).get("serie") or fmt.get("serie") or genoma["formato"]
-    titulo = f"{titulos[(genoma.get('titulo') or 0) % len(titulos)]} | {serie} #{parte}"
+    vals = {"parte": parte, **{k: v for k, v in (fmt.get("viral") or {}).items() if isinstance(v, (int, str))},
+            **(genoma.get("pagina") or {})}
+    i0 = (genoma.get('titulo') or 0) % len(titulos)
+    base = next((t for t in (rellenar(titulos[(i0 + j) % len(titulos)], vals) for j in range(len(titulos))) if t),
+                serie)
+    titulo = f"{base} | {serie} #{parte}"
     if len(titulo) > 90:
-        titulo = titulos[(genoma.get('titulo') or 0) % len(titulos)][:88]
+        titulo = base[:88]
     mecanica = (combo or {}).get("mecanica") or fmt["mecanica"]
     desc = (f"{mecanica}\n\n{serie} — part {parte}. {r.choice(CTA)}\n\n"
             "100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n"

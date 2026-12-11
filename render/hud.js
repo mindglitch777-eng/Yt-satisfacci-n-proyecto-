@@ -54,6 +54,8 @@
       const fin = finT !== null, p = fin ? 1 + .08 * Math.max(0, 1 - (t - finT) * 3) : 1;
       const txt = fin ? tpl(C.final, n) : tpl(C.contador, n);
       cx.font = `900 ${U * .075 * p}px Inter, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      const ajuste = Math.min(1, W * .9 / Math.max(1, cx.measureText(txt).width));   // nunca cortado
+      if (ajuste < 1) cx.font = `900 ${U * .075 * p * ajuste}px Inter, sans-serif`;
       cx.lineWidth = U * .012; cx.strokeStyle = 'rgba(0,0,0,.85)'; cx.strokeText(txt, W / 2, H * (C.yc || .74));
       cx.fillStyle = fin ? (C.final_color || '#4ADE80') : '#FFFFFF'; cx.fillText(txt, W / 2, H * (C.yc || .74));
       if (C.barra && !fin) {                         // barra de progreso bajo el contador

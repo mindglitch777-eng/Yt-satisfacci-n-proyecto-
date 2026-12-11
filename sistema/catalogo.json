@@ -847,7 +847,7 @@
   }
  },
  "camino_pared": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/camino_pared/camino_pared.html",
   "duracion": 14.5,
   "inicio": "#go",
@@ -904,14 +904,14 @@
   }
  },
  "anillo_multi": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/anillo_multi/anillo_multi.html",
   "duracion": 27.0,
   "inicio": "#go",
   "titulos": [
    "Every bounce makes a new ball 🤯",
    "How many balls can this ring handle? 😱",
-   "1 ball → {meta}… until the ring breaks 💥"
+   "1 ball… until the ring breaks 💥"
   ],
   "mecanica": "No gravity, no collisions: every time a ball touches the ring, a new ball is born right there. How many can the ring handle?",
   "serie": "Ring",
@@ -964,6 +964,69 @@
    "y1": 0.075,
    "y2": 0.115,
    "yc": 0.72
+  }
+ },
+ "espiral_madera": {
+  "estado": "pendiente",
+  "html": "reference/formats/espiral_madera/espiral_madera.html",
+  "duracion": 23.5,
+  "inicio": "#go",
+  "titulos": [
+   "Will the ball break through the wood? 🪵",
+   "1 ball vs 432 planks 😱",
+   "The ball splits… and keeps breaking 💥"
+  ],
+  "mecanica": "One ball rolls down a spiral breaking every plank in its way. It splits into 2, then 3, then 4. Can it reach the core?",
+  "serie": "Spiral",
+  "tags": [
+   "spiral",
+   "wood",
+   "breaking",
+   "balls",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "material": [
+    "madera",
+    "hielo",
+    "vidrio",
+    "ladrillo"
+   ],
+   "tablas": [
+    "432",
+    "360"
+   ]
+  },
+  "viral": {
+   "ref": "thIBtgK6zZQ",
+   "timeline": {
+    "2": "se divide en 2 rojas",
+    "6": "98 tablas",
+    "7": "3 azules",
+    "12": "218 tablas",
+    "14": "4 naranjas",
+    "20": "núcleo → estalla",
+    "22.6": "la madera vuelve (loop)"
+   },
+   "ganchos": [
+    [
+     "Will the ball break",
+     "through the *{mat}*?"
+    ],
+    [
+     "*1 BALL* vs ^{meta}^ planks",
+     "Can it reach the core?"
+    ]
+   ],
+   "contador": "{mat} CLEARED {n} / {meta}",
+   "meta": 432,
+   "barra": true,
+   "final": "CORE REACHED!",
+   "final_color": "#FF9A2E",
+   "y1": 0.075,
+   "y2": 0.12,
+   "yc": 0.79
   }
  }
 }

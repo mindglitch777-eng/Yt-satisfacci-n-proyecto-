@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Espiral de madera</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Ficha F7 (reference/virales/FORMATOS_VIRALES.md · thIBtgK6zZQ, 14.1M, 24 s): espiral de Arquímedes del 85 % del ancho,
+   carril azul acero, 432 tablas radiales de madera. Las bolas recorren el carril hacia el centro rompiendo tablas una por
+   una (polvo de madera + xilofón). Se dividen: 2 s → 2 rojas · 7 s → 3 azules · 14 s → 4 naranjas. Contador
+   "WOOD CLEARED X / 432". Pacer calcado de la captura (98 a los 6 s, 218 a los 12 s); al llegar al núcleo estalla y la
+   madera vuelve a crecer para empalmar con el primer cuadro (loop). Variables: material, cantidad de tablas. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#63D2FF;color:#012;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Espiral de madera</h1>
+ <label>Material <select id="mat"><option>madera</option><option>hielo</option><option>vidrio</option><option>ladrillo</option></select></label>
+ <label>Tablas <select id="tab"><option>432</option><option>360</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+let seed=1+((GEN.seed|0)*7919+String(GEN.material||'').length*131)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const MATS={
+ madera:{nom:'WOOD',fill:'#B88B68',edge:'#1A110B',dust:['#C9A27E','#8A6446','#E0C29E'],tono:1,ruido:.5},
+ hielo:{nom:'ICE',fill:'#9FD8F0',edge:'#0B2230',dust:['#DFF6FF','#9FD8F0','#ffffff'],tono:1.5,ruido:.3},
+ vidrio:{nom:'GLASS',fill:'#6FD8C8',edge:'#06201C',dust:['#BFFFF4','#6FD8C8','#ffffff'],tono:2,ruido:.25},
+ ladrillo:{nom:'BRICK',fill:'#B5553C',edge:'#2A0E08',dust:['#D27A5E','#8E3B27','#E8A88E'],tono:.75,ruido:.8}};
+const MAT=()=>MATS[GEN.material||$('mat').value]||MATS.madera;
+const NTAB=()=>Math.max(200,Math.min(600,parseInt(GEN.tablas||$('tab').value)||432));
+// ---------- fases (Pacer de la referencia) ----------
+const FASES=[[0,1,'#F4F7FF'],[2,2,'#FF3B3B'],[7,3,'#3B7BFF'],[14,4,'#FF9A2E']];
+const KF=[[0,0],[.45,0],[2,22],[6,98],[7,118],[12,218],[14,262],[17,350],[20,432]];
+function curva(t){const m=NTAB()/432;if(t<=KF[0][0])return 0;for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const[a,x]=KF[i-1],[b,y]=KF[i];return(x+(y-x)*(t-a)/(b-a))*m}return NTAB()}
+// ---------- audio: xilofón por tabla (nota sube con el avance), campana en cada división, estallido final ----------
+let ac,master,verb,ultX=-9;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.4,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.2;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;const PENTA=[0,2,4,7,9];
+function ruido(dur,fq,q,vol,t){const n=ac.createBufferSource(),b=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;f.Q.value=q;
+ const g=ac.createGain();g.gain.value=vol;n.connect(f);f.connect(g);g.connect(master);n.start(t)}
+function xilo(k){if(!ac)return;const t=ac.currentTime;if(t-ultX<.055)return;ultX=t;const M=MAT(),p=k/NTAB();
+ const paso=(k*3)%15,f=220*M.tono*Math.pow(2,(PENTA[paso%5]+12*Math.floor(paso/5))/12)*(1+p*.6),vol=(.07+.2*Math.pow(Math.min(1,T/19),1.3))*V();
+ for(const[m,a,d] of[[1,1,.16],[3.93,.35,.05],[9.4,.12,.025]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+d+.02)}
+ ruido(.04,2200/M.tono*1.4,1.2,vol*M.ruido,t)}
+function campana(n){if(!ac)return;const t=ac.currentTime,f=523*Math.pow(2,PENTA[n%5]/12);
+ for(const[m,a,d] of[[1,1,1.6],[2.76,.5,.9],[5.4,.25,.5],[.5,.4,1.2]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3*a*V(),t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+d+.05)}}
+function boom(){if(!ac)return;const t=ac.currentTime;ruido(1.2,600,.4,.55*V(),t);const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(38,t+.6);
+ g.gain.setValueAtTime(.6*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+.8);o.connect(g);g.connect(master);o.start(t);o.stop(t+.9);
+ [0,4,7,12,16].forEach((s,i)=>{const o2=ac.createOscillator(),g2=ac.createGain();o2.type='triangle';o2.frequency.value=262*Math.pow(2,s/12);g2.gain.setValueAtTime(0,t+i*.06);
+  g2.gain.linearRampToValueAtTime(.16*V(),t+i*.06+.01);g2.gain.exponentialRampToValueAtTime(.0001,t+i*.06+2.2);o2.connect(g2);g2.connect(master);g2.connect(verb);o2.start(t+i*.06);o2.stop(t+i*.06+2.3)})}
+// ---------- geometría: espiral de Arquímedes, φ crece en sentido horario y el radio baja ----------
+let W,H,U,CX,CY,RO,RC,P,NT=6,RB,dpr,TAB=[],LEN=[],SL,TB=[],PH0,PH1;
+const rw=f=>RO-P*f/6.283;                                       // pared en el ángulo φ
+const rin=f=>f+6.283<=6.283*NT?rw(f+6.283):RC;                  // pared interior del carril
+const rcen=f=>(rw(f)+Math.max(RC,rin(f)))/2;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.47;RO=U*.43;RC=U*.068;P=(RO-RC)/NT;RB=P*.4;
+ // tabla de longitud de arco del centro del carril
+ TAB=[];LEN=[];let s=0,pf=0,px=rcen(0),py=0;const fmax=6.283*(NT-1)+2.4;
+ for(let f=0;f<=fmax;f+=.01){const r=rcen(f),x=r*Math.cos(f),y=r*Math.sin(f);s+=Math.hypot(x-px,y-py);px=x;py=y;TAB.push(f);LEN.push(s)}SL=s;
+ PH0=.85;PH1=fmax-.15;const s0=sDe(PH0),s1=sDe(PH1),n=NTAB();TB=[];for(let k=0;k<n;k++){const sk=s0+(s1-s0)*(k+.5)/n;TB.push({s:sk,f:fDe(sk),ds:(s1-s0)/n})}}
+function fDe(s){let lo=0,hi=LEN.length-1;if(s<=0)return 0;if(s>=LEN[hi])return TAB[hi];while(hi-lo>1){const m=(lo+hi)>>1;LEN[m]<s?lo=m:hi=m}return TAB[lo]+(TAB[hi]-TAB[lo])*(s-LEN[lo])/((LEN[hi]-LEN[lo])||1)}
+function sDe(f){const i=Math.min(LEN.length-1,Math.max(0,Math.round(f/.01)));return LEN[i]}
+function pos(s){const f=fDe(s),r=rcen(f);return[CX+r*Math.cos(f),CY+r*Math.sin(f),f]}
+addEventListener('resize',()=>{if(!running)resize()});
+// ---------- estado ----------
+const DT=1/240;
+let T=0,acc=0,running=false,last=0,rotas=0,kick=0,bolas=[],dust=[],fase=0,fin=-1,flash=0,pops=[],regrow=-1,core=[];
+function reset(){T=0;acc=0;rotas=0;kick=0;dust=[];fase=0;fin=-1;flash=0;pops=[];regrow=-1;
+ bolas=[{s:sDe(.05),c:FASES[0][2],sc:1}];core=[];for(let i=0;i<7;i++)core.push({a:rnd()*6.283,d:rnd()*.55,c:['#FF3B3B','#3B7BFF','#FF9A2E','#FFD84D','#7FE0FF'][i%5]})}
+function frente(){return rotas<TB.length?TB[rotas].s-TB[rotas].ds*.3:SL+P}
+function step(){T+=DT;
+ // fases: división de la bola
+ while(fase+1<FASES.length&&T>=FASES[fase+1][0]){fase++;const[_,n,c]=FASES[fase],l=bolas[0];for(const b of bolas)b.c=c;
+  while(bolas.length<n)bolas.push({s:l.s,c,sc:.2});flash=1;campana(fase);const[x,y]=pos(l.s);pops.push({x,y,t:0,txt:'×'+n});
+  if(window.__ev)window.__ev('evento',{que:'divide',n})}
+ // tablas que tocan según la curva (siempre en contacto real con la bola de adelante)
+ const lead=bolas[0],obj=Math.min(TB.length,Math.floor(curva(T)));
+ while(rotas<obj&&lead.s>=frente()-RB-P*.15){const tb=TB[rotas];rotas++;kick=RB*.55;xilo(rotas);romper(tb);
+  if(rotas===1&&window.__ev)window.__ev('evento',{que:'primera'});
+  if(rotas%50===0&&window.__ev)window.__ev('evento',{que:'tablas',n:rotas});
+  if(rotas===TB.length){fin=T;if(window.__ev)window.__ev('evento',{que:'final'})}}
+ kick*=Math.exp(-14*DT);
+ const meta=fin>=0?SL+P*2:frente()-RB-kick,vmax=U*(.9+.6*Math.min(1,T/15));
+ lead.s=Math.min(meta,lead.s+vmax*DT*(lead.s<meta-RB*2?1:.6));
+ for(let i=1;i<bolas.length;i++){const b=bolas[i],slot=bolas[i-1].s-RB*2.25-Math.sin(T*9+i)*RB*.15;b.s+=(slot-b.s)*Math.min(1,DT*12)}
+ for(const b of bolas)b.sc+=(1-b.sc)*Math.min(1,DT*8);
+ for(const p of dust){p.x+=p.vx*DT;p.y+=p.vy*DT;p.vx*=.97;p.vy*=.97;p.l-=DT}dust=dust.filter(p=>p.l>0);
+ for(const p of pops)p.t+=DT;pops=pops.filter(p=>p.t<1);flash=Math.max(0,flash-DT*2.5);
+ if(fin>=0&&T>fin+.55&&!bolas.estallo){bolas.estallo=true;boom();flash=1.4;for(let i=0;i<260;i++){const a=rnd()*6.283,v=U*(.2+rnd()*1.1),M=MAT();
+   dust.push({x:CX,y:CY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.8+rnd()*1.4,c:i%3?M.dust[i%3]:FASES[3][2],z:U*(.004+rnd()*.008)})}}
+ if(fin>=0&&T>fin+2.4&&regrow<0)regrow=T}
+function romper(tb){const M=MAT(),[x,y,f]=pos(tb.s);for(let i=0;i<9;i++){const a=f+1.57+(rnd()-.5)*2.6,v=U*(.05+rnd()*.25);
+ dust.push({x:x+(rnd()-.5)*P*.6*Math.cos(f),y:y+(rnd()-.5)*P*.6*Math.sin(f),vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.35+rnd()*.5,c:M.dust[i%3],z:U*(.003+rnd()*.004)})}}
+// ---------- dibujo ----------
+function espiral(){cx.beginPath();for(let f=0;f<=6.283*NT;f+=.02){const r=rw(f),x=CX+r*Math.cos(f),y=CY+r*Math.sin(f);f?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ const M=MAT(),gr=regrow<0?0:Math.min(1,(T-regrow)/.9);
+ // tablas (las rotas vuelven a crecer al final para empalmar con el inicio)
+ cx.fillStyle=M.fill;cx.strokeStyle=M.edge;cx.lineWidth=Math.max(1,U*.0016);cx.beginPath();
+ const desde=gr>0?0:rotas,hasta=gr>0?Math.floor(TB.length*gr):TB.length;
+ for(let k=desde;k<hasta;k++){const tb=TB[k],f=tb.f,r1=rw(f)-U*.003,r0=Math.max(RC,rin(f))+U*.003,w=tb.ds*.3/rcen(f);
+  const c0=Math.cos(f-w),s0=Math.sin(f-w),c1=Math.cos(f+w),s1=Math.sin(f+w);
+  cx.moveTo(CX+r0*c0,CY+r0*s0);cx.lineTo(CX+r1*c0,CY+r1*s0);cx.lineTo(CX+r1*c1,CY+r1*s1);cx.lineTo(CX+r0*c1,CY+r0*s1);cx.closePath()}
+ cx.fill();cx.stroke();
+ // paredes azul acero con brillo
+ cx.save();cx.shadowColor='#4FA8E8';cx.shadowBlur=U*.012;cx.strokeStyle='#7AB4DC';cx.lineWidth=U*.0035;espiral();cx.restore();
+ cx.fillStyle='#05070C';cx.strokeStyle='#9CC8E8';cx.lineWidth=U*.004;cx.beginPath();cx.arc(CX,CY,RC*.92,0,6.283);cx.fill();cx.stroke();
+ if(fin<0||T<fin+.55)for(const d of core){const a=d.a+T*.8,r=RC*.6*d.d;cx.fillStyle=d.c;cx.beginPath();cx.arc(CX+Math.cos(a)*r,CY+Math.sin(a)*r,U*.009,0,6.283);cx.fill()}
+ const[ex,ey]=[CX+rw(0)*1,CY];cx.fillStyle='#fff';cx.beginPath();cx.arc(ex,ey,U*.007,0,6.283);cx.fill();
+ // polvo
+ for(const p of dust){cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle=p.c;cx.fillRect(p.x-p.z/2,p.y-p.z/2,p.z,p.z)}cx.globalAlpha=1;
+ // bolas con estela a lo largo del carril
+ if(!bolas.estallo)for(let i=bolas.length-1;i>=0;i--){const b=bolas[i];
+  for(let j=6;j>=1;j--){const[x,y]=pos(b.s-j*RB*.45);cx.globalAlpha=.10*(1-j/7);cx.fillStyle=b.c;cx.beginPath();cx.arc(x,y,RB*b.sc*(1-j*.06),0,6.283);cx.fill()}cx.globalAlpha=1;
+  const[x,y]=pos(b.s),r=RB*b.sc;cx.save();cx.shadowColor=b.c;cx.shadowBlur=U*.03;const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);
+  g.addColorStop(0,'#ffffff');g.addColorStop(.35,b.c);g.addColorStop(1,b.c);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill();cx.restore();
+  cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=U*.003;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.stroke()}
+ for(const p of pops){cx.globalAlpha=1-p.t;cx.fillStyle='#fff';cx.font=`900 ${U*.06}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
+  cx.lineWidth=U*.01;cx.strokeStyle='#000';cx.strokeText(p.txt,p.x,p.y-U*.05-p.t*U*.08);cx.fillText(p.txt,p.x,p.y-U*.05-p.t*U*.08)}cx.globalAlpha=1;
+ if(flash>0){cx.fillStyle=`rgba(255,240,220,${Math.min(.5,flash*.3)})`;cx.beginPath();cx.arc(CX,CY,RC*(1.5+flash*4),0,6.283);cx.fill()}
+ window.__hudMeta=TB.length;window.__hudN=gr>0?0:rotas;window.__hudFin=fin>=0&&gr===0?true:(gr>0?false:undefined);window.__hudVars={mat:M.nom}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>
