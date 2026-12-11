@@ -1155,7 +1155,7 @@
   }
  },
  "batalla_brainrot": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/banderas/banderas.html",
   "duracion": 31.0,
   "inicio": "#go",
@@ -1218,7 +1218,7 @@
   }
  },
  "batalla_famosos": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/banderas/banderas.html",
   "duracion": 31.0,
   "inicio": "#go",
@@ -1232,6 +1232,7 @@
   "tags": [
    "celebrities",
    "football",
+   "nba",
    "who wins",
    "battle",
    "satisfying"
@@ -1241,7 +1242,9 @@
    "grupo": [
     "famosos_futbol",
     "famosos_musica",
-    "famosos_internet"
+    "famosos_internet",
+    "famosos_nba",
+    "famosos_actores"
    ],
    "n": [
     "6",

@@ -30,6 +30,14 @@ LISTA = {
                  ("KAICENAT", "KAI CENAT", "Kai_Cenat"), ("IBAI", "IBAI", "Ibai_Llanos"),
                  ("PEWDS", "PEWDIEPIE", "PewDiePie"), ("KSI", "KSI", "KSI"),
                  ("ELON", "ELON MUSK", "Elon_Musk"), ("ROCK", "THE ROCK", "Dwayne_Johnson")],
+    "nba": [("LEBRON", "LEBRON", "LeBron_James"), ("CURRY", "CURRY", "Stephen_Curry"),
+            ("DURANT", "DURANT", "Kevin_Durant"), ("GIANNIS", "GIANNIS", "Giannis_Antetokounmpo"),
+            ("JOKIC", "JOKIĆ", "Nikola_Jokić"), ("DONCIC", "DONČIĆ", "Luka_Dončić"),
+            ("WEMBY", "WEMBANYAMA", "Victor_Wembanyama"), ("EDWARDS", "ANT EDWARDS", "Anthony_Edwards")],
+    "actores": [("ZENDAYA", "ZENDAYA", "Zendaya"), ("HOLLAND", "TOM HOLLAND", "Tom_Holland"),
+                ("RYANR", "RYAN REYNOLDS", "Ryan_Reynolds"), ("MARGOT", "MARGOT ROBBIE", "Margot_Robbie"),
+                ("KEANU", "KEANU", "Keanu_Reeves"), ("TIMOTHEE", "TIMOTHÉE", "Timothée_Chalamet"),
+                ("SYDNEY", "SYDNEY SWEENEY", "Sydney_Sweeney"), ("PEDRO", "PEDRO PASCAL", "Pedro_Pascal")],
 }
 
 
