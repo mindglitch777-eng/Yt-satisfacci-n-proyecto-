@@ -444,7 +444,7 @@
     1000
    ]
   },
-  "pausado_por": "pasa a eliminación con banderas o brainrots (F8), sección B"
+  "pausado_por": "reemplazado por banderas (F8)"
  },
  "cancion": {
   "estado": "pausado",
@@ -648,7 +648,7 @@
   }
  },
  "prensa_multi": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/prensa_multi/prensa_multi.html",
   "duracion": 26.5,
   "inicio": "#go",
@@ -719,7 +719,7 @@
   }
  },
  "prensa_giratoria": {
-  "estado": "pendiente",
+  "estado": "activo",
   "html": "reference/formats/prensa_multi/prensa_multi.html",
   "duracion": 26.5,
   "inicio": "#go",
@@ -779,6 +779,71 @@
    "y1": 0.072,
    "y2": 0.112,
    "yc": 0.93
+  }
+ },
+ "banderas": {
+  "estado": "pendiente",
+  "html": "reference/formats/banderas/banderas.html",
+  "duracion": 31.0,
+  "inicio": "#go",
+  "titulos": [
+   "Which flag survives? 🌎",
+   "{n} countries, only 1 survives 🏆",
+   "You picked them: who survives? 👇"
+  ],
+  "mecanica": "Flags bounce inside a circle and leave strings wherever they touch the wall. When two crash, one explodes. The last flag standing wins.",
+  "serie": "Flags",
+  "tags": [
+   "flags",
+   "countries",
+   "elimination",
+   "who wins",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "grupo": [
+    "sudamerica",
+    "europa",
+    "mundo"
+   ],
+   "n": [
+    "6",
+    "4",
+    "8"
+   ]
+  },
+  "viral": {
+   "ref": "RnLN12A-bP4",
+   "timeline": {
+    "1.0": "cae el 1.º",
+    "3.7": "2.º",
+    "5.7": "3.º",
+    "18": "4.º",
+    "27.8": "queda 1 → WINS!",
+    "29": "pedido de países en comentarios"
+   },
+   "ganchos": [
+    [
+     "*WHICH FLAG*",
+     "SURVIVES?"
+    ],
+    [
+     "*YOU PICKED THEM*",
+     "Who survives?"
+    ],
+    [
+     "Only ^ONE^ flag",
+     "*SURVIVES*"
+    ]
+   ],
+   "contador": "Flags left: {n} / {meta}",
+   "meta": 6,
+   "final": "{ganador} WINS!",
+   "final_color": "#FFD23F",
+   "y1": 0.09,
+   "y2": 0.14,
+   "yc": 0.84
   }
  }
 }
