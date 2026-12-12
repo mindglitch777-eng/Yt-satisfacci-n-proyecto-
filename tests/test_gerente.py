@@ -6,7 +6,7 @@ from publish import upload as UP
 from sistema import gerente as GER
 from sistema.comun import ESTADO, HISTORIAL, P, leer
 
-N_DIA = len(json.load(open(P('sistema', 'config.json')))['horarios_publicacion'])          # 2 por día (sección D4)
+N_DIA = len(json.load(open(P('sistema', 'config.json')))['horarios_publicacion'])          # videos por día (config)
 
 
 class FalsoYouTube:
@@ -55,7 +55,7 @@ def test_dia_normal_sube_y_programa_en_orden(monkeypatch):
     horas = [c for _, _, c in yt.subidos]
     assert horas == sorted(horas) and horas[0] > dt.datetime.now(dt.timezone.utc)
     assert len({h["genoma"]["seed"] for h in hist}) == N_DIA and f"Videos hechos: {N_DIA}/{N_DIA}" in estado
-    assert len({h["formato"] for h in hist}) == N_DIA                    # D4: formatos distintos en el día
+    assert len({h["formato"] for h in hist}) == min(N_DIA, 3)            # D4: distintos mientras alcancen (catálogo de prueba: 3)
 
 
 def test_sin_credenciales_quedan_en_release(monkeypatch):
