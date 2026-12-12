@@ -9,7 +9,7 @@ No cambia física, tiempos ni diseño: la página se carga tal cual (ver render/
 Lo que sí varía (genes): semilla, tono de color (si el formato lo permite), texto de gancho, perillas del panel
 (música sí/no) y window.__GENOME para las páginas que lean genes propios.
 """
-import argparse, json, os, subprocess, sys, tempfile, time
+import argparse, json, os, shutil, subprocess, sys, tempfile, time
 import numpy as np
 from sistema.comun import ROOT, catalogo, config, sh
 from sistema import qc as QC
@@ -98,6 +98,14 @@ def grabar(genoma, salida, workers=0, fps=60, dur=None):
         sh(["ffmpeg", "-v", "error", "-y", "-i", trabajo["video"], "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", "-movflags", "+faststart", salida])
         eventos = json.load(open(trabajo["eventos"])) if os.path.exists(trabajo["eventos"]) else []
+        # cámara (gen `camara`): zoom por eventos / deriva / respiración, común a todos los formatos
+        from render.camara import filtro as filtro_camara
+        fc = filtro_camara(genoma.get("camara") or "fija", eventos, dur)
+        if fc:
+            tmp = os.path.join(td, "cam.mp4")
+            sh(["ffmpeg", "-v", "error", "-y", "-i", salida, "-vf", fc, "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "copy", "-movflags", "+faststart", tmp])
+            shutil.move(tmp, salida)          # td puede estar en otro disco
     inf = QC.revisar(salida, dur, fps)
     modo = config()["qc"].get("virales", {}).get("modo", "estricto")
     if (modo == "estricto" or fmt.get("viral")) and dur > 5:  # reglas virales (sección D, ver sistema/ficha.py);

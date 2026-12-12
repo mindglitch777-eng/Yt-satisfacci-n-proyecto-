@@ -84,6 +84,13 @@ Ser producción masiva con plantilla es el mayor riesgo para entrar al YPP. Para
 Genoma = formato, fichas, poderes, arena, máquina, paleta, cámara, timbre, escala musical, título y curva del Pacer.
 Distancia contra los últimos 50 publicados en `history.json`: si un genoma queda demasiado cerca, se descarta.
 `growth/` va pesando los genes según retención y suscriptores ganados (bandit simple).
+- **Genes de página (desde 12/12):** la fábrica sortea en cada video todos los `genes_pagina` del catálogo (grupo, material,
+  paleta, meta, n…). Formato nuevo = declarar ahí todas sus perillas reales (y que la página las lea de `window.__GENOME`);
+  si la página usa perillas del panel, van en `controles`. Una variante aprobada (combo) fija los suyos encima.
+- **Cámara (`render/camara.py`, gen `camara`):** fija / pulso (zoom en cada evento, más fuerte al final) / deriva / pulso_deriva /
+  respira, aplicada con ffmpeg sobre el video terminado y antes del QC. Zoom máx. 1.07: el HUD nunca se corta.
+- La distancia cuenta página y perillas en proporción a cuántos valores cambian, y se normaliza por formato:
+  uno sin genes de página puede separarse tanto como uno con genes.
 
 ## Calidad: definición de "terminado"
 - Antes de dar algo por hecho, renderizar una muestra, sacar 6 frames y revisarlos (nada de bolas fuera de la arena, texto cortado ni fichas superpuestas).

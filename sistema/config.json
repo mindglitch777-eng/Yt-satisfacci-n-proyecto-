@@ -7,6 +7,7 @@
   "20:37"
  ],
  "idioma": "en",
+ "camaras": ["pulso", "deriva", "pulso_deriva", "respira", "fija"],
  "antirrepeticion": {
   "ultimos": 50,
   "distancia_minima": 0.34,

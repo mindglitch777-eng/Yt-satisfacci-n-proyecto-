@@ -1,14 +1,19 @@
 """Genoma de un video = todo lo que lo hace distinto. Elegir, medir distancia y evitar repeticiones.
 
-Genes: formato, combo (variante aprobada por el Arquitecto), tono, hook, acento, controles (ej. música), titulo, seed.
+Genes: formato, combo (variante aprobada por el Arquitecto), tono, hook, acento, controles (perillas del panel),
+pagina (genes propios de la página: grupo, material, paleta, meta…, sorteados de `genes_pagina` del catálogo),
+camara (dinamismo común: render/camara.py), titulo, seed.
 - Distancia: suma ponderada de genes distintos (0 = idéntico, 1 = nada en común). La semilla no cuenta.
+  `pagina` y `controles` cuentan en proporción a cuántos de sus valores cambian.
 - Anti-repetición: se descarta todo genoma a menos de `distancia_minima` de alguno de los últimos N publicados.
 - Elección: Thompson sampling sobre growth/weights.json (lo que retuvo sale más) + exploración pura.
 """
 import datetime as dt, itertools, json, random
 from sistema.comun import catalogo, combos, config, hoy_local, leer, COMBINACIONES, PESOS
 
-PESO_GEN = {"formato": .30, "combo": .20, "tono": .12, "hook": .14, "controles": .10, "titulo": .08, "acento": .06}
+PESO_GEN = {"formato": .24, "combo": .10, "pagina": .20, "tono": .08, "hook": .12, "controles": .08, "camara": .07,
+            "titulo": .07, "acento": .04}
+NO_GEN_PAGINA = {"l1", "l2", "parte", "pieza", "proxima"}   # textos del HUD: van por el gen hook
 
 
 def clave(g, gen):
@@ -16,6 +21,10 @@ def clave(g, gen):
     if gen == "formato":
         return g.get("formato") or g.get("format")
     v = g.get(gen)
+    if gen == "pagina":
+        return ",".join(f"{k}={x}" for k, x in sorted((v or {}).items()) if k not in NO_GEN_PAGINA) or "-"
+    if gen == "camara":
+        return v or "fija"
     if gen == "controles":
         return ",".join(f"{k}={int(bool(x)) if isinstance(x, bool) else x}" for k, x in sorted((v or {}).items())) or "-"
     return "-" if v is None else str(v)
@@ -25,7 +34,26 @@ def distancia(a, b):
     """0 = mismo video, 1 = nada en común. Otro formato = otro video (los índices de hook/título no se comparan entre formatos)."""
     if clave(a, "formato") != clave(b, "formato"):
         return 1.0
-    return round(sum(w for gen, w in PESO_GEN.items() if clave(a, gen) != clave(b, gen)), 4)
+    d, total = 0.0, 0.0
+    for gen, w in PESO_GEN.items():
+        if gen == "formato":                                 # mismo formato: no suma (ver arriba)
+            continue
+        if gen in ("pagina", "controles"):
+            pa, pb = a.get(gen) or {}, b.get(gen) or {}
+            if not (set(pa) | set(pb)) - NO_GEN_PAGINA:     # el formato no tiene esos genes: no cuentan
+                continue
+            d += w * _frac(pa, pb)
+        elif clave(a, gen) != clave(b, gen):
+            d += w
+        total += w
+    # proporción de lo que cambió entre los genes que este formato puede variar, en la escala de siempre (máx. 1 − peso del formato)
+    return round(d / total * (1 - PESO_GEN["formato"]), 4) if total else 0.0
+
+
+def _frac(a, b):
+    """Qué fracción de los valores de página/perillas cambia entre dos videos (0 = iguales, 1 = todos distintos)."""
+    ks = (set(a) | set(b)) - NO_GEN_PAGINA
+    return sum(1 for k in ks if str(a.get(k)) != str(b.get(k))) / len(ks) if ks else 0.0
 
 
 def espacio(fmt_id, fmt, cfg, combo=None):
@@ -43,7 +71,9 @@ def espacio(fmt_id, fmt, cfg, combo=None):
         "acento": list(range(6)) if fmt.get("hook_zona") not in (None, "pagina") and hooks else [None],
         "controles": [dict(zip(ctl, vs)) for vs in itertools.product(*ctl.values())] or [{}],
         "titulo": list(range(max(1, len(titulos)))),
+        "camara": fmt.get("camaras") or cfg.get("camaras") or ["fija"],
         "_hooks": hooks, "_titulos": titulos,
+        "_pagina": {k: (v if isinstance(v, list) else [v]) for k, v in (fmt.get("genes_pagina") or {}).items()},
     }
 
 
@@ -66,8 +96,8 @@ def candidatos(rng, cfg, formato=None):
          **({"prueba": True} if combo and combo.get("estado") == "prueba" else {}),
          **{k: rng.choice(v) for k, v in e.items() if not k.startswith("_")}}
     ganchos = (cat[f].get("viral") or {}).get("ganchos")
-    if combo:
-        g["pagina"] = combo.get("pagina", {})
+    # genes de página: se sortean todos; la variante aprobada (combo) fija los suyos encima
+    g["pagina"] = {**{k: rng.choice(v) for k, v in e["_pagina"].items() if v}, **((combo or {}).get("pagina") or {})}
     if g["hook"] is not None and ganchos and not cat[f].get("hook_zona"):
         g["acento"] = None
         g["pagina"] = {**g.get("pagina", {}), "l1": ganchos[g["hook"]][0], "l2": ganchos[g["hook"]][1]}
