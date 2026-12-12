@@ -19,8 +19,9 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-11T15:47+00:00 · métricas nuevas: 1 · videos evaluados: 1
-- ⚠️ ganadora: sierra_x2|base|-|1 (1907 vistas a las 6 h · «1 ball vs the saw | Saw #1 #shorts»)
+- Última lectura: 2026-12-12T09:55+00:00 · métricas nuevas: 3 · videos evaluados: 4
+- ⚠️ ganadora: carrera_pisos|base|2|2 (3216 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #1 #shorts»)
+- ⚠️ ganadora: elipse_luz|base|2|0 (1616 vistas a las 6 h · «Will they all hit the same point? 🎯 | Ellipse #1 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

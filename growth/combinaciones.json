@@ -1,6 +1,8 @@
 {
  "lista_negra": [],
  "ganadoras": [
+  "carrera_pisos|base|2|2",
+  "elipse_luz|base|2|0",
   "sierra_x2|base|-|1"
  ]
 }
