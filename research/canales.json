@@ -1,6 +1,31 @@
 {
  "_doc": "Semillas del radar. 'ids' se completa solo (resuelve 'por_nombre' una vez y agrega canales de outliers).",
- "por_nombre": ["Ballistic Lab", "Bimball", "BONG simulation", "BongoBeats", "PhysicsPlayground", "RACERY", "SatisfiedBounce",
-                "Splitworks", "27Balls", "NexusBoxLab", "Neon Bounce", "Simula Lab"],
- "ids": {}
+ "por_nombre": [
+  "Ballistic Lab",
+  "Bimball",
+  "BONG simulation",
+  "BongoBeats",
+  "PhysicsPlayground",
+  "RACERY",
+  "SatisfiedBounce",
+  "Splitworks",
+  "27Balls",
+  "NexusBoxLab",
+  "Neon Bounce",
+  "Simula Lab"
+ ],
+ "ids": {
+  "UCEKfKIHORlHQf9o4R6NXJIA": "Ballistic Lab",
+  "UCgasu7TRoT0kccuavFmPgZA": "Bimball",
+  "UCWVgJucttK1fxBwGAot1cFw": "BONG simulation",
+  "UCO1g7WKzCqM6-bszCKCT01w": "BongoBeats",
+  "UCWGmvgYdEWAKsIoBy2SCIhw": "PhysicsPlayground",
+  "UCeOBVrjXqtghqgqPH8W8njg": "RACERY",
+  "UCrfXKtH088JlN6a5H7t1Bkg": "SatisfiedBounce",
+  "UCqlW1gLzCY8gIk1Jnek6QEA": "Splitworks",
+  "UC6t3tb9C66-RsHMC8nOsyhw": "27Balls",
+  "UCfI3qubT2Cz_yUyKijaHTvA": "NexusBoxLab",
+  "UCd9VqpZLaFAtW-7TT5QwKMg": "Neon Bounce",
+  "UCQTohfOseU2v-orH8k-tRyA": "Simula Lab"
+ }
 }

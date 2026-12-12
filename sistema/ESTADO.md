@@ -22,3 +22,8 @@
 - Última lectura: 2026-12-11T15:47+00:00 · métricas nuevas: 1 · videos evaluados: 1
 - ⚠️ ganadora: sierra_x2|base|-|1 (1907 vistas a las 6 h · «1 ball vs the saw | Saw #1 #shorts»)
 <!-- /Aprendizaje -->
+
+<!-- Radar -->
+## Radar
+- Semana 2026-W50: 432 videos, piezas que faltan: blando vs rígido · referencias nuevas en reference/virales/radar/: 6
+<!-- /Radar -->
