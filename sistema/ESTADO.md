@@ -2,12 +2,13 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-11T02:38+00:00 (307 s)
+- Última corrida: 2026-12-12T02:29+00:00 (244 s)
 - Videos hechos: 2/2 · subidos ahora: 2 · pendientes recuperados: 0
-- Formatos activos: sierra_x2, tijera_ritmo, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_multi, prensa_giratoria, banderas
-  - Who breaks all 12 floors first? 🏁 | Race #1 #shorts → subido (2026-12-11T15:07 UTC)
-  - Will they all hit the same point? 🎯 | Ellipse #1 #shorts → subido (2026-12-11T23:37 UTC)
-- Sin avisos.
+- Formatos activos: sierra_x2, tijera_ritmo, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_multi, prensa_giratoria, banderas, camino_pared, anillo_multi, espiral_madera, rebote_acelera, escape_anillos, batalla_brainrot, batalla_famosos
+  - Every bounce makes a new ball 🤯 | Ring #1 #shorts → subido (2026-12-12T15:07 UTC)
+  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts → subido (2026-12-12T23:37 UTC)
+- ⚠️ QC falló en banderas (seed 1520417473): ['final_en_ultimo_15']
+- ⚠️ QC falló en batalla_brainrot (seed 560998993): ['final_en_ultimo_15']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

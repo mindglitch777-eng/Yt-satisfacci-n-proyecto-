@@ -1641,5 +1641,122 @@
    "matiz": 48.7,
    "matiz_fuerza": 0.535
   }
+ },
+ {
+  "fecha": "2026-12-11",
+  "slot": 0,
+  "formato": "anillo_multi",
+  "serie": "Ring",
+  "parte": 1,
+  "genoma": {
+   "formato": "anillo_multi",
+   "combo": "base",
+   "seed": 2047621742,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "pagina": {
+    "l1": "*1 BALL* → ^{meta}^?",
+    "l2": "Every bounce makes a new one"
+   }
+  },
+  "meta": {
+   "title": "Every bounce makes a new ball 🤯 | Ring #1 #shorts",
+   "description": "No gravity, no collisions: every time a ball touches the ring, a new ball is born right there. How many can the ring handle?\n\nRing — part 1. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "ball simulation",
+    "overload",
+    "physics simulation",
+    "satisfying",
+    "satisfying video",
+    "ring",
+    "satisfying physics",
+    "asmr physics",
+    "oddly satisfying",
+    "balls",
+    "shorts",
+    "multiply"
+   ]
+  },
+  "titulo": "Every bounce makes a new ball 🤯 | Ring #1 #shorts",
+  "archivo": "release/2026-12-11_1_anillo_multi.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-12T15:07:00+00:00",
+  "video_id": "UJjKfwAteJs",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 85.6,
+   "frames": 1620,
+   "huella": [
+    "51f1d1d17991916a",
+    "15917bc371b1853a",
+    "41d13b6bb1e58392"
+   ],
+   "matiz": 51.8,
+   "matiz_fuerza": 0.605
+  }
+ },
+ {
+  "fecha": "2026-12-11",
+  "slot": 1,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 1,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 190218432,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "pagina": {
+    "l1": "*WHO BREAKS ALL*",
+    "l2": "*LINES FIRST?*"
+   }
+  },
+  "meta": {
+   "title": "×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 1. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "race",
+    "satisfying video",
+    "multiply",
+    "versus",
+    "ball simulation",
+    "x5",
+    "x4",
+    "asmr physics",
+    "satisfying physics",
+    "shorts",
+    "satisfying",
+    "physics simulation",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts",
+  "archivo": "release/2026-12-11_2_versus_mult.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-12T23:37:00+00:00",
+  "video_id": "uzWDpcPnEvc",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 34.1,
+   "frames": 1020,
+   "huella": [
+    "4445c4ccd878797b",
+    "4345c4c4493b7e76",
+    "4e1481cc1c6e3b7b"
+   ],
+   "matiz": 222.8,
+   "matiz_fuerza": 0.096
+  }
  }
 ]
