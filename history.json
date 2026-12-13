@@ -2128,5 +2128,65 @@
    "matiz": 150.9,
    "matiz_fuerza": 0.44
   }
+ },
+ {
+  "fecha": "2026-12-13",
+  "slot": 0,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 1,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1183225814,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "deriva",
+   "pagina": {
+    "base": "4",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   }
+  },
+  "meta": {
+   "title": "Every bounce counts… can it reach the bottom? 🔥 | Floors #1 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 1. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "shorts",
+    "numbers",
+    "floors",
+    "physics simulation",
+    "bounce",
+    "satisfying",
+    "break",
+    "satisfying physics",
+    "asmr physics",
+    "satisfying video",
+    "ball simulation"
+   ]
+  },
+  "titulo": "Every bounce counts… can it reach the bottom? 🔥 | Floors #1 #shorts",
+  "archivo": "release/2026-12-13_1_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-13",
+  "publicar_en": "2026-12-14T02:07:00+00:00",
+  "video_id": "EFM8c5Wvs4Y",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.1,
+   "seg_total": 61.3,
+   "frames": 1290,
+   "huella": [
+    "01961f7e679ca06a",
+    "00365f3fc73827b0",
+    "001e5f3e557a8578"
+   ],
+   "matiz": 205.1,
+   "matiz_fuerza": 0.323
+  }
  }
 ]
