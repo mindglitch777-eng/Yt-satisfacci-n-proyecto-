@@ -1758,5 +1758,375 @@
    "matiz": 222.8,
    "matiz_fuerza": 0.096
   }
+ },
+ {
+  "fecha": "2026-12-12",
+  "slot": 0,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 1,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 183508942,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso",
+   "pagina": {
+    "modo": "giratoria",
+    "meta": 5000,
+    "ton": "100",
+    "l1": "*{ton} TON SPINNING PRESS*",
+    "l2": "1 ball → ^{meta}^?"
+   }
+  },
+  "meta": {
+   "title": "The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #1 #shorts",
+   "description": "A spinning hydraulic press crushes one ball inside a circle; every crush turns it into more balls.\n\nSpinning Press — part 1. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "ball simulation",
+    "press",
+    "physics simulation",
+    "satisfying video",
+    "satisfying",
+    "multiply",
+    "shorts",
+    "oddly satisfying",
+    "spinning",
+    "asmr physics",
+    "crush"
+   ]
+  },
+  "titulo": "The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #1 #shorts",
+  "archivo": "release/2026-12-12_1_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-13T02:07:00+00:00",
+  "video_id": "1z8oF1u-bcM",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.1,
+   "seg_total": 96.6,
+   "frames": 1590,
+   "huella": [
+    "119d9be893bc9425",
+    "118f6eb291eccc31",
+    "178b29dfb0688b25"
+   ],
+   "matiz": 23.9,
+   "matiz_fuerza": 0.527
+  }
+ },
+ {
+  "fecha": "2026-12-12",
+  "slot": 1,
+  "formato": "batalla_famosos",
+  "serie": "Celebrity Battle",
+  "parte": 1,
+  "genoma": {
+   "formato": "batalla_famosos",
+   "combo": "base",
+   "seed": 1473968580,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso",
+   "pagina": {
+    "grupo": "famosos_internet",
+    "n": "8",
+    "l1": "Only ^ONE^",
+    "l2": "*SURVIVES*"
+   }
+  },
+  "meta": {
+   "title": "Which celebrity survives? 🏆 | Celebrity Battle #1 #shorts",
+   "description": "Famous faces bounce inside a circle tied by elastic strings. When two crash, one explodes. The last one standing wins.\n\nCelebrity Battle — part 1. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts\n\nPhotos: Wikipedia / Wikimedia Commons (main photo of each person's article). Fan-made, not affiliated with or endorsed by the people shown.",
+   "tags": [
+    "physics simulation",
+    "oddly satisfying",
+    "satisfying",
+    "satisfying video",
+    "asmr physics",
+    "battle",
+    "football",
+    "who wins",
+    "ball simulation",
+    "celebrities",
+    "satisfying physics",
+    "shorts",
+    "nba"
+   ]
+  },
+  "titulo": "Which celebrity survives? 🏆 | Celebrity Battle #1 #shorts",
+  "archivo": "release/2026-12-12_2_batalla_famosos.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-13T12:07:00+00:00",
+  "video_id": "1JqxpLzBMeE",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -2.1,
+   "seg_total": 93.2,
+   "frames": 1860,
+   "huella": [
+    "4ecb79989e276098",
+    "43ce6ec0191f64e6",
+    "43c83c663b1963e6"
+   ],
+   "matiz": 20.0,
+   "matiz_fuerza": 0.657
+  }
+ },
+ {
+  "fecha": "2026-12-12",
+  "slot": 2,
+  "formato": "escape_anillos",
+  "serie": "Escape",
+  "parte": 1,
+  "genoma": {
+   "formato": "escape_anillos",
+   "combo": "base",
+   "seed": 924991659,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "anillos": "80",
+    "pal": "fuego",
+    "l1": "*1 BALL* vs ^{meta}^ rings",
+    "l2": "Can it break out?"
+   }
+  },
+  "meta": {
+   "title": "1 ball vs 100 rings… can it break out? 😱 | Escape #1 #shorts",
+   "description": "A ball is trapped inside 100 rainbow rings. Every hit breaks a small piece of a ring, so it slowly digs a tunnel. Can it escape?\n\nEscape — part 1. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "rainbow",
+    "balls",
+    "rings",
+    "asmr physics",
+    "satisfying",
+    "oddly satisfying",
+    "shorts",
+    "physics simulation",
+    "ball simulation",
+    "satisfying physics",
+    "satisfying video",
+    "escape"
+   ]
+  },
+  "titulo": "1 ball vs 100 rings… can it break out? 😱 | Escape #1 #shorts",
+  "archivo": "release/2026-12-12_3_escape_anillos.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-13T15:07:00+00:00",
+  "video_id": "11lipj58asI",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 110.7,
+   "frames": 1560,
+   "huella": [
+    "259599846571da7c",
+    "6bc194956963943d",
+    "03d594056bfa163d"
+   ],
+   "matiz": 38.7,
+   "matiz_fuerza": 0.95
+  }
+ },
+ {
+  "fecha": "2026-12-12",
+  "slot": 3,
+  "formato": "gancho_meta",
+  "serie": "Hooks",
+  "parte": 1,
+  "genoma": {
+   "formato": "gancho_meta",
+   "combo": "base",
+   "seed": 1782679809,
+   "tono": 260,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "meta": 500,
+    "l1": "*PART {parte}: {pieza}*",
+    "l2": "Can 1 ball become {meta}?",
+    "parte": 1,
+    "pieza": "1 HOOK",
+    "proxima": "2 HOOKS"
+   }
+  },
+  "meta": {
+   "title": "1 ball, 1 spinning hook… can it fill the circle? 😱 | Hooks #1 #shorts",
+   "description": "A gear spins two curved hooks inside a circle. Every ball the hook scoops into the gear comes out multiplied. Can 1 ball become 300?\n\nHooks — part 1. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "300",
+    "gear",
+    "shorts",
+    "asmr physics",
+    "physics simulation",
+    "oddly satisfying",
+    "hook",
+    "ball simulation",
+    "part",
+    "satisfying physics",
+    "multiply",
+    "satisfying"
+   ]
+  },
+  "titulo": "1 ball, 1 spinning hook… can it fill the circle? 😱 | Hooks #1 #shorts",
+  "archivo": "release/2026-12-12_4_gancho_meta.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-13T18:07:00+00:00",
+  "video_id": "SA3EqUL67QI",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -7.3,
+   "seg_total": 270.3,
+   "frames": 1800,
+   "huella": [
+    "1391c6e4399b336c",
+    "41c5373668c1373e",
+    "44953f6360b5974a"
+   ],
+   "matiz": 277.7,
+   "matiz_fuerza": 0.216
+  }
+ },
+ {
+  "fecha": "2026-12-12",
+  "slot": 4,
+  "formato": "banderas",
+  "serie": "Flags",
+  "parte": 1,
+  "genoma": {
+   "formato": "banderas",
+   "combo": "base",
+   "seed": 721678632,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "respira",
+   "pagina": {
+    "grupo": "sudamerica",
+    "n": "8",
+    "l1": "Only ^ONE^ flag",
+    "l2": "*SURVIVES*"
+   }
+  },
+  "meta": {
+   "title": "8 countries, only 1 survives 🏆 | Flags #1 #shorts",
+   "description": "Flags bounce inside a circle and leave strings wherever they touch the wall. When two crash, one explodes. The last flag standing wins.\n\nFlags — part 1. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "countries",
+    "physics simulation",
+    "flags",
+    "ball simulation",
+    "satisfying",
+    "shorts",
+    "oddly satisfying",
+    "who wins",
+    "elimination",
+    "satisfying physics",
+    "asmr physics",
+    "satisfying video"
+   ]
+  },
+  "titulo": "8 countries, only 1 survives 🏆 | Flags #1 #shorts",
+  "archivo": "release/2026-12-12_5_banderas.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-13T21:07:00+00:00",
+  "video_id": "dnnv0Tq0hKA",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 96.5,
+   "frames": 1860,
+   "huella": [
+    "049357c6b93668d3",
+    "129b1fe0e19730e3",
+    "47c79390a4c769d8"
+   ],
+   "matiz": 29.7,
+   "matiz_fuerza": 0.689
+  }
+ },
+ {
+  "fecha": "2026-12-12",
+  "slot": 5,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 1,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 108791285,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "forma": "circulo",
+    "l1": "Every *BOUNCE* cuts its space",
+    "l2": "How small can it ^get^?"
+   }
+  },
+  "meta": {
+   "title": "Its path becomes a wall every bounce 🤯 | Path Wall #1 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 1. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "physics simulation",
+    "space",
+    "bounce",
+    "geometry",
+    "satisfying physics",
+    "loop",
+    "satisfying",
+    "ball simulation",
+    "oddly satisfying",
+    "asmr physics",
+    "satisfying video",
+    "shorts"
+   ]
+  },
+  "titulo": "Its path becomes a wall every bounce 🤯 | Path Wall #1 #shorts",
+  "archivo": "release/2026-12-12_6_camino_pared.mp4",
+  "release_tag": "videos-2026-12-12",
+  "publicar_en": "2026-12-13T23:37:00+00:00",
+  "video_id": "2FDUURSyvqg",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 34.2,
+   "frames": 870,
+   "huella": [
+    "15a56adab5244c5b",
+    "11856e1ab165ce9b",
+    "05857a1aa5649f9b"
+   ],
+   "matiz": 150.9,
+   "matiz_fuerza": 0.44
+  }
  }
 ]

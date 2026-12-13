@@ -2,13 +2,17 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-12T02:29+00:00 (244 s)
-- Videos hechos: 2/2 · subidos ahora: 2 · pendientes recuperados: 0
+- Última corrida: 2026-12-12T23:59+00:00 (907 s)
+- Videos hechos: 6/6 · subidos ahora: 6 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, tijera_ritmo, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_multi, prensa_giratoria, banderas, camino_pared, anillo_multi, espiral_madera, rebote_acelera, escape_anillos, batalla_brainrot, batalla_famosos
-  - Every bounce makes a new ball 🤯 | Ring #1 #shorts → subido (2026-12-12T15:07 UTC)
-  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts → subido (2026-12-12T23:37 UTC)
-- ⚠️ QC falló en banderas (seed 1520417473): ['final_en_ultimo_15']
-- ⚠️ QC falló en batalla_brainrot (seed 560998993): ['final_en_ultimo_15']
+  - The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #1 #shorts → subido (2026-12-13T02:07 UTC)
+  - Which celebrity survives? 🏆 | Celebrity Battle #1 #shorts → subido (2026-12-13T12:07 UTC)
+  - 1 ball vs 100 rings… can it break out? 😱 | Escape #1 #shorts → subido (2026-12-13T15:07 UTC)
+  - 1 ball, 1 spinning hook… can it fill the circle? 😱 | Hooks #1 #shorts → subido (2026-12-13T18:07 UTC)
+  - 8 countries, only 1 survives 🏆 | Flags #1 #shorts → subido (2026-12-13T21:07 UTC)
+  - Its path becomes a wall every bounce 🤯 | Path Wall #1 #shorts → subido (2026-12-13T23:37 UTC)
+- ⚠️ sierra_x2: composición distinta de la referencia: 75%: fondo claro (41)
+- ⚠️ QC falló en sierra_x2 (seed 749214909): ['composicion_como_ref']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
