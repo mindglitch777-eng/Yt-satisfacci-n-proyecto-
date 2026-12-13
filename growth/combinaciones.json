@@ -2,8 +2,11 @@
  "lista_negra": [],
  "ganadoras": [
   "anillo_multi|base|1|0",
+  "batalla_famosos|base|2|0",
   "carrera_pisos|base|2|2",
   "elipse_luz|base|2|0",
-  "sierra_x2|base|-|1"
+  "prensa_giratoria|base|0|1",
+  "sierra_x2|base|-|1",
+  "versus_mult|base|0|0"
  ]
 }

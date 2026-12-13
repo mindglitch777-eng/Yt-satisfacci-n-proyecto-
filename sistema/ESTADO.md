@@ -17,8 +17,10 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-13T04:53+00:00 · métricas nuevas: 5 · videos evaluados: 9
-- ⚠️ ganadora: anillo_multi|base|1|0 (1606 vistas a las 6 h · «Every bounce makes a new ball 🤯 | Ring #1 #shorts»)
+- Última lectura: 2026-12-13T22:13+00:00 · métricas nuevas: 1 · videos evaluados: 10
+- ⚠️ ganadora: versus_mult|base|0|0 (16142 vistas a las 6 h · «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts»)
+- ⚠️ ganadora: prensa_giratoria|base|0|1 (15936 vistas a las 6 h · «The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #1 #shorts»)
+- ⚠️ ganadora: batalla_famosos|base|2|0 (1058 vistas a las 6 h · «Which celebrity survives? 🏆 | Celebrity Battle #1 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
