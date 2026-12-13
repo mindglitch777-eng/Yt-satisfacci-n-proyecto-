@@ -23,9 +23,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-12T09:55+00:00 · métricas nuevas: 3 · videos evaluados: 4
-- ⚠️ ganadora: carrera_pisos|base|2|2 (3216 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #1 #shorts»)
-- ⚠️ ganadora: elipse_luz|base|2|0 (1616 vistas a las 6 h · «Will they all hit the same point? 🎯 | Ellipse #1 #shorts»)
+- Última lectura: 2026-12-13T04:53+00:00 · métricas nuevas: 5 · videos evaluados: 9
+- ⚠️ ganadora: anillo_multi|base|1|0 (1606 vistas a las 6 h · «Every bounce makes a new ball 🤯 | Ring #1 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
