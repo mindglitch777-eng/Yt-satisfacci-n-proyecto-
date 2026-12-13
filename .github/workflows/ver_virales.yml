@@ -1,0 +1,30 @@
+name: Ver virales (cuadro por cuadro)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ojos-virales]
+    paths: [research/ver_virales.txt, tools/ver_virales.py, .github/workflows/ver_virales.yml]
+permissions: { contents: write }
+concurrency: { group: ver-virales, cancel-in-progress: false }
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -U yt-dlp numpy && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Bajar y desarmar los videos
+        run: python -m tools.ver_virales research/ver_virales.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: virales-mp4, path: reference/virales/vistos/**/video.mp4, retention-days: 14, if-no-files-found: ignore }
+      - name: Guardar hojas y datos en la rama
+        if: always()
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
+          find reference/virales/vistos -name video.mp4 -delete 2>/dev/null || true
+          git add -A reference/virales/vistos
+          git commit -qm "Virales vistos $(date -u +%F)" || exit 0
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
