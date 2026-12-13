@@ -14,8 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q -U yt-dlp numpy && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q -U yt-dlp numpy Pillow && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Bajar y desarmar los videos
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python -m tools.ver_virales research/ver_virales.txt
       - uses: actions/upload-artifact@v4
         if: always()

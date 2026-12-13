@@ -10,9 +10,13 @@ Por cada video deja en <salida>/<id>/:
   cuadros/             PNG sueltos cada 0,25 s (para medir posiciones, colores, tamaños)
   sonido.json          golpes por segundo, brillo y volumen (tools.refstudy)
   info.json            título, canal, vistas, duración, fps, resolución y cómo se bajó
-Si YouTube bloquea la descarga, prueba otros clientes y deja el motivo en info.json.
+Si YouTube bloquea la descarga (pasa en los servidores de GitHub: "confirmá que no sos un bot"):
+  miniaturas.png       portada + los 3 cuadros automáticos de YouTube (25 %, 50 %, 75 %)
+  gemini.json          Gemini mira el video entero desde YouTube (5 cuadros por segundo + sonido) y devuelve
+                       una línea de tiempo medida: gancho, arena, contador, eventos con su segundo, sonido y final.
+                       Necesita el secreto GEMINI_API_KEY en el repo.
 """
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys, urllib.request
 
 CLIENTES = [None, "android", "ios", "tv", "web_safari", "mweb"]
 
@@ -81,8 +85,79 @@ def estudiar(vid, salida):
             json.dump(sound(mp4), open(os.path.join(carpeta, "sonido.json"), "w"), indent=1)
         except Exception as e:
             info["sonido_error"] = repr(e)[:200]
+    else:
+        info["miniaturas"] = miniaturas(vid, carpeta)
+    if os.environ.get("GEMINI_API_KEY") and (not mp4 or os.environ.get("GEMINI_SIEMPRE")):
+        try:
+            g = gemini(vid)
+            json.dump(g, open(os.path.join(carpeta, "gemini.json"), "w"), ensure_ascii=False, indent=1)
+            info["gemini"] = True
+        except Exception as e:
+            info["gemini_error"] = repr(e)[:300]
     json.dump(info, open(os.path.join(carpeta, "info.json"), "w"), ensure_ascii=False, indent=1)
     return info
+
+
+def miniaturas(vid, carpeta):
+    """Portada + 3 cuadros automáticos (i.ytimg.com no pide verificación)."""
+    hechos = []
+    for n in ("oardefault", "hq1", "hq2", "hq3"):
+        dst = os.path.join(carpeta, f"{n}.jpg")
+        r = subprocess.run(["curl", "-sf", "-o", dst, f"https://i.ytimg.com/vi/{vid}/{n}.jpg"])
+        if r.returncode == 0 and os.path.getsize(dst) > 2000:
+            hechos.append(dst)
+        elif os.path.exists(dst):
+            os.remove(dst)
+    if hechos:
+        try:
+            from PIL import Image
+            ims = []
+            for f in hechos:
+                im = Image.open(f).convert("RGB")
+                if im.width > im.height:                      # hqN viene 480x360 con barras: recorto el 9:16 del centro
+                    w = int(im.height * 9 / 16); x = (im.width - w) // 2
+                    im = im.crop((x, 0, x + w, im.height))
+                ims.append(im.resize((360, 640)))
+            hoja_ = Image.new("RGB", (370 * len(ims), 640), "black")
+            for i, im in enumerate(ims):
+                hoja_.paste(im, (i * 370, 0))
+            hoja_.save(os.path.join(carpeta, "miniaturas.png"))
+            for f in hechos:
+                os.remove(f)
+        except Exception:
+            pass
+    return len(hechos)
+
+
+PROMPT = """Sos analista de Shorts virales de física "satisfying". Mirá el video entero (imagen y sonido) y devolvé SOLO JSON:
+{"duracion_s": n, "fondo": "color hex", "arena": {"forma": "...", "ancho_pct": n, "borde": "..."},
+ "gancho": {"linea1": "texto exacto", "linea2": "texto exacto", "palabras_resaltadas": [{"palabra": "...", "color": "hex"}], "posicion_pct_alto": n},
+ "contador": {"texto_ejemplo": "...", "tiene_meta": bool, "posicion_pct_alto": n},
+ "mecanica": "reglas exactas: qué choca con qué, qué se multiplica/rompe/elimina y cuánto",
+ "linea_de_tiempo": [{"t": segundos, "que_pasa": "...", "cantidad_en_pantalla": n}],   // al menos 1 punto por segundo
+ "primer_evento_s": n, "climax_s": n, "camara": "fija/zoom/paneo con tiempos",
+ "sonido": {"que_suena": "...", "musica": bool, "como_cambia": "..."},
+ "final": {"t": n, "texto": "...", "hace_loop": bool},
+ "por_que_se_queda_la_gente": ["razón concreta 1", "razón 2", "razón 3"]}
+Medí, no supongas: tiempos en segundos con 1 decimal, textos copiados tal cual."""
+
+
+def gemini(vid):
+    modelo = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    cuerpo = {"contents": [{"parts": [
+        {"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"}, "videoMetadata": {"fps": 5}},
+        {"text": PROMPT}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+        data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json",
+                                                     "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    r = json.load(urllib.request.urlopen(req, timeout=300))
+    txt = r["candidates"][0]["content"]["parts"][0]["text"]
+    try:
+        return json.loads(txt)
+    except ValueError:
+        return {"texto": txt}
 
 
 def main():
@@ -94,8 +169,8 @@ def main():
     res = [estudiar(v, a.salida) for v in ids]
     for r in res:
         print(("OK " if r["bajado"] else "NO ") + r["id"], r.get("cliente"), r.get("duracion"), r.get("title"),
-              "" if r["bajado"] else r["errores"][-1][:200])
-    sys.exit(0 if any(r["bajado"] for r in res) else 1)
+              "" if r["bajado"] else f"miniaturas: {r.get('miniaturas')} · gemini: {r.get('gemini') or r.get('gemini_error', 'sin clave')}")
+    sys.exit(0 if any(r["bajado"] or r.get("miniaturas") or r.get("gemini") for r in res) else 1)
 
 
 if __name__ == "__main__":
