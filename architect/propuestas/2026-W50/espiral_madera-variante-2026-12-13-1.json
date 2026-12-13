@@ -1,0 +1,190 @@
+{
+ "seg": 23.5,
+ "fps": 60,
+ "frames": 1410,
+ "lufs": -13.8,
+ "true_peak_dbfs": -1.2,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/espiral_madera-variante-2026-12-13-1_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.7,
+  9.4,
+  14.1,
+  20.21,
+  23.4
+ ],
+ "brillo": [
+  34.0,
+  31.0,
+  27.6,
+  29.7,
+  15.2,
+  33.4
+ ],
+ "movimiento": [
+  0.62,
+  1.58,
+  1.31,
+  7.85,
+  1.6,
+  0.0
+ ],
+ "vara": {
+  "puntaje": 0.81,
+  "fallas": [
+   "eventos_seg=9.36 (viral: 0.97–7.24)",
+   "relleno=-11.8 (viral: -5.57–34.02)"
+  ],
+  "medidas": {
+   "dur": 23.5,
+   "mov_inicio": 0.84,
+   "eventos_seg": 9.36,
+   "escalada": 0.87,
+   "climax_rel": 0.67,
+   "hueco_max_s": 1.2,
+   "relleno": -11.8,
+   "variedad_ritmo": 0.44
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "139768c985d11eda",
+  "129369c597d43879",
+  "41d764f191c96479"
+ ],
+ "matiz": 36.3,
+ "matiz_fuerza": 0.226,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/qc_espiral_madera.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "espiral_madera",
+  "combo": "espiral_madera-variante-2026-12-13-1",
+  "seed": 597586052,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "material": "madera",
+   "tablas": "360"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W50/espiral_madera-variante-2026-12-13-1.mp4",
+ "seg_grabando": 74.3,
+ "seg_total": 93.6,
+ "pico_crudo": 0.698,
+ "eventos": [
+  {
+   "t": 0,
+   "tipo": "hud",
+   "l1": "Will the ball break",
+   "l2": "through the *WOOD*?",
+   "contador": "WOOD CLEARED 0 / 432",
+   "meta": 432
+  },
+  {
+   "t": 0.533,
+   "tipo": "evento",
+   "que": "primera"
+  },
+  {
+   "t": 2.017,
+   "tipo": "evento",
+   "que": "divide",
+   "n": 2
+  },
+  {
+   "t": 3.483,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 50
+  },
+  {
+   "t": 6.117,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 100
+  },
+  {
+   "t": 7.017,
+   "tipo": "evento",
+   "que": "divide",
+   "n": 3
+  },
+  {
+   "t": 8.617,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 150
+  },
+  {
+   "t": 11.117,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 200
+  },
+  {
+   "t": 13.467,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 250
+  },
+  {
+   "t": 14.017,
+   "tipo": "evento",
+   "que": "divide",
+   "n": 4
+  },
+  {
+   "t": 15.3,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 300
+  },
+  {
+   "t": 17.017,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 350
+  },
+  {
+   "t": 18.833,
+   "tipo": "evento",
+   "que": "tablas",
+   "n": 400
+  },
+  {
+   "t": 20.017,
+   "tipo": "evento",
+   "que": "final"
+  },
+  {
+   "t": 20.017,
+   "tipo": "final",
+   "texto": "CORE REACHED!"
+  }
+ ]
+}

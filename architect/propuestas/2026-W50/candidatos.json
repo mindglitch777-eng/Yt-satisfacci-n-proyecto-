@@ -1,73 +1,68 @@
 [
  {
   "tipo": "variante",
-  "formato": "cancion",
+  "formato": "espiral_madera",
   "ctl": {
-   "song": "king"
+   "material": "madera",
+   "tablas": "360"
   },
   "controles_fijos": {
-   "song": [
-    "king"
+   "material": [
+    "madera"
+   ],
+   "tablas": [
+    "360"
    ]
   },
   "novedad": 1.0,
   "puntaje": 1.1971508066142913,
-  "id": "cancion-variante-2026-12-08-1",
-  "creado": "2026-12-08",
+  "id": "espiral_madera-variante-2026-12-13-1",
+  "creado": "2026-12-13",
   "juez": [],
-  "cuadros": "architect/propuestas/2026-W50/cancion-variante-2026-12-08-1_6cuadros.png"
+  "cuadros": "architect/propuestas/2026-W50/espiral_madera-variante-2026-12-13-1_6cuadros.png"
  },
  {
   "tipo": "variante",
-  "formato": "prensa_x3",
+  "formato": "batalla_famosos",
   "ctl": {
-   "split": 3,
-   "target": 9000,
-   "cap": 900,
-   "t1": "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"
+   "grupo": "famosos_actores",
+   "n": "6"
   },
   "controles_fijos": {
-   "split": [
-    3
+   "grupo": [
+    "famosos_actores"
    ],
-   "target": [
-    9000
-   ],
-   "cap": [
-    900
-   ],
-   "t1": [
-    "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"
+   "n": [
+    "6"
    ]
   },
   "novedad": 1.0,
-  "titulos": [
-   "Every crush = 3 more balls",
-   "1 ball vs the hydraulic press",
-   "How many balls can the press make?"
-  ],
-  "puntaje": 1.1820149334794936,
-  "id": "prensa_x3-variante-2026-12-08-2",
-  "creado": "2026-12-08",
+  "puntaje": 1.195148264200762,
+  "id": "batalla_famosos-variante-2026-12-13-2",
+  "creado": "2026-12-13",
   "juez": [],
-  "cuadros": "architect/propuestas/2026-W50/prensa_x3-variante-2026-12-08-2_6cuadros.png"
+  "cuadros": "architect/propuestas/2026-W50/batalla_famosos-variante-2026-12-13-2_6cuadros.png"
  },
  {
   "tipo": "variante",
-  "formato": "cancion",
+  "formato": "rebote_acelera",
   "ctl": {
-   "song": "koro"
+   "pct": "5",
+   "nb": "3"
   },
   "controles_fijos": {
-   "song": [
-    "koro"
+   "pct": [
+    "5"
+   ],
+   "nb": [
+    "3"
    ]
   },
   "novedad": 1.0,
-  "puntaje": 1.1779290572196892,
-  "id": "cancion-variante-2026-12-08-3",
-  "creado": "2026-12-08",
+  "puntaje": 1.194507161409358,
+  "id": "rebote_acelera-variante-2026-12-13-3",
+  "creado": "2026-12-13",
   "juez": [],
-  "cuadros": "architect/propuestas/2026-W50/cancion-variante-2026-12-08-3_6cuadros.png"
+  "cuadros": "architect/propuestas/2026-W50/rebote_acelera-variante-2026-12-13-3_6cuadros.png"
  }
 ]

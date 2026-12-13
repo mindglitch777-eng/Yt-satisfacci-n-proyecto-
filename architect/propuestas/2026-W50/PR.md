@@ -2,23 +2,23 @@
 
 Pasaron juez + QC + vara de satisfacción → entran **a prueba** (máx. 1 por día). El aprendizaje las aprueba o retira solo según retención.
 
-### cancion-variante-2026-12-08-1 (variante)
-- Formato: `cancion`
-- Perillas: `{"song": "king"}`
+### espiral_madera-variante-2026-12-13-1 (variante)
+- Formato: `espiral_madera`
+- Perillas: `{"material": "madera", "tablas": "360"}`
 
-![6 cuadros](https://github.com/mindglitch777-eng/Yt-satisfacci-n-proyecto-/raw/main/architect/propuestas/2026-W50/cancion-variante-2026-12-08-1_6cuadros.png)
+![6 cuadros](https://github.com/mindglitch777-eng/Yt-satisfacci-n-proyecto-/raw/main/architect/propuestas/2026-W50/espiral_madera-variante-2026-12-13-1_6cuadros.png)
 
-### prensa_x3-variante-2026-12-08-2 (variante)
-- Formato: `prensa_x3`
-- Perillas: `{"split": 3, "target": 9000, "cap": 900, "t1": "Every ball *CRUSHED* splits into 3 ^SMALLER^ ones"}`
+### batalla_famosos-variante-2026-12-13-2 (variante)
+- Formato: `batalla_famosos`
+- Perillas: `{"grupo": "famosos_actores", "n": "6"}`
 
-![6 cuadros](https://github.com/mindglitch777-eng/Yt-satisfacci-n-proyecto-/raw/main/architect/propuestas/2026-W50/prensa_x3-variante-2026-12-08-2_6cuadros.png)
+![6 cuadros](https://github.com/mindglitch777-eng/Yt-satisfacci-n-proyecto-/raw/main/architect/propuestas/2026-W50/batalla_famosos-variante-2026-12-13-2_6cuadros.png)
 
-### cancion-variante-2026-12-08-3 (variante)
-- Formato: `cancion`
-- Perillas: `{"song": "koro"}`
+### rebote_acelera-variante-2026-12-13-3 (variante)
+- Formato: `rebote_acelera`
+- Perillas: `{"pct": "5", "nb": "3"}`
 
-![6 cuadros](https://github.com/mindglitch777-eng/Yt-satisfacci-n-proyecto-/raw/main/architect/propuestas/2026-W50/cancion-variante-2026-12-08-3_6cuadros.png)
+![6 cuadros](https://github.com/mindglitch777-eng/Yt-satisfacci-n-proyecto-/raw/main/architect/propuestas/2026-W50/rebote_acelera-variante-2026-12-13-3_6cuadros.png)
 
 ### Notas
 

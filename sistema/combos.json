@@ -63,5 +63,65 @@
   "creado": "2026-12-08",
   "cuadros": "architect/propuestas/2026-W50/cancion-variante-2026-12-08-3_6cuadros.png",
   "estado": "prueba"
+ },
+ {
+  "tipo": "variante",
+  "formato": "espiral_madera",
+  "ctl": {
+   "material": "madera",
+   "tablas": "360"
+  },
+  "controles_fijos": {
+   "material": [
+    "madera"
+   ],
+   "tablas": [
+    "360"
+   ]
+  },
+  "id": "espiral_madera-variante-2026-12-13-1",
+  "creado": "2026-12-13",
+  "cuadros": "architect/propuestas/2026-W50/espiral_madera-variante-2026-12-13-1_6cuadros.png",
+  "estado": "prueba"
+ },
+ {
+  "tipo": "variante",
+  "formato": "batalla_famosos",
+  "ctl": {
+   "grupo": "famosos_actores",
+   "n": "6"
+  },
+  "controles_fijos": {
+   "grupo": [
+    "famosos_actores"
+   ],
+   "n": [
+    "6"
+   ]
+  },
+  "id": "batalla_famosos-variante-2026-12-13-2",
+  "creado": "2026-12-13",
+  "cuadros": "architect/propuestas/2026-W50/batalla_famosos-variante-2026-12-13-2_6cuadros.png",
+  "estado": "prueba"
+ },
+ {
+  "tipo": "variante",
+  "formato": "rebote_acelera",
+  "ctl": {
+   "pct": "5",
+   "nb": "3"
+  },
+  "controles_fijos": {
+   "pct": [
+    "5"
+   ],
+   "nb": [
+    "3"
+   ]
+  },
+  "id": "rebote_acelera-variante-2026-12-13-3",
+  "creado": "2026-12-13",
+  "cuadros": "architect/propuestas/2026-W50/rebote_acelera-variante-2026-12-13-3_6cuadros.png",
+  "estado": "prueba"
  }
 ]
