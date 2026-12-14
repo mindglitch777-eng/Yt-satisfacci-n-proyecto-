@@ -1,0 +1,105 @@
+{
+ "seg": 23.5,
+ "fps": 60,
+ "frames": 1410,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.9,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/versus_mult_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.7,
+  9.4,
+  14.1,
+  20.21,
+  23.4
+ ],
+ "brillo": [
+  32.0,
+  23.8,
+  24.1,
+  22.7,
+  20.5,
+  34.6
+ ],
+ "movimiento": [
+  0.7,
+  0.07,
+  0.1,
+  1.34,
+  0.16,
+  0.03
+ ],
+ "vara": {
+  "puntaje": 0.91,
+  "fallas": [
+   "eventos_seg=8.04 (viral: 0.97–7.24)"
+  ],
+  "medidas": {
+   "dur": 23.5,
+   "mov_inicio": 0.99,
+   "eventos_seg": 8.04,
+   "escalada": 0.37,
+   "climax_rel": 0.85,
+   "hueco_max_s": 0.3,
+   "relleno": 2.0,
+   "variedad_ritmo": 1.21
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -13.1,
+  "db_ultimo_s": -29.0,
+  "hueco_mudo_s": 0.55
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": false,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": false
+ },
+ "ok": false,
+ "huella": [
+  "4044c5d5dd792a7a",
+  "454491cd5a3a6d7a",
+  "1544c49d48fe396e"
+ ],
+ "matiz": 262.6,
+ "matiz_fuerza": 0.632,
+ "composicion": {
+  "25": [
+   "alto de arena 0.40 vs 0.71"
+  ],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_versus_mult.jpg",
+ "notas_virales": [
+  "composición distinta de la referencia: 25%: alto de arena 0.40 vs 0.71"
+ ],
+ "genoma": {
+  "formato": "versus_mult",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/versus_mult.mp4",
+ "seg_grabando": 60.6,
+ "seg_total": 70.6,
+ "pico_crudo": 1.008
+}
