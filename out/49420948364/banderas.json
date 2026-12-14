@@ -1,0 +1,119 @@
+{
+ "seg": 31.0,
+ "fps": 60,
+ "frames": 1860,
+ "lufs": -70.0,
+ "true_peak_dbfs": -Infinity,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/banderas_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.2,
+  12.4,
+  18.6,
+  26.66,
+  30.9
+ ],
+ "brillo": [
+  3.2,
+  3.2,
+  3.2,
+  3.2,
+  3.2,
+  3.2
+ ],
+ "movimiento": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "vara": {
+  "puntaje": 0.12,
+  "fallas": [
+   "mov_inicio=0.0 (viral: 0.34–∞)",
+   "eventos_seg=0.0 (viral: 0.97–7.24)",
+   "escalada=-0.02 (viral: 0.32–0.99)",
+   "climax_rel=0.11 (viral: 0.67–1.0)",
+   "hueco_max_s=31.0 (viral: 0–1.44)",
+   "variedad_ritmo=0.0 (viral: 0.36–1.33)"
+  ],
+  "medidas": {
+   "dur": 31.0,
+   "mov_inicio": 0.0,
+   "eventos_seg": 0.0,
+   "escalada": -0.02,
+   "climax_rel": 0.11,
+   "hueco_max_s": 31.0,
+   "relleno": -0.0,
+   "variedad_ritmo": 0.0
+  },
+  "umbral": 0.79,
+  "ok": false
+ },
+ "sonido": {
+  "db_primer_s": -120.0,
+  "db_ultimo_s": -120.0,
+  "hueco_mudo_s": 31.0
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": false,
+  "con_sonido": false,
+  "sin_clipping": true,
+  "lufs_ok": false,
+  "suena_al_arrancar": false,
+  "suena_al_final": false,
+  "sin_bache_mudo": false,
+  "satisfactorio": false,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": false,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": false,
+  "huella_unica": true,
+  "paleta_distinta": false,
+  "composicion_como_ref": false,
+  "pagina_sin_errores": false
+ },
+ "ok": false,
+ "huella": [
+  "2956a956a956a956",
+  "2956a956a956a956",
+  "2956a956a956a956"
+ ],
+ "matiz": 49.4,
+ "matiz_fuerza": 1.0,
+ "composicion": {
+  "25": [
+   "ancho de arena 0.00 vs 0.85",
+   "alto de arena 0.00 vs 0.47"
+  ],
+  "50": [
+   "ancho de arena 0.00 vs 0.85",
+   "alto de arena 0.00 vs 0.47"
+  ],
+  "75": [
+   "ancho de arena 0.00 vs 0.85",
+   "alto de arena 0.00 vs 0.47"
+  ]
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_banderas.jpg",
+ "notas_virales": [
+  "paleta a 20° de un video reciente de banderas",
+  "composición distinta de la referencia: 25%: ancho de arena 0.00 vs 0.85, alto de arena 0.00 vs 0.47; 50%: ancho de arena 0.00 vs 0.85, alto de arena 0.00 vs 0.47; 75%: ancho de arena 0.00 vs 0.85, alto de arena 0.00 vs 0.47"
+ ],
+ "genoma": {
+  "formato": "banderas",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/banderas.mp4",
+ "seg_grabando": 2.3,
+ "seg_total": 4.1,
+ "pico_crudo": 0.0
+}
