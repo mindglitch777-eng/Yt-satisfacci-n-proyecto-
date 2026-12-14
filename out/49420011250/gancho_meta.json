@@ -1,0 +1,102 @@
+{
+ "seg": 30.0,
+ "fps": 60,
+ "frames": 1800,
+ "lufs": -13.9,
+ "true_peak_dbfs": -1.8,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/gancho_meta_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.0,
+  12.0,
+  18.0,
+  25.8,
+  29.9
+ ],
+ "brillo": [
+  13.7,
+  13.8,
+  15.3,
+  27.1,
+  34.2,
+  13.4
+ ],
+ "movimiento": [
+  1.93,
+  3.56,
+  5.09,
+  9.89,
+  15.06,
+  3.61
+ ],
+ "vara": {
+  "puntaje": 0.82,
+  "fallas": [
+   "eventos_seg=9.2 (viral: 0.97–7.24)",
+   "variedad_ritmo=1.41 (viral: 0.36–1.33)"
+  ],
+  "medidas": {
+   "dur": 30.0,
+   "mov_inicio": 3.79,
+   "eventos_seg": 9.2,
+   "escalada": 0.98,
+   "climax_rel": 0.88,
+   "hueco_max_s": 0.1,
+   "relleno": 11.2,
+   "variedad_ritmo": 1.41
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -25.3,
+  "db_ultimo_s": -23.1,
+  "hueco_mudo_s": 2.55
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": false,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "49cc26ce393b6561",
+  "44cc1f1fe8cc2723",
+  "40cc3f9f68681b33"
+ ],
+ "matiz": 297.9,
+ "matiz_fuerza": 0.466,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_gancho_meta.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "gancho_meta",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/gancho_meta.mp4",
+ "seg_grabando": 56.5,
+ "seg_total": 71.8,
+ "pico_crudo": 1.503
+}
