@@ -21,7 +21,8 @@ jobs:
           [ -n "$F" ] || F="$(grep -v '^#' research/muestra.txt | tr '\n' ' ')"
           mkdir -p muestra
           for f in $F; do
-            python -m render.record "$f" --seed 7 -o "muestra/$f.mp4" > "muestra/$f.json" || true
+            G=""; [ -f "research/muestra/$f.json" ] && G="--genoma research/muestra/$f.json"   # genoma fijo (ej. grupo de página)
+            python -m render.record "${f%%@*}" --seed 7 $G -o "muestra/$f.mp4" > "muestra/$f.json" || true
             python -c "import json,sys;d=json.load(open('muestra/$f.json'));print('$f', 'OK' if d.get('ok') else 'FALLA', d.get('sonido'), {k:v for k,v in d.get('qc',{}).items() if not v})" || echo "$f sin informe"
           done
       - uses: actions/upload-artifact@v4
