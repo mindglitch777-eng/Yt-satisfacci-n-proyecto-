@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* Ficha F8 (reference/virales/FORMATOS_VIRALES.md · RnLN12A-bP4, 2.6M, 44 s): círculo blanco fino (85 % del ancho),
-   discos con bandera que rebotan; cada toque al borde deja un hilo del color de la bandera atado a ese punto (abanicos).
+   discos con bandera que rebotan; atados al borde por abanicos de hilos; cada toque al borde ata un abanico nuevo; el que pasa por encima de hilos ajenos los corta y el que se queda sin hilos estalla (ver comentario de la mecánica real).
    Choque fuerte entre dos → uno estalla en polvo blanco. Timeline de la referencia comprimida a ~30 s:
    1.º cae a 1,0 s · 2.º 3,7 · 3.º 5,7 · 4.º 18 · queda 1 a 27,8 s. El orden lo fija la semilla (Pacer); cada
    eliminación ocurre en un choque real (si no llega, los dos discos se buscan con una atracción suave).
@@ -107,27 +107,24 @@ const GRANDE=()=>GRUPO()==='brainrot'||GRUPO().startsWith('famosos_');
 const N=()=>Math.max(4,Math.min(8,parseInt(GEN.n||$('n').value)||6));
 const GRUPO=()=>GRUPOS[GEN.grupo||$('grupo').value]?(GEN.grupo||$('grupo').value):'sudamerica';
 if(String(GEN.grupo||'').startsWith('famosos_')&&!GRUPOS[GEN.grupo])throw new Error('faltan las fotos de '+GEN.grupo+' (correr research.famosos)');   // nunca banderas con título de famosos
-// ---------- audio: punteo de cuerda por toque al borde (nota por disco), estallido al caer, acorde final ----------
-let ac,master,verb,budget=0;
+// ---------- audio (medido en la grabación RnLN12A-bP4): golpes graves y secos, sin agudos ----------
+// fundamental 170-230 Hz con armónicos hasta ~480 Hz (95 % de la energía entre 100 y 800 Hz), cola de 0,15-0,45 s.
+// Ritmo: 1,6 golpes/s al principio → 3-8 golpes/s al final (son los toques al borde, que se aceleran).
+let ac,master,verb,lp,budget=0;
 function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
- const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
- verb=ac.createConvolver();const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
- verb.buffer=ir;const g=ac.createGain();g.gain.value=.22;verb.connect(g);g.connect(master)}
-const V=()=>+$('vol').value;const PENTA=[0,2,4,7,9];
-function pluck(f,vol,tim){if(!ac||budget<=0)return;budget--;const t=ac.currentTime;
- if(tim==='madera'){ruidoCorto(1400,vol*.9);f*=.75}else if(tim==='burbuja'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.5,t);o.frequency.exponentialRampToValueAtTime(f*3,t+.08);g.gain.setValueAtTime(vol*.7*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.13)}
- else if(tim==='ceramica'){f*=2}else if(tim==='motor'){ruidoCorto(300,vol*.7);f*=.5}for(const[m,a,ty] of[[1,1,'triangle'],[2,.3,'sine'],[3,.12,'sine']]){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f*m;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*V(),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.5/m);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+.55)}}
-function ruidoCorto(fq,vol){const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
- n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;const g=ac.createGain();g.gain.value=vol*V();n.connect(f);f.connect(g);g.connect(master);n.start(t)}
-function clack(v){if(!ac||budget<=0)return;budget--;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(300,t+.06);
- g.gain.setValueAtTime((.05+.12*Math.min(1,T/28))*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+.08);o.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
-function estallido(){if(!ac)return;const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate),d=b.getChannelData(0);
- for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;const g=ac.createGain();g.gain.value=(.05+.3*Math.pow(ei/Math.max(1,agen.length),1.5))*V();
- n.connect(f);f.connect(g);g.connect(master);g.connect(verb);n.start(t);const o=ac.createOscillator(),go=ac.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(45,t+.3);
- go.gain.setValueAtTime((.06+.4*Math.pow(ei/Math.max(1,agen.length),1.5))*V(),t);go.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(go);go.connect(master);o.start(t);o.stop(t+.4)}
-// firma sonora de cada brainrot: motivos propios que imitan la cadencia del meme (nada de audio original)
-// notas: [tiempo s, semitonos sobre la base, duración, onda] · golpes: [tiempo s, frecuencia del golpe de madera/ruido]
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(ac.destination);
+ master=ac.createGain();master.connect(comp);lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.5;lp.connect(master);
+ verb=ac.createConvolver();const len=ac.sampleRate*.7,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.16;verb.connect(g);g.connect(lp)}
+const V=()=>+$('vol').value;
+function golpe(f,vol,dec=.3){if(!ac||budget<=0)return;budget--;const t=ac.currentTime;
+ for(const[m,a] of[[1,1],[2,.32],[2.45,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*m*1.06,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.04);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*V(),t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dec/Math.sqrt(m));o.connect(g);g.connect(lp);g.connect(verb);o.start(t);o.stop(t+dec+.05)}
+ const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+ n.buffer=b;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2.2;bp.Q.value=2;const gn=ac.createGain();gn.gain.value=vol*.5*V();n.connect(bp);bp.connect(gn);gn.connect(lp);n.start(t)}
+function estallido(col){if(!ac)return;const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=380;f.Q.value=.7;const g=ac.createGain();g.gain.value=.55*V();
+ n.connect(f);f.connect(g);g.connect(lp);g.connect(verb);n.start(t);budget++;golpe(120,.55,.5);budget++;golpe(480,.25,.35)}
 const MOTIVOS={
  TUN:{base:196,golpes:[[0,900],[.17,900],[.34,900]],notas:[[.56,0,.22,'sine'],[.8,-3,.38,'sine']]},
  TRA:{base:392,notas:[[0,0,.12,'triangle'],[.13,2,.12,'triangle'],[.26,4,.12,'triangle'],[.39,0,.2,'triangle'],[.66,0,.12,'triangle'],[.79,2,.12,'triangle'],[.92,0,.3,'triangle']]},
@@ -146,71 +143,83 @@ function motivo(code,vol){const M=MOTIVOS[code];if(!ac||!M)return;const t0=ac.cu
   if(du>.25){const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=6;lg.gain.value=f*.012;lfo.connect(lg);lg.connect(o.frequency);lfo.start(t0+t);lfo.stop(t0+t+du+.05)}
   const k=ty==='sine'||ty==='triangle'?1:.35;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(vol*k*V(),t0+t+.01);g.gain.setValueAtTime(vol*k*V(),t0+t+du*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+t+du);
   o.connect(g);g.connect(master);g.connect(verb);o.start(t0+t);o.stop(t0+t+du+.02)}}
-function triunfo(){budget=99;const fm=ganador&&MOTIVOS[ganador.code]?1150:0;if(fm)motivo(ganador.code,.42);[0,4,7,12,16,19,24].forEach((s,i)=>setTimeout(()=>{budget++;pluck(392*Math.pow(2,s/12),.9)},fm+i*110));if(ac){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(35,t+.8);g.gain.setValueAtTime(.8*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+1.3)}}
-// ---------- línea de tiempo (Pacer) ----------
-const REF=[1.0,3.7,5.7,18.0,27.8];                                  // 6 participantes (referencia comprimida a 30 s)
-function agenda(n){const k=n-1,out=[];for(let i=0;i<k;i++){const x=i*(REF.length-1)/Math.max(1,k-1),j=Math.min(REF.length-2,Math.floor(x)),f=x-j;out.push(REF[j]+(REF[j+1]-REF[j])*f)}return out}
-// ---------- geometría ----------
-let W,H,U,CX,CY,R,RD,RD0,dpr;
+function triunfo(){if(ganador&&MOTIVOS[ganador.code])motivo(ganador.code,.4);budget=99;[0,4,7].forEach((s,i)=>setTimeout(()=>{budget++;golpe(196*Math.pow(2,s/12),.55,.45)},i*130))}
+// ---------- mecánica real (grabación de la referencia RnLN12A-bP4, cuadro por cuadro) ----------
+// · Arranque: los discos en anillo a 0,55R, cada uno atado a un arco del borde de ~55° detrás suyo por ~30 hilos finos
+//   del color de su bandera; salen hacia el centro y chocan todos juntos a ~1,2 s.
+// · Movimiento recto a rapidez constante que sube con el tiempo (0,45 R/s → ~2 R/s; en la grabación, 0,3 → 1,5-6 R/s).
+// · Cada toque al borde ata un abanico NUEVO de hilos al arco alrededor del punto de toque.
+// · Un disco que pasa por encima de los hilos de otro los CORTA. El que se queda sin ningún hilo estalla en polvo de su color.
+// · El último que queda gana y sigue rebotando con sus abanicos hasta el final. Sin textos aparte del gancho, contador y final.
+// La grabación dura 42 s; la fábrica pide ≤ 33 s, así que se elige la semilla (simulación previa idéntica) que deja
+// la 1.ª caída entre 3,5 y 8 s y el ganador entre 24 y 28,5 s.
+const DT=1/120,LINEAS=30,ANCHO=.96,R0=.55;
+let W,H,U,CX,CY,R,RD,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);CX=W/2;CY=H*.53;R=U*.425;RD=RD0=R*(GRANDE()?.13:.075)}
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.5;R=U*.43;RD=R*(GRANDE()?.12:.068)}
 addEventListener('resize',()=>{if(!running)resize()});
-const DT=1/240;
-let T=0,acc=0,running=false,last=0,discos=[],dust=[],agen=[],ei=0,fin=-1,ganador=null;
-function reset(){T=0;acc=0;dust=[];ei=0;fin=-1;ganador=null;const n=N(),pool=GRUPOS[GRUPO()].slice();   // se baraja el grupo entero y se toman n
- // elección de países y orden de eliminación por semilla
- for(let i=pool.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[pool[i],pool[j]]=[pool[j],pool[i]]}const sel=pool.slice(0,n);
- const rango=sel.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=(rnd()*(i+1))|0;[rango[i],rango[j]]=[rango[j],rango[i]]}
- discos=sel.map((c,i)=>{const a=i/n*6.283-Math.PI/2,d=R*.5,da=rnd()*6.283;const nb=2+(rnd()<.5?1:0),a0=rnd()*6.283,bund=[];for(let b=0;b<nb;b++)bund.push({a:a0+b*6.283/nb+(rnd()-.5)*.9,w:.16+rnd()*.22});
-  return{code:c,x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d,vx:Math.cos(da),vy:Math.sin(da),rank:rango[i],vivo:true,bund,pulse:0,nota:i,snap:0}});
- agen=agenda(n);
- // el primer choque llega a tiempo: la primera víctima y su vecino salen uno hacia el otro
- const v=discos.find(d=>d.rank===0),o=discos.reduce((b,d)=>d===v?b:(!b||Math.hypot(d.x-v.x,d.y-v.y)<Math.hypot(b.x-v.x,b.y-v.y)?d:b),null);
- const mx=(v.x+o.x)/2,my=(v.y+o.y)/2;for(const d of[v,o]){const dx=mx-d.x,dy=my-d.y,l=Math.hypot(dx,dy)||1;d.vx=dx/l;d.vy=dy/l}
- const sp=Math.max(R*.4,(Math.hypot(v.x-o.x,v.y-o.y)/2-RD)/agen[0]);v.sp0=sp;o.sp0=sp;
- for(const d of discos){const s=d.sp0||R*1.0;d.vx*=s;d.vy*=s}}
-function vivos(){return discos.filter(d=>d.vivo)}
-function eliminar(d){d.vivo=false;estallido();motivo(d.code,.10+.12*(ei/Math.max(1,agen.length)));for(let i=0;i<70;i++){const a=rnd()*6.283,s=R*(.2+rnd()*1.6);dust.push({x:d.x,y:d.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.7+rnd()*.9})}
- ei++;if(window.__ev)window.__ev('evento',{que:'cae',pais:d.code,quedan:vivos().length});
- const vv=vivos();if(vv.length===1){ganador=vv[0];fin=T;triunfo()}}
-function step(){T+=DT;if(GRANDE())RD=RD0*(1+.55*(1-vivos().length/N()));   // los que sobreviven crecen (más protagonismo al final)
- const vv=vivos(),objetivo=R*(GRANDE()?.42+1.1*Math.pow(Math.min(1,T/27),1.3):1.0+.5*Math.min(1,T/27))*(1+1.1*(1-Math.max(3,vv.length)/N()));   // quedan menos → más rápido (la tensión sube)
- // atracción suave si la eliminación agendada se demora (la víctima busca a su vecino más cercano)
- if(fin<0&&ei<agen.length&&T>agen[ei]-.9){const v=vv.reduce((b,d)=>!b||d.rank<b.rank?d:b,null),o=vv.reduce((b,d)=>d===v?b:(!b||Math.hypot(d.x-v.x,d.y-v.y)<Math.hypot(b.x-v.x,b.y-v.y)?d:b),null);
-  if(v&&o){const dx=o.x-v.x,dy=o.y-v.y,l=Math.hypot(dx,dy)||1,w=Math.min(vv.length===2?.14:.06,(T-agen[ei]+.9)*(vv.length===2?.06:.03));   // se buscan girando su dirección (sin órbitas)
-  for(const[d,sg] of[[v,1],[o,-1]]){const sp=Math.hypot(d.vx,d.vy)||1,ux=d.vx/sp*(1-w)+sg*dx/l*w,uy=d.vy/sp*(1-w)+sg*dy/l*w,ul=Math.hypot(ux,uy)||1;d.vx=ux/ul*sp;d.vy=uy/ul*sp}}}
- for(const d of vv)for(const b of d.bund){const ax=CX+Math.cos(b.a)*R,ay=CY+Math.sin(b.a)*R,dx=ax-d.x,dy=ay-d.y,l=Math.hypot(dx,dy)||1,e=Math.max(0,l-R*.95);d.vx+=dx/l*e*7*DT;d.vy+=dy/l*e*7*DT}
- for(const d of vv){const s=Math.hypot(d.vx,d.vy)||1,t=d.sp0&&T<agen[0]?d.sp0:objetivo;d.vx+=(d.vx/s)*(t-s)*DT*1.5;d.vy+=(d.vy/s)*(t-s)*DT*1.5;   // rapidez casi constante (sube con la tensión)
-  d.x+=d.vx*DT;d.y+=d.vy*DT;d.pulse=Math.max(0,d.pulse-DT*4);
-  const dx=d.x-CX,dy=d.y-CY,dist=Math.hypot(dx,dy),m=R-RD;
-  if(dist>m){const nx=dx/dist,ny=dy/dist;d.x=CX+nx*m;d.y=CY+ny*m;const vn=d.vx*nx+d.vy*ny;if(vn>0){d.vx-=2*vn*nx;d.vy-=2*vn*ny;
-   d.pulse=1;pluck(262*Math.pow(2,(PENTA[d.nota%5]+12*Math.floor(d.nota/5))/12)*(1+Math.min(1,T/28)*.5),.025+.25*Math.pow(Math.min(1,T/28),1.6)*Math.sqrt(6/Math.max(1,vv.length)),FLAGS[d.code][3])}}}
- for(let i=0;i<vv.length;i++)for(let j=i+1;j<vv.length;j++){const a=vv[i],b=vv[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=2*RD||d===0)continue;
-  const nx=dx/d,ny=dy/d,pen=(2*RD-d)/2;a.x-=nx*pen;a.y-=ny*pen;b.x+=nx*pen;b.y+=ny*pen;const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vn>=0)continue;
-  a.vx+=vn*nx;a.vy+=vn*ny;b.vx-=vn*nx;b.vy-=vn*ny;clack();
-  if(fin<0&&ei<agen.length&&T>=agen[ei]-.9){eliminar(a.rank<b.rank?a:b);return}}
- for(const p of dust){p.x+=p.vx*DT;p.y+=p.vy*DT;p.vx*=.985;p.vy*=.985;p.l-=DT}dust=dust.filter(p=>p.l>0)}
+let T=0,acc=0,running=false,last=0,S=null,dust=[],fin=-1,ganador=null,ei=0,sel=[];
+function rapidez(t){return .45+1.55*Math.pow(Math.min(1,t/27),1.7)}           // en R/s
+function nuevoEstado(sd){let s=sd;const r=()=>(s=(s*16807)%2147483647)/2147483647;const n=sel.length,ds=[];
+ for(let i=0;i<n;i++){const a=i/n*6.283-Math.PI/2+(r()-.5)*.25,x=Math.cos(a)*R0,y=Math.sin(a)*R0,da=a+Math.PI+(r()-.5)*.5;
+  ds.push({i,x,y,vx:Math.cos(da),vy:Math.sin(da),vivo:true,fans:[abanico(a,r()*.15)],pulse:0,toques:0})}
+ return{ds,r,t:0,caidas:[],toque:0}}
+function abanico(a,j){const L=[];for(let k=0;k<LINEAS;k++)L.push(a+ANCHO*((k+.5)/LINEAS-.5)+j*.02);return{a:L,vivo:new Uint8Array(LINEAS).fill(1),n:LINEAS}}
+// un paso de física en unidades de R (centro 0,0, radio 1). efectos: callbacks de sonido/partículas (null en la simulación previa)
+function paso(st,fx){st.t+=DT;const sp=rapidez(st.t),rd=RD/R,vv=st.ds.filter(d=>d.vivo);
+ for(const d of vv){const l=Math.hypot(d.vx,d.vy)||1;d.vx=d.vx/l*sp;d.vy=d.vy/l*sp;d.x+=d.vx*DT;d.y+=d.vy*DT;d.pulse=Math.max(0,d.pulse-DT*5);
+  const dist=Math.hypot(d.x,d.y),m=1-rd;
+  if(dist>m){const nx=d.x/dist,ny=d.y/dist;d.x=nx*m;d.y=ny*m;const vn=d.vx*nx+d.vy*ny;if(vn>0){d.vx-=2*vn*nx;d.vy-=2*vn*ny}
+   d.fans.push(abanico(Math.atan2(ny,nx),st.r()-.5));if(d.fans.length>14)d.fans.shift();d.pulse=1;d.toques++;if(fx)fx.toque(d)}}
+ for(let i=0;i<vv.length;i++)for(let j=i+1;j<vv.length;j++){const a=vv[i],b=vv[j],dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd>=2*rd||dd===0)continue;
+  const nx=dx/dd,ny=dy/dd,pen=(2*rd-dd)/2;a.x-=nx*pen;a.y-=ny*pen;b.x+=nx*pen;b.y+=ny*pen;const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vn>=0)continue;
+  a.vx+=vn*nx;a.vy+=vn*ny;b.vx-=vn*nx;b.vy-=vn*ny;if(fx)fx.choque(a,b)}
+ // cortes: el disco D pasa por encima de un hilo de O (lejos de O, para que un choque no corte todo de golpe)
+ const cr=rd*.9,lejos=rd*2.6;
+ for(const D of vv)for(const O of vv){if(D===O)continue;const ox=O.x,oy=O.y;if(Math.hypot(D.x-ox,D.y-oy)<lejos)continue;
+  for(const f of O.fans){if(!f.n)continue;
+   // descarte rápido: D tiene que caer dentro del abanico (entre sus dos hilos extremos, visto desde O)
+   const a0=f.a[0],a1=f.a[LINEAS-1],am=(a0+a1)/2,ax=Math.cos(am)-ox,ay=Math.sin(am)-oy,qx=D.x-ox,qy=D.y-oy,lq=Math.hypot(qx,qy),la=Math.hypot(ax,ay);
+   if(lq>la+cr)continue;const e0x=Math.cos(a0)-ox,e0y=Math.sin(a0)-oy,e1x=Math.cos(a1)-ox,e1y=Math.sin(a1)-oy;
+   const c0=e0x*qy-e0y*qx,c1=qx*e1y-qy*e1x,s01=e0x*e1y-e0y*e1x;
+   if(s01>0?(c0<-cr*la||c1<-cr*la):(c0>cr*la||c1>cr*la))continue;
+   for(let k=0;k<LINEAS;k++){if(!f.vivo[k])continue;const hx=Math.cos(f.a[k])-ox,hy=Math.sin(f.a[k])-oy,hl=hx*hx+hy*hy,u=Math.max(0,Math.min(1,(qx*hx+qy*hy)/hl));
+    const px=qx-hx*u,py=qy-hy*u;if(px*px+py*py<cr*cr){f.vivo[k]=0;f.n--;if(fx)fx.corte(O)}}}
+  O.fans=O.fans.filter(f=>f.n>0)}
+ for(const d of vv)if(!d.fans.length){d.vivo=false;st.caidas.push(st.t);if(fx)fx.cae(d)}}
+function vivosDe(st){return st.ds.filter(d=>d.vivo)}
+// semilla con buena línea de tiempo (la misma física que se graba)
+function elegirSemilla(base){let mejor=null;for(let k=0;k<60;k++){const sd=1+((base+k*104729)%2147483645),st=nuevoEstado(sd);let fin=-1;
+  while(st.t<40){paso(st,null);if(vivosDe(st).length<=1){fin=st.t;break}}
+  const c=st.caidas,ok=fin>=24&&fin<=28.5&&c[0]>=3.5&&c[0]<=8,pt=fin<0?99:Math.abs(fin-26.5)+(c[0]<3.5||c[0]>8?5:0);
+  if(ok)return sd;if(!mejor||pt<mejor.pt)mejor={sd,pt}}return mejor.sd}
+function reset(){T=0;acc=0;dust=[];fin=-1;ganador=null;ei=0;const n=N(),pool=GRUPOS[GRUPO()].slice();
+ for(let i=pool.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[pool[i],pool[j]]=[pool[j],pool[i]]}sel=pool.slice(0,n);
+ S=nuevoEstado(elegirSemilla((rnd()*2147483000)|0))}
+const FX={toque(d){const k=Math.min(1,S.t/27);golpe(185+((d.i*37+d.toques*13)%45),.16+.3*k,.22+.2*k)},
+ choque(a,b){if(S.t<.3)return;golpe(230,.22,.18);if(window.__ev&&!S.primerChoque){S.primerChoque=1;window.__ev('evento',{que:'choque'})}},
+ corte(){},
+ cae(d){const col=FLAGS[sel[d.i]][1];estallido(col);if(MOTIVOS[sel[d.i]])motivo(sel[d.i],.1);ei++;
+  for(let i=0;i<80;i++){const a=rnd()*6.283,s=.15+rnd()*.9;dust.push({x:d.x,y:d.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.6+rnd()*.9,c:col})}
+  if(window.__ev)window.__ev('evento',{que:'cae',pais:sel[d.i],quedan:vivosDe(S).length});
+  const vv=vivosDe(S);if(vv.length===1&&!ganador){ganador=vv[0];fin=T;triunfo()}}};
+function step(){T+=DT;paso(S,FX);for(const p of dust){p.x+=p.vx*DT;p.y+=p.vy*DT;p.vx*=.98;p.vy*=.98;p.l-=DT}dust=dust.filter(p=>p.l>0)}
 // ---------- dibujo ----------
-function disco(d,esc=1){const r=RD*esc*(1+d.pulse*.08);cx.save();cx.translate(d.x,d.y);cx.beginPath();cx.arc(0,0,r,0,6.283);cx.clip();cx.scale(r,r);FLAGS[d.code][2](cx);cx.restore();
- cx.strokeStyle='#fff';cx.lineWidth=U*.005;cx.beginPath();cx.arc(d.x,d.y,r,0,6.283);cx.stroke();
- {const fs=U*(GRANDE()?.026:.03)*Math.min(1.4,esc);cx.font=`900 ${fs}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='bottom';cx.lineWidth=U*.007;cx.strokeStyle='#000';
-  cx.strokeText(FLAGS[d.code][0],d.x,d.y-r-U*.006);cx.fillStyle=FLAGS[d.code][1];cx.fillText(FLAGS[d.code][0],d.x,d.y-r-U*.006)}}
+const PX=x=>CX+x*R,PY=y=>CY+y*R;
+function disco(d){const code=sel[d.i],r=RD*(1+d.pulse*.06),x=PX(d.x),y=PY(d.y);cx.save();cx.translate(x,y);cx.beginPath();cx.arc(0,0,r,0,6.283);cx.clip();cx.scale(r,r);FLAGS[code][2](cx);cx.restore();
+ cx.strokeStyle='#fff';cx.lineWidth=Math.max(1.5,U*.0035);cx.beginPath();cx.arc(x,y,r,0,6.283);cx.stroke();
+ if(GRANDE()){const fs=U*.026;cx.font=`900 ${fs}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='bottom';cx.lineWidth=U*.007;cx.strokeStyle='#000';
+  cx.strokeText(FLAGS[code][0],x,y-r-U*.006);cx.fillStyle=FLAGS[code][1];cx.fillText(FLAGS[code][0],x,y-r-U*.006)}}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
- budget=4;acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
- // hilos: de cada punto donde tocó el borde hasta el disco (abanicos del color de la bandera)
- cx.lineWidth=Math.max(1,U*.0013);for(const d of discos){if(!d.vivo)continue;cx.strokeStyle=FLAGS[d.code][1];cx.globalAlpha=d===ganador?.75:.5;cx.beginPath();
-  for(const b of d.bund)for(let j=0;j<22;j++){const a=b.a+b.w*(j/21-.5);cx.moveTo(CX+Math.cos(a)*R,CY+Math.sin(a)*R);cx.lineTo(d.x,d.y)}cx.stroke()}cx.globalAlpha=1;
- cx.strokeStyle='#e8e8e8';cx.lineWidth=U*.004;cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();
- for(const p of dust){cx.globalAlpha=Math.min(1,p.l);cx.fillStyle='#fff';cx.fillRect(p.x-U*.003,p.y-U*.003,U*.006,U*.006)}cx.globalAlpha=1;
- for(const d of discos)if(d.vivo&&d!==ganador)disco(d);
- if(ganador){const k=Math.min(1,(T-fin)/.6);disco(ganador,1+.5*k*k*(3-2*k));cx.strokeStyle='#FFD23F';cx.globalAlpha=.6+.4*Math.sin(T*8);cx.lineWidth=U*.008;cx.beginPath();cx.arc(ganador.x,ganador.y,RD*1.6*(1+.5*k),0,6.283);cx.stroke();cx.globalAlpha=1;
-  if(T-fin>1.2){const a=Math.min(1,(T-fin-1.2)*3);cx.globalAlpha=a;cx.textAlign='center';cx.textBaseline='middle';cx.font=`900 ${U*.05}px Inter,sans-serif`;cx.lineWidth=U*.01;cx.strokeStyle='#000';
-   const t1='Pick the next '+N()+(GRUPO()==='brainrot'?' brainrots 👇':GRUPO().startsWith('famosos_')?' stars 👇':' flags 👇');cx.strokeText(t1,W/2,H*.89);cx.fillStyle='#fff';cx.fillText(t1,W/2,H*.89);cx.globalAlpha=1}}
- // barra de quiénes quedan (banderitas chicas)
- const vv=discos,bw=RD*.95,gap=RD*.35,x0=W/2-(vv.length*bw*2+(vv.length-1)*gap)/2+bw;
- vv.forEach((d,i)=>{const x=x0+i*(bw*2+gap),y=H*.235;cx.save();cx.globalAlpha=d.vivo?1:.25;cx.translate(x,y);cx.beginPath();cx.arc(0,0,bw,0,6.283);cx.clip();cx.scale(bw,bw);FLAGS[d.code][2](cx);cx.restore();
-  if(!d.vivo){cx.strokeStyle='#FF3B30';cx.lineWidth=U*.006;cx.beginPath();cx.moveTo(x-bw*.8,y-bw*.8);cx.lineTo(x+bw*.8,y+bw*.8);cx.stroke()}});
- window.__hudMeta=N();window.__hudN=vivos().length;if(fin>=0)window.__hudFin=true;window.__hudVars={ganador:ganador?FLAGS[ganador.code][0]:''}}
+ budget=4;acc+=dt;let n=0;while(acc>=DT&&n<12){acc-=DT;step();n++}if(n>=12)acc=0;
+ // hilos: cada abanico va del arco del borde al disco (finos, del color de la bandera)
+ cx.lineWidth=Math.max(1,U*.0011);
+ for(const d of S.ds){if(!d.vivo)continue;cx.strokeStyle=FLAGS[sel[d.i]][1];cx.globalAlpha=.62;cx.beginPath();const x=PX(d.x),y=PY(d.y);
+  for(const f of d.fans)for(let k=0;k<LINEAS;k++)if(f.vivo[k]){cx.moveTo(CX+Math.cos(f.a[k])*R,CY+Math.sin(f.a[k])*R);cx.lineTo(x,y)}cx.stroke()}cx.globalAlpha=1;
+ cx.strokeStyle='#d8d8d8';cx.lineWidth=Math.max(1.5,U*.0028);cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();
+ for(const p of dust){cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;cx.fillRect(PX(p.x)-U*.0028,PY(p.y)-U*.0028,U*.0056,U*.0056)}cx.globalAlpha=1;
+ for(const d of S.ds)if(d.vivo)disco(d);
+ window.__hudMeta=N();window.__hudN=vivosDe(S).length;if(fin>=0)window.__hudFin=true;window.__hudVars={ganador:ganador?FLAGS[sel[ganador.i]][0]:''}}
 function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}
 resize();requestAnimationFrame(frame);
 $('go').addEventListener('click',start);

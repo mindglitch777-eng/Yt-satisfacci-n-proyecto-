@@ -1,6 +1,2 @@
-# formatos a grabar en la rama de prueba (uno por línea)
-gancho_meta
 banderas
-versus_mult
-pisos_numeros
 batalla_brainrot

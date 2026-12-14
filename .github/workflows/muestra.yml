@@ -1,5 +1,7 @@
 name: Muestra (rama de prueba)
-# Graba formatos en una rama de prueba y deja los MP4 + informes como artefacto. No sube nada ni toca main.
+# Graba formatos de la rama de prueba y deja los resultados en la rama "muestras" (para poder leerlos sin artefactos):
+# informe JSON, hoja lado a lado contra la grabación original (reference/videos/raw/grab_<formato>.mp4) y un MP4 liviano.
+# No sube nada a YouTube ni toca main.
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +9,8 @@ on:
   push:
     branches: [formatos-fieles]
     paths: [research/muestra.txt]
-permissions: { contents: read }
+permissions: { contents: write }
+concurrency: { group: muestra, cancel-in-progress: false }
 jobs:
   muestra:
     runs-on: ubuntu-latest
@@ -15,16 +18,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparar
-      - name: Grabar
+      - name: Grabar y comparar
         env: { F: "${{ inputs.formatos }}" }
         run: |
           [ -n "$F" ] || F="$(grep -v '^#' research/muestra.txt | tr '\n' ' ')"
-          mkdir -p muestra
+          OUT="out/$GITHUB_RUN_ID"; mkdir -p "$OUT" muestra
           for f in $F; do
-            G=""; [ -f "research/muestra/$f.json" ] && G="--genoma research/muestra/$f.json"   # genoma fijo (ej. grupo de página)
-            python -m render.record "${f%%@*}" --seed 7 $G -o "muestra/$f.mp4" > "muestra/$f.json" || true
-            python -c "import json,sys;d=json.load(open('muestra/$f.json'));print('$f', 'OK' if d.get('ok') else 'FALLA', d.get('sonido'), {k:v for k,v in d.get('qc',{}).items() if not v})" || echo "$f sin informe"
+            fmt="${f%%@*}"
+            G=""; [ -f "research/muestra/$f.json" ] && G="--genoma research/muestra/$f.json"
+            python -m render.record "$fmt" --seed 7 $G -o "muestra/$f.mp4" > "$OUT/$f.json" 2> "$OUT/$f.err" || true
+            python -c "import json;d=json.load(open('$OUT/$f.json'));print('$f', 'OK' if d.get('ok') else 'FALLA', d.get('sonido'), {k:v for k,v in d.get('qc',{}).items() if not v})" || { echo "$f sin informe"; tail -20 "$OUT/$f.err"; }
+            [ -f "muestra/$f.mp4" ] || continue
+            ffmpeg -v error -y -i "muestra/$f.mp4" -vf "scale=360:-2" -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k "$OUT/$f.mp4"
+            REF="reference/videos/raw/grab_$fmt.mp4"
+            if [ -f "$REF" ]; then python -m tools.lado_a_lado "$REF" "muestra/$f.mp4" -o "$OUT/${f}_lado.jpg" --n 10 --json "$OUT/${f}_perfil.json"; fi
           done
-      - uses: actions/upload-artifact@v4
+          ls -la "$OUT"
+      - name: Guardar en la rama muestras
         if: always()
-        with: { name: muestra, path: muestra/, retention-days: 7 }
+        run: |
+          git fetch origin muestras || true
+          if git rev-parse -q --verify origin/muestras >/dev/null; then git worktree add /tmp/m origin/muestras -b muestras-local; else git worktree add --detach /tmp/m && (cd /tmp/m && git checkout --orphan muestras-local && git rm -rqf .); fi
+          mkdir -p /tmp/m/out && cp -r out/* /tmp/m/out/
+          cd /tmp/m && git add out && git commit -qm "muestra $GITHUB_RUN_ID ($GITHUB_SHA)" && for i in 1 2 3 4; do git push origin HEAD:muestras && break; git pull --rebase -q origin muestras; sleep 3; done
