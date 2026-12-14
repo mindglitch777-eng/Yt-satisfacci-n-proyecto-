@@ -207,7 +207,7 @@ const FX={toque(d){const k=Math.min(1,S.t/27);golpe(185+((d.i*37+d.toques*13)%45
  cae(d){const col=colH[d.i];estallido(col);if(MOTIVOS[sel[d.i]])motivo(sel[d.i],.1);ei++;
   for(let i=0;i<80;i++){const a=rnd()*6.283,s=.15+rnd()*.9;dust.push({x:d.x,y:d.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.6+rnd()*.9,c:col})}
   if(window.__ev)window.__ev('evento',{que:'cae',pais:sel[d.i],quedan:vivosDe(S).length});
-  const vv=vivosDe(S);if(vv.length===1&&!ganador){ganador=vv[0];fin=T;S.tf=S.t;triunfo()}   // el ganador sigue rebotando cada vez más rápido y llena el círculo de hilos (clímax al final, como la referencia)}};
+  const vv=vivosDe(S);if(vv.length===1&&!ganador){ganador=vv[0];fin=T;S.tf=S.t;triunfo()}}};   // el ganador sigue rebotando cada vez más rápido y llena el círculo de hilos (clímax al final, como la referencia)
 function step(){T+=DT;paso(S,FX);for(const p of dust){p.x+=p.vx*DT;p.y+=p.vy*DT;p.vx*=.98;p.vy*=.98;p.l-=DT}dust=dust.filter(p=>p.l>0)}
 // ---------- dibujo ----------
 const PX=x=>CX+x*R,PY=y=>CY+y*R;
