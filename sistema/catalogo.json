@@ -793,7 +793,7 @@
    "{n} countries, only 1 survives 🏆",
    "You picked them: who survives? 👇"
   ],
-  "mecanica": "Flags bounce inside a circle and leave strings wherever they touch the wall. When two crash, one explodes. The last flag standing wins.",
+  "mecanica": "Each flag is tied to the wall by fans of strings; touching the wall ties a new fan. Crossing another flag's strings cuts them, and a flag with no strings left explodes. The last flag standing wins.",
   "serie": "Flags",
   "tags": [
    "flags",
