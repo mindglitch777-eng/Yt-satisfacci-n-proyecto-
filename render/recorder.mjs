@@ -35,7 +35,30 @@ const init = `(() => {
   window.__atime = 0;
   // la página anota lo que muestra: __ev('hud', {l1, l2, contador, meta}) · __ev('evento', {que}) · __ev('final', {texto})
   window.__ev = (tipo, datos) => window.__EVENTS.push({ t: Math.round((window.__atime || 0) * 1000) / 1000, tipo, ...(datos || {}) });
-  window.__tick = ms => { vnow = ms; const l = cbs; cbs = []; for (const [, cb] of l) cb(ms); };
+  // Temporizadores virtuales: una vez arrancada la página (window.__vt = true), setTimeout/setInterval
+  // corren con el reloj virtual. Sin esto, los sonidos programados con setTimeout (fanfarria del ganador,
+  // lluvias de clicks) caían en cualquier cuadro o después de terminar la grabación: banderas quedaba
+  // muda en los últimos 2,5 s. Cada timer suena en su instante exacto (__atime se ajusta mientras corre).
+  const rST = window.setTimeout.bind(window), rCT = window.clearTimeout.bind(window);
+  const rSI = window.setInterval.bind(window), rCI = window.clearInterval.bind(window);
+  let vq = [], vid = 1e7, vord = 0;
+  const vadd = (cb, ms, args, rep) => { const id = ++vid; vq.push({ id, t: vnow + Math.max(0, +ms || 0), cb, args, rep: rep ? Math.max(1, +ms || 0) : 0, o: ++vord }); return id; };
+  window.setTimeout = (cb, ms, ...a) => window.__vt ? vadd(cb, ms, a, false) : rST(cb, ms, ...a);
+  window.setInterval = (cb, ms, ...a) => window.__vt ? vadd(cb, ms, a, true) : rSI(cb, ms, ...a);
+  window.clearTimeout = id => { if (id >= 1e7) vq = vq.filter(q => q.id !== id); else rCT(id); };
+  window.clearInterval = id => { if (id >= 1e7) vq = vq.filter(q => q.id !== id); else rCI(id); };
+  window.__tick = ms => {
+    const t1 = ms, a1 = window.__atime, f = window.__vfac || 1000;   // ms de página por segundo de video
+    for (let guard = 0; guard < 5000; guard++) {
+      let k = -1; for (let i = 0; i < vq.length; i++) if (vq[i].t <= t1 && (k < 0 || vq[i].t < vq[k].t || (vq[i].t === vq[k].t && vq[i].o < vq[k].o))) k = i;
+      if (k < 0) break;
+      const q = vq[k]; vnow = q.t;
+      window.__atime = Math.min(a1, Math.max(0, a1 - (t1 - q.t) / f));
+      if (q.rep) { q.t += q.rep; q.o = ++vord; } else vq.splice(k, 1);
+      if (typeof q.cb === 'function') q.cb(...(q.args || []));
+    }
+    window.__atime = a1; vnow = ms; const l = cbs; cbs = []; for (const [, cb] of l) cb(ms);
+  };
   function VAC() {
     if (window.__ac) return window.__ac;
     const c = new OfflineAudioContext(2, Math.ceil(${SR} * (${DUR} + 3)), ${SR});
@@ -69,6 +92,7 @@ async function worker(k, f0, f1, segOut, ultimo) {
     }, J.controles);
     await page.click(J.inicio || '#go');
     await page.waitForTimeout(600); // la página arranca con un setTimeout real; el reloj virtual sigue quieto
+    await page.evaluate(v => { window.__vfac = 1000 * v; window.__vt = true; }, VEL);   // desde acá, timers virtuales
     const step = (i0, n, cap) => page.evaluate(({ i0, n, fps, cap, vel }) => {
       const cv = document.querySelector('canvas'), out = [];
       for (let i = i0; i < i0 + n; i++) {

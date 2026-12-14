@@ -47,6 +47,8 @@ function thud(vol){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),
 const PENTA=[0,2,4,7,9];const nota=k=>262*Math.pow(2,(PENTA[k%5]+12*Math.floor(k/5))/12);
 function sClack(v,n){if(budget<=0||v<60)return;budget--;mallet(nota(3+((Math.random()*6)|0)+Math.min(8,Math.floor(n/45))),Math.min(.22,.04+v/3000))}
 function sPop(k){mallet(nota(8+k%10),.35,.35);mallet(nota(12+k%10),.12,.25);thud(.25)}
+// arranque con sonido (QC: el primer segundo no puede estar mudo): golpe grave + campana + barrido que sube hasta el primer rebote
+function sArranque(){if(!ac)return;thud(.55);mallet(nota(5),.3,.7);const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(720,t+1.1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09*V(),t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+1.3)}
 function sFull(){[0,4,7,12,16].forEach((s,i)=>setTimeout(()=>mallet(523*Math.pow(2,s/12),.35,.8),i*70));thud(.7)}
 // ---------- geometría (medida en la captura: círculo 85 % del ancho, centro al 47 % de la altura) ----------
 let W,H,U,R,CX,CY,r0,GR,HW,dpr;
@@ -68,7 +70,7 @@ function hooks(){hookSegs=[];const n=NHOOK(),rho=R*.47,sw=3.3;HK={n,rho,sw};
   for(let i=0;i<=16;i++){const a=phi+Math.PI-sw*i/16;pts.push([hx+Math.cos(a)*rho,hy+Math.sin(a)*rho])}
   for(let i=0;i<16;i++)hookSegs.push({a:pts[i],b:pts[i+1],i,h})}}
 function newBall(x,y,vx,vy,g){balls.push({x,y,vx,vy,r:r0*(.92+Math.random()*.16),g,hookT:-9,cool:0})}
-function reset(){balls=[];T=0;acc=0;ang=-.35;gen=0;count=1;full=-1;opened=false;fx=[];hooks();
+function reset(){sArranque();balls=[];T=0;acc=0;ang=-.35;gen=0;count=1;full=-1;opened=false;fx=[];hooks();
  // la primera bola ya viaja dentro de la cuchara del gancho 0, cerca del engranaje: el primer x2 llega antes del seg 3
  newBall(CX,CY+R*.5,0,0,0);balls[0].ride={h:0,u:.95};balls[0].x=arcPos(balls[0])[0];balls[0].y=arcPos(balls[0])[1]}
 function collideSeg(b,s){const ax=s.a[0],ay=s.a[1],dx=s.b[0]-ax,dy=s.b[1]-ay,L2=dx*dx+dy*dy;let t=((b.x-ax)*dx+(b.y-ay)*dy)/L2;t=t<0?0:t>1?1:t;

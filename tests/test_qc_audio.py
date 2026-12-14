@@ -65,3 +65,27 @@ def test_master_de_audio_a_menos_14_sin_picos(tmp_path, tipo):
         assert m["lufs"] is None or m["lufs"] < -60          # silencio no se infla
     else:
         assert abs(m["lufs"] + 14) <= 0.6 and m["true_peak_dbfs"] <= -1.0, m
+
+
+def _largo(tmp_path, nombre, a, dur=12):
+    out = str(tmp_path / f"{nombre}.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s=270x480:r={FPS}", "-f", "lavfi", "-i", a,
+                    "-t", str(dur), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", out], check=True)
+    return out
+
+
+@pytest.mark.parametrize("nombre,filtro,falla", [
+    ("arranque_mudo", "volume=enable='lt(t,1.2)':volume=0", "suena_al_arrancar"),
+    ("final_mudo", "volume=enable='gt(t,9)':volume=0", "suena_al_final"),
+    ("bache_mudo", "volume=enable='between(t,4,7)':volume=0", "sin_bache_mudo"),
+])
+def test_qc_frena_silencios_largos(tmp_path, nombre, filtro, falla):
+    r = revisar(_largo(tmp_path, nombre, f"sine=f=600:r=48000,volume=7dB,{filtro}"), 12, FPS)
+    assert r["qc"][falla] is False, r["sonido"]
+
+
+def test_qc_golpes_secos_con_silencio_corto_pasan(tmp_path):
+    """Golpes cada 0,4 s con silencio entre medio: suena todo el video aunque haya huecos cortos."""
+    a = "aevalsrc='0.6*sin(2*PI*700*t)*exp(-30*mod(t\\,0.4))':s=48000"
+    r = revisar(_largo(tmp_path, "golpes", a), 12, FPS)
+    assert r["qc"]["suena_al_arrancar"] and r["qc"]["suena_al_final"] and r["qc"]["sin_bache_mudo"], r["sonido"]

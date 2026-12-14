@@ -20,6 +20,24 @@ def ebur(path):
     return {"lufs": val("I:"), "true_peak_dbfs": val("Peak:")}
 
 
+def perfil_sonido(path):
+    """Nivel del primer y del último segundo, y el hueco mudo más largo (ventanas de 50 ms bajo -50 dB).
+    Se mide en energía (no promediando dB), así los silencios cortos entre golpe y golpe no cuentan como mudo."""
+    sr = 22050
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr),
+                                      "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
+    if a.size < sr // 2:
+        return {"db_primer_s": -120.0, "db_ultimo_s": -120.0, "hueco_mudo_s": 99.0}
+    db = lambda x: round(float(10 * np.log10((x.astype(np.float64) ** 2).mean() + 1e-12)), 1)
+    h = int(sr * .05); n = a.size // h
+    w = 10 * np.log10((a[:n * h].reshape(n, h).astype(np.float64) ** 2).mean(1) + 1e-12)
+    run = mx = 0
+    for v in w:
+        run = run + 1 if v < -50 else 0
+        mx = max(mx, run)
+    return {"db_primer_s": db(a[:sr]), "db_ultimo_s": db(a[-sr:]), "hueco_mudo_s": round(mx * .05, 2)}
+
+
 def cuadro(mp4, t, w=108, h=192):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", mp4, "-frames:v", "1", "-vf", f"scale={w}:{h},format=gray",
                           "-f", "rawvideo", "-"], capture_output=True).stdout
@@ -46,6 +64,7 @@ def revisar(mp4, dur, fps=60):
         brillo.append(round(float(b.mean()), 1))
         mov.append(round(float(np.abs(a - b).mean()), 2))
     loud = ebur(mp4)
+    son = perfil_sonido(mp4)
     n = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
                         "stream=nb_read_packets", "-of", "default=nw=1:nk=1", mp4], capture_output=True, text=True).stdout
     n = int((re.findall(r"\d+", n) or [0])[0])  # tolera "180", "180," o líneas extra según la versión de ffprobe
@@ -57,10 +76,14 @@ def revisar(mp4, dur, fps=60):
         "sin_clipping": loud["true_peak_dbfs"] is not None and loud["true_peak_dbfs"] <= c["pico_max_dbtp"],
         "lufs_ok": loud["lufs"] is not None and abs(loud["lufs"] - c["lufs"]) <= c["tolerancia_lufs"],
     }
+    if dur >= 10:          # sonido desde el segundo 1 hasta el final, sin baches mudos largos (los clips de 3 s no aplican)
+        qc["suena_al_arrancar"] = son["db_primer_s"] >= c.get("db_primer_s_min", -35)
+        qc["suena_al_final"] = son["db_ultimo_s"] >= c.get("db_ultimo_s_min", -40)
+        qc["sin_bache_mudo"] = son["hueco_mudo_s"] <= c.get("hueco_mudo_max_s", 2.0)
     vara = None
     if dur >= 10:                                   # los clips de prueba de 3 s no tienen curva que medir (mínimo viral: 14 s)
         from sistema.vara import puntuar
         vara = puntuar(mp4)
         qc["satisfactorio"] = vara["puntaje"] >= c.get("vara_piso", 0.75)
     return {"seg": dur, "fps": fps, "frames": n, **loud, "cuadros_control": png, "tiempos": tiempos,
-            "brillo": brillo, "movimiento": mov, "vara": vara, "qc": qc, "ok": all(qc.values())}
+            "brillo": brillo, "movimiento": mov, "vara": vara, "sonido": son, "qc": qc, "ok": all(qc.values())}

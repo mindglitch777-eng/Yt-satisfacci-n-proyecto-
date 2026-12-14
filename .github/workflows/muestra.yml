@@ -1,0 +1,29 @@
+name: Muestra (rama de prueba)
+# Graba formatos en una rama de prueba y deja los MP4 + informes como artefacto. No sube nada ni toca main.
+on:
+  workflow_dispatch:
+    inputs:
+      formatos: { description: "ids separados por espacio", required: true }
+  push:
+    branches: [formatos-fieles]
+    paths: [research/muestra.txt]
+permissions: { contents: read }
+jobs:
+  muestra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+      - name: Grabar
+        env: { F: "${{ inputs.formatos }}" }
+        run: |
+          [ -n "$F" ] || F="$(grep -v '^#' research/muestra.txt | tr '\n' ' ')"
+          mkdir -p muestra
+          for f in $F; do
+            python -m render.record "$f" --seed 7 -o "muestra/$f.mp4" > "muestra/$f.json" || true
+            python -c "import json,sys;d=json.load(open('muestra/$f.json'));print('$f', 'OK' if d.get('ok') else 'FALLA', d.get('sonido'), {k:v for k,v in d.get('qc',{}).items() if not v})" || echo "$f sin informe"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: muestra, path: muestra/, retention-days: 7 }
