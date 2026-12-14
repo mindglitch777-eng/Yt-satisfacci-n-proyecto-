@@ -10,7 +10,6 @@ on:
     branches: [formatos-fieles]
     paths: [research/muestra.txt]
 permissions: { contents: write }
-concurrency: { group: muestra, cancel-in-progress: false }
 jobs:
   muestra:
     runs-on: ubuntu-latest
