@@ -599,14 +599,14 @@
  "versus_mult": {
   "estado": "activo",
   "html": "reference/formats/versus_mult/versus_mult.html",
-  "duracion": 17.0,
+  "duracion": 23.5,
   "inicio": "#go",
   "titulos": [
    "×4 vs ×5 – who breaks all lines first? 🤯",
    "×5 looks faster… but who really wins? 😱",
    "Bigger multiplier, slower ball? ×4 vs ×5 🔥"
   ],
-  "mecanica": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.",
+  "mecanica": "Two balls, two stacks of tight lines tied to the walls. Each ball sinks in and drags as many lines as its power into a glowing V until they snap and hang like curtains. Every snap multiplies the power (×4: 1, 4, 16 … 4096). ×5 looks ahead, but who breaks all lines first?",
   "serie": "Versus",
   "tags": [
    "versus",
@@ -626,9 +626,9 @@
   "viral": {
    "ref": "gTFQ-HVPAGU",
    "timeline": {
-    "1.2": "primer golpe (×4 y ×5)",
-    "10": "×5 adelante (3125 vs 1024)",
-    "13.5": "×4 borra todo de un golpe → WINNER!"
+    "0.5": "primer corte (×4 y ×5)",
+    "9": "×5 adelante (3125 vs 1024)",
+    "20.8": "×4 corta todo → WINNER!"
    },
    "ganchos": [
     [
