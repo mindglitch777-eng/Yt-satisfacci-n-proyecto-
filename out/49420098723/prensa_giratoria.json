@@ -1,0 +1,106 @@
+{
+ "seg": 26.5,
+ "fps": 60,
+ "frames": 1590,
+ "lufs": -14.2,
+ "true_peak_dbfs": -2.6,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/prensa_giratoria_6cuadros.png",
+ "tiempos": [
+  0.05,
+  5.3,
+  10.6,
+  15.9,
+  22.79,
+  26.4
+ ],
+ "brillo": [
+  14.2,
+  14.4,
+  26.8,
+  38.5,
+  43.2,
+  20.7
+ ],
+ "movimiento": [
+  1.93,
+  3.07,
+  8.1,
+  8.44,
+  9.36,
+  0.24
+ ],
+ "vara": {
+  "puntaje": 1.0,
+  "fallas": [],
+  "medidas": {
+   "dur": 26.5,
+   "mov_inicio": 1.93,
+   "eventos_seg": 2.0,
+   "escalada": 0.78,
+   "climax_rel": 0.9,
+   "hueco_max_s": 0.6,
+   "relleno": 21.9,
+   "variedad_ritmo": 0.71
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -15.3,
+  "db_ultimo_s": -58.4,
+  "hueco_mudo_s": 0.9
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": false,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": false,
+  "composicion_como_ref": false
+ },
+ "ok": false,
+ "huella": [
+  "098d93adb3ac9338",
+  "478f3a9985bc2c64",
+  "148b3bafe4a99a28"
+ ],
+ "matiz": 19.8,
+ "matiz_fuerza": 0.5,
+ "composicion": {
+  "25": [],
+  "50": [
+   "alto de arena 0.72 vs 0.46"
+  ],
+  "75": [
+   "alto de arena 0.72 vs 0.46"
+  ]
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_prensa_giratoria.jpg",
+ "notas_virales": [
+  "paleta a 4° de un video reciente de prensa_giratoria",
+  "composición distinta de la referencia: 50%: alto de arena 0.72 vs 0.46; 75%: alto de arena 0.72 vs 0.46"
+ ],
+ "genoma": {
+  "formato": "prensa_giratoria",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/prensa_giratoria.mp4",
+ "seg_grabando": 52.9,
+ "seg_total": 72.9,
+ "pico_crudo": 1.258
+}

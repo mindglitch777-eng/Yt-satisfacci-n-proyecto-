@@ -1,0 +1,101 @@
+{
+ "seg": 32.7,
+ "fps": 60,
+ "frames": 1962,
+ "lufs": -14.1,
+ "true_peak_dbfs": -1.1,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/sierra_x2_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.54,
+  13.08,
+  19.62,
+  28.12,
+  32.6
+ ],
+ "brillo": [
+  56.9,
+  57.1,
+  58.2,
+  58.1,
+  69.0,
+  68.3
+ ],
+ "movimiento": [
+  0.12,
+  0.35,
+  5.9,
+  2.18,
+  11.68,
+  12.72
+ ],
+ "vara": {
+  "puntaje": 0.84,
+  "fallas": [
+   "escalada=0.12 (viral: 0.32–0.99)"
+  ],
+  "medidas": {
+   "dur": 32.7,
+   "mov_inicio": 1.29,
+   "eventos_seg": 2.17,
+   "escalada": 0.12,
+   "climax_rel": 0.89,
+   "hueco_max_s": 0.1,
+   "relleno": 7.8,
+   "variedad_ritmo": 0.62
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -16.0,
+  "db_ultimo_s": -12.4,
+  "hueco_mudo_s": 0.45
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "463939c6e5391ae4",
+  "136c6c93b06c4fb1",
+  "136c6c92b16c4fb1"
+ ],
+ "matiz": 245.0,
+ "matiz_fuerza": 0.484,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_sierra_x2.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "sierra_x2",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/sierra_x2.mp4",
+ "seg_grabando": 109.8,
+ "seg_total": 131.4,
+ "pico_crudo": 1.365
+}
