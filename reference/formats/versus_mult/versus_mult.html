@@ -60,13 +60,13 @@ function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight
 addEventListener('resize',()=>{if(!running)resize()});
 function colX(i){return (W-(CW*2+GAP))/2+i*(CW+GAP)}
 // ---------- una cámara: máquina de estados pura (sirve para la simulación previa y para el video) ----------
-function nuevoLado(m,i,N){return {m,i,N,B:0,P:1,shown:1,hits:0,fase:'vuela',x:i?.68:.32,vx:i?-.5:.5,y:APEX+.012,vy:0,push:null,done:-1,colgadas:[],tr:[]}}
+function nuevoLado(m,i,N){return {m,i,N,B:0,P:1,shown:1,hits:0,fase:'vuela',x:i?.68:.32,vx:i?-.5:.5,y:APEX+.03,vy:-.75,push:null,done:-1,colgadas:[],tr:[]}}
 function avanzar(s,T,c1,ev){const dy=(BOT-S0)/s.N;
  if(s.fase==='vuela'){s.vy+=G*DT;s.y+=s.vy*DT;s.x+=s.vx*DT;const bx=BRn*H/CW||.03;
   if(s.x<bx){s.x=bx;s.vx=Math.abs(s.vx)}if(s.x>1-bx){s.x=1-bx;s.vx=-Math.abs(s.vx)}
   const ytop=S0+s.B*dy;
   if(s.vy>0&&s.y>=ytop-BRn&&s.B<s.N){const n=Math.min(lineasDe(s.P),s.N-s.B);
-   s.push={n,t0:T,dp:C0+c1*Math.pow(n,Q),y0:ytop,D:Math.min(BOT-.012-ytop,n*dy+.014),col:COLS[s.hits%COLS.length],nk:-1};s.fase='tira'}}
+   s.push={n,t0:T,dp:C0+c1*Math.pow(n,Q),y0:ytop,D:Math.min(BOT-.09-ytop,n*dy*.85+.014),col:COLS[s.hits%COLS.length],nk:-1};s.fase='tira'}}
  else{const p=s.push,u=Math.min(1,(T-p.t0)/p.dp);
   // se hunde rápido (8 % del tiempo) y el elástico lo va subiendo hasta que corta
   const d=u<.08?1-Math.pow(1-u/.08,2):1-.38*Math.pow((u-.08)/.92,1.15);s.y=p.y0+p.D*d;
@@ -92,7 +92,7 @@ function elegir(a,b){let mejor=null;
 // ---------- estado del video ----------
 let T=0,acc=0,running=false,last=0,L=[],fin=-1,gan=-1,cfg,flash=0,loopT=-1;
 // resultados de elegir() ya calculados para los pares del catálogo (la búsqueda tarda ~12 s)
-const PRE={'4,5':{N:524,c1:.10061627197265624,q:.75},'3,4':{N:524,c1:.10061627197265624,q:.75},'2,3':{N:806,c1:.027635192871093756,q:.9}};
+const PRE={'4,5':{N:500,c1:.10065252685546874,q:.75},'3,4':{N:530,c1:.09724456787109376,q:.75},'2,3':{N:848,c1:.025749938964843747,q:.9}};
 function reset(){const [a,b]=PAR();cfg=PRE[a+','+b]||elegir(a,b);Q=cfg.q;T=0;acc=0;fin=-1;gan=-1;flash=0;loopT=-1;L=[nuevoLado(a,0,cfg.N),nuevoLado(b,1,cfg.N)];nota(0,0,.08)}
 function evento(tipo,s,k){const pan=s.i?.55:-.55;
  if(tipo==='nota'){if(gan<0||s.i!==gan)nota(k,pan)}
@@ -109,21 +109,21 @@ function dibLado(s){const X0=colX(s.i),X1=X0+CW,dy=(BOT-S0)/s.N;
  const col=COLS[s.hits%COLS.length],p=s.push;
  const yFirme=p?p.y0+p.n*dy:S0+s.B*dy;                       // líneas que no tira nadie
  const fa=loopT>=0?Math.min(1,(T-loopT)/.5):1;
- if(yFirme<BOT){cx.globalAlpha=.30*fa;cx.fillStyle=col;cx.fillRect(X0,PY(yFirme),CW,PY(BOT-yFirme));
-  cx.globalAlpha=.85*fa;cx.strokeStyle=col;cx.lineWidth=1;const paso=Math.max(1,Math.round(.0021/dy));
+ if(yFirme<BOT){cx.globalAlpha=.10*fa;cx.fillStyle=col;cx.fillRect(X0,PY(yFirme),CW,PY(BOT-yFirme));
+  cx.globalAlpha=.85*fa;cx.strokeStyle=col;cx.lineWidth=1;const paso=Math.max(1,Math.round(.0034/dy));
   cx.beginPath();for(let j=0;yFirme+j*dy<BOT;j+=paso){const y=PY(yFirme+j*dy)+.5;cx.moveTo(X0,y);cx.lineTo(X1,y)}cx.stroke();cx.globalAlpha=1}
  cx.save();cx.beginPath();cx.rect(X0,PY(TOP),CW,PY(BOT-TOP));cx.clip();cx.globalCompositeOperation='lighter';cx.lineWidth=Math.max(1,U*.0016);
  // cortinas: mitades cortadas que salen como látigo y quedan colgando de su pared
  for(const c of s.colgadas){const age=T-c.t,sv=Math.min(1,age/.9),e=1-Math.pow(1-sv,3),bx=PX(s,c.bx),by=PY(c.by),dib=Math.min(c.n,90),st=c.n/dib;
-  cx.strokeStyle=c.col;cx.globalAlpha=Math.min(.9,.32*st)*(age<.05?age/.05:1);cx.beginPath();
+  cx.strokeStyle=c.col;cx.globalAlpha=Math.min(.95,.45*st)*(age<.05?age/.05:1);cx.beginPath();
   for(let q=0;q<dib;q++){const j=q*st,ay=PY(c.y0+j*c.dy);
    for(const side of [0,1]){const ax=side?X1:X0,sg=side?-1:1,Lr=Math.hypot(bx-ax,by-ay),whip=Lr*.42*Math.sin(Math.PI*sv);
     const hx=ax+sg*CW*(.008+.022*((q*37+side*11)%7)/7)+Math.sin(T*1.6+q*.7+side)*CW*.004*e,hy=Math.min(PY(BOT)-2,ay+Lr*.85);
     const ex=bx+(hx-bx)*e,ey=by+(hy-by)*e-whip,qx=(ax+ex)/2+(ax-(ax+ex)/2)*e*.6,qy=Math.min(ay,ey)-whip*.6;
     cx.moveTo(ax,ay);cx.quadraticCurveTo(qx,qy,ex,ey)}}cx.stroke()}
  // la V: cada línea tirada va de su pared a la bola
- if(p){const bx=PX(s,s.x),by=PY(s.y),dib=Math.min(p.n,240),st=p.n/dib;cx.strokeStyle=p.col;cx.globalAlpha=Math.min(.95,.26*st);cx.beginPath();
-  for(let q=0;q<dib;q++){const ay=PY(p.y0+q*st*dy);cx.moveTo(X0,ay);cx.lineTo(bx,by);cx.moveTo(X1,ay);cx.lineTo(bx,by)}cx.stroke()}
+ if(p){const bx=PX(s,s.x),by=PY(s.y),dib=Math.min(p.n,240),st=p.n/dib;cx.strokeStyle=p.col;cx.globalAlpha=Math.min(.9,.2*st);cx.beginPath();
+  for(let q=0;q<dib;q++){const ay=PY(p.y0+q*st*dy);cx.moveTo(X0,ay);cx.quadraticCurveTo(bx+(X0-bx)*.1,ay,bx,by);cx.moveTo(X1,ay);cx.quadraticCurveTo(bx+(X1-bx)*.1,ay,bx,by)}cx.stroke()}
  cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
  cx.strokeStyle='rgba(255,255,255,.2)';cx.lineWidth=Math.max(1,U*.0025);cx.strokeRect(X0,PY(TOP),CW,PY(BOT-TOP));
  // bola con estela del color de la pila
