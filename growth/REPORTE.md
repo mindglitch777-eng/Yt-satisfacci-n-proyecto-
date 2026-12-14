@@ -1,9 +1,8 @@
-# Reporte de crecimiento — 2026-12-13
+# Reporte de crecimiento — 2026-12-14
 
-Videos evaluados: **10**
+Videos evaluados: **11**
 
 Todavía no hay suficientes videos con métricas (hacen falta 4 con al menos 48 h).
 
-> ⚠️ ganadora: versus_mult|base|0|0 (16142 vistas a las 6 h · «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts»)
-> ⚠️ ganadora: prensa_giratoria|base|0|1 (15936 vistas a las 6 h · «The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #1 #shorts»)
-> ⚠️ ganadora: batalla_famosos|base|2|0 (1058 vistas a las 6 h · «Which celebrity survives? 🏆 | Celebrity Battle #1 #shorts»)
+> ⚠️ ganadora: camino_pared|base|1|0 (12638 vistas a las 6 h · «Its path becomes a wall every bounce 🤯 | Path Wall #1 #shorts»)
+> ⚠️ ganadora: pisos_numeros|base|0|2 (2225 vistas a las 6 h · «Every bounce counts… can it reach the bottom? 🔥 | Floors #1 #shorts»)
