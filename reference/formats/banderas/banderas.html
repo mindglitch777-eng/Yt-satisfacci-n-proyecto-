@@ -171,11 +171,11 @@ function nuevoEstado(sd){let s=sd;const r=()=>(s=(s*16807)%2147483647)/214748364
  return{ds,r,t:0,caidas:[],toque:0}}
 function abanico(a,j){const L=[];for(let k=0;k<LINEAS;k++)L.push(a+ANCHO*((k+.5)/LINEAS-.5)+j*.02);return{a:L,vivo:new Uint8Array(LINEAS).fill(1),n:LINEAS}}
 // un paso de física en unidades de R (centro 0,0, radio 1). efectos: callbacks de sonido/partículas (null en la simulación previa)
-function paso(st,fx){st.t+=DT;const sp=rapidez(st.t),rd=RD/R,vv=st.ds.filter(d=>d.vivo);
+function paso(st,fx){st.t+=DT;const sp=rapidez(st.t)*(st.tf?Math.min(2.6,1+.9*(st.t-st.tf)):1),rd=RD/R,vv=st.ds.filter(d=>d.vivo);
  for(const d of vv){const l=Math.hypot(d.vx,d.vy)||1;d.vx=d.vx/l*sp;d.vy=d.vy/l*sp;d.x+=d.vx*DT;d.y+=d.vy*DT;d.pulse=Math.max(0,d.pulse-DT*5);
   const dist=Math.hypot(d.x,d.y),m=1-rd;
   if(dist>m){const nx=d.x/dist,ny=d.y/dist;d.x=nx*m;d.y=ny*m;const vn=d.vx*nx+d.vy*ny;if(vn>0){d.vx-=2*vn*nx;d.vy-=2*vn*ny}
-   d.fans.push(abanico(Math.atan2(ny,nx),st.r()-.5));if(d.fans.length>26)d.fans.shift();d.pulse=1;d.toques++;if(fx)fx.toque(d)}}
+   d.fans.push(abanico(Math.atan2(ny,nx),st.r()-.5));if(d.fans.length>(st.tf?60:26))d.fans.shift();d.pulse=1;d.toques++;if(fx)fx.toque(d)}}
  for(let i=0;i<vv.length;i++)for(let j=i+1;j<vv.length;j++){const a=vv[i],b=vv[j],dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd>=2*rd||dd===0)continue;
   const nx=dx/dd,ny=dy/dd,pen=(2*rd-dd)/2;a.x-=nx*pen;a.y-=ny*pen;b.x+=nx*pen;b.y+=ny*pen;const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vn>=0)continue;
   a.vx+=vn*nx;a.vy+=vn*ny;b.vx-=vn*nx;b.vy-=vn*ny;if(fx)fx.choque(a,b)}
@@ -207,7 +207,7 @@ const FX={toque(d){const k=Math.min(1,S.t/27);golpe(185+((d.i*37+d.toques*13)%45
  cae(d){const col=colH[d.i];estallido(col);if(MOTIVOS[sel[d.i]])motivo(sel[d.i],.1);ei++;
   for(let i=0;i<80;i++){const a=rnd()*6.283,s=.15+rnd()*.9;dust.push({x:d.x,y:d.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.6+rnd()*.9,c:col})}
   if(window.__ev)window.__ev('evento',{que:'cae',pais:sel[d.i],quedan:vivosDe(S).length});
-  const vv=vivosDe(S);if(vv.length===1&&!ganador){ganador=vv[0];fin=T;triunfo()}}};
+  const vv=vivosDe(S);if(vv.length===1&&!ganador){ganador=vv[0];fin=T;S.tf=S.t;triunfo()}   // el ganador sigue rebotando cada vez más rápido y llena el círculo de hilos (clímax al final, como la referencia)}};
 function step(){T+=DT;paso(S,FX);for(const p of dust){p.x+=p.vx*DT;p.y+=p.vy*DT;p.vx*=.98;p.vy*=.98;p.l-=DT}dust=dust.filter(p=>p.l>0)}
 // ---------- dibujo ----------
 const PX=x=>CX+x*R,PY=y=>CY+y*R;
