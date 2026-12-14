@@ -2188,5 +2188,314 @@
    "matiz": 205.1,
    "matiz_fuerza": 0.323
   }
+ },
+ {
+  "fecha": "2026-12-13",
+  "slot": 0,
+  "formato": "rebote_acelera",
+  "serie": "Faster",
+  "parte": 1,
+  "genoma": {
+   "formato": "rebote_acelera",
+   "combo": "rebote_acelera-variante-2026-12-13-3",
+   "seed": 561213693,
+   "prueba": true,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {
+    "pct": "5",
+    "nb": "3"
+   },
+   "titulo": 2,
+   "camara": "deriva",
+   "pagina": {
+    "pct": "3",
+    "nb": "3",
+    "l1": "*+{pct}%* PER BOUNCE",
+    "l2": "Can it bounce ^forever^?"
+   }
+  },
+  "meta": {
+   "title": "+3% speed per bounce ⚡ | Faster #1 #shorts",
+   "description": "Every bounce makes the ball 5% faster. The gaps between bounces shrink so fast that their sum is finite: infinite bounces in 26 seconds.\n\nFaster — part 1. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "bounce",
+    "satisfying physics",
+    "speed",
+    "satisfying video",
+    "asmr physics",
+    "satisfying",
+    "ball simulation",
+    "shorts",
+    "oddly satisfying",
+    "math",
+    "infinity",
+    "physics simulation"
+   ]
+  },
+  "titulo": "+3% speed per bounce ⚡ | Faster #1 #shorts",
+  "archivo": "release/2026-12-13_1_rebote_acelera.mp4",
+  "release_tag": "videos-2026-12-14",
+  "publicar_en": "2026-12-14T12:07:00+00:00",
+  "video_id": "rqnfVYDnRIM",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 77.2,
+   "frames": 1710,
+   "huella": [
+    "119584c43d913f6f",
+    "059595843d913b6f",
+    "1595a6841db03e7b"
+   ],
+   "matiz": 204.5,
+   "matiz_fuerza": 0.519
+  }
+ },
+ {
+  "fecha": "2026-12-13",
+  "slot": 1,
+  "formato": "espiral_madera",
+  "serie": "Spiral",
+  "parte": 1,
+  "genoma": {
+   "formato": "espiral_madera",
+   "combo": "base",
+   "seed": 1996539818,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso",
+   "pagina": {
+    "material": "vidrio",
+    "tablas": "360",
+    "l1": "Will the ball break",
+    "l2": "through the *{mat}*?"
+   }
+  },
+  "meta": {
+   "title": "Will the ball break through the wood? 🪵 | Spiral #1 #shorts",
+   "description": "One ball rolls down a spiral breaking every plank in its way. It splits into 2, then 3, then 4. Can it reach the core?\n\nSpiral — part 1. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "shorts",
+    "satisfying physics",
+    "breaking",
+    "satisfying",
+    "ball simulation",
+    "physics simulation",
+    "wood",
+    "oddly satisfying",
+    "spiral",
+    "balls",
+    "asmr physics",
+    "satisfying video"
+   ]
+  },
+  "titulo": "Will the ball break through the wood? 🪵 | Spiral #1 #shorts",
+  "archivo": "release/2026-12-13_2_espiral_madera.mp4",
+  "release_tag": "videos-2026-12-14",
+  "publicar_en": "2026-12-14T15:07:00+00:00",
+  "video_id": "P2jPBf5txsg",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -2.4,
+   "seg_total": 70.0,
+   "frames": 1410,
+   "huella": [
+    "179668c985e11eda",
+    "139269e197d73849",
+    "51d564b19bc16479"
+   ],
+   "matiz": 182.7,
+   "matiz_fuerza": 0.803
+  }
+ },
+ {
+  "fecha": "2026-12-13",
+  "slot": 2,
+  "formato": "prensa_multi",
+  "serie": "Press",
+  "parte": 2,
+  "genoma": {
+   "formato": "prensa_multi",
+   "combo": "base",
+   "seed": 859590480,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "modo": "columnas",
+    "meta": 3000,
+    "ton": "100",
+    "l1": "The presses *MULTIPLY*",
+    "l2": "Can 1 ball become {meta}?"
+   }
+  },
+  "meta": {
+   "title": "I crushed one ball into 3,000 pieces 💥 | Press #2 #shorts",
+   "description": "A hydraulic press crushes one ball inside a circle; every crush turns it into more balls, and the presses multiply from 1 to 6 pairs.\n\nPress — part 2. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "press",
+    "satisfying physics",
+    "shorts",
+    "oddly satisfying",
+    "satisfying video",
+    "physics simulation",
+    "hydraulic",
+    "ball simulation",
+    "multiply",
+    "asmr physics",
+    "crush"
+   ]
+  },
+  "titulo": "I crushed one ball into 3,000 pieces 💥 | Press #2 #shorts",
+  "archivo": "release/2026-12-13_3_prensa_multi.mp4",
+  "release_tag": "videos-2026-12-14",
+  "publicar_en": "2026-12-14T18:07:00+00:00",
+  "video_id": "EQaIHHSwz1A",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 85.6,
+   "frames": 1590,
+   "huella": [
+    "19a4c6b4b739863a",
+    "04b833e8cc3a3b6e",
+    "058e7aa6e51a9a6a"
+   ],
+   "matiz": 10.3,
+   "matiz_fuerza": 0.673
+  }
+ },
+ {
+  "fecha": "2026-12-13",
+  "slot": 3,
+  "formato": "elipse_luz",
+  "serie": "Ellipse",
+  "parte": 2,
+  "genoma": {
+   "formato": "elipse_luz",
+   "combo": "base",
+   "seed": 1581373030,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {
+    "mus": false
+   },
+   "titulo": 1,
+   "camara": "respira",
+   "pagina": {
+    "l1": "*377 balls*, one ellipse",
+    "l2": "Will they ALL hit the same point?"
+   }
+  },
+  "meta": {
+   "title": "377 balls, 1 ellipse – every single one hits 🤯 | Ellipse #2 #shorts",
+   "description": "Every ball starts at one focus of an ellipse. By geometry, every single one passes through the other focus at the same instant — and each time they meet, the count grows by Fibonacci up to 377.\n\nEllipse — part 2. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "shorts",
+    "focus",
+    "ellipse",
+    "ball simulation",
+    "satisfying",
+    "physics simulation",
+    "oddly satisfying",
+    "light",
+    "satisfying video",
+    "asmr physics"
+   ]
+  },
+  "titulo": "377 balls, 1 ellipse – every single one hits 🤯 | Ellipse #2 #shorts",
+  "archivo": "release/2026-12-13_4_elipse_luz.mp4",
+  "release_tag": "videos-2026-12-14",
+  "publicar_en": "2026-12-14T21:07:00+00:00",
+  "video_id": "hQTI-_LBPB8",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 75.8,
+   "frames": 1590,
+   "huella": [
+    "05859ea561387779",
+    "05853ea4615e5f78",
+    "4d8532b7e14c1e78"
+   ],
+   "matiz": 199.3,
+   "matiz_fuerza": 0.383
+  }
+ },
+ {
+  "fecha": "2026-12-13",
+  "slot": 4,
+  "formato": "sierra_x2",
+  "serie": "Saw",
+  "parte": 2,
+  "genoma": {
+   "formato": "sierra_x2",
+   "combo": "base",
+   "seed": 1474584845,
+   "tono": 200,
+   "hook": 0,
+   "acento": null,
+   "controles": {
+    "target": 2048,
+    "cap": 800
+   },
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "l1": "*THE SAW*",
+    "l2": "Can 1 ball become {meta}?"
+   }
+  },
+  "meta": {
+   "title": "Can 1 ball become 500? 🪚 | Saw #2 #shorts",
+   "description": "A toothed blade swings between two ramps and cuts every ball it hits in two, until more than a thousand fill the circle.\n\nSaw — part 2. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "cut",
+    "shorts",
+    "asmr physics",
+    "satisfying",
+    "physics simulation",
+    "oddly satisfying",
+    "saw",
+    "satisfying video",
+    "satisfying physics",
+    "ball simulation",
+    "double"
+   ]
+  },
+  "titulo": "Can 1 ball become 500? 🪚 | Saw #2 #shorts",
+  "archivo": "release/2026-12-13_5_sierra_x2.mp4",
+  "release_tag": "videos-2026-12-14",
+  "publicar_en": "2026-12-14T23:37:00+00:00",
+  "video_id": "rrSDzHEygoQ",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -2.5,
+   "seg_total": 169.6,
+   "frames": 1962,
+   "huella": [
+    "463939c6e4399ae4",
+    "136c6c93b06ccbb1",
+    "13c82e97e16897b1"
+   ],
+   "matiz": 176.5,
+   "matiz_fuerza": 0.61
+  }
  }
 ]
