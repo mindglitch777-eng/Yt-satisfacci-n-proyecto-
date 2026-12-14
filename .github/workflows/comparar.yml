@@ -1,0 +1,43 @@
+name: Comparar con la grabación (rama de prueba)
+# Graba los formatos hechos desde tus grabaciones y los compara contra el original:
+# números de movimiento (tools/motion, tiene que dar PASA) y hojas lado a lado (arriba el original, abajo el nuestro).
+# No sube nada ni toca main: deja todo como artefacto.
+on:
+  workflow_dispatch:
+  push:
+    branches: [formatos-fieles]
+    paths: [research/comparar.txt, .github/workflows/comparar.yml]
+permissions: { contents: read }
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+      - run: pip install -q scipy
+      - name: Grabar, medir y comparar
+        run: |
+          mkdir -p cmp
+          grep -v '^#' research/comparar.txt | while read -r f ref maq; do
+            [ -n "$f" ] || continue
+            echo "::group::$f"
+            python render.py --format "$f" --seed 7 --fps 30 --seconds 30 --out "cmp/$f.mp4" > "cmp/${f}_render.log" 2>&1 || { echo "render falló"; tail -20 "cmp/${f}_render.log"; }
+            R="reference/videos/raw/$ref.mp4"
+            M=""; [ "$maq" = jaws ] && M="--machine jaws"
+            if [ -f "cmp/$f.mp4" ]; then
+              python -m tools.motion.measure "cmp/$f.mp4" --dur 30 $M -o "cmp/${f}_medido.json" > /dev/null 2>&1 || echo "medida falló"
+              [ -f "reference/formats/$f/target.json" ] && python -m tools.motion.compare "reference/formats/$f/target.json" "cmp/${f}_medido.json" > "cmp/${f}_compare.txt" 2>&1
+              cat "cmp/${f}_compare.txt" 2>/dev/null | tail -25
+              # hoja lado a lado: 8 momentos, arriba el original y abajo el nuestro
+              for i in 0 1; do
+                src="$R"; [ $i = 1 ] && src="cmp/$f.mp4"
+                ffmpeg -nostdin -v error -y -i "$src" -vf "fps=8/24,scale=240:-2,pad=240:427:(ow-iw)/2:(oh-ih)/2,tile=8x1" -frames:v 1 "cmp/${f}_$i.png"
+              done
+              ffmpeg -nostdin -v error -y -i "cmp/${f}_0.png" -i "cmp/${f}_1.png" -filter_complex vstack "cmp/${f}_lado_a_lado.png" && rm -f "cmp/${f}_0.png" "cmp/${f}_1.png"
+            fi
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: comparar, path: cmp/, retention-days: 7 }

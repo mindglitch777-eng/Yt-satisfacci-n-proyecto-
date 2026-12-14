@@ -1,0 +1,7 @@
+# formato   grabación (reference/videos/raw/<x>.mp4)   detector
+crusher_jaws nexusboxlab_crusher_9.6M jaws
+two_cones xbongobeats_2cones_5.3M arms
+iris splitworks_iris_4.1M arms
+punch satisfiedbounce_punch_refill arms
+press nexusboxlab_press_x4 arms
+slam neonbounce_hammer_fill arms
