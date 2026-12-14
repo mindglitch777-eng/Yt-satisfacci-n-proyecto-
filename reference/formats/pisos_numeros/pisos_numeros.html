@@ -8,7 +8,7 @@
 <style>
 /* Ficha F2 (reference/virales/FORMATOS_VIRALES.md · 6TUsg6RNO6c, 1.4M, 19 s): rectángulo vertical con borde neón,
    pila de pisos numerados (2, 9, 27 … 177147) en arcoíris. 1 bola con gravedad rebota sobre el piso activo; cada golpe
-   le resta al número. En 0 el piso estalla en triángulos y el techo (del color del piso activo) baja: la cámara se achica
+   le resta al número. En 0 el piso estalla en polvo redondo y el techo (del color del piso activo) baja: la cámara se achica
    y la bola rebota cada vez más rápido. Timeline: 0,8 s rompe el 1.º · 2,2 s el 2.º · 5 s el 4.º · 9,5 s el 6.º ·
    15,6 s el 10.º · 18,7 s el último. Sonido: blip agudo por golpe, golpe grave al romper, zumbido final. */
 :root{color-scheme:dark}
@@ -50,9 +50,10 @@ function zumbido(){if(!ac)return;const t=ac.currentTime;for(const[f,v] of[[55,.5
 const BASE=()=>Math.max(3,Math.min(5,parseInt(GEN.base||$('base').value)||3));
 const NPISOS=()=>({3:11,4:9,5:8})[BASE()];
 const RAINBOW=['#FF2D3C','#FF6A1A','#FFB21A','#E8E11E','#9BE21E','#2BD65A','#1ED6B0','#1EC8F0','#2D7BFF','#6A4BFF','#A83CF0'];
-const REF_T=[[1,.8],[2,2.2],[4,5],[6,9.5],[10,15.6],[11,18.7]];          // piso que se rompe → segundo (referencia, 11 pisos)
-function tRompe(k){const N=NPISOS(),x=k*11/N;for(let i=1;i<REF_T.length;i++)if(x<=REF_T[i][0]){const[a,ta]=REF_T[i-1],[b,tb]=REF_T[i];return ta+(tb-ta)*(x-a)/(b-a)}return 18.7}
-function valor(k){const B=BASE();return k===1?B-1:Math.pow(B,k)}          // 2, 9, 27, 81 … (base 3)
+// piso que se rompe → segundo, medido en la grabación original cuadro por cuadro (11 pisos, ~1,5 s por piso)
+const REF_T=[[0,0],[1,2.0],[2,5.5],[3,7.0],[4,8.8],[5,9.8],[6,11.2],[7,12.3],[8,13.9],[9,15.5],[10,17.0],[11,19.2]];
+function tRompe(k){const N=NPISOS(),x=k*11/N;for(let i=1;i<REF_T.length;i++)if(x<=REF_T[i][0]){const[a,ta]=REF_T[i-1],[b,tb]=REF_T[i];return ta+(tb-ta)*(x-a)/(b-a)}return 19.2}
+function valor(k){return Math.pow(BASE(),k)}          // 3, 9, 27, 81 … 177147 (base 3), como la referencia
 // ---------- geometría ----------
 let W,H,U,BX,BW,BT,BB,FH,BR,G,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
@@ -74,8 +75,8 @@ function golpe(){const p=pisos[act];golpes.push(T);
  blip(700*Math.pow(2,act/6)*(1+(1-p.rest/p.v)*.25),.16);
  if(p.rest<=0)romper()}
 function romper(){const p=pisos[act],y=topPiso(act);boom(act);flash=1;
- for(let i=0;i<46;i++){const a=-Math.PI*Math.random(),s=H*(.25+Math.random()*.7);
-  shards.push({x:BX+Math.random()*BW,y:y+FH*Math.random(),vx:Math.cos(a)*s*.8,vy:Math.sin(a)*s,r:FH*(.12+Math.random()*.22),rot:Math.random()*6,vr:(Math.random()-.5)*14,col:p.col,l:1.1+Math.random()*.6})}
+ for(let i=0;i<70;i++){const a=-Math.PI*Math.random(),sp=H*(.08+Math.random()*.35);
+  shards.push({x:BX+BW*(.05+.9*Math.random()),y:y+FH*Math.random(),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:FH*(.05+Math.random()*.06),col:p.col,l:1.6+Math.random()*1.2})}
  act++;if(window.__ev)window.__ev('evento',{que:'piso',n:act});
  if(act>=pisos.length){fin=T;techoObj=BB;zumbido();return}
  techoObj=topPiso(act)-camaraObj(act)}
@@ -87,7 +88,11 @@ function step(){T+=DT;
  const piso=topPiso(act);
  if(b.y>piso-BR&&b.vy>0){b.y=piso-BR;const cam=piso-Math.max(techo,BT);b.vy=-Math.sqrt(2*G*Math.max(FH*.6,cam-2*BR)*.93);golpe()}
  if(b.y<techo+BR){b.y=techo+BR;if(b.vy<0)b.vy=-b.vy*.9}
- for(const s of shards){s.vy+=G*.55*DT;s.x+=s.vx*DT;s.y+=s.vy*DT;s.rot+=s.vr*DT;s.l-=DT}
+ // polvo del piso roto: queda adentro de la caja, cae y se asienta sobre el piso activo (como en la referencia)
+ const suelo=act<pisos.length?topPiso(act):BB;
+ for(const s of shards){s.vy+=G*.5*DT;s.x+=s.vx*DT;s.y+=s.vy*DT;s.l-=DT;
+  if(s.x<BX+s.r){s.x=BX+s.r;s.vx=Math.abs(s.vx)*.5}if(s.x>BX+BW-s.r){s.x=BX+BW-s.r;s.vx=-Math.abs(s.vx)*.5}
+  if(s.y>suelo-s.r){s.y=suelo-s.r;s.vy=-Math.abs(s.vy)*.25;s.vx*=.9}if(s.y<Math.max(techo,BT)+s.r){s.y=Math.max(techo,BT)+s.r;s.vy=Math.abs(s.vy)*.4}}
  shards=shards.filter(s=>s.l>0)}
 // ---------- dibujo ----------
 function rrect(x,y,w,h){cx.beginPath();cx.rect(x,y,w,h)}
@@ -96,19 +101,18 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  cx.fillStyle='#08080a';cx.fillRect(BX,BT,BW,BB-BT);
  // techo de color (el color del piso activo) que baja
  const colT=act<pisos.length?pisos[act].col:pisos[pisos.length-1].col;
- if(techo>BT+1){cx.globalAlpha=.55;cx.fillStyle=colT;cx.fillRect(BX,BT,BW,techo-BT);cx.globalAlpha=1;
+ if(techo>BT+1){cx.globalAlpha=.82;cx.fillStyle=colT;cx.fillRect(BX,BT,BW,techo-BT);cx.globalAlpha=1;
   cx.strokeStyle=colT;cx.lineWidth=U*.012;cx.globalAlpha=.35;cx.beginPath();cx.moveTo(BX,techo);cx.lineTo(BX+BW,techo);cx.stroke();cx.globalAlpha=1;
   cx.lineWidth=U*.005;cx.beginPath();cx.moveTo(BX,techo);cx.lineTo(BX+BW,techo);cx.stroke()}
  // pisos
  cx.textAlign='center';cx.textBaseline='middle';
  for(let i=act;i<pisos.length;i++){const p=pisos[i],y=topPiso(i),sh=p.shake*FH*.08*Math.sin(T*90);p.shake=Math.max(0,p.shake-dt*6);
-  cx.globalAlpha=.32;cx.fillStyle=p.col;cx.fillRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;
+  cx.globalAlpha=.5;cx.fillStyle=p.col;cx.fillRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;
   cx.strokeStyle=p.col;cx.lineWidth=U*.011;cx.globalAlpha=.3;cx.strokeRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;cx.lineWidth=U*.0045;cx.strokeRect(BX+2,y+2+sh,BW-4,FH-4);
   const txt=Math.round(p.rest).toLocaleString('en-US').replace(/,/g,'');cx.font=`900 ${FH*.62}px Inter,sans-serif`;
   cx.lineWidth=FH*.12;cx.strokeStyle='rgba(0,0,0,.8)';cx.strokeText(txt,W/2,y+FH/2+sh);cx.fillStyle='#fff';cx.fillText(txt,W/2,y+FH/2+sh)}
- // triángulos
- for(const s of shards){cx.save();cx.translate(s.x,s.y);cx.rotate(s.rot);cx.globalAlpha=Math.min(1,s.l*1.5);cx.fillStyle=s.col;cx.beginPath();
-  cx.moveTo(s.r,0);cx.lineTo(-s.r*.6,s.r*.8);cx.lineTo(-s.r*.6,-s.r*.8);cx.closePath();cx.fill();cx.restore()}cx.globalAlpha=1;
+ // polvo redondo del color del piso
+ for(const s of shards){cx.globalAlpha=Math.min(1,s.l);cx.fillStyle=s.col;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}cx.globalAlpha=1;
  if(flash>0){cx.globalAlpha=flash*.25;cx.fillStyle='#fff';cx.fillRect(BX,BT,BW,BB-BT);cx.globalAlpha=1;flash=Math.max(0,flash-dt*5)}
  // bola rosa neón con estela
  if(fin<0){const b=ball;cx.globalAlpha=.25;cx.fillStyle='#FF3FA8';cx.beginPath();cx.arc(b.x,b.y,BR*1.9,0,6.283);cx.fill();cx.globalAlpha=1;
