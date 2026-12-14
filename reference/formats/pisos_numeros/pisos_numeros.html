@@ -101,13 +101,13 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  cx.fillStyle='#08080a';cx.fillRect(BX,BT,BW,BB-BT);
  // techo de color (el color del piso activo) que baja
  const colT=act<pisos.length?pisos[act].col:pisos[pisos.length-1].col;
- if(techo>BT+1){cx.globalAlpha=.82;cx.fillStyle=colT;cx.fillRect(BX,BT,BW,techo-BT);cx.globalAlpha=1;
+ if(techo>BT+1){cx.globalAlpha=.58;cx.fillStyle=colT;cx.fillRect(BX,BT,BW,techo-BT);cx.globalAlpha=1;
   cx.strokeStyle=colT;cx.lineWidth=U*.012;cx.globalAlpha=.35;cx.beginPath();cx.moveTo(BX,techo);cx.lineTo(BX+BW,techo);cx.stroke();cx.globalAlpha=1;
   cx.lineWidth=U*.005;cx.beginPath();cx.moveTo(BX,techo);cx.lineTo(BX+BW,techo);cx.stroke()}
  // pisos
  cx.textAlign='center';cx.textBaseline='middle';
  for(let i=act;i<pisos.length;i++){const p=pisos[i],y=topPiso(i),sh=p.shake*FH*.08*Math.sin(T*90);p.shake=Math.max(0,p.shake-dt*6);
-  cx.globalAlpha=.5;cx.fillStyle=p.col;cx.fillRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;
+  cx.globalAlpha=.36;cx.fillStyle=p.col;cx.fillRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;
   cx.strokeStyle=p.col;cx.lineWidth=U*.011;cx.globalAlpha=.3;cx.strokeRect(BX+2,y+2+sh,BW-4,FH-4);cx.globalAlpha=1;cx.lineWidth=U*.0045;cx.strokeRect(BX+2,y+2+sh,BW-4,FH-4);
   const txt=Math.round(p.rest).toLocaleString('en-US').replace(/,/g,'');cx.font=`900 ${FH*.62}px Inter,sans-serif`;
   cx.lineWidth=FH*.12;cx.strokeStyle='rgba(0,0,0,.8)';cx.strokeText(txt,W/2,y+FH/2+sh);cx.fillStyle='#fff';cx.fillText(txt,W/2,y+FH/2+sh)}
