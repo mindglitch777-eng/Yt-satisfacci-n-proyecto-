@@ -99,18 +99,21 @@ function collideSeg(b,s){const ax=s.a[0],ay=s.a[1],dx=s.b[0]-ax,dy=s.b[1]-ay,L2=
  const tx=-ny,ty=nx,vt=(b.vx-svx)*tx+(b.vy-svy)*ty;b.vx-=.08*vt*tx;b.vy-=.08*vt*ty}
 function aplastar(){const caught=balls.filter(b=>b.vive&&b.atr);crushK++;
  if(!caught.length){const a=centro(0),c=centro(1),mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2;let best=null,bd=1e9;for(const b of balls){const d=Math.hypot(b.x-mx,b.y-my);if(d<bd){bd=d;best=b}}if(best)caught.push(best)}
- const obj=crushK>=OBJ.length?META():Math.min(META(),OBJ[crushK-1]*META()/300|0||OBJ[crushK-1]),falta=Math.max(caught.length,obj-count+caught.length);
- const k=Math.max(2,Math.min(12,Math.round(falta/caught.length)));gen++;let nuevos=0;
- const a=centro(0),c=centro(1),mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2;
- for(const b of caught){b.vive=0;b.atr=null;let kk=k;const resto=count-caught.length+nuevos;if(resto+kk>META())kk=Math.max(0,META()-resto);
+ const obj=crushK>=OBJ.length?META():Math.min(META(),Math.round(OBJ[crushK-1]*META()/300)||OBJ[crushK-1]);
+ // reparto exacto: entre todas las aplastadas sale lo que falta para la meta de ese apretón (cada una, al menos 1)
+ const total=Math.max(caught.length,Math.min(caught.length*12,obj-(count-caught.length))),base=Math.floor(total/caught.length);let extra=total-base*caught.length;gen++;let nuevos=0;
+ const k=Math.round(total/caught.length);
+ const a=centro(0),c=centro(1),mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2;let nfx=0;
+ for(const b of caught){b.vive=0;b.atr=null;const kk=base+(extra-->0?1:0);
   for(let j=0;j<kk;j++){const o=rnd()*6.283,dd=b.r*(.6+.9*j/kk);const ox=b.x-mx,oy=b.y-my,l=Math.hypot(ox,oy)||1;
    newBall(b.x+Math.cos(o)*dd,b.y+Math.sin(o)*dd,(ox/l)*R*.35+Math.cos(o)*R*.45,(oy/l)*R*.35+Math.sin(o)*R*.45,gen);balls[balls.length-1].cool=.3;nuevos++}
-  fx.push({x:b.x,y:b.y,l:.3,c:COLS[gen%COLS.length]})}
+  if(nfx++<10)fx.push({x:b.x,y:b.y,l:.3,c:COLS[gen%COLS.length]})}
  count=count-caught.length+nuevos;balls=balls.filter(b=>b.vive);sCrush(gen);
  if(window.__ev)window.__ev('evento',{que:'x'+k,n:count});
  if(count>=META()&&full<0){full=T;count=META();sFull()}}
-let phPrev=-1;
+let phPrev=-1,tickN=-1;
 function step(){T+=DT;hooks();const ph0=fase();
+ if(Math.floor(T*6.5)!==tickN){tickN=Math.floor(T*6.5);if(T>.15)clack(1150+(tickN*137%5)*70,tickN%2?.05:.085,.08+(tickN%3)*.04)}   // tic del engranaje (la grabación tiene 4-8 clacks/s aun con 1 bola)
  if(phPrev<.12&&ph0>=.12&&full<0){const f=marco();for(const b of balls)if(b.vive&&enLente(b)){const dx=b.x-f.mx,dy=b.y-f.my;let s=(dx*f.ux+dy*f.uy)/f.hl,w=(dx*f.vx+dy*f.vy)/f.hw;
    s=Math.max(-.92,Math.min(.92,s));const lim=Math.sqrt(1-s*s)*.9;w=Math.max(-lim,Math.min(lim,w));b.atr={s,w}}}
  phPrev=ph0;
@@ -156,7 +159,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  for(const b of balls){if(!b.vive)continue;const sp=sprite(COLS[b.g%COLS.length],b.r);
   if(b.sq>0){cx.save();cx.translate(b.x,b.y);cx.rotate(la);cx.scale(1+.35*b.sq,1-.5*b.sq);cx.drawImage(sp.o,-sp.s/2,-sp.s/2);cx.restore()}else cx.drawImage(sp.o,b.x-sp.s/2,b.y-sp.s/2)}
  drawHooks();drawGear();
- for(const f of fx){f.l-=dt;const k=Math.max(0,f.l/.3),g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r0*3);g.addColorStop(0,`rgba(255,255,255,${.75*k})`);g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(f.x-r0*3,f.y-r0*3,r0*6,r0*6)}
+ for(const f of fx){f.l-=dt;const k=Math.max(0,f.l/.3),g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r0*2);g.addColorStop(0,`rgba(255,255,255,${.45*k})`);g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(f.x-r0*2,f.y-r0*2,r0*4,r0*4)}
  fx=fx.filter(f=>f.l>0);
  window.__hudMeta=META();window.__hudN=full>=0?META():Math.min(count,META());if(full>=0)window.__hudFin=true;
 }
