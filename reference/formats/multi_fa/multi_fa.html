@@ -63,6 +63,11 @@ function fa(k){if(!ac||presuFa<1)return;presuFa--;const t=ac.currentTime,v=V()*(
  o.start(t+.06);vib.start(t+.06);o.stop(t+dur+.05);vib.stop(t+dur+.05)}
 function clack(f){if(!ac||presuClack<1)return;presuClack--;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.06);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09*V(),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
+const CAP_TUBO=()=>Math.floor((R*1.3+U*.3)/(rb*2.05));   // las que entran en el tubo dibujado; si está lleno, la salida queda tapada
+const PENTA=[0,2,4,7,9,12,14,16];let presuTic=6;
+function nota(j){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=392*Math.pow(2,PENTA[(j*3+(colorI%5))%PENTA.length]/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08*V(),t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+.75)}
+function tic(){if(!ac||presuTic<1)return;presuTic--;clack(1100+rnd()*500)}
 function acorde(){if(!ac)return;for(const m of[0,4,7,12,16]){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=262*Math.pow(2,m/12);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14*V(),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+2.5)}}
 // ---------- escena ----------
@@ -77,37 +82,37 @@ function reset(){bolas=[];tubo=[];cuenta=1;T=0;acc=0;fin=-1;flash=0;brillo=[0,0,
  const b0=nueva(CX,CY-R-U*.05,0,0);b0.c=NEGRO()?'#fff':'#111';b0.modo='baja';b0.j=0;bolas.push(b0);   // la primera cae directo al x5: gancho del frame 1
  window.__hudMeta=META();window.__hudN=1}
 let sueltas=0;
-const curva=t=>Math.pow(META(),Math.min(1,Math.max(0,(t-1)/25)));   // Pacer: cuántas bolas "deberían" haber en el seg t (meta ~26 s)
+const curva=t=>1+(META()-1)*Math.pow(Math.min(1,Math.max(0,(t-1)/25)),2.3);   // Pacer: cuántas bolas "deberían" haber en el seg t (meta ~26 s); curva que acelera pero que el tubo puede seguir
 // Pacer: el canal (y por lo tanto el multiplicador) donde cae cada bola sale de cuánto vamos atrasados o adelantados
-function elegirCanal(){const atraso=Math.log((curva(T+1.5)+1)/(cuenta+1));const r=rnd();
- if(atraso>1.2)return r<.7?0:1; if(atraso>.5)return r<.4?0:r<.8?1:2; if(atraso>0)return r<.3?1:r<.7?2:3; if(atraso>-.5)return r<.5?3:4; return 4}
+function elegirCanal(){if(fin>=0)return Math.floor(rnd()*5);const atraso=Math.log((curva(T+1.5)+1)/(cuenta+1));const r=rnd();
+ if(atraso>.8)return r<.9?0:1; if(atraso>.3)return r<.6?0:r<.9?1:2; if(atraso>0)return r<.4?1:r<.8?2:3; if(atraso>-.12)return r<.5?2:3; if(atraso>-.3)return r<.6?4:3; return 4}
 function multiplicar(b,j){const k=OBJ[j].k;brillo[j]=1;
+ if(fin>=0){nota(j);const lado=rnd()<.5?-1:1,tx=CX+lado*R*.9,ty=AY+R*.35,tf=.6;b.vx=(tx-b.x)/tf;b.vy=(ty-b.y-.5*G()*tf*tf)/tf;b.vuelo=tf;b.modo='libre';return}   // ya lleno: siguen girando y cada caída suena suave
  if(k>1){fa(k);window.__ev&&window.__ev('evento',{que:'x'+k,n:cuenta+k-1})}else clack(700);
  const grupo=[b];for(let i=1;i<k;i++){cuenta++;if(bolas.length+tubo.length<MAXV){const nb=nueva(b.x,b.y,0,0);bolas.push(nb);grupo.push(nb)}}
  // salen volando del canal hacia el anillo de afuera (izquierda o derecha), donde la cinta las lleva a la salida
  grupo.forEach((o,i)=>{const lado=(i+j)%2?-1:1,tx=CX+lado*R*(.9+rnd()*.04),ty=AY+R*(.25+rnd()*.25),tf=.55+rnd()*.25;
   o.vx=(tx-o.x)/tf;o.vy=(ty-o.y-.5*G()*tf*tf)/tf;o.vuelo=tf;o.modo='libre'});
  if(cuenta>=META()&&fin<0){fin=T;flash=1;acorde();window.__ev&&window.__ev('evento',{que:'lleno',n:cuenta})}}
-function step(dt){T+=dt;presuFa=Math.min(3,presuFa+dt*5);presuClack=Math.min(8,presuClack+dt*25);const g=G();
+function step(dt){T+=dt;presuFa=Math.min(3,presuFa+dt*5);presuClack=Math.min(8,presuClack+dt*25);presuTic=Math.min(6,presuTic+dt*8);const g=G();
  for(const b of bolas){
   if(b.modo==='baja'){ // cae derecho por la flecha hacia su canal
    b.vy+=g*dt;b.y+=b.vy*dt;const xj=CX+(b.j?(b.lado||1)*b.j*S:0);if(b.y>CY-R+U*.05)b.x+=(xj-b.x)*Math.min(1,dt*7);
    if(b.y>=AY+b.j*S-S*.32-rb){b.y=AY+b.j*S-S*.32-rb;multiplicar(b,b.j)}continue}
   if(b.modo!=='libre')continue;
   b.vy+=g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.vuelo>0){b.vuelo-=dt;continue}
-  if(fin>=0){if(b.y>H+rb*4)b.modo='fuera';continue}
   const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy)||1,th=Math.atan2(dy,dx);
-  if(th>SAL0&&th<SAL1&&d>R-rb*1.2){b.modo='tubo';tubo.push(b);continue}          // sale por la derecha → tubo
-  if(d+rb>R){const nx=dx/d,ny=dy/d,p=d+rb-R;b.x-=nx*p;b.y-=ny*p;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.2*vn*nx;b.vy-=1.2*vn*ny}}
+  if(th>SAL0&&th<SAL1&&d>R-rb*1.2&&tubo.length<CAP_TUBO()){b.modo='tubo';tubo.push(b);continue}          // sale por la derecha → tubo
+  if(d+rb>R){const nx=dx/d,ny=dy/d,p=d+rb-R;b.x-=nx*p;b.y-=ny*p;const vn=b.vx*nx+b.vy*ny;if(vn>0){if(vn>U*.5)tic();b.vx-=1.2*vn*nx;b.vy-=1.2*vn*ny}}
   const ax=b.x-CX,ay=b.y-AY,da=Math.hypot(ax,ay)||1;   // no pasa al interior de los arcos
   if(ay>0&&da<4.5*S+rb+U*.003){const nx=ax/da,ny=ay/da,p=4.5*S+rb+U*.003-da;b.x+=nx*p;b.y+=ny*p;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.2*vn*nx;b.vy-=1.2*vn*ny}}
   // cinta: en el anillo de afuera las bolas avanzan hacia la salida de la derecha
   if(th>SAL0-.05||th<-Math.PI*.9){const tx=Math.sin(th),ty=-Math.cos(th),vt=b.vx*tx+b.vy*ty;if(vt<U*.8){b.vx+=tx*g*1.4*dt;b.vy+=ty*g*1.4*dt}}}
  // el tubo: suben en fila por la derecha y vuelven a caer por la flecha, cada una hacia el canal que elige el Pacer
- const sube=U*1.6,top=CY-R-U*.3;
+ const sube=U*2.4,top=CY-R-U*.3;
  tubo.sort((a,b)=>a.y-b.y);let yPrev=-1e9;
  for(const b of tubo){b.x+=(TX-b.x)*Math.min(1,dt*14);let ny=b.y-sube*dt;if(ny<yPrev+rb*2.05)ny=yPrev+rb*2.05;b.y=Math.max(ny,top);yPrev=b.y;
-  if(b.y<=top+1&&b===tubo[0]&&fin<0){b.modo='arriba';b.t0=T;b.x0=b.x;b.y0=b.y}}
+  if(b.y<=top+1&&b===tubo[0]){b.modo='arriba';b.t0=T;b.x0=b.x;b.y0=b.y}}
  tubo=tubo.filter(b=>b.modo==='tubo');
  for(const b of bolas)if(b.modo==='arriba'){const u=Math.min(1,(T-b.t0)/.35),gx=CX;b.x=b.x0+(gx-b.x0)*u;b.y=b.y0+(CY-R-U*.06-b.y0)*u-Math.sin(u*Math.PI)*U*.06;
   if(u>=1){b.modo='baja';b.j=elegirCanal();b.lado=rnd()<.5?-1:1;b.vy=0}}
@@ -117,7 +122,7 @@ function step(dt){T+=dt;presuFa=Math.min(3,presuFa+dt*5);presuClack=Math.min(8,p
    if(d>0&&d<rb*2){const nx=dx/d,ny=dy/d,p=(rb*2-d)/4;b.x-=nx*p;b.y-=ny*p;o.x+=nx*p;o.y+=ny*p;const rv=(o.vx-b.vx)*nx+(o.vy-b.vy)*ny;if(rv<0){const j2=rv*.25;b.vx+=j2*nx;b.vy+=j2*ny;o.vx-=j2*nx;o.vy-=j2*ny}}}}}
  for(let j=0;j<5;j++)brillo[j]=Math.max(0,brillo[j]-dt*3);
  window.__hudN=Math.min(cuenta,META());if(fin>=0&&T-fin>.4)window.__hudFin=true;
- if(fin>=0&&T-fin<.03){for(const b of bolas){const a=rnd()*6.283,s=U*(.6+rnd()*1.4);b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s-U*.6;b.modo='libre';b.vuelo=9}tubo=[]}}
+}
 function dibujar(){const tinta=NEGRO()?'#f2f2f2':'#111',lw=Math.max(1.5,U*.004);cx.strokeStyle=tinta;cx.lineWidth=lw;cx.lineCap='round';
  // círculo con la flecha y la salida
  cx.beginPath();cx.arc(CX,CY,R,SAL1,-Math.PI/2-GATE+2*Math.PI);cx.stroke();cx.beginPath();cx.arc(CX,CY,R,-Math.PI/2+GATE,SAL0);cx.stroke();

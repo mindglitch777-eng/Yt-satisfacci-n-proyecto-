@@ -74,8 +74,8 @@ function contorno(c,rad){c.beginPath();if(!lados){c.arc(CX,CY,rad,0,6.2832);retu
  for(let i=0;i<=lados;i++){const a=-Math.PI/2+i*2*Math.PI/lados;const x=CX+Math.cos(a)*rad,y=CY+Math.sin(a)*rad;i?c.lineTo(x,y):c.moveTo(x,y)}}
 // ---------- simulación ----------
 const DT=1/240,T_LLENO=26;
-let x,y,vx,vy,r,T,acc,running=false,last=0,rebotes=0,fin=-1,flash=0,hue=0,ultReb=-1,intervalos=[];
-function reset(){normales();r=AP*.05;x=CX+R*.18;y=CY-R*.35;const a=-.3,v=U*.9*VEL();vx=Math.cos(a)*v;vy=Math.sin(a)*v;T=0;acc=0;rebotes=0;fin=-1;flash=0;hue=0;ultReb=-1;intervalos=[];nota=0;
+let x,y,vx,vy,r,T,acc,running=false,last=0,rebotes=0,fin=-1,flash=0,hue=0,ultReb=-1,intervalos=[],ultCoda=-1,ondas=[];
+function reset(){ultCoda=-1;ondas=[];normales();r=AP*.05;x=CX+R*.18;y=CY-R*.35;const a=-.3,v=U*.9*VEL();vx=Math.cos(a)*v;vy=Math.sin(a)*v;T=0;acc=0;rebotes=0;fin=-1;flash=0;hue=0;ultReb=-1;intervalos=[];nota=0;
  tx.clearRect(0,0,W,H)}
 function rebote(nx,ny){const vn=vx*nx+vy*ny;if(vn<=0)return false;vx-=2*vn*nx;vy-=2*vn*ny;
  // un toque de giro para que no se repita la misma trayectoria
@@ -95,7 +95,10 @@ function step(){T+=DT;const g=U*1.6*VEL()*VEL();if(fin<0)vy+=g*DT;x+=vx*DT;y+=vy
  const dx=x-CX,dy=y-CY;
  if(!lados){const d=Math.hypot(dx,dy);if(d+r>AP){const nx=dx/d,ny=dy/d;rebote(nx,ny);const k=(AP-r)/d;x=CX+dx*Math.max(0,k);y=CY+dy*Math.max(0,k)}}
  else for(const[nx,ny]of NORM){const p=dx*nx+dy*ny+r-AP;if(p>0){rebote(nx,ny);x-=nx*p;y-=ny*p}}
- if(fin>=0){x+=(CX-x)*.02;y+=(CY-y)*.02;vx*=.98;vy*=.98}}
+ if(fin>=0){x+=(CX-x)*.02;y+=(CY-y)*.02;vx*=.98;vy*=.98}
+ coda()}
+// al llenarse la melodía sigue sonando suave y salen ondas del borde: el último segundo nunca queda mudo ni quieto
+function coda(){if(fin<0||T-fin<.6||T-ultCoda<.42)return;ultCoda=T;const m=MELODIAS[MEL()];tocar(m[nota%m.length],.22,1.1);nota++;const p=PAL();ondas.push({t:T,c:p[nota%p.length]})}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
  acc+=dt;let k=0;while(acc>=DT&&k<40){acc-=DT;step();k++;
   if(k%2===0&&fin<0){const p=PAL();hue+=.012+.02*(rebotes/60);const col=p[Math.floor(hue)%p.length];
@@ -106,8 +109,9 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  if(BLANCO()){cx.fillStyle='#fff';contorno(cx,R);cx.fill()}
  cx.drawImage(tr,0,0,W,H);
  // bola blanca encima
- cx.save();cx.shadowColor='rgba(255,255,255,.6)';cx.shadowBlur=U*.02;cx.fillStyle=BLANCO()?'#000':'#fff';if(BLANCO())cx.shadowBlur=0;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill();cx.restore();
+ cx.save();cx.shadowColor='rgba(255,255,255,.6)';cx.shadowBlur=U*.02;cx.fillStyle=BLANCO()?'#000':'#fff';if(BLANCO())cx.shadowBlur=0;const pul=fin>=0&&ultCoda>=0?1-.045*Math.exp(-(T-ultCoda)*7):1;cx.beginPath();cx.arc(x,y,r*pul,0,6.2832);cx.fill();cx.restore();
  cx.lineWidth=Math.max(1.5,U*.004);cx.strokeStyle=BLANCO()?'#e0102a':'#ffffff';contorno(cx,R);cx.stroke();
+ ondas=ondas.filter(o=>T-o.t<1.4);for(const o of ondas){const u=(T-o.t)/1.4;cx.globalAlpha=1-u;cx.strokeStyle=o.c;cx.lineWidth=Math.max(1,U*.01*(1-u));contorno(cx,R*(1+u*.5));cx.stroke()}cx.globalAlpha=1;
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.8})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*1.2)}
  window.__hudMeta=100;window.__hudN=Math.min(100,Math.round(r/(AP*.985)*100));if(fin>=0)window.__hudFin=true}
 function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},20)}

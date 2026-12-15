@@ -59,8 +59,8 @@ function tocar(midi,vol,largo){if(!ac)return;const f=440*Math.pow(2,(midi-69)/12
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*V(),t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+largo/m);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+largo+.05)}}
 let W,H,U,dpr,CX,CY,R;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H*.43;R=U*.43}
-const DT=1/240,T_LLENO=28;let bolas,T,acc,running=false,last=0,fin=-1,flash=0,colorI=0,rebotes=0,ultReb=-1,ints=[];
-function reset(){const n=NB();bolas=[];for(let i=0;i<n;i++){const x=CX+(i-(n-1)/2)*R*.55;bolas.push({x,y:CY-R*.1,vx:(i%2?-1:1)*U*.25,vy:0,r:U*.012,pts:[]})}
+const DT=1/240,T_LLENO=28;let bolas,T,acc,running=false,last=0,fin=-1,flash=0,colorI=0,rebotes=0,ultReb=-1,ints=[],ultCoda=-1,ondas=[];
+function reset(){ultCoda=-1;ondas=[];const n=NB();bolas=[];for(let i=0;i<n;i++){const x=CX+(i-(n-1)/2)*R*.55;bolas.push({x,y:CY-R*.1,vx:(i%2?-1:1)*U*.25,vy:0,r:U*.012,pts:[]})}
  T=0;acc=0;fin=-1;flash=0;colorI=0;rebotes=0;ultReb=-1;ints=[];nota=0;window.__hudMeta=100;window.__hudN=0}
 function crecer(b){if(ultReb>=0){ints.push(T-ultReb);if(ints.length>6)ints.shift()}ultReb=T;
  const prom=ints.length?ints.reduce((a,c)=>a+c)/ints.length:.5,quedan=Math.max(1,(T_LLENO-T)/prom/bolas.length),rmax=R*(bolas.length===2?.5:.42);
@@ -77,6 +77,8 @@ function step(){T+=DT;const g=U*1.5;
  const lleno=bolas.every(b=>b.r>=R*(bolas.length===2?.5:.42)-.5);
  if(lleno&&fin<0){fin=T;flash=1;const m=MELODIAS[MEL()];for(const d of[-12,0,4,7,12])tocar(m[0]+d,.14,2.6);window.__ev&&window.__ev('evento',{que:'lleno'})}
  if(fin>=0)for(const b of bolas){b.vx*=.97;b.vy*=.97}
+ // al llenarse la melodía sigue sonando suave y salen ondas del círculo: el final nunca queda mudo ni quieto
+ if(fin>=0&&T-fin>.6&&T-ultCoda>.42){ultCoda=T;const m=MELODIAS[MEL()];tocar(m[nota%m.length],.2,1.1);nota++;colorI++;ondas.push({t:T,c:PAL()[colorI%PAL().length]})}
  const prom=bolas.reduce((a,b)=>a+b.r,0)/bolas.length;window.__hudN=Math.min(100,Math.round(prom/(R*(bolas.length===2?.5:.42))*100));if(fin>=0)window.__hudFin=true}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
  acc+=dt;let k=0;while(acc>=DT&&k<40){acc-=DT;step();k++}if(k>=40)acc=0;
@@ -84,7 +86,9 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  cx.strokeStyle=col;cx.lineWidth=Math.max(1,U*.0022);cx.globalAlpha=.85;
  for(const b of bolas){const pts=HILOS()==='todos'?b.pts:b.pts.slice(-24);cx.beginPath();for(const p of pts){cx.moveTo(b.x,b.y);cx.lineTo(p[0],p[1])}cx.stroke()}
  cx.globalAlpha=1;cx.lineWidth=Math.max(2,U*.007);cx.beginPath();cx.arc(CX,CY,R,0,6.2832);cx.stroke();
- for(const b of bolas){cx.fillStyle='#fff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.2832);cx.fill()}
+ const pul=fin>=0&&ultCoda>=0?1-.045*Math.exp(-(T-ultCoda)*7):1;
+ for(const b of bolas){cx.fillStyle='#fff';cx.beginPath();cx.arc(b.x,b.y,b.r*pul,0,6.2832);cx.fill()}
+ ondas=ondas.filter(o=>T-o.t<1.4);for(const o of ondas){const u=(T-o.t)/1.4;cx.globalAlpha=1-u;cx.strokeStyle=o.c;cx.lineWidth=Math.max(1,U*.01*(1-u));cx.beginPath();cx.arc(CX,CY,R*(1+u*.5),0,6.2832);cx.stroke()}cx.globalAlpha=1;
  if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.6})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*1.3)}}
 function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},20)}
 resize();requestAnimationFrame(frame);

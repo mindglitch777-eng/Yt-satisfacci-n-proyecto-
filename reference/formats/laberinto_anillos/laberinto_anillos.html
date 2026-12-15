@@ -57,11 +57,15 @@ function sonRompe(k){for(const m of[0,2,4])tono(nota(k*2+m),.2,1.1,'sine');tono(
 // ---------- escena ----------
 let W,H,U,dpr,CX,CY;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H*.45}
-let anillos=[],bolas=[],trozos=[],actual,cuenta,T,acc,running=false,last=0,fin=-1,flash=0,META=1;
+let libreI=0,anillos=[],bolas=[],trozos=[],actual,cuenta,T,acc,running=false,last=0,fin=-1,flash=0,META=1;
 const MAXV=450,RB=()=>U*.016,VB=()=>U*.62;
 function reset(){const N=NAN(),pal=VAR.reparto(PAL(),N),r0=U*.1,r1=U*.45;anillos=[];
- for(let i=0;i<N;i++){const s=(i%2?-1:1)*GIRO()*(.7+rnd()*.6)*(1-i*.03);anillos.push({r:r0+(r1-r0)*i/(N-1),a:rnd()*6.283,w:s,hueco:0,h0:Math.max(HUECO()*(1-i*.025),U*.075/(r0+(r1-r0)*i/(N-1))),col:pal[i],roto:false,tObj:i?1+i*(19/N):0})}
- const a=rnd()*6.283;bolas=[{x:CX,y:CY,vx:Math.cos(a)*VB(),vy:Math.sin(a)*VB(),c:PAL()[0]}];trozos=[];actual=0;cuenta=1;T=0;acc=0;fin=-1;flash=0;
+ for(let i=0;i<N;i++){const s=(i%2?-1:1)*GIRO()*(.7+rnd()*.6)*(1-i*.03);anillos.push({r:r0+(r1-r0)*i/(N-1),a:rnd()*6.283,w:s,hueco:0,h0:Math.max(HUECO()*(1-i*.025),U*.075/(r0+(r1-r0)*i/(N-1))),col:pal[i],roto:false,tObj:i?1.2+(i-1)*(17/(N-1)):0})}
+ anillos[0].h0*=1.6;anillos[0].hueco=anillos[0].h0;
+ const a=rnd()*6.283;bolas=[{x:CX,y:CY,vx:Math.cos(a)*VB(),vy:Math.sin(a)*VB(),c:PAL()[0]}];
+ // gancho: la primera fuga es en el 2º rebote (~0.4 s), apuntada, no al azar
+ {const an=anillos[0],t1=(an.r-RB())/VB();an.a=a+Math.PI-an.w*3*t1}
+ trozos=[];actual=0;cuenta=1;T=0;acc=0;fin=-1;flash=0;
  META=Math.pow(MULT(),N);window.__hudMeta=META;window.__hudN=1}
 const angDif=(a,b)=>{let d=(a-b)%6.2832;if(d>Math.PI)d-=6.2832;if(d<-Math.PI)d+=6.2832;return d};
 function romper(k,b){const an=anillos[k];an.roto=true;sonRompe(k);flash=.35;
@@ -74,7 +78,7 @@ function romper(k,b){const an=anillos[k];an.roto=true;sonRompe(k);flash=.35;
  while(actual<anillos.length&&anillos[actual].roto)actual++;
  window.__hudN=cuenta;window.__ev&&window.__ev('evento',{que:'rompe',n:cuenta});
  if(actual>=anillos.length&&fin<0){fin=T;window.__ev&&window.__ev('evento',{que:'libres',n:cuenta})}}
-function step(dt){T+=dt;presu=Math.min(6,presu+dt*14);
+function step(dt){T+=dt;presu=Math.min(6,presu+dt*(fin>=0?9:14));
  // Pacer: el hueco de cada anillo se abre en su momento (tObj) y sigue abriéndose despacio si nadie escapa
  for(const an of anillos){an.a+=an.w*dt;if(!an.roto)an.hueco=T<an.tObj?Math.max(.02,an.hueco):Math.min(2.2,Math.max(an.hueco,Math.min(an.h0,(T-an.tObj)*1.2))+(T>an.tObj+1.5?dt*.3:0))}
  const rb=RB();
@@ -85,7 +89,8 @@ function step(dt){T+=dt;presu=Math.min(6,presu+dt*14);
     else if(d<an.r+rb){const nx=dx/d,ny=dy/d,vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;const a=(rnd()-.5)*.15,c=Math.cos(a),s=Math.sin(a);[b.vx,b.vy]=[b.vx*c-b.vy*s,b.vx*s+b.vy*c];sonRebote(actual)}
      const k=(an.r-rb)/d;b.x=CX+dx*k;b.y=CY+dy*k}}}
   else{ // libres: rebotan contra los bordes de la pantalla
-   if(b.x<rb&&b.vx<0||b.x>W-rb&&b.vx>0)b.vx*=-1;if(b.y<rb&&b.vy<0||b.y>H-rb&&b.vy>0)b.vy*=-1}}
+   let rebota=false;if(b.x<rb&&b.vx<0||b.x>W-rb&&b.vx>0){b.vx*=-1;rebota=true}if(b.y<rb&&b.vy<0||b.y>H-rb&&b.vy>0){b.vy*=-1;rebota=true}
+   if(rebota&&presu>=1){libreI++;sonRebote(libreI%10)}}}   // libres: cada choque con el borde es una gotita de nota, como lluvia suave
  for(const t of trozos){t.t+=dt;t.r+=t.vr*dt;t.a+=t.va*dt}trozos=trozos.filter(t=>t.t<1.4);
  if(fin>=0&&T-fin>.6)window.__hudFin=true}
 function dibujar(){const lw=U*.016;cx.lineCap='round';

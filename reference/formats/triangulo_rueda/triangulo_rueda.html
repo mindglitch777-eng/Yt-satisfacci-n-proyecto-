@@ -62,14 +62,14 @@ function armarRampas(){const a=PEND();Rp=U*TAM();XL=W/2-U*.47;XR=W/2+U*.47;const
  for(let i=0;i<K;i++){const der=i%2===0,xs=der?XL:XR,d=[der?Math.cos(a):-Math.cos(a),Math.sin(a)],n=[der?Math.sin(a):-Math.sin(a),-Math.cos(a)];
   RAMPAS.push({p0:[xs,y],d,n,L,der});y+=baja+caida}}
 // figura: centro C, ángulo phi, lados n
-let C,phi,n,ramp,modo,piv,alfa,durPiv,tPiv,vel,om,T,acc,running=false,last=0,fin=-1,flash=0,pulso=0,colorI=0,parts=[],rodada=0;
+let C,phi,n,ramp,modo,piv,alfa,durPiv,tPiv,vel,om,T,acc,running=false,last=0,fin=-1,flash=0,pulso=0,colorI=0,parts=[],rodada=0,sigTic=0,tics=0;
 const ap=()=>n>=META?Rp:Rp*Math.cos(Math.PI/n);
 const proyT=(r,p)=>(p[0]-r.p0[0])*r.d[0]+(p[1]-r.p0[1])*r.d[1];
 const enRampa=(r,t)=>[r.p0[0]+r.d[0]*t,r.p0[1]+r.d[1]*t];
 function verts(){const v=[];for(let k=0;k<n&&k<720;k++){const a=phi+2*Math.PI*k/n;v.push([C[0]+Math.cos(a)*Rp,C[1]+Math.sin(a)*Rp])}return v}
 function apoyar(t){const r=RAMPAS[ramp];const p=enRampa(r,t);C=[p[0]+r.n[0]*ap(),p[1]+r.n[1]*ap()];phi=Math.atan2(-r.n[1],-r.n[0])-Math.PI/n}
 function sigLados(k){return Math.min(META,k<12?k+1:Math.round(k*1.25))}
-function reset(){armarRampas();n=LADOS0();ramp=0;apoyar(Rp*1.2);modo='quieto';tPiv=0;T=0;acc=0;fin=-1;flash=0;pulso=0;colorI=0;parts=[];golpes=0;vel=0;rodada=0;
+function reset(){armarRampas();n=LADOS0();ramp=0;apoyar(Rp*1.2);modo='quieto';tPiv=0;T=0;acc=0;fin=-1;flash=0;pulso=0;colorI=0;parts=[];golpes=0;vel=0;rodada=0;sigTic=0;tics=0;
  window.__hudMeta=META;window.__hudN=n}
 function golpe(fuerte){golpes++;const n0=n;n=sigLados(n);colorI++;pulso=1;sonGolpe(fuerte);
  const r=RAMPAS[ramp];apoyar(proyT(r,C));
@@ -80,13 +80,13 @@ function golpe(fuerte){golpes++;const n0=n;n=sigLados(n);colorI++;pulso=1;sonGol
 function empezarPivote(){const r=RAMPAS[ramp],v=verts();// la punta de adelante que toca la rampa
  let best=-1e9,bi=0;for(let i=0;i<v.length;i++){const dn=(v[i][0]-C[0])*r.n[0]+(v[i][1]-C[1])*r.n[1];if(dn<-ap()+1){const t=proyT(r,v[i]);if(t>best){best=t;bi=i}}}
  if(best>r.L){modo='cae';vel=[r.d[0]*U*.35,r.d[1]*U*.35];om=(r.der?1:-1)*3;return}
- piv=v[bi];alfa=0;const th=2*Math.PI/n;durPiv=.2+1.2*Math.sqrt(th/(2*Math.PI/3))*(T<1?1.2:1);tPiv=0;modo='pivota'}
+ piv=v[bi];alfa=0;const th=2*Math.PI/n;durPiv=.2+1.2*Math.sqrt(th/(2*Math.PI/3))*(T<1?1.05:1);tPiv=0;modo='pivota'}
 function step(dt){T+=dt;const r=RAMPAS[ramp];
- if(modo==='quieto'){if(T>.5)empezarPivote()}
+ if(modo==='quieto'){if(T<dt*1.5){sonGolpe(true);pulso=1}if(T>.12)empezarPivote()}   // arranca con un golpe que suena: nada de silencio al principio
  else if(modo==='pivota'){tPiv+=dt;const th=2*Math.PI/n,s=r.der?1:-1;const u=Math.min(1,tPiv/durPiv),obj=th*u*u;   // acelera al caer, como un vuelco de verdad
   const da=(obj-alfa)*s;const c=Math.cos(da),sn=Math.sin(da),dx=C[0]-piv[0],dy=C[1]-piv[1];C=[piv[0]+dx*c-dy*sn,piv[1]+dx*sn+dy*c];phi+=da;alfa=obj;
   if(u>=1){golpe(false);if(n<META)empezarPivote();else modo='rueda'}}
- else if(modo==='rueda'){vel+=U*1.4*Math.sin(PEND())*dt+U*.25*dt;const t=proyT(r,C)+vel*dt;const s=r.der?1:-1;phi+=s*vel*dt/Rp;rodada+=vel*dt;
+ else if(modo==='rueda'){vel+=U*1.4*Math.sin(PEND())*dt+U*.25*dt;const t=proyT(r,C)+vel*dt;const s=r.der?1:-1;phi+=s*vel*dt/Rp;rodada+=vel*dt;vel=Math.min(vel,U*2.4);if(rodada>=sigTic){sigTic=rodada+2*Math.PI*Rp;tics++;tono(nota(10+tics%10),.1,.45,'sine');tono(170,.12,.08,'sine',90)}   // cada vuelta de la rueda, una nota suave
   if(t>r.L+Rp*.3){modo='cae';vel=[r.d[0]*vel,r.d[1]*vel];om=s*3*U/Rp*.3}else{const p=enRampa(r,t);C=[p[0]+r.n[0]*Rp,p[1]+r.n[1]*Rp]}}
  else if(modo==='cae'){vel[1]+=U*2.6*dt;C=[C[0]+vel[0]*dt,C[1]+vel[1]*dt];phi+=om*dt;
   const sig=RAMPAS[ramp+1];
@@ -94,7 +94,7 @@ function step(dt){T+=dt;const r=RAMPAS[ramp];
    if(t>-Rp&&t<sig.L&&dn<=ap()){ramp++;const tt=Math.max(Rp,t);
     if(n>=META){const v=Math.hypot(vel[0],vel[1]);modo='rueda';vel=v*.7;const p=enRampa(sig,tt);C=[p[0]+sig.n[0]*Rp,p[1]+sig.n[1]*Rp];sonGolpe(true)}
     else{apoyar(tt);golpe(true);modo='quieto2';tPiv=0}}}
-  else if(C[1]>H+Rp*2){modo='fuera'}}
+  else if(C[1]>H+Rp*2){if(fin>=0){ramp=-1;const r0=RAMPAS[0],p=enRampa(r0,Rp*2);C=[p[0]+r0.n[0]*(Rp+U*.35),p[1]+r0.n[1]*(Rp+U*.35)];vel=[0,0];om=0}else modo='fuera'}}   // la rueda vuelve a entrar por arriba: loop, nunca queda la pantalla vacía
  else if(modo==='quieto2'){tPiv+=dt;if(tPiv>.12){if(n<META)empezarPivote();else modo='rueda'}}
  for(const p of parts){p.t+=dt;p.vy+=U*2.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt}parts=parts.filter(p=>p.t<1.2);
  pulso=Math.max(0,pulso-dt*5);window.__hudN=n;if(fin>=0)window.__hudFin=true}
