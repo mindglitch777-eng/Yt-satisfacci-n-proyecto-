@@ -61,7 +61,7 @@ def main():
         for i in range(0, len(ids), 50):
             r = get("videos", part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50]))
             for v in r.get("items", []):
-                if dur_s(v["contentDetails"]["duration"]) > 180: continue
+                if dur_s(v.get("contentDetails", {}).get("duration")) > 180: continue
                 pub = dt.datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
                 edad = max((ahora - pub).days, 1); vis = int(v["statistics"].get("viewCount", 0))
                 videos.append({"id": v["id"], "titulo": v["snippet"]["title"], "canal": nombre, "subs": subs,
