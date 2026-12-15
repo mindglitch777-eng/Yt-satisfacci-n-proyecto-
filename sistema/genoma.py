@@ -178,6 +178,24 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
         cands.append((min((distancia(g, r) for r in mismo), default=1.0), g))
     if not cands:
         raise RuntimeError(f"no se pudo armar un genoma de {formato}" + (" (todo en lista negra)" if descartes["negra"] else ""))
+    # Regla 15/12 (anti-repetición real): nunca la misma combinación de página + color + cámara que en los últimos
+    # `ventana_exacta` videos del formato, y contra el video anterior del formato tiene que cambiar al menos la mitad
+    # de sus genes de página (color, cantidad, tamaño de bolitas, ritmo, piezas…).
+    ventana = [r for r in recientes if clave(r, "formato") == formato]
+    hist_f = [h.get("genoma", h) for h in hist if clave(h.get("genoma", h), "formato") == formato]
+    exactas = {firma(r) for r in (hist_f + ventana)[-ar.get("ventana_exacta", 40):]}
+    previo = (hist_f + ventana)[-1] if (hist_f + ventana) else None
+    for _, g in cands:
+        g["_nueva"] = firma(g) not in exactas
+        g["_cambia"] = previo is None or _frac(_sin_hud(g.get("pagina")), _sin_hud(previo.get("pagina"))) >= ar.get("cambio_minimo_pagina", .5) \
+            or len(_sin_hud(g.get("pagina"))) < 2
+    for marca, aviso in (("_nueva", "repite una combinación ya publicada"), ("_cambia", "cambia menos de la mitad de sus genes de página")):
+        if any(g[marca] for _, g in cands):
+            cands = [(d, g) for d, g in cands if g[marca]]
+        else:
+            avisos.append(f"anti-repetición: todo candidato de {formato} {aviso}; sumale genes de página")
+    for _, g in cands:
+        g.pop("_nueva", None); g.pop("_cambia", None)
     if any(g["_paleta_ok"] for _, g in cands):                  # D2: paleta a ≥ 60° de los últimos 5 del formato
         cands = [(d, g) for d, g in cands if g["_paleta_ok"]]
     elif catalogo()[formato].get("tono_ok"):
@@ -200,6 +218,15 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     if rng.random() < cfg["exploracion"]:
         return rng.choice(validos), avisos
     return max(validos, key=lambda g: puntaje(g, pesos, rng) + (0.5 if g.get("ganadora") else 0)), avisos
+
+
+def _sin_hud(p):
+    return {k: v for k, v in (p or {}).items() if k not in NO_GEN_PAGINA}
+
+
+def firma(g):
+    """Lo que se ve de un video (sin la semilla): genes de página, color y cámara. Dos videos con la misma firma se ven iguales."""
+    return "|".join((clave(g, "pagina"), str(g.get("tono") or 0), clave(g, "camara")))
 
 
 def combinacion(g):

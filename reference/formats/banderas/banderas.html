@@ -23,6 +23,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <body>
 <canvas id="c"></canvas>
 <script src="../../../assets/famosos/indice.js"></script>
+<script src="../_comun/variacion.js"></script>
 <div id="panel">
  <h1 style="margin:0">¿Qué bandera sobrevive?</h1>
  <label>Grupo <select id="grupo"><option>sudamerica</option><option>latam</option><option>europa</option><option>mundo</option><option>brainrot</option><option>famosos_futbol</option><option>famosos_musica</option><option>famosos_internet</option><option>famosos_nba</option><option>famosos_actores</option></select></label>
@@ -153,7 +154,7 @@ function triunfo(){if(ganador&&MOTIVOS[ganador.code])motivo(ganador.code,.4);bud
 // · El último que queda gana y sigue rebotando con sus abanicos hasta el final. Sin textos aparte del gancho, contador y final.
 // La grabación dura 42 s; la fábrica pide ≤ 33 s, así que se elige la semilla (simulación previa idéntica) que deja
 // la 1.ª caída entre 3,5 y 8 s y el ganador entre 24 y 28,5 s.
-const DT=1/120,LINEAS=20,ANCHO=.55,R0=.55;   // abanicos angostos y ralos como la grabación
+const DT=1/120,LINEAS=Math.round(VAR.num(GEN.lineas,20,12,28)),ANCHO=VAR.num(GEN.ancho,.55,.4,.7),R0=.55;   // abanicos angostos y ralos como la grabación
 let W,H,U,CX,CY,R,RD,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
  U=Math.min(W,H*9/16);CX=W/2;CY=H*.5;R=U*.43;RD=R*(GRANDE()?.12:.068)}

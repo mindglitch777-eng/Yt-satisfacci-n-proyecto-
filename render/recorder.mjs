@@ -64,6 +64,34 @@ const init = `(() => {
     const c = new OfflineAudioContext(2, Math.ceil(${SR} * (${DUR} + 3)), ${SR});
     Object.defineProperty(c, 'currentTime', { get: () => window.__atime });
     c.resume = () => Promise.resolve(); c.suspend = () => Promise.resolve();
+    // Bus de sonido común (toda la fábrica): lo que la página manda a "destination" pasa antes por
+    // un filtro suave (menos agudos y siseo), un compresor tranquilo y una sala corta. Así ningún formato
+    // suena áspero o ruidoso aunque su página use ruido o dientes de sierra.
+    const real = c.destination, B = (window.__BUS || {});
+    const ent = c.createGain();
+    const hs = c.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 4500; hs.gain.value = B.agudos ?? -7;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = B.corte ?? 7500; lp.Q.value = .5;
+    const lc = c.createBiquadFilter(); lc.type = 'highpass'; lc.frequency.value = 45;
+    const co = c.createDynamicsCompressor(); co.threshold.value = -20; co.knee.value = 18; co.ratio.value = 3; co.attack.value = .006; co.release.value = .22;
+    const sala = c.createConvolver(), len = Math.round(c.sampleRate * 1.1), ir = c.createBuffer(2, len, c.sampleRate);
+    let z = 12345; const r = () => (z = (z * 16807) % 2147483647) / 2147483647 * 2 - 1;      // sala fija (no depende de la semilla)
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let y = 0; for (let i = 0; i < len; i++) { y = y * .6 + r() * .4; d[i] = y * Math.pow(1 - i / len, 3.2); } }
+    sala.buffer = ir;
+    const seco = c.createGain(), mojado = c.createGain(); mojado.gain.value = B.sala ?? .14;
+    ent.connect(lc); lc.connect(hs); hs.connect(lp); lp.connect(co); co.connect(seco); seco.connect(real); co.connect(sala); sala.connect(mojado); mojado.connect(real);
+    Object.defineProperty(c, 'destination', { get: () => ent });
+    // Tope de voces: más de VOCES sonidos que arrancan en la misma ventana de 25 ms se callan (miles de choques
+    // suenan a lluvia, no a ruido saturado). Los que se callan arrancan y paran en el acto, sin error en la página.
+    const VOCES = B.voces ?? 12, cupo = new Map();
+    for (const P of [AudioScheduledSourceNode.prototype]) {
+      const st = P.start, sp = P.stop;
+      P.start = function (w = 0, ...a) {
+        if (this.context === c) { const k = Math.round((w || c.currentTime) / .025), n = (cupo.get(k) || 0) + 1; cupo.set(k, n);
+          if (n > VOCES) { this.__mudo = true; st.call(this, w, ...a); return sp.call(this, w); } }
+        return st.call(this, w, ...a);
+      };
+      P.stop = function (...a) { if (this.__mudo) return; return sp.apply(this, a); };
+    }
     return (window.__ac = c);
   }
   window.AudioContext = window.webkitAudioContext = VAC;

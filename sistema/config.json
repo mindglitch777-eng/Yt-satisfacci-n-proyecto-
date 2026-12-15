@@ -19,7 +19,9 @@
   "intentos": 60,
   "equilibrio": 2,
   "ventana_formato": 4,
-  "dias_entre_mismo_formato": 3
+  "dias_entre_mismo_formato": 3,
+  "ventana_exacta": 40,
+  "cambio_minimo_pagina": 0.5
  },
  "exploracion": 0.1,
  "tonos": [

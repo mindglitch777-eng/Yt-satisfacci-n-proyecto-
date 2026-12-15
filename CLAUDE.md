@@ -64,6 +64,9 @@ color battle (4 colores, ¿cuál gana?), hexágono con zonas x10/x20/split, pren
 - Voces brainrot ("tung tung tung sahur", "tralalero tralala", "ballerina cappuccina") sintetizadas por nosotros
   (espeak-ng + procesado), nunca el audio original de los memes.
 - Master: compresor, normalizado a -14 LUFS (estándar YouTube).
+- **Sonido suave (usuario, 15/12/2026):** satisfactorio y no ruidoso. Nada de ráfagas de ruido blanco ni sierras agudas como base:
+  tonos (seno, campanita, canica, golpe grave). `render/recorder.mjs` pasa todo por un bus común (menos agudos y siseo, compresor
+  tranquilo, sala corta, tope de 12 voces cada 25 ms). Medir con el centroide y la planitud espectral contra la grabación original.
 
 ## Reglas de viralidad (en el código, no a mano)
 - **Hook en el frame 1**: pregunta grande + algo ya en movimiento. Nada de intro.
@@ -81,6 +84,13 @@ Ser producción masiva con plantilla es el mayor riesgo para entrar al YPP. Para
 - Publicar 2 o 3 por día, no 20.
 
 ## Anti-repetición
+- **REGLA PERMANENTE (usuario, 15/12/2026): ningún video igual a otro.** Todo formato nuevo (y los viejos a medida que se
+  pasen) declara en `genes_pagina` al menos 3 ejes reales con 2+ valores cada uno: color (`paleta`, de
+  `reference/formats/_comun/variacion.js`), cantidad (`meta`, base, piezas…) y lógica (tamaño o cantidad de bolitas, ritmo, giro,
+  ancho…), con 24+ combinaciones, y la página los lee de `window.__GENOME`. Lo controla `tests/test_regla_variacion.py`
+  (la lista PENDIENTES solo achica). La fábrica (`sistema/genoma.py`) nunca repite la misma firma visual
+  (página + color + cámara) en los últimos `ventana_exacta` videos del formato y, contra el anterior, cambia al menos la mitad de
+  sus genes de página (`cambio_minimo_pagina`).
 Genoma = formato, fichas, poderes, arena, máquina, paleta, cámara, timbre, escala musical, título y curva del Pacer.
 Distancia contra los últimos 50 publicados en `history.json`: si un genoma queda demasiado cerca, se descarta.
 `growth/` va pesando los genes según retención y suscriptores ganados (bandit simple).

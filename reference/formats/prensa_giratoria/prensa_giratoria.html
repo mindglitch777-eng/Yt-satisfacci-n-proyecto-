@@ -29,6 +29,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <button id="go" type="button">▶ Empezar</button>
 </div>
+<script src="../_comun/variacion.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -47,19 +48,19 @@ function noise(dur,f,vol,q=1){if(!ac)return;const t=ac.currentTime,n=Math.ceil(a
  const s=ac.createBufferSource(),bf=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;bf.type='bandpass';bf.frequency.value=f;bf.Q.value=q;g.gain.setValueAtTime(vol*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  s.connect(bf);bf.connect(g);g.connect(master);s.start(t)}
 // zumbido hidráulico: granos que se pisan cada 0,1 s; sube de tono cuando las placas se mueven
-function zumbido(mov){osc('sawtooth',62+mov*55,62+mov*60,.22,.07+.05*mov,320+mov*500,.04);noise(.2,230+mov*200,.025+.03*mov,1.2)}
+function zumbido(mov){osc('sawtooth',62+mov*55,62+mov*60,.22,.07+.05*mov,320+mov*500,.04);noise(.2,230+mov*200,.012+.016*mov,1.2)}
 const PENTA=[0,2,4,7,9];
-function sCrush(g){osc('sine',95,40,.55,.5,0,.003);noise(.25,420,.22,.8);osc('triangle',150,70,.2,.18)}
-function sPop(g){if(budget<=0)return;budget--;const k=(Math.random()*5)|0,f=392*Math.pow(2,(PENTA[k]+12*(g%3)*.5)/12);osc('triangle',f*1.5,f,.09,.1)}
+function sCrush(g){osc('sine',95,40,.55,.5,0,.003);noise(.2,380,.1,.8);osc('sine',150,70,.2,.16)}
+function sPop(g){if(budget<=0)return;budget--;const k=(Math.random()*5)|0,f=392*Math.pow(2,(PENTA[k]+12*(g%3)*.5)/12);osc('sine',f*1.4,f,.1,.09,0,.002)}
 // ---------- ritmo medido en la grabación (s) y conteo que llega a la meta ----------
 const C=[1.3,4.1,6.3,8.3,10.2,12.0,13.5,15.0,16.3,17.5,18.7,19.7,20.7,21.6,22.5,23.4,24.3,25.1,25.9,26.7,27.5,28.3];
 const OBJ=[3,10,30,100,250,450,700,1000,1300,1700,2100,2500,2900,3300,3700,4100,4550,5000];
-const VIS=1500;   // bolas visibles: con la caja llena (como en la grabación, hacia el seg 16) el contador sigue sumando
-const COLS=['#e53935','#34d399','#ec4899','#7c3aed','#f59e0b','#22d3ee','#a3e635','#f97316','#14b8a6','#3b82f6','#eab308','#d946ef','#10b981','#ef4444','#6366f1','#84cc16','#06b6d4','#f43f5e'];
+const VIS=1500,PASO=Math.PI/180*VAR.num(GEN.paso,45,30,90);   // bolas visibles: con la caja llena (como en la grabación, hacia el seg 16) el contador sigue sumando
+const COLS=VAR.paleta(GEN.paleta,null)||['#e53935','#34d399','#ec4899','#7c3aed','#f59e0b','#22d3ee','#a3e635','#f97316','#14b8a6','#3b82f6','#eab308','#d946ef','#10b981','#ef4444','#6366f1','#84cc16','#06b6d4','#f43f5e'];
 // ---------- geometría ----------
 let W,H,U,R,CX,CY,r0,PT,L,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);R=U*.4;CX=W/2;CY=H*.52;r0=R*Math.sqrt(.74/VIS);PT=R*.05;L=R*.62}
+ U=Math.min(W,H*9/16);R=U*.4;CX=W/2;CY=H*.52;r0=R*Math.sqrt(.74/VIS)*VAR.num(GEN.bola,1,.8,1);PT=R*.05;L=R*.62}
 addEventListener('resize',()=>{if(!running)resize()});
 const DT=1/120;
 let T=0,acc=0,running=false,last=0,balls=[],count=1,gen=0,ci=0,full=-1,flash=0,humN=-1,fxs=[];
@@ -69,7 +70,7 @@ function prev(i){return i>0?C[i-1]:0}
 function dist(t){const dCl=r0*.7,i=C.findIndex(c=>c>=t);if(i<0)return R*.74;const p=prev(i),g=C[i]-p,dOp=i===0?R*.52:R*.74;
  const od=i===0?0:Math.min(.55,.35*g),cd=Math.min(.6,.42*g);
  if(t<p+od)return dCl+(dOp-dCl)*eo((t-p)/od);if(t>C[i]-cd)return dOp-(dOp-dCl)*eio((t-(C[i]-cd))/cd);return dOp}
-function ang(t){let n=0;while(n<C.length&&C[n]<=t)n++;if(n===0)return 0;const p=C[n-1],g=(n<C.length?C[n]:p+1)-p;return Math.PI/4*((n-1)+eo((t-p)/Math.min(1.2,g*.7)))}
+function ang(t){let n=0;while(n<C.length&&C[n]<=t)n++;if(n===0)return 0;const p=C[n-1],g=(n<C.length?C[n]:p+1)-p;return PASO*((n-1)+eo((t-p)/Math.min(1.2,g*.7)))}
 function loc(x,y,th){const dx=x-CX,dy=y-CY,c=Math.cos(th),s=Math.sin(th);return[dx*c+dy*s,-dx*s+dy*c]}   // u a lo largo de la placa, v hacia el pistón
 function glob(u,v,th){const c=Math.cos(th),s=Math.sin(th);return[CX+u*c-v*s,CY+u*s+v*c]}
 function newBall(x,y,vx,vy,g){balls.push({x,y,vx,vy,g,r:r0*(.92+.16*rnd()),sq:0})}

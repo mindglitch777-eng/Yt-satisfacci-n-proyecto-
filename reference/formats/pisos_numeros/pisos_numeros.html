@@ -27,6 +27,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <button id="go" type="button">▶ Empezar</button>
 </div>
+<script src="../_comun/variacion.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -36,20 +37,22 @@ let ac,master,budget=0,hum=null;
 function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
  const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp)}
 const V=()=>+$('vol').value;
-function blip(f,vol){if(!ac||budget<=0)return;budget--;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
- o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.002);
- g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(master);o.start(t);o.stop(t+.11)}
+function blip(f,vol){if(!ac||budget<=0)return;budget--;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+ o.frequency.setValueAtTime(f*1.04,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.003);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.14)}
 function boom(k){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(170-k*6,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);
  g.gain.setValueAtTime(.8*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5);
  const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);
- n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2400+k*300;const gn=ac.createGain();gn.gain.value=.5*V();n.connect(f);f.connect(gn);gn.connect(master);n.start(t)}
-function zumbido(){if(!ac)return;const t=ac.currentTime;for(const[f,v] of[[55,.5],[110,.25],[165.4,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;
- const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(300,t);lp.frequency.linearRampToValueAtTime(1400,t+1.2);
+ n.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=520+k*40;const gn=ac.createGain();gn.gain.value=.22*V();n.connect(f);f.connect(gn);gn.connect(master);n.start(t);const fb=330*Math.pow(2,(12*Math.floor(k/5)+[0,2,4,7,9][k%5])/12);for(const[m,v] of[[1,.16],[2,.05]]){const ob=ac.createOscillator(),gb=ac.createGain();ob.frequency.value=fb*m;gb.gain.setValueAtTime(v*V(),t);gb.gain.exponentialRampToValueAtTime(.0001,t+.8);ob.connect(gb);gb.connect(master);ob.start(t);ob.stop(t+.85)}}
+function zumbido(){if(!ac)return;const t=ac.currentTime;for(const[f,v] of[[55,.5],[110,.25],[165.4,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(250,t);lp.frequency.linearRampToValueAtTime(650,t+1.2);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*V()*.5,t+.25);g.gain.linearRampToValueAtTime(0,t+2.6);o.connect(lp);lp.connect(g);g.connect(master);o.start(t);o.stop(t+2.7)}}
 // ---------- pisos y línea de tiempo ----------
 const BASE=()=>Math.max(3,Math.min(5,parseInt(GEN.base||$('base').value)||3));
 const NPISOS=()=>({3:11,4:9,5:8})[BASE()];
-const RAINBOW=['#FF2D3C','#FF6A1A','#FFB21A','#E8E11E','#9BE21E','#2BD65A','#1ED6B0','#1EC8F0','#2D7BFF','#6A4BFF','#A83CF0'];
+const RAINBOW0=['#FF2D3C','#FF6A1A','#FFB21A','#E8E11E','#9BE21E','#2BD65A','#1ED6B0','#1EC8F0','#2D7BFF','#6A4BFF','#A83CF0'];
+const RAINBOW=GEN.paleta&&VAR.PALETAS[GEN.paleta]?VAR.reparto(VAR.PALETAS[GEN.paleta],11):RAINBOW0;
+const BOLA=({rosa:['#FF3FA8','#7a0f45'],blanca:['#f4f4f4','#5a5a5a'],oro:['#FFC83C','#6b4a00'],cian:['#3FE0FF','#0b4a5a'],verde:['#4DFF8C','#0c5a2a']})[GEN.bola]||['#FF3FA8','#7a0f45'];
 // piso que se rompe → segundo, medido en la grabación original cuadro por cuadro (11 pisos, ~1,5 s por piso)
 const REF_T=[[0,0],[1,2.0],[2,5.5],[3,7.0],[4,8.8],[5,9.8],[6,11.2],[7,12.3],[8,13.9],[9,15.5],[10,17.0],[11,19.2]];
 function tRompe(k){const N=NPISOS(),x=k*11/N;for(let i=1;i<REF_T.length;i++)if(x<=REF_T[i][0]){const[a,ta]=REF_T[i-1],[b,tb]=REF_T[i];return ta+(tb-ta)*(x-a)/(b-a)}return 19.2}
@@ -72,7 +75,7 @@ function golpe(){const p=pisos[act];golpes.push(T);
  // daño por golpe: lo justo para que el piso caiga en su segundo de la referencia (ritmo medido, no azar)
  const per=golpes.length>1?Math.max(.06,golpes[golpes.length-1]-golpes[golpes.length-2]):.35,quedan=Math.max(1,Math.floor((tRompe(act+1)-T)/per)+1);
  const dmg=Math.max(1,Math.ceil(p.rest/quedan));p.rest=Math.max(0,p.rest-dmg);p.shake=1;
- blip(700*Math.pow(2,act/6)*(1+(1-p.rest/p.v)*.25),.16);
+ blip(330*Math.pow(2,(12*Math.floor(act/5)+[0,2,4,7,9][act%5])/12)*(1+(1-p.rest/p.v)*.12),.14);   // golpe tipo canica: sube por la escala pentatónica, sin chirrido
  if(p.rest<=0)romper()}
 function romper(){const p=pisos[act],y=topPiso(act);boom(act);flash=1;
  for(let i=0;i<70;i++){const a=-Math.PI*Math.random(),sp=H*(.08+Math.random()*.35);
@@ -115,8 +118,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  for(const s of shards){cx.globalAlpha=Math.min(1,s.l);cx.fillStyle=s.col;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}cx.globalAlpha=1;
  if(flash>0){cx.globalAlpha=flash*.25;cx.fillStyle='#fff';cx.fillRect(BX,BT,BW,BB-BT);cx.globalAlpha=1;flash=Math.max(0,flash-dt*5)}
  // bola rosa neón con estela
- if(fin<0){const b=ball;cx.globalAlpha=.25;cx.fillStyle='#FF3FA8';cx.beginPath();cx.arc(b.x,b.y,BR*1.9,0,6.283);cx.fill();cx.globalAlpha=1;
-  cx.fillStyle='#FF3FA8';cx.beginPath();cx.arc(b.x,b.y,BR,0,6.283);cx.fill();cx.fillStyle='#7a0f45';cx.beginPath();cx.arc(b.x,b.y,BR*.55,0,6.283);cx.fill()}
+ if(fin<0){const b=ball;cx.globalAlpha=.25;cx.fillStyle=BOLA[0];cx.beginPath();cx.arc(b.x,b.y,BR*1.9,0,6.283);cx.fill();cx.globalAlpha=1;
+  cx.fillStyle=BOLA[0];cx.beginPath();cx.arc(b.x,b.y,BR,0,6.283);cx.fill();cx.fillStyle=BOLA[1];cx.beginPath();cx.arc(b.x,b.y,BR*.55,0,6.283);cx.fill()}
  // borde neón doble
  cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=U*.012;cx.strokeRect(BX,BT,BW,BB-BT);cx.strokeStyle='#fff';cx.lineWidth=U*.004;cx.strokeRect(BX,BT,BW,BB-BT);
  window.__hudMeta=pisos.length;window.__hudN=act;if(fin>=0)window.__hudFin=true;

@@ -71,3 +71,19 @@ def test_camara_filtros():
     z = camara.zoom_expr("pulso", ev, 25)
     assert z.count("exp(") == 2                    # 1.0 y 1.2 están pegados: un solo golpe
     assert camara.zoom_expr("pulso", [], 25) is None
+
+
+def test_regla_ningun_video_igual():
+    """Regla 15/12: nunca la misma firma visual (página + color + cámara) en la ventana, y contra el video anterior
+    del formato cambia al menos la mitad de sus genes de página."""
+    poner_catalogo({"prensa": formato("prensa", genes_pagina={"paleta": ["a", "b", "c", "d"], "meta": ["1", "2", "3"],
+                                                              "bola": ["x", "y"]})})
+    rng, cfg, hist = random.Random(3), config(), []
+    for _ in range(35):
+        g, _ = G.elegir(hist, [], rng, cfg)
+        hist.append({"genoma": g})
+    gs = [h["genoma"] for h in hist]
+    firmas = [G.firma(g) for g in gs]
+    assert len(set(firmas)) == len(firmas)
+    for a, b in zip(gs, gs[1:]):
+        assert G._frac(G._sin_hud(a["pagina"]), G._sin_hud(b["pagina"])) >= .5

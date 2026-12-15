@@ -201,12 +201,7 @@
    "y2": 0.14,
    "yc": 0.775
   },
-  "genes_pagina": {
-   "meta": [
-    800,
-    650
-   ]
-  }
+  "genes_pagina": {"meta": [500, 650, 800, 1000, 1200], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "vuelta": ["1.5", "1.6", "1.7"], "bola": ["0.8", "0.9", "1"], "hoja": ["cian", "oro", "rojo", "verde", "violeta"]}
  },
  "tijera_ritmo": {
   "estado": "activo",
@@ -492,12 +487,7 @@
    "part"
   ],
   "tono_ok": true,
-  "genes_pagina": {
-   "meta": [
-    300,
-    500
-   ]
-  },
+  "genes_pagina": {"meta": [200, 300, 400, 500], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "bola": ["0.85", "1"]},
   "viral": {
    "ref": "rwWCg6b863Q",
    "timeline": {
@@ -555,13 +545,7 @@
    "break"
   ],
   "tono_ok": false,
-  "genes_pagina": {
-   "base": [
-    "3",
-    "4",
-    "5"
-   ]
-  },
+  "genes_pagina": {"base": ["3", "4", "5"], "paleta": ["arcoiris", "atardecer", "neon", "hielo", "caramelo", "fuego", "oceano"], "bola": ["rosa", "blanca", "oro", "cian", "verde"]},
   "viral": {
    "ref": "6TUsg6RNO6c",
    "timeline": {
@@ -736,16 +720,7 @@
    "satisfying"
   ],
   "tono_ok": false,
-  "genes_pagina": {
-   "meta": [
-    5000,
-    3000
-   ],
-   "ton": [
-    "100",
-    "1000"
-   ]
-  },
+  "genes_pagina": {"meta": [3000, 5000, 7000], "ton": ["100", "1000"], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "bola": ["0.85", "1"], "paso": ["45", "60", "90"]},
   "viral": {
    "ref": "grab_prensa_giratoria",
    "timeline": {
@@ -793,19 +768,7 @@
    "satisfying"
   ],
   "tono_ok": false,
-  "genes_pagina": {
-   "grupo": [
-    "sudamerica",
-    "europa",
-    "mundo",
-    "latam"
-   ],
-   "n": [
-    "6",
-    "4",
-    "8"
-   ]
-  },
+  "genes_pagina": {"grupo": ["sudamerica", "europa", "mundo", "latam"], "n": ["6", "4", "8"], "lineas": ["14", "20", "26"], "ancho": ["0.45", "0.55", "0.65"]},
   "viral": {
    "ref": "RnLN12A-bP4",
    "timeline": {
@@ -1167,16 +1130,7 @@
    "who wins"
   ],
   "tono_ok": false,
-  "genes_pagina": {
-   "grupo": [
-    "brainrot"
-   ],
-   "n": [
-    "6",
-    "4",
-    "8"
-   ]
-  },
+  "genes_pagina": {"grupo": ["brainrot"], "n": ["6", "4", "8"], "lineas": ["14", "20", "26"], "ancho": ["0.45", "0.55", "0.65"]},
   "viral": {
    "ref": "RnLN12A-bP4",
    "timeline": {
@@ -1231,20 +1185,7 @@
    "satisfying"
   ],
   "tono_ok": false,
-  "genes_pagina": {
-   "grupo": [
-    "famosos_futbol",
-    "famosos_musica",
-    "famosos_internet",
-    "famosos_nba",
-    "famosos_actores"
-   ],
-   "n": [
-    "6",
-    "4",
-    "8"
-   ]
-  },
+  "genes_pagina": {"grupo": ["famosos_futbol", "famosos_musica", "famosos_internet", "famosos_nba", "famosos_actores"], "n": ["6", "4", "8"], "lineas": ["14", "20", "26"], "ancho": ["0.45", "0.55", "0.65"]},
   "viral": {
    "ref": "RnLN12A-bP4",
    "timeline": {
