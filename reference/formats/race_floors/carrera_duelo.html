@@ -38,7 +38,7 @@ small{color:var(--muted)}
  <h1>Carrera <b>1 vs multitud</b></h1>
  <p class="hint">Segunda versión de la carrera por pisos, con la variante de 2 columnas anotada en MEDIDAS.md ("1 ball vs 10,000 balls", 16 pisos, ×3 contra ×12). La multitud baja rápido y se traba en el último piso; la bola sola toca una melodía de dominio público (cada golpe es la nota siguiente) y gana en el último instante. Cambian solos: tamaño de la multitud, multiplicador de la bola, pisos, colores y melodía.</p>
  <label>Título <input type="text" id="t1" value=""></label>
- <label>Subtítulo <input type="text" id="t2" value="WHO REACHES THE BOTTOM FIRST?"></label>
+ <label>Subtítulo <input type="text" id="t2" value=""></label>
  <label>Volumen <span id="vVol">0.80</span><input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <button id="go" type="button">▶ Empezar</button>
 </div></div>
@@ -131,7 +131,8 @@ function breakFloor(c,i){sBreak(i,c.floor);if(!quiet&&window.__ev)__ev('evento',
  if(want>c.balls.length)spawn(c,want-c.balls.length,false);
  for(const b of c.balls)if(c.d.n0>1||c.count>1)b.r=c.w*.012;
  if(c.floor>FLOORS){c.done=true;return}c.rem=HP(c.floor);c.ts=T}
-function step(){T+=DT;if(!slowOn&&T>=SLOW){slowOn=true;sSlow()}
+function step(){T+=DT;if(ended&&T-ultNota>=.8){notaSig(.24);const c=C[RI];for(let k=0;k<24;k++)confetti.push({x:c.x+c.w/2,y:c.top+c.h*.92,vx:(Math.random()-.5)*U*1.4,vy:-U*(.5+Math.random()*1.1),c:COLS[RI].col,l:3})}
+ if(!slowOn&&T>=SLOW){slowOn=true;sSlow()}
  COLS.forEach((d,i)=>{const c=C[i];if(c.done||ended||(onlyRed&&i!==RI))return;const yb=lineY(c,Math.min(c.floor,FLOORS)),v=speed(c);let hits=0;
   for(const b of c.balls){const vb=c.count===1?v:v*b.s;b.x+=b.vx*vb*DT;b.y+=b.vy*vb*DT;
    if(b.x<c.x+b.r){b.x=c.x+b.r;b.vx=Math.abs(b.vx)}if(b.x>c.x+c.w-b.r){b.x=c.x+c.w-b.r;b.vx=-Math.abs(b.vx)}
@@ -164,7 +165,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  if(slowOn){const g=cx.createRadialGradient(W/2,H/2,U*.3,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(150,20,40,.45)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
  cx.save();cx.translate((Math.random()-.5)*shake*U*.012,(Math.random()-.5)*shake*U*.012);
  const c0=C[0],tp=c0.top;
- fit($('t1').value||('1 BALL VS '+fmt(RET)+' BALLS'),W/2,tp-U*.30,U*.072,'#fff',U*.95);fit($('t2').value,W/2,tp-U*.245,U*.038,'#fff',U*.9,800);
+ fit($('t1').value,W/2,tp-U*.30,U*.072,'#fff',U*.95);fit($('t2').value,W/2,tp-U*.245,U*.038,'#fff',U*.9,800);
  let lead=0;C.forEach((c,i)=>{if(c.floor>C[lead].floor)lead=i});
  C.forEach((c,i)=>{const d=c.d,cxm=c.x+c.w/2;
   if(i===lead)txt('LEADER',cxm,tp-U*.165,U*.022,'#35f0dc',800);
