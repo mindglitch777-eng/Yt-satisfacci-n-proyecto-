@@ -1,0 +1,108 @@
+{
+ "seg": 31.0,
+ "fps": 60,
+ "frames": 1860,
+ "lufs": -13.8,
+ "true_peak_dbfs": -2.6,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/dos_bolas@a_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.2,
+  12.4,
+  18.6,
+  26.66,
+  30.9
+ ],
+ "brillo": [
+  10.0,
+  15.1,
+  21.4,
+  32.6,
+  51.8,
+  58.3
+ ],
+ "movimiento": [
+  0.54,
+  8.25,
+  17.55,
+  18.51,
+  11.46,
+  8.32
+ ],
+ "vara": {
+  "puntaje": 0.95,
+  "fallas": [
+   "relleno=39.1 (viral: -5.57–34.02)"
+  ],
+  "medidas": {
+   "dur": 31.0,
+   "mov_inicio": 0.39,
+   "eventos_seg": 6.06,
+   "escalada": 0.98,
+   "climax_rel": 0.82,
+   "hueco_max_s": 0.7,
+   "relleno": 39.1,
+   "variedad_ritmo": 0.81
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -19.8,
+  "db_ultimo_s": -19.7,
+  "hueco_mudo_s": 0.75
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "109967673792196d",
+  "06847979cf86b439",
+  "1797386ccd933131"
+ ],
+ "matiz": 58.4,
+ "matiz_fuerza": 0.31,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_dos_bolas.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "dos_bolas",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "melodia": "canon",
+   "paleta": "arcoiris",
+   "hilos": "todos",
+   "bolas": "2"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/dos_bolas@a.mp4",
+ "seg_grabando": 72.4,
+ "seg_total": 91.3,
+ "pico_crudo": 0.693
+}
