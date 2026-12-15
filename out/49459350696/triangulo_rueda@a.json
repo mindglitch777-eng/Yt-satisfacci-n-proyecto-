@@ -1,0 +1,104 @@
+{
+ "seg": 24.0,
+ "fps": 60,
+ "frames": 1440,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.9,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@a_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.8,
+  9.6,
+  14.4,
+  20.64,
+  23.9
+ ],
+ "brillo": [
+  14.7,
+  17.1,
+  16.7,
+  16.9,
+  13.6,
+  13.6
+ ],
+ "movimiento": [
+  0.02,
+  0.64,
+  0.93,
+  1.68,
+  0.0,
+  0.0
+ ],
+ "vara": {
+  "puntaje": 0.61,
+  "fallas": [
+   "mov_inicio=0.09 (viral: 0.34–∞)",
+   "hueco_max_s=3.0 (viral: 0–1.44)"
+  ],
+  "medidas": {
+   "dur": 24.0,
+   "mov_inicio": 0.09,
+   "eventos_seg": 1.17,
+   "escalada": 0.47,
+   "climax_rel": 0.69,
+   "hueco_max_s": 3.0,
+   "relleno": 5.5,
+   "variedad_ritmo": 0.99
+  },
+  "umbral": 0.79,
+  "ok": false
+ },
+ "sonido": {
+  "db_primer_s": -120.0,
+  "db_ultimo_s": -92.6,
+  "hueco_mudo_s": 2.5
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": false,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": false,
+  "suena_al_final": false,
+  "sin_bache_mudo": false,
+  "satisfactorio": true,
+  "ficha_completa": false,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true
+ },
+ "ok": false,
+ "huella": [
+  "1290c5ed6d2d78d2",
+  "13d065643b933a6e",
+  "55fc01817ebf1a03"
+ ],
+ "matiz": 351.5,
+ "matiz_fuerza": 0.436,
+ "notas_virales": [
+  "ficha incompleta: captura reference/virales/vXdSOTsCfm8.jpg"
+ ],
+ "genoma": {
+  "formato": "triangulo_rueda",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "lados_inicio": "3",
+   "pendiente": "suave",
+   "tam": "grande",
+   "paleta": "neon"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@a.mp4",
+ "seg_grabando": 26.7,
+ "seg_total": 35.3,
+ "pico_crudo": 0.778
+}
