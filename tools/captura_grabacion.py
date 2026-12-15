@@ -15,6 +15,6 @@ for f in [0.02,.25,.5,.75]:
     dr.rectangle([0,0,360,int(640*.12)],fill='black')          # barra de la app y avisos
     dr.rectangle([int(360*.86),int(640*.55),360,640],fill='black')  # iconos de me gusta / compartir
     pan.append(p)
-o=Image.new('RGB',(30+4*390,40+640+20),'white')
+o=Image.new('RGB',(30+4*390,40+640),'white')
 for i,p in enumerate(pan):o.paste(p,(30+i*390,40))
 o.save(out,quality=90);print(out,o.size,d)
