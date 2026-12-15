@@ -6,14 +6,11 @@
 <title>Versus de multiplicadores</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* Versus ×A vs ×B, rehecho cuadro por cuadro sobre la grabación del usuario (grab_versus_mult.mp4, ref gTFQ-HVPAGU).
-   Pantalla partida. En cada cámara hay una pila de líneas tensas atadas a las dos paredes. La bola cae con gravedad,
-   se hunde en la pila y arrastra tantas líneas como su poder: las líneas forman una V (abanico de hilos de pared a bola),
-   la bola baja rápido, el elástico la tira de a poco para arriba y las notas suben (pentatónica de La mayor); al cortarse
-   suena un golpe grave, cada mitad sale como látigo y queda colgando de su pared como cortina, la bola sale despedida
-   hacia arriba y el poder se multiplica (×4: 1, 4, 16 … 4096). La pila cambia de color en cada corte.
-   El ×5 va adelante casi todo el video, pero su último tirón tarda más: gana el ×4 (WINNER! amarillo, flash) y el ×5 queda 2ND.
-   Los tiempos salen de una simulación previa determinista que deja el ganador en ~20,8 s, como en la referencia. */
+/* Ficha F3 (reference/virales/FORMATOS_VIRALES.md · gTFQ-HVPAGU, 2M en 4 días, 24 s): pantalla partida en 2 cámaras.
+   1 bola por lado con gravedad; cada golpe a la pila de líneas borra "poder" líneas (que salen como rayos curvos) y
+   multiplica el poder (×4: 1→4→16…; ×5: 1→5→25…). Las dos pilas tienen las mismas líneas. El ×5 parece ganar (borra más
+   al principio), pero su pila baja más, la bola cae de más alto y rebota más lento: gana el ×4 con un último golpe enorme.
+   Todo sale de la física (altura del rebote fija, caída cada vez más larga), nada de azar. WINNER! amarillo / 2ND gris. */
 :root{color-scheme:dark}
 html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -34,109 +31,62 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 {
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
 const GEN=window.__GENOME||{};
-// ---------- audio: notas que suben mientras se tensan las líneas + golpe grave al cortarse ----------
-let ac,master;
+// ---------- audio ----------
+let ac,master,budget=0;
 function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
- const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp)}
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ac.destination);master=ac.createGain();master.connect(comp)}
 const V=()=>+$('vol').value;
-function osc(f,f2,vol,dur,type,pan,att=.004){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;o.type=type;
- o.frequency.setValueAtTime(f,t);if(f2!==f)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.8);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);
- if(p){p.pan.value=pan;g.connect(p);p.connect(master)}else g.connect(master);o.start(t);o.stop(t+dur+.03)}
-// La mayor pentatónica desde Mi4 (las notas que se escuchan en la referencia: 330, 440, 554, 659 … 2637)
-const PENTA=[329.6,370,440,493.9,554.4,659.3,740,880,987.8,1108.7,1318.5,1480,1760,1975.5,2217.5,2637];
-function nota(k,pan,vol=.11){const f=PENTA[Math.max(0,Math.min(PENTA.length-1,k))];osc(f,f,vol,.5,'triangle',pan);osc(f*2,f*2,vol*.3,.3,'sine',pan)}
-function golpe(pan,fuerza=1){osc(95,42,.55*fuerza,.5,'sine',pan,.003);osc(180,70,.18*fuerza,.18,'triangle',pan,.002)}
-function triunfo(){golpe(0,1.4);[987.8,1318.5,1975.5,2637].forEach((f,i)=>osc(f,f,.1-.015*i,2.2,'triangle',0,.01))}
+function tone(f,vol,dur,type='sine',pan=0){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(master)}else g.connect(master);o.start(t);o.stop(t+dur+.02)}
+function clack(lado,k=0){if(budget<=0)return;budget--;tone(1400+lado*260+k*90,.1+.025*k,.05,'square',lado?.5:-.5)}
+function hit(lado,k){const v=.12+.06*k;tone(220*Math.pow(2,k/5),v,.5,'triangle',lado?.5:-.5);tone(440*Math.pow(2,k/5),v*.45,.3,'sine',lado?.5:-.5)}
+function lluvia(lado,n){const m=Math.min(22,3+Math.round(Math.log2(n+1)*1.8));for(let i=0;i<m;i++)setTimeout(()=>{if(budget>0){budget--;tone(2200+Math.random()*1800,.05,.04,'triangle',lado?.5:-.5)}},i*22)}
+function fanfarria(){[0,4,7,12].forEach((s,i)=>setTimeout(()=>tone(523*Math.pow(2,s/12),.32,.7,'triangle'),i*90))}
 // ---------- reglas ----------
 const PAR=()=>String(GEN.par||$('par').value).split(',').map(Number);
-const EXP=.72,lineasDe=P=>Math.max(1,Math.round(Math.pow(P,EXP)));   // líneas que arrastra un golpe de poder P
-const COLS=['#C9A227','#D9741E','#C9352E','#C8206E','#A02DB8','#7C4BE6','#4C6FF0','#2C9FE0','#27B5B0','#2FA36A'];
-// ---------- geometría normalizada (y en altos de pantalla, x en anchos de cámara) ----------
-let Q=.75;const TOP=.27,BOT=.985,S0=TOP+(BOT-TOP)*.24,APEX=.305,BRn=.0085,G=2.4,DT=1/120,C0=.1,T_WIN=20.8;
-let W,H,U,CW,GAP,dpr;
+// líneas por pila = todo lo que borra el multiplicador chico hasta su golpe 8 (×4: 1+4+…+16384 = 21845)
+const LINEAS=()=>{const a=PAR()[0];let s=0,p=1;for(let i=0;i<8;i++){s+=p;p*=a}return s};
+const COLS=['#C9A227','#B07CF0','#8E5BEA','#3BC8D8','#2AA6E0','#E0457B','#FFD13B','#7BE05A'];
+// ---------- geometría ----------
+let W,H,U,CW,GAP,TOP,BOT,APEX,S0,BR,G,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);GAP=U*.025;CW=(U*.975-GAP)/2}
+ U=Math.min(W,H*9/16);GAP=U*.025;CW=(U*.975-GAP)/2;TOP=H*.27;BOT=H*.985;APEX=TOP+H*.04;S0=TOP+(BOT-TOP)*.36;BR=U*.018;G=H*.5}
 addEventListener('resize',()=>{if(!running)resize()});
-function colX(i){return (W-(CW*2+GAP))/2+i*(CW+GAP)}
-// ---------- una cámara: máquina de estados pura (sirve para la simulación previa y para el video) ----------
-function nuevoLado(m,i,N){return {m,i,N,B:0,P:1,shown:1,hits:0,fase:'vuela',x:i?.68:.32,vx:i?-.5:.5,y:APEX+.03,vy:-.75,push:null,done:-1,colgadas:[],tr:[],cortes:[]}}
-function avanzar(s,T,c1,ev){const dy=(BOT-S0)/s.N;
- if(s.fase==='vuela'){s.vy+=G*DT;s.y+=s.vy*DT;s.x+=s.vx*DT;const bx=BRn*H/CW||.03;
-  if(s.x<bx){s.x=bx;s.vx=Math.abs(s.vx)}if(s.x>1-bx){s.x=1-bx;s.vx=-Math.abs(s.vx)}
-  const ytop=S0+s.B*dy;
-  if(s.vy>0&&s.y>=ytop-BRn&&s.B<s.N){const n=Math.min(lineasDe(s.P),s.N-s.B);
-   s.push={n,t0:T,dp:C0+c1*Math.pow(n,Q),y0:ytop,D:Math.min(BOT-.09-ytop,n*dy*.85+.014),col:COLS[s.hits%COLS.length],nk:-1};s.fase='tira'}}
- else{const p=s.push,u=Math.min(1,(T-p.t0)/p.dp);
-  // se hunde rápido (8 % del tiempo) y el elástico lo va subiendo hasta que corta
-  const d=u<.08?1-Math.pow(1-u/.08,2):1-.38*Math.pow((u-.08)/.92,1.15);s.y=p.y0+p.D*d;if(p.x0===undefined)p.x0=s.x;s.x=p.x0+(.5-p.x0)*Math.min(1,u*2.5)*.6+Math.sin((T-p.t0)*2.1)*.07*Math.min(1,u*4);
-  if(ev){const pasos=Math.min(PENTA.length,3+Math.round(Math.log2(p.n+1)*1.9)),k=Math.min(pasos-1,Math.floor(u*pasos)),tick=Math.floor((T-p.t0)/.2);
-   if(k!==p.nk||tick!==p.tk){p.nk=k;p.tk=tick;ev('nota',s,k)}}
-  if(u>=1){s.B+=p.n;s.hits++;s.cortes.push(T);s.colgadas.push({col:p.col,y0:p.y0,n:p.n,dy,bx:s.x,by:s.y,t:T});
-   if(s.colgadas.length>9)s.colgadas.shift();
-   s.vy=-Math.sqrt(2*G*Math.max(.01,s.y-APEX));s.fase='vuela';s.push=null;
-   if(s.B>=s.N){s.done=T}else s.P*=s.m;
-   if(ev)ev('corte',s,p.n)}}}
-// simulación previa: busca líneas totales y tiempo de tirón para que el multiplicador chico gane cerca de T_WIN
-function simular(a,b,N,c1){const A=nuevoLado(a,0,N),B=nuevoLado(b,1,N);let T=0;const snaps=[];
- while(T<30){T+=DT;avanzar(A,T,c1);avanzar(B,T,c1);if(A.done>=0||B.done>=0)break}
- const gaA=A.done>=0?A.done:99,gbB=B.done>=0?B.done:99,w=gaA<=gbB?A:B,l=w===A?B:A,pen=w.cortes.length>1?w.cortes[w.cortes.length-2]:0;
- return {ga:gaA,gb:gbB,bTira:B.fase==='tira',Pa:A.P,tarde:(l.cortes[l.cortes.length-1]||0)>pen}}
-function elegir(a,b){let mejor=null;
- for(const q of [.75,.9,1,1.1,1.4,1.8,2.2])for(let N=200;N<=900;N+=6){Q=q;let lo=.003,hi=.3,r=null,c1=0;
-  for(let it=0;it<14;it++){c1=(lo+hi)/2;r=simular(a,b,N,c1);const t=Math.min(r.ga,r.gb);if(t>T_WIN)hi=c1;else lo=c1}
-  const t=Math.min(r.ga,r.gb);if(Math.abs(t-T_WIN)>.35)continue;
-  const sc=(r.ga<r.gb?0:10)+(r.bTira?0:6)+(r.tarde?8:0)+Math.abs(t-T_WIN)-.4*Math.log2(r.Pa);
-  if(!mejor||sc<mejor.sc)mejor={N,c1,q,sc}}
- Q=mejor?mejor.q:.75;
- return mejor||{N:500,c1:.11}}
-// ---------- estado del video ----------
-let T=0,acc=0,running=false,last=0,L=[],fin=-1,gan=-1,cfg,flash=0,loopT=-1;
-// resultados de elegir() ya calculados para los pares del catálogo (la búsqueda tarda ~12 s)
-const PRE={'4,5':{N:326,c1:.00711492919921875,q:1.4},'3,4':{N:572,c1:.00301812744140625,q:1.4},'2,3':{N:218,c1:.011465515136718748,q:1.4}};
-function reset(){const [a,b]=PAR();cfg=PRE[a+','+b]||elegir(a,b);Q=cfg.q;T=0;acc=0;fin=-1;gan=-1;flash=0;loopT=-1;L=[nuevoLado(a,0,cfg.N),nuevoLado(b,1,cfg.N)];nota(0,0,.08)}
-function evento(tipo,s,k){const pan=s.i?.55:-.55;
- if(tipo==='nota'){if(gan<0||s.i!==gan)nota(k,pan)}
- else{golpe(pan,Math.min(1.3,.75+.08*s.hits));
-  if(gan<0)s.shown=s.done>=0?s.shown:s.P;
-  if(window.__ev)window.__ev('evento',{que:'x'+s.m,lado:s.i,n:s.shown});
-  if(s.done>=0&&gan<0){gan=s.i;fin=T;flash=1;triunfo();if(window.__ev)window.__ev('climax',{lado:s.i})}}}
-function step(){T+=DT;for(const s of L){if(loopT>=0)continue;if(gan>=0&&s.i!==gan&&s.push)s.push.t0+=DT*.85;avanzar(s,T,cfg.c1,evento);s.tr.push([s.x,s.y]);if(s.tr.length>12)s.tr.shift()}
- if(fin>=0&&loopT<0&&T>fin+1.8){loopT=T;const [a,b]=PAR();const keep=L.map(s=>s.shown);L=[nuevoLado(a,0,cfg.N),nuevoLado(b,1,cfg.N)];L.forEach((s,i)=>s.shown=keep[i]);nota(0,0,.09)}}
+const DT=1/240;
+let T=0,acc=0,running=false,last=0,L=[],rays=[],fin=-1,gan=-1;
+function colX(i){const x0=(W-(CW*2+GAP))/2;return x0+i*(CW+GAP)}
+function topPila(s){return BOT-(s.rest/s.total)*(BOT-S0)}
+function reset(){const [a,b]=PAR(),tot=LINEAS();T=0;acc=0;fin=-1;gan=-1;rays=[];
+ L=[a,b].map((m,i)=>({m,i,total:tot,rest:tot,pow:1,shown:1,hits:0,vis:BOT-S0,ball:{x:colX(i)+CW*(i?.7:.3),y:APEX+(S0-APEX)*.45,vx:CW*(i?-1.35:1.35),vy:Math.sqrt(2*G*(S0-APEX)*.45)},done:-1}))}
+function golpe(s){if(fin>=0){clack(s.i);return}const quita=Math.min(s.rest,s.pow);s.rest-=quita;s.shown=s.pow;s.hits++;hit(s.i,s.hits);lluvia(s.i,quita);
+ const y=topPila(s),n=Math.min(70,6+Math.round(Math.sqrt(quita)*1.4)),col=COLS[Math.min(COLS.length-1,s.hits)];
+ const sp=Math.min(H*.25,(quita/s.total)*(BOT-S0)+H*.01);
+ for(let k=0;k<n;k++){const side=k%2?1:-1,ax=side<0?colX(s.i):colX(s.i)+CW;
+  rays.push({ax,ay:y+sp*(k/n),side:-side,len:CW*(.55+Math.random()*.45),age:-k*.012,col,l:2.4})}
+ if(window.__ev)window.__ev('evento',{que:'x'+s.m,lado:s.i,n:s.pow});
+ s.pow*=s.m;
+ if(s.rest<=0){s.done=T;if(gan<0){gan=s.i;fin=T;fanfarria()}}}
+function step(){T+=DT;
+ for(const s of L){const b=s.ball,x0=colX(s.i);
+  // con ganador las bolas siguen rebotando, pero ya no borran: la otra queda 2ND con su número
+  b.vy+=G*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;
+  if(b.x<x0+BR){b.x=x0+BR;b.vx=Math.abs(b.vx);clack(s.i,s.hits)}if(b.x>x0+CW-BR){b.x=x0+CW-BR;b.vx=-Math.abs(b.vx);clack(s.i,s.hits)}
+  const y=topPila(s);
+  if(b.y>y-BR&&b.vy>0){b.y=y-BR;b.vy=-Math.sqrt(2*G*Math.max(BR,y-BR-APEX));golpe(s)}}
+ for(const r of rays){r.age+=DT;r.l-=DT}
+ rays=rays.filter(r=>r.l>0)}
 // ---------- dibujo ----------
-const PX=(s,x)=>colX(s.i)+x*CW,PY=y=>y*H;
-function dibLado(s){const X0=colX(s.i),X1=X0+CW,dy=(BOT-S0)/s.N;
- cx.fillStyle='#0b0a12';cx.fillRect(X0,PY(TOP),CW,PY(BOT-TOP));
- const col=COLS[s.hits%COLS.length],p=s.push;
- const yFirme=p?p.y0+p.n*dy:S0+s.B*dy;                       // líneas que no tira nadie
- const fa=loopT>=0?Math.min(1,(T-loopT)/.5):1;
- if(yFirme<BOT){cx.globalAlpha=.2*fa;cx.fillStyle=col;cx.fillRect(X0,PY(yFirme),CW,PY(BOT-yFirme));
-  cx.globalAlpha=.85*fa;cx.strokeStyle=col;cx.lineWidth=1;const paso=Math.max(1,Math.round(.0026/dy));
-  cx.beginPath();for(let j=0;yFirme+j*dy<BOT;j+=paso){const y=PY(yFirme+j*dy)+.5;cx.moveTo(X0,y);cx.lineTo(X1,y)}cx.stroke();cx.globalAlpha=1}
- cx.save();cx.beginPath();cx.rect(X0,PY(TOP),CW,PY(BOT-TOP));cx.clip();cx.globalCompositeOperation='lighter';cx.lineWidth=Math.max(1,U*.0016);
- // cortinas: mitades cortadas que salen como látigo y quedan colgando de su pared
- for(const c of s.colgadas){const age=T-c.t,sv=Math.min(1,age/.9),e=1-Math.pow(1-sv,3),bx=PX(s,c.bx),by=PY(c.by),dib=Math.min(c.n,90),st=c.n/dib;
-  cx.strokeStyle=c.col;cx.globalAlpha=Math.min(.95,.45*st)*(age<.05?age/.05:1);cx.beginPath();
-  for(let q=0;q<dib;q++){const j=q*st,ay=PY(c.y0+j*c.dy);
-   for(const side of [0,1]){const ax=side?X1:X0,sg=side?-1:1,Lr=Math.hypot(bx-ax,by-ay),whip=Lr*.42*Math.sin(Math.PI*sv);
-    const hx=ax+sg*CW*(.008+.022*((q*37+side*11)%7)/7)+Math.sin(T*1.6+q*.7+side)*CW*.004*e,hy=Math.min(PY(BOT)-2,ay+Lr*.85);
-    const ex=bx+(hx-bx)*e,ey=by+(hy-by)*e-whip,qx=(ax+ex)/2+(ax-(ax+ex)/2)*e*.6,qy=Math.min(ay,ey)-whip*.6;
-    cx.moveTo(ax,ay);cx.quadraticCurveTo(qx,qy,ex,ey)}}cx.stroke()}
- // la V: cada línea tirada va de su pared a la bola
- if(p){const bx=PX(s,s.x),by=PY(s.y),dib=Math.min(p.n,240),st=p.n/dib;cx.strokeStyle=p.col;cx.globalAlpha=Math.min(.9,.28*st+.12);cx.beginPath();
-  // como en la grabación: las líneas tiradas se abren desde lo alto de las paredes hasta la bola (embudo con la punta abajo)
-  for(let q=0;q<dib;q++){const ay=PY(TOP+.008)+(by-PY(TOP+.008))*.97*q/dib;cx.moveTo(X0,ay);cx.lineTo(bx,by);cx.moveTo(X1,ay);cx.lineTo(bx,by)}cx.stroke()}
- cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- cx.strokeStyle='rgba(255,255,255,.2)';cx.lineWidth=Math.max(1,U*.0025);cx.strokeRect(X0,PY(TOP),CW,PY(BOT-TOP));
- // bola con estela del color de la pila
- const tr=s.tr;if(tr.length>1){cx.lineCap='round';for(let k=1;k<tr.length;k++){cx.globalAlpha=k/tr.length*.7;cx.strokeStyle=col;cx.lineWidth=BRn*H*1.6*k/tr.length;
-  cx.beginPath();cx.moveTo(PX(s,tr[k-1][0]),PY(tr[k-1][1]));cx.lineTo(PX(s,tr[k][0]),PY(tr[k][1]));cx.stroke()}cx.globalAlpha=1}
- const bx=PX(s,s.x),by=PY(s.y),r=BRn*H;cx.fillStyle='rgba(255,180,215,.28)';cx.beginPath();cx.arc(bx,by,r*2.1,0,6.283);cx.fill();
- cx.fillStyle='#FFD0E4';cx.beginPath();cx.arc(bx,by,r,0,6.283);cx.fill()}
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#06050a';cx.fillRect(0,0,W,H);if(!running)return;
- acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
- for(const s of L)dibLado(s);
- if(flash>0){flash=Math.max(0,1-(T-fin)*.9);cx.fillStyle=`rgba(255,214,70,${.42*flash})`;cx.fillRect(0,0,W,H)}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#07060b';cx.fillRect(0,0,W,H);if(!running)return;
+ budget=5;acc+=dt;let n=0;while(acc>=DT&&n<24){acc-=DT;step();n++}if(n>=24)acc=0;
+ for(const s of L){const x=colX(s.i);s.vis+=((BOT-topPila(s))-s.vis)*Math.min(1,dt*9);
+  cx.fillStyle='#0d0c14';cx.fillRect(x,TOP,CW,BOT-TOP);cx.strokeStyle='rgba(255,255,255,.38)';cx.lineWidth=Math.max(1.5,U*.004);cx.strokeRect(x,TOP,CW,BOT-TOP);
+  // pila de líneas finas
+  const col=COLS[Math.min(COLS.length-1,s.hits)],yt=BOT-s.vis;cx.globalAlpha=.28;cx.fillStyle=col;cx.fillRect(x,yt,CW,s.vis);cx.globalAlpha=.75;cx.strokeStyle=col;cx.lineWidth=1;
+  cx.beginPath();for(let y=yt;y<BOT;y+=H*.0062){cx.moveTo(x,y);cx.lineTo(x+CW,y)}cx.stroke();cx.globalAlpha=1}
+ // rayos curvos (las líneas borradas salen despedidas)
+ cx.lineWidth=Math.max(1,U*.0018);for(const r of rays){if(r.age<0)continue;const th=Math.min(1.5,r.age*2.6),ay=r.ay-r.age*r.age*H*.09,ex=r.ax+r.side*r.len*Math.cos(th),ey=ay-r.len*Math.sin(th);
+  cx.globalAlpha=Math.min(1,r.l*.8)*.8;cx.strokeStyle=r.col;cx.beginPath();cx.moveTo(r.ax,ay);cx.quadraticCurveTo(r.ax+r.side*r.len*.5*Math.cos(th*.6),ay-r.len*.5*Math.sin(th*.6),ex,ey);cx.stroke()}cx.globalAlpha=1;
+ for(const s of L){const b=s.ball;cx.fillStyle='rgba(255,170,210,.25)';cx.beginPath();cx.arc(b.x,b.y,BR*1.9,0,6.283);cx.fill();cx.fillStyle='#FFC6DE';cx.beginPath();cx.arc(b.x,b.y,BR,0,6.283);cx.fill()}
  window.__hudLados=L.map(s=>({titulo:'×'+s.m,n:s.shown,x:(colX(s.i)+CW/2)/W,cartel:gan<0?null:(gan===s.i?'WINNER!':'2ND'),cartel_color:gan===s.i?'#FFD13B':'#9A9AA0'}));
  window.__hudVars={a:L[0].m,b:L[1].m};if(fin>=0)window.__hudFin=true}
 function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},250)}

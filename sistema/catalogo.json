@@ -578,14 +578,14 @@
  "versus_mult": {
   "estado": "activo",
   "html": "reference/formats/versus_mult/versus_mult.html",
-  "duracion": 23.5,
+  "duracion": 17.0,
   "inicio": "#go",
   "titulos": [
    "×4 vs ×5 – who breaks all lines first? 🤯",
    "×5 looks faster… but who really wins? 😱",
    "Bigger multiplier, slower ball? ×4 vs ×5 🔥"
   ],
-  "mecanica": "Two balls, two stacks of tight lines tied to the walls. Each ball sinks in and drags as many lines as its power into a glowing V until they snap and hang like curtains. Every snap multiplies the power (×4: 1, 4, 16 … 4096). ×5 looks ahead, but who breaks all lines first?",
+  "mecanica": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.",
   "serie": "Versus",
   "tags": [
    "versus",
@@ -605,10 +605,9 @@
   "viral": {
    "ref": "gTFQ-HVPAGU",
    "timeline": {
-    "0.8": "primer corte (×4 y ×5)",
+    "1.2": "primer golpe (×4 y ×5)",
     "10": "×5 adelante (3125 vs 1024)",
-    "15.3": "×4 pasa a 4096; ×5 tira un embudo enorme",
-    "20.8": "×4 corta todo → WINNER!"
+    "13.5": "×4 borra todo de un golpe → WINNER!"
    },
    "ganchos": [
     [
@@ -720,7 +719,7 @@
    "satisfying"
   ],
   "tono_ok": false,
-  "genes_pagina": {"meta": [3000, 5000, 7000], "ton": ["100", "1000"], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "bola": ["0.85", "1"], "paso": ["45", "60", "90"]},
+  "genes_pagina": {"meta": [3000, 5000, 7000], "ton": ["100", "1000"], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "bola": ["0.85", "1"]},
   "viral": {
    "ref": "grab_prensa_giratoria",
    "timeline": {

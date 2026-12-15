@@ -2,6 +2,7 @@ name: Pruebas
 on:
   push:
   pull_request:
+  workflow_dispatch:
   schedule:
     - cron: "51 6 * * *"        # simulacro nocturno: si algo se rompe, GitHub manda un mail
 jobs:
