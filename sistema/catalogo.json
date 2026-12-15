@@ -150,35 +150,35 @@
  },
  "sierra_x2": {
   "estado": "activo",
-  "html": "reference/formats/saw_bimball/sierra_x2.html",
-  "duracion": 32.7,
+  "html": "reference/formats/espada_x2/espada_x2.html",
+  "duracion": 30.0,
   "inicio": "#go",
   "titulos": [
-   "Can 1 ball become 500? 🪚",
-   "1 ball vs the saw: can it fill the circle? 😱",
-   "Every cut = 2 balls 🤯"
+   "Can 1 ball fill the circle? ⚔️",
+   "Every cut = 2 balls 🤯",
+   "1 ball vs the spinning sword 😱"
   ],
-  "mecanica": "A toothed blade swings between two ramps and cuts every ball it hits in two, until more than a thousand fill the circle.",
+  "mecanica": "A glowing sword spins non-stop and sweeps the balls against a fixed bar; every ball caught in the wedge is cut into 2 and flies back out, until the circle is full.",
   "serie": "Saw",
   "tags": [
-   "saw",
+   "sword",
    "cut",
-   "double"
+   "double",
+   "satisfying"
   ],
   "tono_ok": true,
-  "velocidad": 2.0,
   "viral": {
-   "ref": "rwWCg6b863Q",
+   "ref": "grab_sierra_x2",
    "timeline": {
-    "2.3": 2,
-    "12": 9,
-    "20": 40,
-    "26": 200,
-    "28.7": 500
+    "1": 2,
+    "9.5": 32,
+    "16.3": 160,
+    "21.4": 390,
+    "28.2": 800
    },
    "ganchos": [
     [
-     "*THE SAW*",
+     "*THE SWORD*",
      "Can 1 ball become {meta}?"
     ],
     [
@@ -186,30 +186,25 @@
      "Can 1 ball become {meta}?"
     ],
     [
-     "*1 BALL vs THE SAW*",
-     "Can it become {meta}?"
+     "*1 BALL vs THE SWORD*",
+     "Can it fill the circle?"
     ],
     [
-     "*THE SAW NEVER STOPS*",
+     "*THE SWORD NEVER STOPS*",
      "Can 1 ball become {meta}?"
     ]
    ],
    "contador": "Balls: {n} / {meta}",
-   "meta": 500,
+   "meta": 800,
    "final": "FULL!  {n} / {meta}",
    "y1": 0.095,
    "y2": 0.14,
    "yc": 0.775
   },
-  "controles": {
-   "target": [
-    1280,
-    2048,
-    4096
-   ],
-   "cap": [
+  "genes_pagina": {
+   "meta": [
     800,
-    1100
+    650
    ]
   }
  },
