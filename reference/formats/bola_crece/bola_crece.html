@@ -39,6 +39,10 @@ const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getE
 const GEN=window.__GENOME||{};
 const MEL=()=>GEN.melodia||$('melodia').value, ARENA=()=>GEN.arena||$('arena').value, ESTELA=()=>GEN.estela||$('estela').value;
 const ARCOIRIS=['#ff3b30','#ff9500','#ffd60a','#34c759','#00c7be','#32ade6','#5856d6','#af52de','#ff2d92'];
+// la estela cambia de color de forma continua, como un tubo degradado (así se ven las 2 grabaciones originales)
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+function colorEstela(p,h){if((GEN.paleta||$('paleta').value)==='arcoiris')return `hsl(${(h*90)%360},100%,55%)`;
+ const i=Math.floor(h),f=h-i,a=hex(p[i%p.length]),b=hex(p[(i+1)%p.length]);return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')})`}
 const PAL=()=>{const p=GEN.paleta||$('paleta').value;return p==='arcoiris'?ARCOIRIS:VAR.paleta(p,ARCOIRIS)};
 const VEL=()=>VAR.num(GEN.velocidad,1,.8,1.3);
 const BLANCO=()=>(GEN.fondo||$('fondo').value)==='blanco';   // como la grabación del 15/12: adentro blanco, bola negra, borde rojo
@@ -101,7 +105,7 @@ function step(){T+=DT;const g=U*1.6*VEL()*VEL();if(fin<0)vy+=g*DT;x+=vx*DT;y+=vy
 function coda(){if(fin<0||T-fin<.6||T-ultCoda<.42)return;ultCoda=T;const m=MELODIAS[MEL()];tocar(m[nota%m.length],.22,1.1);nota++;const p=PAL();ondas.push({t:T,c:p[nota%p.length]})}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
  acc+=dt;let k=0;while(acc>=DT&&k<40){acc-=DT;step();k++;
-  if(k%2===0&&fin<0){const p=PAL();hue+=.012+.02*(rebotes/60);const col=p[Math.floor(hue)%p.length];
+  if(k%2===0&&fin<0){const p=PAL();hue+=.012+.02*(rebotes/60);const col=colorEstela(p,hue);
    tx.save();contorno(tx,AP);tx.clip();tx.beginPath();tx.arc(x,y,r,0,6.2832);
    if(ESTELA()==='rellena'){tx.fillStyle=col;tx.fill();tx.lineWidth=Math.max(1,U*.0025);tx.strokeStyle='rgba(0,0,0,.55)';tx.stroke()}
    else{tx.lineWidth=Math.max(1.2,U*.003);tx.strokeStyle=col;tx.stroke()}tx.restore()}}
