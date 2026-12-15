@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Multiplicador x1 a x5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Referencia: grabación del usuario 15/12 (Screen_Recording_20261215_004301, fondo crema, #bouncingball #creativecoding).
+   Lo que se ve: círculo de línea negra fina con una flecha arriba (entrada) y una salida a la derecha que sube por un tubo.
+   Adentro, 5 arcos en U uno dentro de otro y en el fondo de cada canal una bolita objetivo: x5 (roja, la del centro),
+   x4 (verde), x3 (azul), x2 (celeste), x1 (cian, la de afuera). Las bolas caen con gravedad, salen por la derecha,
+   suben por el tubo y vuelven a caer por la flecha. Cuando tocan un objetivo se multiplican por su número.
+   Sonido: cada multiplicación dispara el "fa" (sonido meme). Acá es un "faa" NUESTRO, sintetizado por código
+   (ruido suave para la f + vocal "a" con formantes), nunca el clip original.
+   Lo que no se pudo medir y se supone: el momento exacto en que se multiplican (los cuadros de la grabación son pocos). */
+html,body{margin:0;height:100%;background:#fbfaf0;color:#111;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(251,250,240,.94);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#111;color:#fff;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Multiplicador x1 a x5</h1>
+ <label>Meta <select id="meta"><option>500</option><option selected>1000</option><option>2000</option></select></label>
+ <label>Paleta bolas <select id="paleta"><option>arcoiris</option><option>neon</option><option>pastel</option><option>fuego</option><option>oceano</option></select></label>
+ <label>Fondo <select id="fondo"><option>crema</option><option>negro</option></select></label>
+ <label>Voz del fa <select id="voz"><option>grave</option><option>aguda</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script src="../_comun/variacion.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+const META=()=>VAR.num(GEN.meta??$('meta').value,1000,100,5000)|0;
+const ARCOIRIS=['#ff2d55','#ff9500','#ffd60a','#34c759','#00c7be','#0a84ff','#5e5ce6','#bf5af2','#ff375f'];
+const PAL=()=>{const p=GEN.paleta||$('paleta').value;return p==='arcoiris'?ARCOIRIS:VAR.paleta(p,ARCOIRIS)};
+const NEGRO=()=>(GEN.fondo||$('fondo').value)==='negro';
+const VOZ=()=>(GEN.voz||$('voz').value)==='aguda'?1.5:1;
+let seed=3+((GEN.seed|0)*7919)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// ---------- audio ----------
+let ac,master,verb,ruido,presuFa=0,presuClack=0;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.2,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.18;verb.connect(g);g.connect(master);
+ ruido=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+const V=()=>+$('vol').value;
+// "faaa": f (ruido filtrado, corto y suave) + vocal "a" (diente de sierra por 3 formantes), con la nota que baja y vibrato
+function fa(k){if(!ac||presuFa<1)return;presuFa--;const t=ac.currentTime,v=V()*(.55+k*.06),f0=(150+k*18)*VOZ(),dur=.55+k*.05;
+ const n=ac.createBufferSource();n.buffer=ruido;const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.value=4500;hp.Q.value=.8;const gn=ac.createGain();
+ gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.18*v,t+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+.11);n.connect(hp);hp.connect(gn);gn.connect(master);n.start(t);n.stop(t+.12);
+ const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*1.08,t+.06);o.frequency.linearRampToValueAtTime(f0,t+.18);o.frequency.exponentialRampToValueAtTime(f0*.82,t+dur);
+ const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5.5;vg.gain.value=f0*.02;vib.connect(vg);vg.connect(o.frequency);
+ const ga=ac.createGain();ga.gain.setValueAtTime(0,t+.06);ga.gain.linearRampToValueAtTime(.5*v,t+.11);ga.gain.setValueAtTime(.5*v,t+dur*.6);ga.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ for(const[ff,q,a]of[[800,6,1],[1150,7,.6],[2900,9,.18]]){const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=ff*(VOZ()>1?1.12:1);b.Q.value=q;const gb=ac.createGain();gb.gain.value=a*3;o.connect(b);b.connect(gb);gb.connect(ga)}
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3500;ga.connect(lp);lp.connect(master);lp.connect(verb);
+ o.start(t+.06);vib.start(t+.06);o.stop(t+dur+.05);vib.stop(t+dur+.05)}
+function clack(f){if(!ac||presuClack<1)return;presuClack--;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.06);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09*V(),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
+function acorde(){if(!ac)return;for(const m of[0,4,7,12,16]){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=262*Math.pow(2,m/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14*V(),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+2.5)}}
+// ---------- escena ----------
+let W,H,U,dpr,CX,CY,R,S,AY,TX,rb;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2-U*.04;CY=H*.45;R=U*.36;S=R*.19;AY=CY+R*.02;TX=CX+R+U*.045;rb=U*.0115}
+const OBJ=[{k:5,c:'#e0201a'},{k:4,c:'#1fbf2e'},{k:3,c:'#1030e0'},{k:2,c:'#7fc8ee'},{k:1,c:'#18c8e8'}];   // del centro hacia afuera
+const G=()=>U*1.9,MAXV=900,GATE=.2,SAL0=-.08,SAL1=.45;   // flecha arriba ±GATE rad; salida derecha entre SAL0 y SAL1 rad
+let bolas,tubo,cuenta,T,acc,running=false,last=0,fin=-1,flash=0,brillo=[0,0,0,0,0],colorI=0,grid;
+function nueva(x,y,vx,vy){return{x,y,vx,vy,c:PAL()[colorI++%PAL().length],modo:'libre',vuelo:0}}
+function reset(){bolas=[];tubo=[];cuenta=1;T=0;acc=0;fin=-1;flash=0;brillo=[0,0,0,0,0];sueltas=0;
+ const b0=nueva(CX,CY-R-U*.05,0,0);b0.c=NEGRO()?'#fff':'#111';b0.modo='baja';b0.j=0;bolas.push(b0);   // la primera cae directo al x5: gancho del frame 1
+ window.__hudMeta=META();window.__hudN=1}
+let sueltas=0;
+const curva=t=>Math.pow(META(),Math.min(1,Math.max(0,(t-1)/25)));   // Pacer: cuántas bolas "deberían" haber en el seg t (meta ~26 s)
+// Pacer: el canal (y por lo tanto el multiplicador) donde cae cada bola sale de cuánto vamos atrasados o adelantados
+function elegirCanal(){const atraso=Math.log((curva(T+1.5)+1)/(cuenta+1));const r=rnd();
+ if(atraso>1.2)return r<.7?0:1; if(atraso>.5)return r<.4?0:r<.8?1:2; if(atraso>0)return r<.3?1:r<.7?2:3; if(atraso>-.5)return r<.5?3:4; return 4}
+function multiplicar(b,j){const k=OBJ[j].k;brillo[j]=1;
+ if(k>1){fa(k);window.__ev&&window.__ev('evento',{que:'x'+k,n:cuenta+k-1})}else clack(700);
+ const grupo=[b];for(let i=1;i<k;i++){cuenta++;if(bolas.length+tubo.length<MAXV){const nb=nueva(b.x,b.y,0,0);bolas.push(nb);grupo.push(nb)}}
+ // salen volando del canal hacia el anillo de afuera (izquierda o derecha), donde la cinta las lleva a la salida
+ grupo.forEach((o,i)=>{const lado=(i+j)%2?-1:1,tx=CX+lado*R*(.9+rnd()*.04),ty=AY+R*(.25+rnd()*.25),tf=.55+rnd()*.25;
+  o.vx=(tx-o.x)/tf;o.vy=(ty-o.y-.5*G()*tf*tf)/tf;o.vuelo=tf;o.modo='libre'});
+ if(cuenta>=META()&&fin<0){fin=T;flash=1;acorde();window.__ev&&window.__ev('evento',{que:'lleno',n:cuenta})}}
+function step(dt){T+=dt;presuFa=Math.min(3,presuFa+dt*5);presuClack=Math.min(8,presuClack+dt*25);const g=G();
+ for(const b of bolas){
+  if(b.modo==='baja'){ // cae derecho por la flecha hacia su canal
+   b.vy+=g*dt;b.y+=b.vy*dt;const xj=CX+(b.j?(b.lado||1)*b.j*S:0);if(b.y>CY-R+U*.05)b.x+=(xj-b.x)*Math.min(1,dt*7);
+   if(b.y>=AY+b.j*S-S*.32-rb){b.y=AY+b.j*S-S*.32-rb;multiplicar(b,b.j)}continue}
+  if(b.modo!=='libre')continue;
+  b.vy+=g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.vuelo>0){b.vuelo-=dt;continue}
+  if(fin>=0){if(b.y>H+rb*4)b.modo='fuera';continue}
+  const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy)||1,th=Math.atan2(dy,dx);
+  if(th>SAL0&&th<SAL1&&d>R-rb*1.2){b.modo='tubo';tubo.push(b);continue}          // sale por la derecha → tubo
+  if(d+rb>R){const nx=dx/d,ny=dy/d,p=d+rb-R;b.x-=nx*p;b.y-=ny*p;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.2*vn*nx;b.vy-=1.2*vn*ny}}
+  const ax=b.x-CX,ay=b.y-AY,da=Math.hypot(ax,ay)||1;   // no pasa al interior de los arcos
+  if(ay>0&&da<4.5*S+rb+U*.003){const nx=ax/da,ny=ay/da,p=4.5*S+rb+U*.003-da;b.x+=nx*p;b.y+=ny*p;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.2*vn*nx;b.vy-=1.2*vn*ny}}
+  // cinta: en el anillo de afuera las bolas avanzan hacia la salida de la derecha
+  if(th>SAL0-.05||th<-Math.PI*.9){const tx=Math.sin(th),ty=-Math.cos(th),vt=b.vx*tx+b.vy*ty;if(vt<U*.8){b.vx+=tx*g*1.4*dt;b.vy+=ty*g*1.4*dt}}}
+ // el tubo: suben en fila por la derecha y vuelven a caer por la flecha, cada una hacia el canal que elige el Pacer
+ const sube=U*1.6,top=CY-R-U*.3;
+ tubo.sort((a,b)=>a.y-b.y);let yPrev=-1e9;
+ for(const b of tubo){b.x+=(TX-b.x)*Math.min(1,dt*14);let ny=b.y-sube*dt;if(ny<yPrev+rb*2.05)ny=yPrev+rb*2.05;b.y=Math.max(ny,top);yPrev=b.y;
+  if(b.y<=top+1&&b===tubo[0]&&fin<0){b.modo='arriba';b.t0=T;b.x0=b.x;b.y0=b.y}}
+ tubo=tubo.filter(b=>b.modo==='tubo');
+ for(const b of bolas)if(b.modo==='arriba'){const u=Math.min(1,(T-b.t0)/.35),gx=CX;b.x=b.x0+(gx-b.x0)*u;b.y=b.y0+(CY-R-U*.06-b.y0)*u-Math.sin(u*Math.PI)*U*.06;
+  if(u>=1){b.modo='baja';b.j=elegirCanal();b.lado=rnd()<.5?-1:1;b.vy=0}}
+ // choques entre bolas en el anillo de afuera (rejilla)
+ grid=new Map();const cs=rb*2.2;for(const b of bolas){if(b.modo!=='libre'||b.vuelo>0)continue;const key=(b.x/cs|0)+','+(b.y/cs|0);let a=grid.get(key);if(!a)grid.set(key,a=[]);a.push(b)}
+ for(const [key,a] of grid){const [gx,gy]=key.split(',').map(Number);for(const b of a)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a2=grid.get((gx+i)+','+(gy+j));if(!a2)continue;for(const o of a2){if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy);
+   if(d>0&&d<rb*2){const nx=dx/d,ny=dy/d,p=(rb*2-d)/4;b.x-=nx*p;b.y-=ny*p;o.x+=nx*p;o.y+=ny*p;const rv=(o.vx-b.vx)*nx+(o.vy-b.vy)*ny;if(rv<0){const j2=rv*.25;b.vx+=j2*nx;b.vy+=j2*ny;o.vx-=j2*nx;o.vy-=j2*ny}}}}}
+ for(let j=0;j<5;j++)brillo[j]=Math.max(0,brillo[j]-dt*3);
+ window.__hudN=Math.min(cuenta,META());if(fin>=0&&T-fin>.4)window.__hudFin=true;
+ if(fin>=0&&T-fin<.03){for(const b of bolas){const a=rnd()*6.283,s=U*(.6+rnd()*1.4);b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s-U*.6;b.modo='libre';b.vuelo=9}tubo=[]}}
+function dibujar(){const tinta=NEGRO()?'#f2f2f2':'#111',lw=Math.max(1.5,U*.004);cx.strokeStyle=tinta;cx.lineWidth=lw;cx.lineCap='round';
+ // círculo con la flecha y la salida
+ cx.beginPath();cx.arc(CX,CY,R,SAL1,-Math.PI/2-GATE+2*Math.PI);cx.stroke();cx.beginPath();cx.arc(CX,CY,R,-Math.PI/2+GATE,SAL0);cx.stroke();
+ // pared de afuera de la salida + tubo
+ cx.beginPath();cx.arc(CX,CY,R+U*.045,Math.PI*.55,0,true);cx.lineTo(TX+U*.045-U*.045+rb*1.6,CY-R-U*.5);cx.stroke();
+ cx.beginPath();cx.moveTo(CX+R*Math.cos(SAL0),CY+R*Math.sin(SAL0));cx.lineTo(TX-rb*1.6,CY-R*.1);cx.lineTo(TX-rb*1.6,CY-R-U*.5);cx.stroke();
+ cx.fillStyle=tinta;cx.beginPath();cx.moveTo(CX-U*.022,CY-R-U*.04);cx.lineTo(CX+U*.022,CY-R-U*.04);cx.lineTo(CX,CY-R+U*.02);cx.fill();
+ // arcos en U y objetivos
+ for(let j=0;j<5;j++){cx.beginPath();cx.arc(CX,AY,(j+.5)*S,0,Math.PI);cx.stroke()}
+ cx.textAlign='center';cx.textBaseline='middle';
+ for(let j=0;j<5;j++){const o=OBJ[j],r=S*.32*(1+brillo[j]*.35);cx.fillStyle=o.c;cx.beginPath();cx.arc(CX,AY+j*S,r,0,6.2832);cx.fill();
+  cx.fillStyle=j===2||j===0?'#fff':'#05324a';cx.font=`800 ${Math.round(S*.3)}px Inter,sans-serif`;cx.fillText('x'+o.k,CX,AY+j*S+1)}
+ for(const b of bolas){if(b.modo==='fuera')continue;cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,rb,0,6.2832);cx.fill()}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle=NEGRO()?'#000':'#fbfaf0';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let k=0;while(acc>=1/180&&k<12){acc-=1/180;step(1/180);k++}if(k>=12)acc=0;dibujar();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.6})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*1.4)}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},20)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

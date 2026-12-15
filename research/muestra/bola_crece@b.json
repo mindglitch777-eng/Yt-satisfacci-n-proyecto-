@@ -1,1 +1,1 @@
-{"formato": "bola_crece", "controles": {}, "hook": 1, "titulo": 0, "seed": 7, "pagina": {"melodia": "elisa", "arena": "hexagono", "paleta": "neon", "estela": "rellena", "velocidad": "0.9"}, "camara": "fija"}
+{"formato": "bola_crece", "controles": {}, "hook": 1, "titulo": 0, "seed": 7, "pagina": {"melodia": "elisa", "arena": "hexagono", "paleta": "neon", "estela": "rellena", "velocidad": "0.9", "fondo": "blanco"}, "camara": "fija"}

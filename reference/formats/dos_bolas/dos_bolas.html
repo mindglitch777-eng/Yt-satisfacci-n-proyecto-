@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dos bolas que crecen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Referencia: grabación del usuario 15/12 (Screen_Recording_20261215_004038, @Satisfying_Shapes, 1.6M likes,
+   "Here are 2 balls bouncing and getting bigger each bounce" / "Wait till the end…").
+   Medido: 2 bolas blancas con gravedad dentro de un círculo de borde fino de color; cada rebote = la bola crece y suena
+   la nota siguiente de una melodía (~1 nota cada 0.4-0.7 s). Desde cada bola salen líneas a TODOS los puntos donde
+   rebotó (efecto hilo), y el círculo y las líneas cambian de color seguido. Al final las dos bolas llenan el círculo.
+   La melodía de la referencia no se copia: usamos melodías de dominio público. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#63D2FF;color:#012;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Dos bolas que crecen</h1>
+ <label>Melodía <select id="melodia"><option>oda</option><option>elisa</option><option>estrellita</option><option>montana</option><option>canon</option><option>mozart</option></select></label>
+ <label>Paleta <select id="paleta"><option>arcoiris</option><option>neon</option><option>fuego</option><option>oceano</option><option>atardecer</option></select></label>
+ <label>Hilos <select id="hilos"><option>todos</option><option>ultimos</option></select></label>
+ <label>Bolas <select id="bolas"><option>2</option><option>3</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script src="../_comun/variacion.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+const MEL=()=>GEN.melodia||$('melodia').value,HILOS=()=>GEN.hilos||$('hilos').value,NB=()=>VAR.num(GEN.bolas??$('bolas').value,2,2,3)|0;
+const ARCOIRIS=['#ff2d55','#2340ff','#39ff6a','#ffc21a','#e020d0','#1e7bff','#7dff3a','#ff3b30','#8a2be2','#19e6d0','#d4ff1a'];
+const PAL=()=>{const p=GEN.paleta||$('paleta').value;return p==='arcoiris'?ARCOIRIS:VAR.paleta(p,ARCOIRIS)};
+let seed=17+((GEN.seed|0)*7919)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const MELODIAS={
+ oda:[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,64,64,65,67,67,65,64,62,60,60,62,64,62,60,60,62,62,64,60,62,64,65,64,60,62,64,65,64,62,60,62,55],
+ elisa:[76,75,76,75,76,71,74,72,69,60,64,69,71,64,68,71,72,64,76,75,76,75,76,71,74,72,69,60,64,69,71,64,72,71,69],
+ estrellita:[60,60,67,67,69,69,67,65,65,64,64,62,62,60,67,67,65,65,64,64,62,67,67,65,65,64,64,62],
+ montana:[59,61,62,64,66,62,66,65,61,65,64,60,64,59,61,62,64,66,62,66,71,69,66,62,66,69],
+ canon:[78,76,74,73,71,69,71,73,74,73,71,69,67,66,67,64,62,66,69,67,66,62,66,64],
+ mozart:[67,62,67,62,67,62,67,71,74,72,69,72,69,72,66,69,62,67,67,71,69,67,67,66,66,69,72,66,69,67],
+};
+let ac,master,verb,nota=0;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.5,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.28;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+function tocar(midi,vol,largo){if(!ac)return;const f=440*Math.pow(2,(midi-69)/12),t=ac.currentTime;
+ for(const[m,a,tipo]of[[1,1,'triangle'],[2,.25,'sine'],[4,.05,'sine']]){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f*m;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a*V(),t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+largo/m);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+largo+.05)}}
+let W,H,U,dpr,CX,CY,R;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H*.43;R=U*.43}
+const DT=1/240,T_LLENO=28;let bolas,T,acc,running=false,last=0,fin=-1,flash=0,colorI=0,rebotes=0,ultReb=-1,ints=[];
+function reset(){const n=NB();bolas=[];for(let i=0;i<n;i++){const x=CX+(i-(n-1)/2)*R*.55;bolas.push({x,y:CY-R*.1,vx:(i%2?-1:1)*U*.25,vy:0,r:U*.012,pts:[]})}
+ T=0;acc=0;fin=-1;flash=0;colorI=0;rebotes=0;ultReb=-1;ints=[];nota=0;window.__hudMeta=100;window.__hudN=0}
+function crecer(b){if(ultReb>=0){ints.push(T-ultReb);if(ints.length>6)ints.shift()}ultReb=T;
+ const prom=ints.length?ints.reduce((a,c)=>a+c)/ints.length:.5,quedan=Math.max(1,(T_LLENO-T)/prom/bolas.length),rmax=R*(bolas.length===2?.5:.42);
+ b.r=Math.min(rmax,b.r+(rmax-b.r)/quedan)}
+function step(){T+=DT;const g=U*1.5;
+ for(const b of bolas){if(fin<0)b.vy+=g*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
+  if(d+b.r>R){const nx=dx/d,ny=dy/d,vn=b.vx*nx+b.vy*ny;b.x=CX+nx*(R-b.r);b.y=CY+ny*(R-b.r);
+   if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;const sp=Math.hypot(b.vx,b.vy),need=Math.sqrt(2*g*R*1.2);if(sp<need){b.vx*=need/sp;b.vy*=need/sp}
+    if(fin<0&&T-(b.ult||-1)>.12){b.ult=T;b.pts.push([CX+nx*R,CY+ny*R]);rebotes++;crecer(b);const m=MELODIAS[MEL()];tocar(m[nota%m.length],.3,.8);nota++;if(nota%3===0)colorI++;
+     window.__ev&&window.__ev('evento',{que:'rebote',n:rebotes})}}}}
+ // las bolas chocan entre sí (sin sonido aparte)
+ for(let i=0;i<bolas.length;i++)for(let j=i+1;j<bolas.length;j++){const a=bolas[i],b=bolas[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=a.r+b.r;
+  if(d<s){const nx=dx/d,ny=dy/d,p=(s-d)/2;a.x-=nx*p;a.y-=ny*p;b.x+=nx*p;b.y+=ny*p;const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx;a.vy+=rv*ny;b.vx-=rv*nx;b.vy-=rv*ny}}}
+ const lleno=bolas.every(b=>b.r>=R*(bolas.length===2?.5:.42)-.5);
+ if(lleno&&fin<0){fin=T;flash=1;const m=MELODIAS[MEL()];for(const d of[-12,0,4,7,12])tocar(m[0]+d,.14,2.6);window.__ev&&window.__ev('evento',{que:'lleno'})}
+ if(fin>=0)for(const b of bolas){b.vx*=.97;b.vy*=.97}
+ const prom=bolas.reduce((a,b)=>a+b.r,0)/bolas.length;window.__hudN=Math.min(100,Math.round(prom/(R*(bolas.length===2?.5:.42))*100));if(fin>=0)window.__hudFin=true}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let k=0;while(acc>=DT&&k<40){acc-=DT;step();k++}if(k>=40)acc=0;
+ const pal=PAL(),col=pal[colorI%pal.length];
+ cx.strokeStyle=col;cx.lineWidth=Math.max(1,U*.0022);cx.globalAlpha=.85;
+ for(const b of bolas){const pts=HILOS()==='todos'?b.pts:b.pts.slice(-24);cx.beginPath();for(const p of pts){cx.moveTo(b.x,b.y);cx.lineTo(p[0],p[1])}cx.stroke()}
+ cx.globalAlpha=1;cx.lineWidth=Math.max(2,U*.007);cx.beginPath();cx.arc(CX,CY,R,0,6.2832);cx.stroke();
+ for(const b of bolas){cx.fillStyle='#fff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.2832);cx.fill()}
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.6})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*1.3)}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},20)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

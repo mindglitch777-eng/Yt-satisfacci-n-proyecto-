@@ -60,7 +60,7 @@ function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight
 let anillos=[],bolas=[],trozos=[],actual,cuenta,T,acc,running=false,last=0,fin=-1,flash=0,META=1;
 const MAXV=450,RB=()=>U*.016,VB=()=>U*.62;
 function reset(){const N=NAN(),pal=VAR.reparto(PAL(),N),r0=U*.1,r1=U*.45;anillos=[];
- for(let i=0;i<N;i++){const s=(i%2?-1:1)*GIRO()*(.7+rnd()*.6)*(1-i*.03);anillos.push({r:r0+(r1-r0)*i/(N-1),a:rnd()*6.283,w:s,hueco:HUECO()*(1-i*.025),col:pal[i],roto:false,tObj:1.6+i*(20/N)})}
+ for(let i=0;i<N;i++){const s=(i%2?-1:1)*GIRO()*(.7+rnd()*.6)*(1-i*.03);anillos.push({r:r0+(r1-r0)*i/(N-1),a:rnd()*6.283,w:s,hueco:0,h0:Math.max(HUECO()*(1-i*.025),U*.075/(r0+(r1-r0)*i/(N-1))),col:pal[i],roto:false,tObj:i?1+i*(19/N):0})}
  const a=rnd()*6.283;bolas=[{x:CX,y:CY,vx:Math.cos(a)*VB(),vy:Math.sin(a)*VB(),c:PAL()[0]}];trozos=[];actual=0;cuenta=1;T=0;acc=0;fin=-1;flash=0;
  META=Math.pow(MULT(),N);window.__hudMeta=META;window.__hudN=1}
 const angDif=(a,b)=>{let d=(a-b)%6.2832;if(d>Math.PI)d-=6.2832;if(d<-Math.PI)d+=6.2832;return d};
@@ -75,7 +75,8 @@ function romper(k,b){const an=anillos[k];an.roto=true;sonRompe(k);flash=.35;
  window.__hudN=cuenta;window.__ev&&window.__ev('evento',{que:'rompe',n:cuenta});
  if(actual>=anillos.length&&fin<0){fin=T;window.__ev&&window.__ev('evento',{que:'libres',n:cuenta})}}
 function step(dt){T+=dt;presu=Math.min(6,presu+dt*14);
- for(const an of anillos){an.a+=an.w*dt;if(!an.roto&&T>an.tObj)an.hueco=Math.min(2.2,an.hueco+dt*.35)}
+ // Pacer: el hueco de cada anillo se abre en su momento (tObj) y sigue abriéndose despacio si nadie escapa
+ for(const an of anillos){an.a+=an.w*dt;if(!an.roto)an.hueco=T<an.tObj?Math.max(.02,an.hueco):Math.min(2.2,Math.max(an.hueco,Math.min(an.h0,(T-an.tObj)*1.2))+(T>an.tObj+1.5?dt*.3:0))}
  const rb=RB();
  for(const b of bolas){b.x+=b.vx*dt;b.y+=b.vy*dt;
   if(actual<anillos.length){const an=anillos[actual],dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
