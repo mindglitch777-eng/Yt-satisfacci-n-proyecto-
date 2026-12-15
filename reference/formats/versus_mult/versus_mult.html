@@ -123,8 +123,9 @@ function dibLado(s){const X0=colX(s.i),X1=X0+CW,dy=(BOT-S0)/s.N;
     const ex=bx+(hx-bx)*e,ey=by+(hy-by)*e-whip,qx=(ax+ex)/2+(ax-(ax+ex)/2)*e*.6,qy=Math.min(ay,ey)-whip*.6;
     cx.moveTo(ax,ay);cx.quadraticCurveTo(qx,qy,ex,ey)}}cx.stroke()}
  // la V: cada línea tirada va de su pared a la bola
- if(p){const bx=PX(s,s.x),by=PY(s.y),dib=Math.min(p.n,240),st=p.n/dib;cx.strokeStyle=p.col;cx.globalAlpha=Math.min(.9,.2*st);cx.beginPath();
-  for(let q=0;q<dib;q++){const ay=PY(p.y0+q*st*dy);cx.moveTo(X0,ay);cx.lineTo(bx,by);cx.moveTo(X1,ay);cx.lineTo(bx,by)}cx.stroke()}
+ if(p){const bx=PX(s,s.x),by=PY(s.y),dib=Math.min(p.n,240),st=p.n/dib;cx.strokeStyle=p.col;cx.globalAlpha=Math.min(.9,.28*st+.12);cx.beginPath();
+  // como en la grabación: las líneas tiradas se abren desde lo alto de las paredes hasta la bola (embudo con la punta abajo)
+  for(let q=0;q<dib;q++){const ay=PY(TOP+.008)+(by-PY(TOP+.008))*.97*q/dib;cx.moveTo(X0,ay);cx.lineTo(bx,by);cx.moveTo(X1,ay);cx.lineTo(bx,by)}cx.stroke()}
  cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
  cx.strokeStyle='rgba(255,255,255,.2)';cx.lineWidth=Math.max(1,U*.0025);cx.strokeRect(X0,PY(TOP),CW,PY(BOT-TOP));
  // bola con estela del color de la pila
