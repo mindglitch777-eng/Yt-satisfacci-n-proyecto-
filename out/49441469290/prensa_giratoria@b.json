@@ -1,0 +1,113 @@
+{
+ "seg": 28.5,
+ "fps": 60,
+ "frames": 1710,
+ "lufs": -14.0,
+ "true_peak_dbfs": -1.7,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/prensa_giratoria@b_6cuadros.png",
+ "tiempos": [
+  0.05,
+  5.7,
+  11.4,
+  17.1,
+  24.51,
+  28.4
+ ],
+ "brillo": [
+  14.0,
+  14.0,
+  15.5,
+  28.7,
+  26.9,
+  27.4
+ ],
+ "movimiento": [
+  0.01,
+  0.11,
+  2.92,
+  9.9,
+  13.72,
+  17.63
+ ],
+ "vara": {
+  "puntaje": 0.93,
+  "fallas": [
+   "eventos_seg=0.53 (viral: 0.97–7.24)"
+  ],
+  "medidas": {
+   "dur": 28.5,
+   "mov_inicio": 0.86,
+   "eventos_seg": 0.53,
+   "escalada": 0.94,
+   "climax_rel": 0.95,
+   "hueco_max_s": 1.4,
+   "relleno": 13.7,
+   "variedad_ritmo": 0.66
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -19.2,
+  "db_ultimo_s": -9.2,
+  "hueco_mudo_s": 0.0
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": false
+ },
+ "ok": false,
+ "huella": [
+  "119d87f9b00c517d",
+  "14bf4ed1910f4678",
+  "128f78f2a40fd278"
+ ],
+ "matiz": 149.9,
+ "matiz_fuerza": 0.164,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": [
+   "ancho de arena 1.00 vs 0.81"
+  ]
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_prensa_giratoria.jpg",
+ "notas_virales": [
+  "composición distinta de la referencia: 75%: ancho de arena 1.00 vs 0.81"
+ ],
+ "genoma": {
+  "formato": "prensa_giratoria",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 21,
+  "pagina": {
+   "meta": 7000,
+   "ton": "1000",
+   "paleta": "neon",
+   "bola": "0.85",
+   "paso": "90"
+  },
+  "camara": "pulso"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/prensa_giratoria@b.mp4",
+ "seg_grabando": 66.9,
+ "seg_total": 104.9,
+ "pico_crudo": 0.682
+}

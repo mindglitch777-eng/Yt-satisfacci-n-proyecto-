@@ -1,0 +1,109 @@
+{
+ "seg": 30.0,
+ "fps": 60,
+ "frames": 1800,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.9,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/sierra_x2@b_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.0,
+  12.0,
+  18.0,
+  25.8,
+  29.9
+ ],
+ "brillo": [
+  11.3,
+  11.9,
+  13.8,
+  19.6,
+  28.2,
+  30.2
+ ],
+ "movimiento": [
+  2.36,
+  3.17,
+  5.37,
+  8.03,
+  9.8,
+  2.97
+ ],
+ "vara": {
+  "puntaje": 0.92,
+  "fallas": [
+   "variedad_ritmo=1.65 (viral: 0.36–1.33)"
+  ],
+  "medidas": {
+   "dur": 30.0,
+   "mov_inicio": 2.96,
+   "eventos_seg": 4.77,
+   "escalada": 0.88,
+   "climax_rel": 0.78,
+   "hueco_max_s": 0.6,
+   "relleno": 13.2,
+   "variedad_ritmo": 1.65
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -19.4,
+  "db_ultimo_s": -15.2,
+  "hueco_mudo_s": 0.05
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "0690d3c63cb3676c",
+  "169243ce3cb1337a",
+  "149c62633d95ca6e"
+ ],
+ "matiz": 2.2,
+ "matiz_fuerza": 0.756,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_sierra_x2.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "sierra_x2",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 21,
+  "pagina": {
+   "meta": 1200,
+   "paleta": "atardecer",
+   "vuelta": "1.5",
+   "bola": "0.8",
+   "hoja": "oro"
+  },
+  "camara": "pulso"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/sierra_x2@b.mp4",
+ "seg_grabando": 56.0,
+ "seg_total": 86.7,
+ "pico_crudo": 0.809
+}

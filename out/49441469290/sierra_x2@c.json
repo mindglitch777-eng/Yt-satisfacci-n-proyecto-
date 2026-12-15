@@ -1,0 +1,111 @@
+{
+ "seg": 30.0,
+ "fps": 60,
+ "frames": 1800,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.7,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/sierra_x2@c_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.0,
+  12.0,
+  18.0,
+  25.8,
+  29.9
+ ],
+ "brillo": [
+  10.9,
+  11.7,
+  13.2,
+  20.8,
+  35.9,
+  43.8
+ ],
+ "movimiento": [
+  1.98,
+  3.06,
+  4.94,
+  9.86,
+  11.87,
+  5.03
+ ],
+ "vara": {
+  "puntaje": 0.92,
+  "fallas": [
+   "variedad_ritmo=1.65 (viral: 0.36–1.33)"
+  ],
+  "medidas": {
+   "dur": 30.0,
+   "mov_inicio": 2.31,
+   "eventos_seg": 4.87,
+   "escalada": 0.98,
+   "climax_rel": 0.82,
+   "hueco_max_s": 0.1,
+   "relleno": 21.3,
+   "variedad_ritmo": 1.65
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -19.0,
+  "db_ultimo_s": -14.8,
+  "hueco_mudo_s": 0.05
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": false,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "1794c292bd87687a",
+  "119946662d99397b",
+  "40961f6ae0971f6a"
+ ],
+ "matiz": 188.6,
+ "matiz_fuerza": 0.546,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_sierra_x2.jpg",
+ "notas_virales": [
+  "paleta a 12° de un video reciente de sierra_x2"
+ ],
+ "genoma": {
+  "formato": "sierra_x2",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 33,
+  "pagina": {
+   "meta": 500,
+   "paleta": "oceano",
+   "vuelta": "1.6",
+   "bola": "0.9",
+   "hoja": "rojo"
+  },
+  "camara": "deriva"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/sierra_x2@c.mp4",
+ "seg_grabando": 53.0,
+ "seg_total": 83.4,
+ "pico_crudo": 0.807
+}
