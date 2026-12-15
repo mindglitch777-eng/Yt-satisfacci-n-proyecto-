@@ -1,0 +1,105 @@
+{
+ "seg": 26.0,
+ "fps": 60,
+ "frames": 1560,
+ "lufs": -13.8,
+ "true_peak_dbfs": -1.7,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/laberinto_anillos@c_6cuadros.png",
+ "tiempos": [
+  0.05,
+  5.2,
+  10.4,
+  15.6,
+  22.36,
+  25.9
+ ],
+ "brillo": [
+  36.0,
+  36.0,
+  36.1,
+  47.2,
+  46.0,
+  45.0
+ ],
+ "movimiento": [
+  0.32,
+  22.14,
+  8.52,
+  34.44,
+  56.1,
+  55.33
+ ],
+ "vara": {
+  "puntaje": 0.82,
+  "fallas": [
+   "mov_inicio=0.32 (viral: 0.34–∞)",
+   "climax_rel=0.63 (viral: 0.67–1.0)"
+  ],
+  "medidas": {
+   "dur": 26.0,
+   "mov_inicio": 0.32,
+   "eventos_seg": 6.04,
+   "escalada": 0.51,
+   "climax_rel": 0.63,
+   "hueco_max_s": 0.0,
+   "relleno": 8.7,
+   "variedad_ritmo": 0.65
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -24.1,
+  "db_ultimo_s": -120.0,
+  "hueco_mudo_s": 6.35
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": false,
+  "sin_bache_mudo": false,
+  "satisfactorio": true,
+  "ficha_completa": false,
+  "duracion_14_33": true,
+  "evento_antes_3s": false,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true
+ },
+ "ok": false,
+ "huella": [
+  "45c41e1f656d44d3",
+  "44c55b562c6d51f1",
+  "70b4aba58ef05195"
+ ],
+ "matiz": 12.9,
+ "matiz_fuerza": 0.772,
+ "notas_virales": [
+  "ficha incompleta: captura reference/virales/imqZ8dAhjLk.jpg"
+ ],
+ "genoma": {
+  "formato": "laberinto_anillos",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "anillos": "10",
+   "hueco": "grande",
+   "giro": "lento",
+   "mult": "2",
+   "paleta": "atardecer"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/laberinto_anillos@c.mp4",
+ "seg_grabando": 137.2,
+ "seg_total": 158.8,
+ "pico_crudo": 0.739
+}
