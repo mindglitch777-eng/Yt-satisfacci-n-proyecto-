@@ -153,7 +153,7 @@ function triunfo(){if(ganador&&MOTIVOS[ganador.code])motivo(ganador.code,.4);bud
 // · El último que queda gana y sigue rebotando con sus abanicos hasta el final. Sin textos aparte del gancho, contador y final.
 // La grabación dura 42 s; la fábrica pide ≤ 33 s, así que se elige la semilla (simulación previa idéntica) que deja
 // la 1.ª caída entre 3,5 y 8 s y el ganador entre 24 y 28,5 s.
-const DT=1/120,LINEAS=30,ANCHO=.96,R0=.55;
+const DT=1/120,LINEAS=20,ANCHO=.55,R0=.55;   // abanicos angostos y ralos como la grabación
 let W,H,U,CX,CY,R,RD,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
  U=Math.min(W,H*9/16);CX=W/2;CY=H*.5;R=U*.43;RD=R*(GRANDE()?.12:.068)}
@@ -219,7 +219,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(las
  budget=4;acc+=dt;let n=0;while(acc>=DT&&n<12){acc-=DT;step();n++}if(n>=12)acc=0;
  // hilos: cada abanico va del arco del borde al disco (finos, del color de la bandera)
  cx.lineWidth=Math.max(1,U*.0011);
- for(const d of S.ds){if(!d.vivo)continue;cx.strokeStyle=colH[d.i];cx.globalAlpha=.62;cx.beginPath();const x=PX(d.x),y=PY(d.y);
+ for(const d of S.ds){if(!d.vivo)continue;cx.strokeStyle=colH[d.i];cx.globalAlpha=.55;cx.beginPath();const x=PX(d.x),y=PY(d.y);
   for(const f of d.fans)for(let k=0;k<LINEAS;k++)if(f.vivo[k]){cx.moveTo(CX+Math.cos(f.a[k])*R,CY+Math.sin(f.a[k])*R);cx.lineTo(x,y)}cx.stroke()}cx.globalAlpha=1;
  cx.strokeStyle='#d8d8d8';cx.lineWidth=Math.max(1.5,U*.0028);cx.beginPath();cx.arc(CX,CY,R,0,6.283);cx.stroke();
  for(const p of dust){cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;cx.fillRect(PX(p.x)-U*.0028,PY(p.y)-U*.0028,U*.0056,U*.0056)}cx.globalAlpha=1;
