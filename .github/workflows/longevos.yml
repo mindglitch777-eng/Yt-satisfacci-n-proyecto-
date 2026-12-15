@@ -1,5 +1,8 @@
 name: Formatos que duran y explotan (solo lectura)
-on: { workflow_dispatch: }
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "solo miniaturas de estos ids", required: false, default: "" }
 permissions: { contents: write }
 jobs:
   longevos:
@@ -10,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
-        run: mkdir -p out/$GITHUB_RUN_ID && python -m research.longevos -o out/$GITHUB_RUN_ID/longevos.json --miniaturas out/$GITHUB_RUN_ID/mini
+        run: mkdir -p out/$GITHUB_RUN_ID && python -m research.longevos -o out/$GITHUB_RUN_ID/longevos.json --miniaturas out/$GITHUB_RUN_ID/mini --ids "${{ inputs.ids }}"
       - run: |
           git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
           git fetch origin muestras && git worktree add /tmp/m origin/muestras -b ml

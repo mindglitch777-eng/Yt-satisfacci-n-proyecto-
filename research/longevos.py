@@ -33,7 +33,17 @@ def dur_s(iso):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("-o", required=True); ap.add_argument("--miniaturas")
     ap.add_argument("--por_canal", type=int, default=400); ap.add_argument("--max_canales", type=int, default=45)
+    ap.add_argument("--ids", default="", help="solo bajar miniaturas de estos ids (coma)")
     a = ap.parse_args()
+    if a.ids:
+        Path(a.miniaturas).mkdir(parents=True, exist_ok=True)
+        for i in [x.strip() for x in a.ids.split(",") if x.strip()]:
+            for cual in ("hqdefault", "hq1", "hq2", "hq3"):
+                try:
+                    urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{i}/{cual}.jpg", f"{a.miniaturas}/{i}_{cual}.jpg")
+                except Exception as e:
+                    print("mini falló", i, cual, e)
+        return
     canales = dict(json.load(open("research/canales.json")).get("ids", {}))
     desde_busqueda = {}
     for q in BUSQUEDAS:
