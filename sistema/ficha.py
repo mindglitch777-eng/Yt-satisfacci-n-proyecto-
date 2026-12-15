@@ -105,6 +105,10 @@ def composicion(mp4, dur, ref, tol=0.15, bandas=()):
         malos = []
         if a["fondo"] > 40 and b["fondo"] <= 40:   # fondo claro solo es falla si el original es oscuro
             malos.append(f"fondo claro ({a['fondo']:.0f})")
+        if b["fondo"] > 40:   # original de fondo claro: su "arena" es toda la pantalla, el tamaño no se puede comparar
+            det[e] = malos
+            ok &= not malos
+            continue
         if abs(a["ancho"] - b["ancho"]) > tol:
             malos.append(f"ancho de arena {a['ancho']:.2f} vs {b['ancho']:.2f}")
         if abs(a["alto"] - b["alto"]) > tol + .05:
