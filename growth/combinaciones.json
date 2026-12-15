@@ -5,10 +5,16 @@
   "batalla_famosos|base|2|0",
   "camino_pared|base|1|0",
   "carrera_pisos|base|2|2",
+  "elipse_luz|base|1|1",
   "elipse_luz|base|2|0",
+  "espiral_madera|base|0|0",
   "pisos_numeros|base|0|2",
   "prensa_giratoria|base|0|1",
+  "prensa_multi|base|2|0",
+  "rebote_acelera|rebote_acelera-variante-2026-12-13-3|1|2",
   "sierra_x2|base|-|1",
+  "sierra_x2|base|0|0",
+  "tijera_ritmo|base|3|0",
   "versus_mult|base|0|0"
  ]
 }
