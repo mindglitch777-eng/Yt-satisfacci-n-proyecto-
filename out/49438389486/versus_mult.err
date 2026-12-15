@@ -1,0 +1,5 @@
+  worker 0: cuadros 0-353 listos (20s)
+  worker 1: cuadros 353-705 listos (33s)
+  worker 2: cuadros 705-1058 listos (46s)
+  worker 3: cuadros 1058-1410 listos (56s)
+  grabado: 1410 cuadros con 4 workers en 57s reales
