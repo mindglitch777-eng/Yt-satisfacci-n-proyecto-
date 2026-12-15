@@ -1,0 +1,21 @@
+name: Vistas por formato (solo lectura)
+on: { workflow_dispatch: }
+permissions: { contents: write }
+jobs:
+  vistas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy Pillow google-api-python-client google-auth
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: mkdir -p out/$GITHUB_RUN_ID && python -m tools.vistas_formatos -o out/$GITHUB_RUN_ID/vistas.json
+      - run: |
+          git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
+          git fetch origin muestras && git worktree add /tmp/m origin/muestras -b ml
+          cp -r out/* /tmp/m/out/ && cd /tmp/m && git add out && git commit -qm "vistas $GITHUB_RUN_ID" && for i in 1 2 3; do git push origin HEAD:muestras && break; git pull --rebase -q origin muestras; done
