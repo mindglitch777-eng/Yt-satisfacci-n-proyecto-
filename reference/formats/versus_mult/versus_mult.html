@@ -60,7 +60,7 @@ function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight
 addEventListener('resize',()=>{if(!running)resize()});
 function colX(i){return (W-(CW*2+GAP))/2+i*(CW+GAP)}
 // ---------- una cámara: máquina de estados pura (sirve para la simulación previa y para el video) ----------
-function nuevoLado(m,i,N){return {m,i,N,B:0,P:1,shown:1,hits:0,fase:'vuela',x:i?.68:.32,vx:i?-.5:.5,y:APEX+.03,vy:-.75,push:null,done:-1,colgadas:[],tr:[]}}
+function nuevoLado(m,i,N){return {m,i,N,B:0,P:1,shown:1,hits:0,fase:'vuela',x:i?.68:.32,vx:i?-.5:.5,y:APEX+.03,vy:-.75,push:null,done:-1,colgadas:[],tr:[],cortes:[]}}
 function avanzar(s,T,c1,ev){const dy=(BOT-S0)/s.N;
  if(s.fase==='vuela'){s.vy+=G*DT;s.y+=s.vy*DT;s.x+=s.vx*DT;const bx=BRn*H/CW||.03;
   if(s.x<bx){s.x=bx;s.vx=Math.abs(s.vx)}if(s.x>1-bx){s.x=1-bx;s.vx=-Math.abs(s.vx)}
@@ -69,10 +69,10 @@ function avanzar(s,T,c1,ev){const dy=(BOT-S0)/s.N;
    s.push={n,t0:T,dp:C0+c1*Math.pow(n,Q),y0:ytop,D:Math.min(BOT-.09-ytop,n*dy*.85+.014),col:COLS[s.hits%COLS.length],nk:-1};s.fase='tira'}}
  else{const p=s.push,u=Math.min(1,(T-p.t0)/p.dp);
   // se hunde rápido (8 % del tiempo) y el elástico lo va subiendo hasta que corta
-  const d=u<.08?1-Math.pow(1-u/.08,2):1-.38*Math.pow((u-.08)/.92,1.15);s.y=p.y0+p.D*d;
+  const d=u<.08?1-Math.pow(1-u/.08,2):1-.38*Math.pow((u-.08)/.92,1.15);s.y=p.y0+p.D*d;if(p.x0===undefined)p.x0=s.x;s.x=p.x0+(.5-p.x0)*Math.min(1,u*2.5)*.6+Math.sin((T-p.t0)*2.1)*.07*Math.min(1,u*4);
   if(ev){const pasos=Math.min(PENTA.length,3+Math.round(Math.log2(p.n+1)*1.9)),k=Math.min(pasos-1,Math.floor(u*pasos)),tick=Math.floor((T-p.t0)/.2);
    if(k!==p.nk||tick!==p.tk){p.nk=k;p.tk=tick;ev('nota',s,k)}}
-  if(u>=1){s.B+=p.n;s.hits++;s.colgadas.push({col:p.col,y0:p.y0,n:p.n,dy,bx:s.x,by:s.y,t:T});
+  if(u>=1){s.B+=p.n;s.hits++;s.cortes.push(T);s.colgadas.push({col:p.col,y0:p.y0,n:p.n,dy,bx:s.x,by:s.y,t:T});
    if(s.colgadas.length>9)s.colgadas.shift();
    s.vy=-Math.sqrt(2*G*Math.max(.01,s.y-APEX));s.fase='vuela';s.push=null;
    if(s.B>=s.N){s.done=T}else s.P*=s.m;
@@ -80,19 +80,20 @@ function avanzar(s,T,c1,ev){const dy=(BOT-S0)/s.N;
 // simulación previa: busca líneas totales y tiempo de tirón para que el multiplicador chico gane cerca de T_WIN
 function simular(a,b,N,c1){const A=nuevoLado(a,0,N),B=nuevoLado(b,1,N);let T=0;const snaps=[];
  while(T<30){T+=DT;avanzar(A,T,c1);avanzar(B,T,c1);if(A.done>=0||B.done>=0)break}
- return {ga:A.done>=0?A.done:99,gb:B.done>=0?B.done:99,bTira:B.fase==='tira',Pa:A.P}}
+ const gaA=A.done>=0?A.done:99,gbB=B.done>=0?B.done:99,w=gaA<=gbB?A:B,l=w===A?B:A,pen=w.cortes.length>1?w.cortes[w.cortes.length-2]:0;
+ return {ga:gaA,gb:gbB,bTira:B.fase==='tira',Pa:A.P,tarde:(l.cortes[l.cortes.length-1]||0)>pen}}
 function elegir(a,b){let mejor=null;
- for(const q of [.75,.9,1,1.1])for(let N=200;N<=900;N+=6){Q=q;let lo=.003,hi=.3,r=null,c1=0;
+ for(const q of [.75,.9,1,1.1,1.4,1.8,2.2])for(let N=200;N<=900;N+=6){Q=q;let lo=.003,hi=.3,r=null,c1=0;
   for(let it=0;it<14;it++){c1=(lo+hi)/2;r=simular(a,b,N,c1);const t=Math.min(r.ga,r.gb);if(t>T_WIN)hi=c1;else lo=c1}
   const t=Math.min(r.ga,r.gb);if(Math.abs(t-T_WIN)>.35)continue;
-  const sc=(r.ga<r.gb?0:10)+(r.bTira?0:6)+Math.abs(t-T_WIN)-.4*Math.log2(r.Pa);
+  const sc=(r.ga<r.gb?0:10)+(r.bTira?0:6)+(r.tarde?8:0)+Math.abs(t-T_WIN)-.4*Math.log2(r.Pa);
   if(!mejor||sc<mejor.sc)mejor={N,c1,q,sc}}
  Q=mejor?mejor.q:.75;
  return mejor||{N:500,c1:.11}}
 // ---------- estado del video ----------
 let T=0,acc=0,running=false,last=0,L=[],fin=-1,gan=-1,cfg,flash=0,loopT=-1;
 // resultados de elegir() ya calculados para los pares del catálogo (la búsqueda tarda ~12 s)
-const PRE={'4,5':{N:500,c1:.10065252685546874,q:.75},'3,4':{N:530,c1:.09724456787109376,q:.75},'2,3':{N:848,c1:.025749938964843747,q:.9}};
+const PRE={'4,5':{N:326,c1:.00711492919921875,q:1.4},'3,4':{N:572,c1:.00301812744140625,q:1.4},'2,3':{N:218,c1:.011465515136718748,q:1.4}};
 function reset(){const [a,b]=PAR();cfg=PRE[a+','+b]||elegir(a,b);Q=cfg.q;T=0;acc=0;fin=-1;gan=-1;flash=0;loopT=-1;L=[nuevoLado(a,0,cfg.N),nuevoLado(b,1,cfg.N)];nota(0,0,.08)}
 function evento(tipo,s,k){const pan=s.i?.55:-.55;
  if(tipo==='nota'){if(gan<0||s.i!==gan)nota(k,pan)}
@@ -100,7 +101,7 @@ function evento(tipo,s,k){const pan=s.i?.55:-.55;
   if(gan<0)s.shown=s.done>=0?s.shown:s.P;
   if(window.__ev)window.__ev('evento',{que:'x'+s.m,lado:s.i,n:s.shown});
   if(s.done>=0&&gan<0){gan=s.i;fin=T;flash=1;triunfo();if(window.__ev)window.__ev('climax',{lado:s.i})}}}
-function step(){T+=DT;for(const s of L){if(loopT>=0)continue;avanzar(s,T,cfg.c1,evento);s.tr.push([s.x,s.y]);if(s.tr.length>12)s.tr.shift()}
+function step(){T+=DT;for(const s of L){if(loopT>=0)continue;if(gan>=0&&s.i!==gan&&s.push)s.push.t0+=DT*.85;avanzar(s,T,cfg.c1,evento);s.tr.push([s.x,s.y]);if(s.tr.length>12)s.tr.shift()}
  if(fin>=0&&loopT<0&&T>fin+1.8){loopT=T;const [a,b]=PAR();const keep=L.map(s=>s.shown);L=[nuevoLado(a,0,cfg.N),nuevoLado(b,1,cfg.N)];L.forEach((s,i)=>s.shown=keep[i]);nota(0,0,.09)}}
 // ---------- dibujo ----------
 const PX=(s,x)=>colX(s.i)+x*CW,PY=y=>y*H;
@@ -109,8 +110,8 @@ function dibLado(s){const X0=colX(s.i),X1=X0+CW,dy=(BOT-S0)/s.N;
  const col=COLS[s.hits%COLS.length],p=s.push;
  const yFirme=p?p.y0+p.n*dy:S0+s.B*dy;                       // líneas que no tira nadie
  const fa=loopT>=0?Math.min(1,(T-loopT)/.5):1;
- if(yFirme<BOT){cx.globalAlpha=.10*fa;cx.fillStyle=col;cx.fillRect(X0,PY(yFirme),CW,PY(BOT-yFirme));
-  cx.globalAlpha=.85*fa;cx.strokeStyle=col;cx.lineWidth=1;const paso=Math.max(1,Math.round(.0034/dy));
+ if(yFirme<BOT){cx.globalAlpha=.2*fa;cx.fillStyle=col;cx.fillRect(X0,PY(yFirme),CW,PY(BOT-yFirme));
+  cx.globalAlpha=.85*fa;cx.strokeStyle=col;cx.lineWidth=1;const paso=Math.max(1,Math.round(.0026/dy));
   cx.beginPath();for(let j=0;yFirme+j*dy<BOT;j+=paso){const y=PY(yFirme+j*dy)+.5;cx.moveTo(X0,y);cx.lineTo(X1,y)}cx.stroke();cx.globalAlpha=1}
  cx.save();cx.beginPath();cx.rect(X0,PY(TOP),CW,PY(BOT-TOP));cx.clip();cx.globalCompositeOperation='lighter';cx.lineWidth=Math.max(1,U*.0016);
  // cortinas: mitades cortadas que salen como látigo y quedan colgando de su pared
@@ -123,7 +124,7 @@ function dibLado(s){const X0=colX(s.i),X1=X0+CW,dy=(BOT-S0)/s.N;
     cx.moveTo(ax,ay);cx.quadraticCurveTo(qx,qy,ex,ey)}}cx.stroke()}
  // la V: cada línea tirada va de su pared a la bola
  if(p){const bx=PX(s,s.x),by=PY(s.y),dib=Math.min(p.n,240),st=p.n/dib;cx.strokeStyle=p.col;cx.globalAlpha=Math.min(.9,.2*st);cx.beginPath();
-  for(let q=0;q<dib;q++){const ay=PY(p.y0+q*st*dy);cx.moveTo(X0,ay);cx.quadraticCurveTo(bx+(X0-bx)*.1,ay,bx,by);cx.moveTo(X1,ay);cx.quadraticCurveTo(bx+(X1-bx)*.1,ay,bx,by)}cx.stroke()}
+  for(let q=0;q<dib;q++){const ay=PY(p.y0+q*st*dy);cx.moveTo(X0,ay);cx.lineTo(bx,by);cx.moveTo(X1,ay);cx.lineTo(bx,by)}cx.stroke()}
  cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
  cx.strokeStyle='rgba(255,255,255,.2)';cx.lineWidth=Math.max(1,U*.0025);cx.strokeRect(X0,PY(TOP),CW,PY(BOT-TOP));
  // bola con estela del color de la pila

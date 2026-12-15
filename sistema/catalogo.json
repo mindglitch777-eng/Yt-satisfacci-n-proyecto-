@@ -621,8 +621,9 @@
   "viral": {
    "ref": "gTFQ-HVPAGU",
    "timeline": {
-    "0.5": "primer corte (×4 y ×5)",
-    "9": "×5 adelante (3125 vs 1024)",
+    "0.8": "primer corte (×4 y ×5)",
+    "10": "×5 adelante (3125 vs 1024)",
+    "15.3": "×4 pasa a 4096; ×5 tira un embudo enorme",
     "20.8": "×4 corta todo → WINNER!"
    },
    "ganchos": [

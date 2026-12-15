@@ -53,12 +53,13 @@ function sCrush(g){osc('sine',95,40,.55,.5,0,.003);noise(.25,420,.22,.8);osc('tr
 function sPop(g){if(budget<=0)return;budget--;const k=(Math.random()*5)|0,f=392*Math.pow(2,(PENTA[k]+12*(g%3)*.5)/12);osc('triangle',f*1.5,f,.09,.1)}
 // ---------- ritmo medido en la grabación (s) y conteo que llega a la meta ----------
 const C=[1.3,4.1,6.3,8.3,10.2,12.0,13.5,15.0,16.3,17.5,18.7,19.7,20.7,21.6,22.5,23.4,24.3,25.1,25.9,26.7,27.5,28.3];
-const OBJ=[3,8,18,40,80,150,260,420,640,920,1250,1650,2100,2600,3150,3750,4400,5000];
+const OBJ=[3,10,30,100,250,450,700,1000,1300,1700,2100,2500,2900,3300,3700,4100,4550,5000];
+const VIS=1500;   // bolas visibles: con la caja llena (como en la grabación, hacia el seg 16) el contador sigue sumando
 const COLS=['#e53935','#34d399','#ec4899','#7c3aed','#f59e0b','#22d3ee','#a3e635','#f97316','#14b8a6','#3b82f6','#eab308','#d946ef','#10b981','#ef4444','#6366f1','#84cc16','#06b6d4','#f43f5e'];
 // ---------- geometría ----------
 let W,H,U,R,CX,CY,r0,PT,L,dpr;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- U=Math.min(W,H*9/16);R=U*.4;CX=W/2;CY=H*.52;r0=R*Math.sqrt(.74/META());PT=R*.05;L=R*.62}
+ U=Math.min(W,H*9/16);R=U*.4;CX=W/2;CY=H*.52;r0=R*Math.sqrt(.74/VIS);PT=R*.05;L=R*.62}
 addEventListener('resize',()=>{if(!running)resize()});
 const DT=1/120;
 let T=0,acc=0,running=false,last=0,balls=[],count=1,gen=0,ci=0,full=-1,flash=0,humN=-1,fxs=[];
@@ -76,12 +77,12 @@ function reset(){balls=[];T=0;acc=0;count=1;gen=0;ci=0;full=-1;flash=0;fxs=[];ne
 function aplastar(){const th=ang(T),d=dist(T);let caught=balls.filter(b=>{const[u,v]=loc(b.x,b.y,th);return Math.abs(u)<L&&Math.abs(v)<d+b.r*1.2});
  if(!caught.length){let best=null,bd=1e9;for(const b of balls){const q=Math.hypot(b.x-CX,b.y-CY);if(q<bd){bd=q;best=b}}if(best)caught=[best]}
  const meta=META(),obj=ci<OBJ.length?Math.max(count+1,Math.round(OBJ[ci]*meta/5000)):meta,lleno=count>=meta;gen++;ci++;
- const total=lleno?caught.length:Math.max(caught.length,Math.min(caught.length*14,obj-(count-caught.length)));
+ const resto=balls.length-caught.length,total=lleno?caught.length:Math.max(caught.length,Math.min(caught.length*14,obj-(count-caught.length),VIS-resto));
  const base=Math.floor(total/caught.length);let extra=total-base*caught.length,nuevos=0;
  for(const b of caught){b.dead=1;const kk=base+(extra-->0?1:0);const[u]=loc(b.x,b.y,th);
   for(let j=0;j<kk;j++){const uu=Math.max(-L*.95,Math.min(L*.95,u+(rnd()-.5)*b.r*2.4)),vv=(rnd()-.5)*d*1.4,[x,y]=glob(uu,vv,th),[ex,ey]=glob(0,vv<0?-1:1,th),sp=R*(.25+.5*rnd());
    newBall(x,y,(ex-CX)*sp,(ey-CY)*sp,gen);nuevos++}}
- balls=balls.filter(b=>!b.dead);count=Math.min(meta,count-caught.length+nuevos);flash=1;sCrush(gen);
+ balls=balls.filter(b=>!b.dead);count=balls.length>=VIS*.97?Math.min(meta,Math.max(count+1,obj)):Math.min(meta,count-caught.length+nuevos);flash=1;sCrush(gen);
  for(let i=0;i<Math.min(8,2+Math.log2(nuevos+1)|0);i++)setTimeout(()=>{budget=Math.max(budget,1);sPop(gen)},40+i*45);
  if(window.__ev)window.__ev('evento',{que:'crush',n:count});
  if(count>=meta&&full<0){full=T;count=meta;osc('triangle',784,784,1.2,.14);osc('triangle',1175,1175,1.2,.1);osc('triangle',1568,1568,1.4,.08)}}
