@@ -1,0 +1,107 @@
+{
+ "seg": 24.0,
+ "fps": 60,
+ "frames": 1440,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.8,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@a_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.8,
+  9.6,
+  14.4,
+  20.64,
+  23.9
+ ],
+ "brillo": [
+  14.8,
+  17.0,
+  17.5,
+  16.5,
+  13.6,
+  13.6
+ ],
+ "movimiento": [
+  0.2,
+  1.18,
+  0.84,
+  1.31,
+  0.0,
+  0.0
+ ],
+ "vara": {
+  "puntaje": 0.73,
+  "fallas": [
+   "climax_rel=0.65 (viral: 0.67–1.0)",
+   "hueco_max_s=3.1 (viral: 0–1.44)"
+  ],
+  "medidas": {
+   "dur": 24.0,
+   "mov_inicio": 0.36,
+   "eventos_seg": 1.25,
+   "escalada": 0.37,
+   "climax_rel": 0.65,
+   "hueco_max_s": 3.1,
+   "relleno": 5.8,
+   "variedad_ritmo": 1.05
+  },
+  "umbral": 0.79,
+  "ok": false
+ },
+ "sonido": {
+  "db_primer_s": -21.7,
+  "db_ultimo_s": -120.0,
+  "hueco_mudo_s": 2.5
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": false,
+  "sin_bache_mudo": false,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "16b4c5c9690b78d6",
+  "13d96464399b3a66",
+  "41dcc1c12f873e63"
+ ],
+ "matiz": 179.0,
+ "matiz_fuerza": 0.179,
+ "composicion": {
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_triangulo_rueda.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "triangulo_rueda",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "lados_inicio": "3",
+   "pendiente": "suave",
+   "tam": "grande",
+   "paleta": "neon"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@a.mp4",
+ "seg_grabando": 25.2,
+ "seg_total": 34.2,
+ "pico_crudo": 0.841
+}

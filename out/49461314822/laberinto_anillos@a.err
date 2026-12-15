@@ -1,0 +1,23 @@
+  worker 0: cuadros 0-330 listos (41s)
+  worker 1: cuadros 330-660 listos (63s)
+  worker 2: cuadros 660-990 listos (70s)
+  worker 3: cuadros 990-1320 listos (76s)
+  grabado: 1320 cuadros con 4 workers en 76s reales
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/render/record.py", line 153, in <module>
+    main()
+  File "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/render/record.py", line 147, in main
+    inf = grabar(g, out, a.workers, a.fps, a.dur)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/render/record.py", line 114, in grabar
+    qv, extra, notas = ficha.revisar(salida, dur, genoma["formato"], fmt, eventos)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/sistema/ficha.py", line 236, in revisar
+    extra["lado_a_lado"] = lado_a_lado(mp4, dur, ref, os.path.join(os.path.dirname(mp4), f"qc_{formato}.jpg"))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/sistema/ficha.py", line 132, in lado_a_lado
+    src = img if fuente == "ref" else _rgb(mp4, dur * mom[e], 405, 720)
+                                                      ~~~^^^
+KeyError: '0'
