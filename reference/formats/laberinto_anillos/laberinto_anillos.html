@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Laberinto de anillos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Referencias: imqZ8dAhjLk (42.6M, anillos con hueco), BKgfcouT1J0 (86M, escape de anillos), aLYWAlq9X_Y (36.7M).
+   Mecánica: anillos concéntricos que giran (sentidos alternados), cada uno con un hueco. 1 bola rebota en el centro sin
+   gravedad. Cuando una bola sale por el hueco, ese anillo se rompe en pedazos y la bola que escapó se multiplica (×2 o ×3).
+   Pacer: si un anillo tarda más de lo previsto, su hueco se va abriendo despacio, así el último cae cerca del seg 22.
+   Al final las bolas salen libres y llenan la pantalla. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#63D2FF;color:#012;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Laberinto de anillos</h1>
+ <label>Anillos <select id="anillos"><option>6</option><option selected>8</option><option>10</option></select></label>
+ <label>Hueco <select id="hueco"><option>chico</option><option>grande</option></select></label>
+ <label>Giro <select id="giro"><option>lento</option><option>rapido</option></select></label>
+ <label>Multiplica <select id="mult"><option>2</option><option>3</option></select></label>
+ <label>Paleta <select id="paleta"><option>neon</option><option>pastel</option><option>fuego</option><option>oceano</option><option>caramelo</option><option>atardecer</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script src="../_comun/variacion.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+const NAN=()=>VAR.num(GEN.anillos??$('anillos').value,8,4,12)|0;
+const HUECO=()=>(GEN.hueco||$('hueco').value)==='grande'?.85:.6;
+const GIRO=()=>(GEN.giro||$('giro').value)==='rapido'?1.5:.8;
+const MULT=()=>VAR.num(GEN.mult??$('mult').value,2,2,3)|0;
+const PAL=()=>VAR.paleta(GEN.paleta||$('paleta').value,VAR.PALETAS.neon);
+let seed=5+((GEN.seed|0)*7919)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// ---------- audio suave ----------
+let ac,master,verb,presu=0;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.8,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.3;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+function tono(f,vol,largo,tipo='sine'){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+largo);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+largo+.05)}
+const PENTA=[0,2,4,7,9];const nota=i=>261.6*Math.pow(2,(PENTA[((i%5)+5)%5]+12*Math.floor(i/5))/12);
+function sonRebote(i){if(presu<=0)return;presu--;tono(nota(i)*2,.09,.25,'sine')}
+function sonRompe(k){for(const m of[0,2,4])tono(nota(k*2+m),.2,1.1,'sine');tono(nota(k*2)*.5,.25,.5,'triangle')}
+// ---------- escena ----------
+let W,H,U,dpr,CX,CY;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16);CX=W/2;CY=H*.45}
+let anillos=[],bolas=[],trozos=[],actual,cuenta,T,acc,running=false,last=0,fin=-1,flash=0,META=1;
+const MAXV=450,RB=()=>U*.016,VB=()=>U*.62;
+function reset(){const N=NAN(),pal=VAR.reparto(PAL(),N),r0=U*.1,r1=U*.45;anillos=[];
+ for(let i=0;i<N;i++){const s=(i%2?-1:1)*GIRO()*(.7+rnd()*.6)*(1-i*.03);anillos.push({r:r0+(r1-r0)*i/(N-1),a:rnd()*6.283,w:s,hueco:HUECO()*(1-i*.025),col:pal[i],roto:false,tObj:1.6+i*(20/N)})}
+ const a=rnd()*6.283;bolas=[{x:CX,y:CY,vx:Math.cos(a)*VB(),vy:Math.sin(a)*VB(),c:PAL()[0]}];trozos=[];actual=0;cuenta=1;T=0;acc=0;fin=-1;flash=0;
+ META=Math.pow(MULT(),N);window.__hudMeta=META;window.__hudN=1}
+const angDif=(a,b)=>{let d=(a-b)%6.2832;if(d>Math.PI)d-=6.2832;if(d<-Math.PI)d+=6.2832;return d};
+function romper(k,b){const an=anillos[k];an.roto=true;sonRompe(k);flash=.35;
+ for(let i=0;i<26;i++){const a=an.a+an.hueco/2+(6.283-an.hueco)*i/26;trozos.push({a,a2:a+(6.283-an.hueco)/26*.85,r:an.r,vr:U*(.25+rnd()*.35),va:(rnd()-.5)*1.5,t:0,col:an.col})}
+ // cada escape multiplica las bolas (×2 o ×3). Se ven hasta MAXV; el contador siempre dice el total real
+ const m=MULT();cuenta*=m;const meta=Math.min(cuenta,MAXV),base=bolas.length;
+ for(let i=0;bolas.length<meta;i++){const o=i<m-1?b:bolas[Math.floor(rnd()*base)],ang=Math.atan2(o.vy,o.vx)+(rnd()-.5)*1.4;
+  bolas.push({x:o.x,y:o.y,vx:Math.cos(ang)*VB(),vy:Math.sin(ang)*VB(),c:an.col})}
+ for(const o of bolas)o.c=an.col;
+ while(actual<anillos.length&&anillos[actual].roto)actual++;
+ window.__hudN=cuenta;window.__ev&&window.__ev('evento',{que:'rompe',n:cuenta});
+ if(actual>=anillos.length&&fin<0){fin=T;window.__ev&&window.__ev('evento',{que:'libres',n:cuenta})}}
+function step(dt){T+=dt;presu=Math.min(6,presu+dt*14);
+ for(const an of anillos){an.a+=an.w*dt;if(!an.roto&&T>an.tObj)an.hueco=Math.min(2.2,an.hueco+dt*.35)}
+ const rb=RB();
+ for(const b of bolas){b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(actual<anillos.length){const an=anillos[actual],dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
+   if(d+rb>an.r){const ang=Math.atan2(dy,dx),dentroHueco=Math.abs(angDif(ang,an.a))<an.hueco/2-rb/an.r;
+    if(dentroHueco){if(d-rb>an.r){romper(actual,b);break}}
+    else if(d<an.r+rb){const nx=dx/d,ny=dy/d,vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;const a=(rnd()-.5)*.15,c=Math.cos(a),s=Math.sin(a);[b.vx,b.vy]=[b.vx*c-b.vy*s,b.vx*s+b.vy*c];sonRebote(actual)}
+     const k=(an.r-rb)/d;b.x=CX+dx*k;b.y=CY+dy*k}}}
+  else{ // libres: rebotan contra los bordes de la pantalla
+   if(b.x<rb&&b.vx<0||b.x>W-rb&&b.vx>0)b.vx*=-1;if(b.y<rb&&b.vy<0||b.y>H-rb&&b.vy>0)b.vy*=-1}}
+ for(const t of trozos){t.t+=dt;t.r+=t.vr*dt;t.a+=t.va*dt}trozos=trozos.filter(t=>t.t<1.4);
+ if(fin>=0&&T-fin>.6)window.__hudFin=true}
+function dibujar(){const lw=U*.016;cx.lineCap='round';
+ for(const an of anillos){if(an.roto)continue;cx.strokeStyle=an.col;cx.lineWidth=lw;cx.shadowColor=an.col;cx.shadowBlur=U*.012;
+  cx.beginPath();cx.arc(CX,CY,an.r,an.a+an.hueco/2,an.a-an.hueco/2+6.2832);cx.stroke()}cx.shadowBlur=0;
+ for(const t of trozos){cx.globalAlpha=Math.max(0,1-t.t/1.4);cx.strokeStyle=t.col;cx.lineWidth=lw;cx.beginPath();cx.arc(CX,CY,t.r,t.a,t.a2);cx.stroke()}cx.globalAlpha=1;
+ const rb=RB();for(const b of bolas){cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,rb,0,6.2832);cx.fill();cx.lineWidth=U*.003;cx.strokeStyle='#fff';cx.stroke()}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let k=0;while(acc>=1/240&&k<20){acc-=1/240;step(1/240);k++}if(k>=20)acc=0;dibujar();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.5})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*2)}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},20)}
+resize();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

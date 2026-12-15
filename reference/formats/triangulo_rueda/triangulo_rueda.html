@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Triángulo que se vuelve rueda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Referencia: vXdSOTsCfm8 (7.7M, "Every bump chips off a CORNER, can it turn into a WHEEL?"), y 27Balls 6nIM8H0THWE
+   (de monógono a círculo). Mecánica: una figura con pocas puntas baja volcándose (pivota sobre la punta de adelante)
+   por rampas en zigzag. Cada golpe contra la rampa le saca las puntas: 3 → 4 → 5 … → 360 lados. El número de lados
+   se ve adentro de la figura. A 360: WHEEL! y sale rodando liso y cada vez más rápido. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#63D2FF;color:#012;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Triángulo → rueda</h1>
+ <label>Lados al empezar <select id="lados"><option>3</option><option>4</option><option>5</option></select></label>
+ <label>Pendiente <select id="pendiente"><option>suave</option><option>empinada</option></select></label>
+ <label>Tamaño <select id="tam"><option>chico</option><option selected>grande</option></select></label>
+ <label>Paleta <select id="paleta"><option>neon</option><option>fuego</option><option>oceano</option><option>caramelo</option><option>atardecer</option><option>pastel</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script src="../_comun/variacion.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+const LADOS0=()=>VAR.num(GEN.lados_inicio??$('lados').value,3,3,6)|0;
+const PEND=()=>(GEN.pendiente||$('pendiente').value)==='empinada'?.21:.13;   // radianes
+const TAM=()=>(GEN.tam||$('tam').value)==='chico'?.075:.095;
+const PAL=()=>VAR.paleta(GEN.paleta||$('paleta').value,VAR.PALETAS.neon);
+let seed=11+((GEN.seed|0)*7919)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const META=360;
+// ---------- audio suave ----------
+let ac,master,verb;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.4,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.25;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value;
+function tono(f,vol,largo,tipo='sine',f2){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+largo*.6);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*V(),t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+largo);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+largo+.05)}
+const PENTA=[0,2,4,7,9];const nota=i=>220*Math.pow(2,(PENTA[i%5]+12*Math.floor(i/5))/12);
+let golpes=0;
+function sonGolpe(fuerte){tono(fuerte?150:190,fuerte?.5:.32,.16,'sine',70);              // "tok" de madera, sin ruido
+ const i=Math.min(19,golpes);tono(nota(i),.22,.7,'sine');tono(nota(i)*2,.06,.45,'triangle')}
+function sonRueda(){for(const m of[0,4,7,12,16])tono(330*Math.pow(2,m/12),.15,2.4,'sine');tono(220,.2,1.2,'sine',880)}
+// ---------- escena ----------
+let W,H,U,dpr,XL,XR,RAMPAS=[],Rp;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16)}
+function armarRampas(){const a=PEND();Rp=U*TAM();XL=W/2-U*.47;XR=W/2+U*.47;const L=U*.76,K=4,y0=H*.25,span=H*.47;
+ const baja=L*Math.sin(a),caida=Math.max(Rp*2.4,(span-K*baja)/(K-1));RAMPAS=[];let y=y0;
+ for(let i=0;i<K;i++){const der=i%2===0,xs=der?XL:XR,d=[der?Math.cos(a):-Math.cos(a),Math.sin(a)],n=[der?Math.sin(a):-Math.sin(a),-Math.cos(a)];
+  RAMPAS.push({p0:[xs,y],d,n,L,der});y+=baja+caida}}
+// figura: centro C, ángulo phi, lados n
+let C,phi,n,ramp,modo,piv,alfa,durPiv,tPiv,vel,om,T,acc,running=false,last=0,fin=-1,flash=0,pulso=0,colorI=0,parts=[],rodada=0;
+const ap=()=>n>=META?Rp:Rp*Math.cos(Math.PI/n);
+const proyT=(r,p)=>(p[0]-r.p0[0])*r.d[0]+(p[1]-r.p0[1])*r.d[1];
+const enRampa=(r,t)=>[r.p0[0]+r.d[0]*t,r.p0[1]+r.d[1]*t];
+function verts(){const v=[];for(let k=0;k<n&&k<720;k++){const a=phi+2*Math.PI*k/n;v.push([C[0]+Math.cos(a)*Rp,C[1]+Math.sin(a)*Rp])}return v}
+function apoyar(t){const r=RAMPAS[ramp];const p=enRampa(r,t);C=[p[0]+r.n[0]*ap(),p[1]+r.n[1]*ap()];phi=Math.atan2(-r.n[1],-r.n[0])-Math.PI/n}
+function sigLados(k){return Math.min(META,k<12?k+1:Math.round(k*1.25))}
+function reset(){armarRampas();n=LADOS0();ramp=0;apoyar(Rp*1.2);modo='quieto';tPiv=0;T=0;acc=0;fin=-1;flash=0;pulso=0;colorI=0;parts=[];golpes=0;vel=0;rodada=0;
+ window.__hudMeta=META;window.__hudN=n}
+function golpe(fuerte){golpes++;const n0=n;n=sigLados(n);colorI++;pulso=1;sonGolpe(fuerte);
+ const r=RAMPAS[ramp];apoyar(proyT(r,C));
+ // las puntas que salta vuelan como astillas
+ const k=Math.min(14,2+(n-n0));for(let i=0;i<k;i++){const a=rnd()*6.283,s=U*(.25+rnd()*.5);parts.push({x:C[0]+Math.cos(a)*Rp,y:C[1]+Math.sin(a)*Rp,vx:Math.cos(a)*s,vy:Math.sin(a)*s-U*.3,r:a,vr:(rnd()-.5)*14,t:0,c:PAL()[colorI%PAL().length]})}
+ window.__ev&&window.__ev('evento',{que:'golpe',n});
+ if(n>=META&&fin<0){fin=T;flash=1;sonRueda();window.__ev&&window.__ev('evento',{que:'rueda'});vel=U*.5}}
+function empezarPivote(){const r=RAMPAS[ramp],v=verts();// la punta de adelante que toca la rampa
+ let best=-1e9,bi=0;for(let i=0;i<v.length;i++){const dn=(v[i][0]-C[0])*r.n[0]+(v[i][1]-C[1])*r.n[1];if(dn<-ap()+1){const t=proyT(r,v[i]);if(t>best){best=t;bi=i}}}
+ if(best>r.L){modo='cae';vel=[r.d[0]*U*.35,r.d[1]*U*.35];om=(r.der?1:-1)*3;return}
+ piv=v[bi];alfa=0;const th=2*Math.PI/n;durPiv=.15+.9*Math.sqrt(th/(2*Math.PI/3))*(T<1?1.2:1);tPiv=0;modo='pivota'}
+function step(dt){T+=dt;const r=RAMPAS[ramp];
+ if(modo==='quieto'){if(T>.5)empezarPivote()}
+ else if(modo==='pivota'){tPiv+=dt;const th=2*Math.PI/n,s=r.der?1:-1;const u=Math.min(1,tPiv/durPiv),obj=th*u*u;   // acelera al caer, como un vuelco de verdad
+  const da=(obj-alfa)*s;const c=Math.cos(da),sn=Math.sin(da),dx=C[0]-piv[0],dy=C[1]-piv[1];C=[piv[0]+dx*c-dy*sn,piv[1]+dx*sn+dy*c];phi+=da;alfa=obj;
+  if(u>=1){golpe(false);if(n<META)empezarPivote();else modo='rueda'}}
+ else if(modo==='rueda'){vel+=U*1.4*Math.sin(PEND())*dt+U*.25*dt;const t=proyT(r,C)+vel*dt;const s=r.der?1:-1;phi+=s*vel*dt/Rp;rodada+=vel*dt;
+  if(t>r.L+Rp*.3){modo='cae';vel=[r.d[0]*vel,r.d[1]*vel];om=s*3*U/Rp*.3}else{const p=enRampa(r,t);C=[p[0]+r.n[0]*Rp,p[1]+r.n[1]*Rp]}}
+ else if(modo==='cae'){vel[1]+=U*2.6*dt;C=[C[0]+vel[0]*dt,C[1]+vel[1]*dt];phi+=om*dt;
+  const sig=RAMPAS[ramp+1];
+  if(sig){const t=proyT(sig,C),dn=(C[0]-sig.p0[0])*sig.n[0]+(C[1]-sig.p0[1])*sig.n[1];
+   if(t>-Rp&&t<sig.L&&dn<=ap()){ramp++;const tt=Math.max(Rp,t);
+    if(n>=META){const v=Math.hypot(vel[0],vel[1]);modo='rueda';vel=v*.7;const p=enRampa(sig,tt);C=[p[0]+sig.n[0]*Rp,p[1]+sig.n[1]*Rp];sonGolpe(true)}
+    else{apoyar(tt);golpe(true);modo='quieto2';tPiv=0}}}
+  else if(C[1]>H+Rp*2){modo='fuera'}}
+ else if(modo==='quieto2'){tPiv+=dt;if(tPiv>.12){if(n<META)empezarPivote();else modo='rueda'}}
+ for(const p of parts){p.t+=dt;p.vy+=U*2.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt}parts=parts.filter(p=>p.t<1.2);
+ pulso=Math.max(0,pulso-dt*5);window.__hudN=n;if(fin>=0)window.__hudFin=true}
+function dibujar(){const pal=PAL();
+ // rampas
+ cx.lineCap='round';for(const r of RAMPAS){const p1=enRampa(r,r.L);cx.strokeStyle='#e9e9ef';cx.lineWidth=U*.014;cx.beginPath();cx.moveTo(r.p0[0],r.p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke()}
+ for(const p of parts){cx.save();cx.globalAlpha=Math.max(0,1-p.t/1.2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;const s=U*.016;cx.beginPath();cx.moveTo(0,-s);cx.lineTo(s,s);cx.lineTo(-s,s);cx.fill();cx.restore()}
+ if(modo==='fuera')return;
+ const col=pal[colorI%pal.length],sc=1+pulso*.06;cx.save();cx.translate(C[0],C[1]);cx.scale(sc,sc);cx.translate(-C[0],-C[1]);
+ cx.beginPath();if(n>=META)cx.arc(C[0],C[1],Rp,0,6.2832);else{const v=verts();v.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath()}
+ cx.fillStyle=col;cx.shadowColor=col;cx.shadowBlur=U*.03;cx.fill();cx.shadowBlur=0;cx.lineJoin='round';cx.lineWidth=U*.008;cx.strokeStyle='#fff';cx.stroke();
+ if(n>=META){cx.lineWidth=U*.006;cx.strokeStyle='rgba(0,0,0,.35)';for(let k=0;k<6;k++){const a=phi+k*Math.PI/3;cx.beginPath();cx.moveTo(C[0],C[1]);cx.lineTo(C[0]+Math.cos(a)*Rp*.85,C[1]+Math.sin(a)*Rp*.85);cx.stroke()}}
+ cx.restore();
+ cx.fillStyle='#000';cx.font=`900 ${Math.round(Rp*(n>99?.62:.8))}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n>=META?'∞':String(n),C[0],C[1]+Rp*.04)}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ acc+=dt;let k=0;while(acc>=1/240&&k<20){acc-=1/240;step(1/240);k++}if(k>=20)acc=0;dibujar();
+ if(flash>0){cx.fillStyle=`rgba(255,255,255,${flash*.7})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*1.5)}}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0},20)}
+resize();requestAnimationFrame(frame);addEventListener('resize',()=>{if(!running)resize()});
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>
