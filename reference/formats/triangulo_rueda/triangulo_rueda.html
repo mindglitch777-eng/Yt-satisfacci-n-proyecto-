@@ -57,8 +57,9 @@ function sonRueda(){for(const m of[0,4,7,12,16])tono(330*Math.pow(2,m/12),.15,2.
 // ---------- escena ----------
 let W,H,U,dpr,XL,XR,RAMPAS=[],Rp;
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);U=Math.min(W,H*9/16)}
-function armarRampas(){const a=PEND();Rp=U*TAM();XL=W/2-U*.47;XR=W/2+U*.47;const L=U*.76,K=4,y0=H*.25,span=H*.47;
- const baja=L*Math.sin(a),caida=Math.max(Rp*2.4,(span-K*baja)/(K-1));RAMPAS=[];let y=y0;
+function armarRampas(){const a=PEND();Rp=U*TAM();XL=W/2-U*.47;XR=W/2+U*.47;const L=U*.76,y0=H*.25,span=H*.47,baja=L*Math.sin(a);
+ // la última rampa nunca baja hasta el contador: si con 4 no entran, van 3
+ let K=4,caida=Math.max(Rp*2.4,(span-K*baja)/(K-1));if(y0+(K-1)*(baja+caida)+baja>H*.76){K=3;caida=Math.max(Rp*2.4,(span-K*baja)/(K-1))}RAMPAS=[];let y=y0;
  for(let i=0;i<K;i++){const der=i%2===0,xs=der?XL:XR,d=[der?Math.cos(a):-Math.cos(a),Math.sin(a)],n=[der?Math.sin(a):-Math.sin(a),-Math.cos(a)];
   RAMPAS.push({p0:[xs,y],d,n,L,der});y+=baja+caida}}
 // figura: centro C, ángulo phi, lados n
