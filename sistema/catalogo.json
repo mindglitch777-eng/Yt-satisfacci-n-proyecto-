@@ -204,7 +204,7 @@
   "genes_pagina": {"meta": [500, 650, 800, 1000, 1200], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "vuelta": ["1.5", "1.6", "1.7"], "bola": ["0.8", "0.9", "1"], "hoja": ["cian", "oro", "rojo", "verde", "violeta"]}
  },
  "tijera_ritmo": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/scissor_beat/tijera_ritmo.html",
   "duracion": 23.0,
   "inicio": "#go",
@@ -629,7 +629,7 @@
   }
  },
  "prensa_multi": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/prensa_multi/prensa_multi.html",
   "duracion": 26.5,
   "inicio": "#go",
@@ -922,7 +922,7 @@
   }
  },
  "espiral_madera": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/espiral_madera/espiral_madera.html",
   "duracion": 23.5,
   "inicio": "#go",
@@ -985,7 +985,7 @@
   }
  },
  "rebote_acelera": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/rebote_acelera/rebote_acelera.html",
   "duracion": 28.5,
   "inicio": "#go",
@@ -1047,7 +1047,7 @@
   }
  },
  "escape_anillos": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/escape_anillos/escape_anillos.html",
   "duracion": 26.0,
   "inicio": "#go",
@@ -1164,7 +1164,7 @@
   }
  },
  "batalla_famosos": {
-  "estado": "activo",
+  "estado": "pausado",
   "html": "reference/formats/banderas/banderas.html",
   "duracion": 31.0,
   "inicio": "#go",
