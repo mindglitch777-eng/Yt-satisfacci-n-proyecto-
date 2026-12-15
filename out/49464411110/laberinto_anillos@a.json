@@ -1,0 +1,104 @@
+{
+ "seg": 22,
+ "fps": 60,
+ "frames": 1320,
+ "lufs": -13.8,
+ "true_peak_dbfs": -1.7,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/laberinto_anillos@a_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.4,
+  8.8,
+  13.2,
+  18.92,
+  21.9
+ ],
+ "brillo": [
+  32.4,
+  31.8,
+  38.6,
+  21.3,
+  27.2,
+  28.1
+ ],
+ "movimiento": [
+  0.32,
+  4.91,
+  15.67,
+  8.59,
+  30.87,
+  33.42
+ ],
+ "vara": {
+  "puntaje": 0.97,
+  "fallas": [
+   "relleno=-5.7 (viral: -5.57–34.02)"
+  ],
+  "medidas": {
+   "dur": 22.0,
+   "mov_inicio": 7.0,
+   "eventos_seg": 6.95,
+   "escalada": 0.92,
+   "climax_rel": 0.84,
+   "hueco_max_s": 0.0,
+   "relleno": -5.7,
+   "variedad_ritmo": 0.65
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -12.5,
+  "db_ultimo_s": -17.5,
+  "hueco_mudo_s": 0.15
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": false,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true
+ },
+ "ok": false,
+ "huella": [
+  "04c44e5db1774cce",
+  "44b413536c6e7533",
+  "45c07625bdda6827"
+ ],
+ "matiz": 4.3,
+ "matiz_fuerza": 0.406,
+ "notas_virales": [
+  "ficha incompleta: referencia (videoId)"
+ ],
+ "genoma": {
+  "formato": "laberinto_anillos",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "anillos": "8",
+   "hueco": "chico",
+   "giro": "lento",
+   "mult": "2",
+   "paleta": "neon"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/laberinto_anillos@a.mp4",
+ "seg_grabando": 74.0,
+ "seg_total": 87.1,
+ "pico_crudo": 0.71
+}

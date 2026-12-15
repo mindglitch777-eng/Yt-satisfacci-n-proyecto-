@@ -1,0 +1,113 @@
+{
+ "seg": 24.0,
+ "fps": 60,
+ "frames": 1440,
+ "lufs": -13.9,
+ "true_peak_dbfs": -1.7,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@b_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.8,
+  9.6,
+  14.4,
+  20.64,
+  23.9
+ ],
+ "brillo": [
+  15.8,
+  16.3,
+  17.2,
+  17.5,
+  17.0,
+  16.9
+ ],
+ "movimiento": [
+  0.2,
+  0.36,
+  0.73,
+  1.51,
+  2.54,
+  2.11
+ ],
+ "vara": {
+  "puntaje": 0.81,
+  "fallas": [
+   "mov_inicio=0.25 (viral: 0.34–∞)",
+   "climax_rel=0.65 (viral: 0.67–1.0)"
+  ],
+  "medidas": {
+   "dur": 24.0,
+   "mov_inicio": 0.25,
+   "eventos_seg": 2.04,
+   "escalada": 0.72,
+   "climax_rel": 0.65,
+   "hueco_max_s": 0.6,
+   "relleno": 1.9,
+   "variedad_ritmo": 0.61
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -21.4,
+  "db_ultimo_s": -22.5,
+  "hueco_mudo_s": 0.6
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": false
+ },
+ "ok": false,
+ "huella": [
+  "11d9c1e6263678d9",
+  "15b5c1ca6b927c94",
+  "05da81b54ab57a4e"
+ ],
+ "matiz": 79.7,
+ "matiz_fuerza": 0.367,
+ "composicion": {
+  "25": [],
+  "50": [
+   "ancho de arena 0.88 vs 0.53"
+  ],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_triangulo_rueda.jpg",
+ "notas_virales": [
+  "composición distinta de la referencia: 50%: ancho de arena 0.88 vs 0.53"
+ ],
+ "genoma": {
+  "formato": "triangulo_rueda",
+  "controles": {},
+  "hook": 1,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "lados_inicio": "4",
+   "pendiente": "empinada",
+   "tam": "chico",
+   "paleta": "fuego"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@b.mp4",
+ "seg_grabando": 25.5,
+ "seg_total": 35.9,
+ "pico_crudo": 0.841
+}

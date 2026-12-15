@@ -1,0 +1,112 @@
+{
+ "seg": 24.0,
+ "fps": 60,
+ "frames": 1440,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.4,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@c_6cuadros.png",
+ "tiempos": [
+  0.05,
+  4.8,
+  9.6,
+  14.4,
+  20.64,
+  23.9
+ ],
+ "brillo": [
+  15.9,
+  15.8,
+  16.2,
+  165.7,
+  16.9,
+  16.9
+ ],
+ "movimiento": [
+  0.35,
+  0.74,
+  0.9,
+  150.45,
+  3.55,
+  4.36
+ ],
+ "vara": {
+  "puntaje": 0.86,
+  "fallas": [
+   "climax_rel=0.56 (viral: 0.67–1.0)"
+  ],
+  "medidas": {
+   "dur": 24.0,
+   "mov_inicio": 0.4,
+   "eventos_seg": 2.0,
+   "escalada": 0.66,
+   "climax_rel": 0.56,
+   "hueco_max_s": 0.6,
+   "relleno": -0.2,
+   "variedad_ritmo": 0.56
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -21.1,
+  "db_ultimo_s": -17.4,
+  "hueco_mudo_s": 0.75
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": false
+ },
+ "ok": false,
+ "huella": [
+  "1391c1e46d257cd3",
+  "15b54a4a3db53c4a",
+  "41dcc1c12f873e63"
+ ],
+ "matiz": 22.9,
+ "matiz_fuerza": 0.378,
+ "composicion": {
+  "25": [],
+  "50": [
+   "ancho de arena 0.94 vs 0.53"
+  ],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_triangulo_rueda.jpg",
+ "notas_virales": [
+  "composición distinta de la referencia: 50%: ancho de arena 0.94 vs 0.53"
+ ],
+ "genoma": {
+  "formato": "triangulo_rueda",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "lados_inicio": "5",
+   "pendiente": "suave",
+   "tam": "grande",
+   "paleta": "caramelo"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/triangulo_rueda@c.mp4",
+ "seg_grabando": 25.6,
+ "seg_total": 35.0,
+ "pico_crudo": 0.804
+}

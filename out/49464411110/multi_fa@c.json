@@ -1,0 +1,111 @@
+{
+ "seg": 31.0,
+ "fps": 60,
+ "frames": 1860,
+ "lufs": -14.0,
+ "true_peak_dbfs": -3.4,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/multi_fa@c_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.2,
+  12.4,
+  18.6,
+  26.66,
+  30.9
+ ],
+ "brillo": [
+  238.6,
+  238.1,
+  236.6,
+  235.9,
+  235.7,
+  235.4
+ ],
+ "movimiento": [
+  0.03,
+  0.87,
+  2.9,
+  3.48,
+  2.36,
+  2.4
+ ],
+ "vara": {
+  "puntaje": 0.58,
+  "fallas": [
+   "mov_inicio=0.15 (viral: 0.34–∞)",
+   "eventos_seg=0.19 (viral: 0.97–7.24)",
+   "climax_rel=0.18 (viral: 0.67–1.0)",
+   "variedad_ritmo=0.34 (viral: 0.36–1.33)"
+  ],
+  "medidas": {
+   "dur": 31.0,
+   "mov_inicio": 0.15,
+   "eventos_seg": 0.19,
+   "escalada": 0.55,
+   "climax_rel": 0.18,
+   "hueco_max_s": 1.2,
+   "relleno": -2.1,
+   "variedad_ritmo": 0.34
+  },
+  "umbral": 0.79,
+  "ok": false
+ },
+ "sonido": {
+  "db_primer_s": -20.3,
+  "db_ultimo_s": -13.5,
+  "hueco_mudo_s": 1.05
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": false,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "7a5a4c3b334cc495",
+  "6a4ade334b4cc495",
+  "6a4a9e3b634cc495"
+ ],
+ "matiz": 91.8,
+ "matiz_fuerza": 0.282,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_multi_fa.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "multi_fa",
+  "controles": {},
+  "hook": 0,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "meta": 2000,
+   "paleta": "pastel",
+   "fondo": "crema",
+   "voz": "aguda"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/multi_fa@c.mp4",
+ "seg_grabando": 61.7,
+ "seg_total": 76.9,
+ "pico_crudo": 0.898
+}
