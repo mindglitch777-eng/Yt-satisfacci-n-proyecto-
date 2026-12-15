@@ -1,0 +1,17 @@
+name: Formatos que duran y explotan (solo lectura)
+on: { workflow_dispatch: }
+permissions: { contents: write }
+jobs:
+  longevos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: mkdir -p out/$GITHUB_RUN_ID && python -m research.longevos -o out/$GITHUB_RUN_ID/longevos.json --miniaturas out/$GITHUB_RUN_ID/mini
+      - run: |
+          git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
+          git fetch origin muestras && git worktree add /tmp/m origin/muestras -b ml
+          cp -r out/* /tmp/m/out/ && cd /tmp/m && git add out && git commit -qm "longevos $GITHUB_RUN_ID" && for i in 1 2 3; do git push origin HEAD:muestras && break; git pull --rebase -q origin muestras; done
