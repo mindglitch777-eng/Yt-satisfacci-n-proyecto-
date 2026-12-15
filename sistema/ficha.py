@@ -54,7 +54,8 @@ def _rgb(mp4, t, w=W, h=H):
 def paneles_ref(ref):
     """Paneles 9:16 de la captura de referencia → {etiqueta: imagen RGB}. 4 paneles = portada/25/50/75; 3 = 25/50/75."""
     im = np.asarray(Image.open(os.path.join(VIRALES, f"{ref}.jpg")).convert("RGB")).astype(float)
-    col = im[80:-20].mean(axis=(0, 2)) < 235
+    # un panel cuenta aunque su fondo sea crema o blanco (formatos de fondo claro): basta un 5 % de píxeles no blancos
+    col = (im[80:-20].mean(axis=(0, 2)) < 235) | ((im[80:-20].min(axis=2) < 246).mean(axis=0) > .05)
     corr, ini = [], None
     for x, v in enumerate(list(col) + [False]):
         if v and ini is None:
@@ -102,7 +103,7 @@ def composicion(mp4, dur, ref, tol=0.15, bandas=()):
             continue
         a, b = rasgos(_rgb(mp4, dur * int(e) / 100), bandas), rasgos(_chico(ref_p[e]), bandas)
         malos = []
-        if a["fondo"] > 40:
+        if a["fondo"] > 40 and b["fondo"] <= 40:   # fondo claro solo es falla si el original es oscuro
             malos.append(f"fondo claro ({a['fondo']:.0f})")
         if abs(a["ancho"] - b["ancho"]) > tol:
             malos.append(f"ancho de arena {a['ancho']:.2f} vs {b['ancho']:.2f}")
