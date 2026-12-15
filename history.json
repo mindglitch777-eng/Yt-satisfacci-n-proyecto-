@@ -2558,5 +2558,66 @@
    "matiz": 189.8,
    "matiz_fuerza": 0.398
   }
+ },
+ {
+  "fecha": "2026-12-15",
+  "slot": 0,
+  "formato": "anillo_multi",
+  "serie": "Ring",
+  "parte": 2,
+  "genoma": {
+   "formato": "anillo_multi",
+   "combo": "base",
+   "seed": 1783927870,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "meta": 30000,
+    "paleta": "hielo",
+    "l1": "Every *BOUNCE* makes a ^NEW^ ball",
+    "l2": "How many can this ring !HANDLE!?"
+   }
+  },
+  "meta": {
+   "title": "Every bounce makes a new ball 🤯 | Ring #2 #shorts",
+   "description": "No gravity, no collisions: every time a ball touches the ring, a new ball is born right there. How many can the ring handle?\n\nRing — part 2. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "physics simulation",
+    "balls",
+    "satisfying",
+    "shorts",
+    "multiply",
+    "satisfying video",
+    "overload",
+    "ball simulation",
+    "satisfying physics",
+    "oddly satisfying",
+    "asmr physics",
+    "ring"
+   ]
+  },
+  "titulo": "Every bounce makes a new ball 🤯 | Ring #2 #shorts",
+  "archivo": "release/2026-12-15_1_anillo_multi.mp4",
+  "release_tag": "videos-2026-12-15",
+  "publicar_en": "2026-12-15T18:07:00+00:00",
+  "video_id": "kHKwbvbBVu8",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 104.9,
+   "frames": 1620,
+   "huella": [
+    "41e9c1c56887873f",
+    "40c9cbc36ae4853f",
+    "01917e6f21e09797"
+   ],
+   "matiz": 229.0,
+   "matiz_fuerza": 0.741
+  }
  }
 ]
