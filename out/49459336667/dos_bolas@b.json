@@ -1,0 +1,104 @@
+{
+ "seg": 31.0,
+ "fps": 60,
+ "frames": 1860,
+ "lufs": -14.0,
+ "true_peak_dbfs": -3.8,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/dos_bolas@b_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.2,
+  12.4,
+  18.6,
+  26.66,
+  30.9
+ ],
+ "brillo": [
+  9.2,
+  14.0,
+  22.4,
+  34.0,
+  52.1,
+  53.2
+ ],
+ "movimiento": [
+  0.85,
+  8.08,
+  19.3,
+  24.28,
+  20.4,
+  13.49
+ ],
+ "vara": {
+  "puntaje": 0.89,
+  "fallas": [
+   "eventos_seg=7.42 (viral: 0.97–7.24)",
+   "relleno=37.5 (viral: -5.57–34.02)"
+  ],
+  "medidas": {
+   "dur": 31.0,
+   "mov_inicio": 0.82,
+   "eventos_seg": 7.42,
+   "escalada": 0.96,
+   "climax_rel": 0.82,
+   "hueco_max_s": 0.2,
+   "relleno": 37.5,
+   "variedad_ritmo": 0.6
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -18.3,
+  "db_ultimo_s": -66.0,
+  "hueco_mudo_s": 1.45
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": false,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": false,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true
+ },
+ "ok": false,
+ "huella": [
+  "4ec46993b26b4c9c",
+  "43e12c1eb26d6cd2",
+  "59d92c36e3651c98"
+ ],
+ "matiz": 112.9,
+ "matiz_fuerza": 0.413,
+ "notas_virales": [
+  "ficha incompleta: captura reference/virales/grabación usuario 15/12 (Screen_Recording_20261215_004038).jpg, contador con meta (ej. 'Balls: {n} / 300')"
+ ],
+ "genoma": {
+  "formato": "dos_bolas",
+  "controles": {},
+  "hook": 1,
+  "titulo": 0,
+  "seed": 7,
+  "pagina": {
+   "melodia": "oda",
+   "paleta": "neon",
+   "hilos": "ultimos",
+   "bolas": "3"
+  },
+  "camara": "fija"
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/dos_bolas@b.mp4",
+ "seg_grabando": 42.1,
+ "seg_total": 53.9,
+ "pico_crudo": 0.724
+}
