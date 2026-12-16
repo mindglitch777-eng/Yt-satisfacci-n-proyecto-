@@ -17,13 +17,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-15T12:12+00:00 · métricas nuevas: 4 · videos evaluados: 15
-- ⚠️ ganadora: rebote_acelera|rebote_acelera-variante-2026-12-13-3|1|2 (1023 vistas a las 6 h · «+3% speed per bounce ⚡ | Faster #1 #shorts»)
-- ⚠️ ganadora: espiral_madera|base|0|0 (2801 vistas a las 6 h · «Will the ball break through the wood? 🪵 | Spiral #1 #shorts»)
-- ⚠️ ganadora: prensa_multi|base|2|0 (1566 vistas a las 6 h · «I crushed one ball into 3,000 pieces 💥 | Press #2 #shorts»)
-- ⚠️ ganadora: elipse_luz|base|1|1 (1279 vistas a las 6 h · «377 balls, 1 ellipse – every single one hits 🤯 | Ellipse #2 #shorts»)
-- ⚠️ ganadora: sierra_x2|base|0|0 (1473 vistas a las 6 h · «Can 1 ball become 500? 🪚 | Saw #2 #shorts»)
-- ⚠️ ganadora: tijera_ritmo|base|3|0 (1413 vistas a las 6 h · «Can 1 ball become 500? ✂️ | Scissors #2 #shorts»)
+- Última lectura: 2026-12-16T06:07+00:00 · métricas nuevas: 6 · videos evaluados: 20
+- ⚠️ ganadora: anillo_multi|base|0|0 (1091 vistas a las 6 h · «Every bounce makes a new ball 🤯 | Ring #2 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
