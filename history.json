@@ -2619,5 +2619,251 @@
    "matiz": 229.0,
    "matiz_fuerza": 0.741
   }
+ },
+ {
+  "fecha": "2026-12-16",
+  "slot": 0,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 2,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 810503826,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso",
+   "pagina": {
+    "forma": "hexagono",
+    "l1": "Every *BOUNCE* cuts its space",
+    "l2": "How small can it ^get^?"
+   }
+  },
+  "meta": {
+   "title": "How small can its space get? 😱 | Path Wall #2 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 2. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "bounce",
+    "loop",
+    "shorts",
+    "satisfying",
+    "asmr physics",
+    "space",
+    "geometry",
+    "physics simulation",
+    "ball simulation",
+    "satisfying video",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "How small can its space get? 😱 | Path Wall #2 #shorts",
+  "archivo": "release/2026-12-16_1_camino_pared.mp4",
+  "release_tag": "videos-2026-12-16",
+  "publicar_en": "2026-12-16T12:07:00+00:00",
+  "video_id": "hhDaaWyxz_Y",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 73.9,
+   "frames": 870,
+   "huella": [
+    "15e56a9ab4654b1a",
+    "15e56adab465491a",
+    "15a46adbb524495b"
+   ],
+   "matiz": 211.7,
+   "matiz_fuerza": 0.768
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "slot": 1,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 2,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 1309576303,
+   "tono": 320,
+   "hook": 0,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 0,
+   "camara": "fija",
+   "pagina": {
+    "l1": "*1,000,000* vs ^100^ vs !1!",
+    "l2": "Which will win?"
+   }
+  },
+  "meta": {
+   "title": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #2 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 2. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "ball simulation",
+    "oddly satisfying",
+    "asmr physics",
+    "satisfying physics",
+    "physics simulation",
+    "who wins",
+    "shorts",
+    "floors",
+    "race",
+    "satisfying"
+   ]
+  },
+  "titulo": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #2 #shorts",
+  "archivo": "release/2026-12-16_2_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-16",
+  "publicar_en": "2026-12-16T15:07:00+00:00",
+  "video_id": "_qcXhLgMu68",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.1,
+   "seg_total": 225.4,
+   "frames": 1980,
+   "huella": [
+    "43cc04da0636cfbe",
+    "4bc004df16e6e237",
+    "4bb5045b06be725a"
+   ],
+   "matiz": 179.4,
+   "matiz_fuerza": 0.403
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "slot": 2,
+  "formato": "batalla_brainrot",
+  "serie": "Brainrot Battle",
+  "parte": 1,
+  "genoma": {
+   "formato": "batalla_brainrot",
+   "combo": "base",
+   "seed": 1995139034,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "deriva",
+   "pagina": {
+    "grupo": "brainrot",
+    "n": "8",
+    "lineas": "26",
+    "ancho": "0.55",
+    "l1": "Only ^ONE^ brainrot",
+    "l2": "*SURVIVES*"
+   }
+  },
+  "meta": {
+   "title": "Tralalero vs Tung Tung vs Cappuccina… only 1 survives 🏆 | Brainrot Battle #1 #shorts",
+   "description": "Brainrot characters bounce inside a circle tied by elastic strings. When two crash, one explodes. The last brainrot standing wins.\n\nBrainrot Battle — part 1. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "ball simulation",
+    "satisfying physics",
+    "asmr physics",
+    "who wins",
+    "battle",
+    "tralalero tralala",
+    "shorts",
+    "brainrot",
+    "satisfying video",
+    "physics simulation",
+    "satisfying",
+    "tung tung sahur",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Tralalero vs Tung Tung vs Cappuccina… only 1 survives 🏆 | Brainrot Battle #1 #shorts",
+  "archivo": "release/2026-12-16_3_batalla_brainrot.mp4",
+  "release_tag": "videos-2026-12-16",
+  "publicar_en": "2026-12-16T18:07:00+00:00",
+  "video_id": "95nNzIE9DfE",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 147.4,
+   "frames": 1860,
+   "huella": [
+    "019378ccc7f338cc",
+    "15d8cb95b4c16663",
+    "149c63d294cd3bb2"
+   ],
+   "matiz": 249.4,
+   "matiz_fuerza": 0.586
+  }
+ },
+ {
+  "fecha": "2026-12-16",
+  "slot": 3,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 2,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 1770365167,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "deriva",
+   "pagina": {
+    "par": "2,3",
+    "l1": "*WHO BREAKS ALL*",
+    "l2": "*LINES FIRST?*"
+   }
+  },
+  "meta": {
+   "title": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #2 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 2. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "satisfying physics",
+    "shorts",
+    "physics simulation",
+    "satisfying",
+    "multiply",
+    "ball simulation",
+    "versus",
+    "x5",
+    "race",
+    "x4",
+    "asmr physics",
+    "satisfying video"
+   ]
+  },
+  "titulo": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #2 #shorts",
+  "archivo": "release/2026-12-16_4_versus_mult.mp4",
+  "release_tag": "videos-2026-12-16",
+  "publicar_en": "2026-12-16T21:07:00+00:00",
+  "video_id": "TyuDXPPUjx0",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 55.0,
+   "frames": 1020,
+   "huella": [
+    "455584c85c797a7a",
+    "471581c81cbe6e3b",
+    "4411c4d918ee7e37"
+   ],
+   "matiz": 261.3,
+   "matiz_fuerza": 0.043
+  }
  }
 ]
