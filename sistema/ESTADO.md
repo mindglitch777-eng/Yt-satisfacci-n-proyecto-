@@ -17,8 +17,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-16T06:07+00:00 · métricas nuevas: 6 · videos evaluados: 20
-- ⚠️ ganadora: anillo_multi|base|0|0 (1091 vistas a las 6 h · «Every bounce makes a new ball 🤯 | Ring #2 #shorts»)
+- Última lectura: 2026-12-16T17:33+00:00 · métricas nuevas: 2 · videos evaluados: 22
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
