@@ -130,7 +130,7 @@ def main():
             if inf.get("ok"):
                 break
             fallidos.append({"genoma": g, "qc": inf.get("qc"), "error": inf.get("error")})
-            g_f = g["formato"]
+            g_f, s_f = g["formato"], g["seed"]
             malos = {k for k, v in (inf.get("qc") or {}).items() if not v}
             if malos & DE_FORMATO:
                 flojos.add(g["formato"])   # la semilla no cambia la estructura del formato: probar otro
@@ -140,7 +140,7 @@ def main():
             elif malos and malos <= DE_GENOMA:
                 g = None                   # se ve igual a otro o repite paleta: otro genoma del mismo formato
             avisos += [f"{g_f}: {n}" for n in inf.get("notas_virales", [])]
-            avisos.append(f"QC falló en {g['formato']} (seed {g['seed']}): "
+            avisos.append(f"QC falló en {g_f} (seed {s_f}): "
                           f"{[k for k, v in (inf.get('qc') or {}).items() if not v] or inf.get('error')}")
         else:
             avisos.append(f"slot {i + 1}: ningún intento pasó el control de calidad, se saltea")

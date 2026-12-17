@@ -135,3 +135,17 @@ def test_formato_flojo_en_la_vara_se_cambia_por_otro_sin_perder_el_horario(monke
     assert code == 0 and len(hist) == N_DIA
     assert sum(1 for g in grab.llamadas if g["formato"] == flojo) == 1      # no se insiste con otra semilla
     assert all(h["formato"] != flojo for h in hist) and "vara " + flojo in estado
+
+
+def test_paleta_repetida_reintenta_sin_caerse(monkeypatch):
+    """Una falla solo de genoma (paleta o huella) pide otro genoma; antes tiraba TypeError y cortaba el día."""
+    def grabar(g, salida, workers=0, fps=60, dur=None):
+        grabar.n += 1
+        os.makedirs(os.path.dirname(salida), exist_ok=True)
+        open(salida, "wb").write(b"mp4")
+        ok = grabar.n % 2 == 0
+        return {"ok": ok, "qc": {"paleta_distinta": ok}, "vara": {"puntaje": .9}, "lufs": -14.0,
+                "true_peak_dbfs": -1.5, "seg_total": 1, "frames": 2400}
+    grabar.n = 0
+    code, hist, estado = correr(monkeypatch, yt=FalsoYouTube(), grab=grabar)
+    assert code == 0 and [h["estado"] for h in hist] == ["subido"] * N_DIA and "QC falló" in estado
