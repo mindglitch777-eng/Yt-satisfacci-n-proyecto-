@@ -17,8 +17,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-17T13:44+00:00 · métricas nuevas: 0 · videos evaluados: 26
-- ⚠️ ganadora: pisos_numeros|base|1|0 (1809 vistas a las 6 h · «Can one ball break every floor? 🤯 | Floors #2 #shorts»)
+- Última lectura: 2026-12-17T19:57+00:00 · métricas nuevas: 3 · videos evaluados: 27
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
