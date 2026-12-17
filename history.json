@@ -2927,5 +2927,321 @@
    "matiz": 211.0,
    "matiz_fuerza": 0.924
   }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 0,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 2,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 1886059919,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "meta": 3000,
+    "ton": "100",
+    "paleta": "neon",
+    "bola": "1",
+    "l1": "The press *SPINS*",
+    "l2": "Can 1 ball become {meta}?"
+   }
+  },
+  "meta": {
+   "title": "I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts",
+   "description": "One hydraulic press inside a circle. The two plates close and squeeze every ball caught between them into many new balls of a new color, then the press spins 45° and closes again, faster each time, until the circle is full.\n\nSpinning Press — part 2. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "multiply",
+    "ball simulation",
+    "crush",
+    "satisfying video",
+    "shorts",
+    "physics simulation",
+    "satisfying physics",
+    "asmr physics",
+    "satisfying",
+    "spinning",
+    "press",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts",
+  "archivo": "release/2026-12-17_1_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-17T21:07:00+00:00",
+  "video_id": "yPUFPr-QOm4",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 106.0,
+   "frames": 1710,
+   "huella": [
+    "04d09795c2e1f47e",
+    "44d01597c2e1f47e",
+    "14876ed691d8852f"
+   ],
+   "matiz": 6.5,
+   "matiz_fuerza": 0.089
+  }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 1,
+  "formato": "gancho_meta",
+  "serie": "Hooks",
+  "parte": 2,
+  "genoma": {
+   "formato": "gancho_meta",
+   "combo": "base",
+   "seed": 1327320392,
+   "tono": 60,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "meta": 200,
+    "paleta": "neon",
+    "bola": "0.85",
+    "l1": "*PART {parte}*",
+    "l2": "Can 1 ball become {meta}?",
+    "parte": 2,
+    "pieza": "2 HOOKS",
+    "proxima": "3 HOOKS"
+   }
+  },
+  "meta": {
+   "title": "Can 1 ball become 300? 🤯 | Hooks #2 #shorts",
+   "description": "Two curved hooks spin around a gear like scissors. When they close they trap balls and squeeze them flat: every crushed ball comes out as 4 new ones. Can 1 ball become 300?\n\nHooks — part 2. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "shorts",
+    "multiply",
+    "oddly satisfying",
+    "gear",
+    "hook",
+    "ball simulation",
+    "satisfying video",
+    "asmr physics",
+    "part",
+    "satisfying physics",
+    "physics simulation",
+    "satisfying",
+    "300"
+   ]
+  },
+  "titulo": "Can 1 ball become 300? 🤯 | Hooks #2 #shorts",
+  "archivo": "release/2026-12-17_2_gancho_meta.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-17T23:37:00+00:00",
+  "video_id": "6jTe3sXGEjA",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 104.1,
+   "frames": 1800,
+   "huella": [
+    "49cd26c6391b6563",
+    "40c81f9ee8ca2767",
+    "40cc1f9be8c63333"
+   ],
+   "matiz": 55.7,
+   "matiz_fuerza": 0.604
+  }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 2,
+  "formato": "elipse_luz",
+  "serie": "Ellipse",
+  "parte": 3,
+  "genoma": {
+   "formato": "elipse_luz",
+   "combo": "base",
+   "seed": 1197435431,
+   "tono": 60,
+   "hook": 0,
+   "acento": null,
+   "controles": {
+    "mus": false
+   },
+   "titulo": 2,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "l1": "Will they *ALL* hit the same point?",
+    "l2": "Every ball starts at the ^same spot^"
+   }
+  },
+  "meta": {
+   "title": "The ellipse never misses ✨ | Ellipse #3 #shorts",
+   "description": "Every ball starts at one focus of an ellipse. By geometry, every single one passes through the other focus at the same instant — and each time they meet, the count grows by Fibonacci up to 377.\n\nEllipse — part 3. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "shorts",
+    "oddly satisfying",
+    "asmr physics",
+    "satisfying",
+    "ball simulation",
+    "satisfying physics",
+    "satisfying video",
+    "physics simulation",
+    "ellipse",
+    "light",
+    "focus"
+   ]
+  },
+  "titulo": "The ellipse never misses ✨ | Ellipse #3 #shorts",
+  "archivo": "release/2026-12-17_3_elipse_luz.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-18T02:07:00+00:00",
+  "video_id": "V2eudE2rONI",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 103.8,
+   "frames": 1590,
+   "huella": [
+    "45c1dae171383739",
+    "45c37af0613c1f38",
+    "4dc132f3e15c1c39"
+   ],
+   "matiz": 264.5,
+   "matiz_fuerza": 0.528
+  }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 3,
+  "formato": "sierra_x2",
+  "serie": "Saw",
+  "parte": 3,
+  "genoma": {
+   "formato": "sierra_x2",
+   "combo": "base",
+   "seed": 969035401,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "meta": 800,
+    "paleta": "viral",
+    "vuelta": "1.6",
+    "bola": "1",
+    "hoja": "oro",
+    "l1": "*THE SWORD*",
+    "l2": "Can 1 ball become {meta}?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can 1 ball fill the circle? ⚔️ | Saw #3 #shorts",
+   "description": "A glowing sword spins non-stop and sweeps the balls against a fixed bar; every ball caught in the wedge is cut into 2 and flies back out, until the circle is full.\n\nSaw — part 3. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "satisfying video",
+    "asmr physics",
+    "cut",
+    "sword",
+    "double",
+    "ball simulation",
+    "physics simulation",
+    "satisfying physics",
+    "oddly satisfying",
+    "shorts"
+   ]
+  },
+  "titulo": "Can 1 ball fill the circle? ⚔️ | Saw #3 #shorts",
+  "archivo": "release/2026-12-17_4_sierra_x2.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-18T12:07:00+00:00",
+  "video_id": "-4wD06Ixp1E",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 107.0,
+   "frames": 1800,
+   "huella": [
+    "1594ca92bd87687a",
+    "119966666c911b7b",
+    "40963f6ae0951f6a"
+   ],
+   "matiz": 87.1,
+   "matiz_fuerza": 0.164
+  }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 5,
+  "formato": "banderas",
+  "serie": "Flags",
+  "parte": 2,
+  "genoma": {
+   "formato": "banderas",
+   "combo": "base",
+   "seed": 1158819500,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "grupo": "europa",
+    "n": "4",
+    "lineas": "14",
+    "ancho": "0.55",
+    "l1": "Only ^ONE^ flag",
+    "l2": "*SURVIVES*"
+   }
+  },
+  "meta": {
+   "title": "Which flag survives? 🌎 | Flags #2 #shorts",
+   "description": "Each flag is tied to the wall by fans of strings; touching the wall ties a new fan. Crossing another flag's strings cuts them, and a flag with no strings left explodes. The last flag standing wins.\n\nFlags — part 2. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "flags",
+    "physics simulation",
+    "who wins",
+    "shorts",
+    "elimination",
+    "satisfying physics",
+    "satisfying",
+    "satisfying video",
+    "ball simulation",
+    "asmr physics",
+    "oddly satisfying",
+    "countries"
+   ]
+  },
+  "titulo": "Which flag survives? 🌎 | Flags #2 #shorts",
+  "archivo": "release/2026-12-17_6_banderas.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-18T18:07:00+00:00",
+  "video_id": "D0lSsDdTmQk",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 90.7,
+   "frames": 1860,
+   "huella": [
+    "0498d7979cc37187",
+    "05929f97a5c27037",
+    "1693c3ce9593624e"
+   ],
+   "matiz": 98.4,
+   "matiz_fuerza": 0.27
+  }
  }
 ]
