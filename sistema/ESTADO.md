@@ -2,37 +2,23 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-17T20:26+00:00 (1581 s)
-- Videos hechos: 5/6 · subidos ahora: 5 · pendientes recuperados: 0
+- Última corrida: 2026-12-17T22:58+00:00 (709 s)
+- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts → subido (2026-12-17T21:07 UTC)
-  - Can 1 ball become 300? 🤯 | Hooks #2 #shorts → subido (2026-12-17T23:37 UTC)
-  - The ellipse never misses ✨ | Ellipse #3 #shorts → subido (2026-12-18T02:07 UTC)
-  - Can 1 ball fill the circle? ⚔️ | Saw #3 #shorts → subido (2026-12-18T12:07 UTC)
-  - Which flag survives? 🌎 | Flags #2 #shorts → subido (2026-12-18T18:07 UTC)
-- ⚠️ sierra_x2: paleta a 9° de un video reciente de sierra_x2
-- ⚠️ QC falló en sierra_x2 (seed 1890239991): ['paleta_distinta']
-- ⚠️ banderas: paleta a 28° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 913725635): ['paleta_distinta']
-- ⚠️ banderas: paleta a 21° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 1770349262): ['paleta_distinta']
-- ⚠️ banderas: paleta a 23° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 909295169): ['paleta_distinta']
-- ⚠️ banderas: paleta a 20° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 124071266): ['paleta_distinta']
-- ⚠️ banderas: paleta a 55° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 2023944707): ['paleta_distinta']
-- ⚠️ banderas: paleta a 26° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 840383974): ['paleta_distinta']
-- ⚠️ slot 5: ningún intento pasó el control de calidad, se saltea
-- ⚠️ banderas: paleta a 7° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 1017789108): ['paleta_distinta']
-- ⚠️ banderas: paleta a 22° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 1202200711): ['paleta_distinta']
-- ⚠️ banderas: paleta a 25° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 2051847762): ['paleta_distinta']
-- ⚠️ banderas: paleta a 29° de un video reciente de banderas
-- ⚠️ QC falló en banderas (seed 750946904): ['paleta_distinta']
+  - How small can its space get? 😱 | Path Wall #3 #shorts → subido (2026-12-18T15:07 UTC)
+  - How many balls can this ring handle? 😱 | Ring #3 #shorts → subido (2026-12-18T21:07 UTC)
+- ⚠️ prensa_giratoria: se ve igual a «I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts»
+- ⚠️ prensa_giratoria: paleta a 3° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 1107775311): ['huella_unica', 'paleta_distinta']
+- ⚠️ prensa_giratoria: paleta a 6° de un video reciente de prensa_giratoria
+- ⚠️ prensa_giratoria: composición distinta de la referencia: 25%: alto de arena 0.67 vs 0.46; 50%: alto de arena 0.68 vs 0.46; 75%: alto de arena 0.67 vs 0.46
+- ⚠️ QC falló en prensa_giratoria (seed 775120434): ['paleta_distinta', 'composicion_como_ref']
+- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (anillo_multi). Hacen falta más formatos activos
+- ⚠️ anillo_multi: paleta a 7° de un video reciente de anillo_multi
+- ⚠️ QC falló en anillo_multi (seed 1775837535): ['paleta_distinta']
+- ⚠️ anillo_multi: paleta a 6° de un video reciente de anillo_multi
+- ⚠️ QC falló en anillo_multi (seed 822301596): ['paleta_distinta']
+- ⚠️ QC falló en anillo_multi (seed 65688486): ['paleta_distinta']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

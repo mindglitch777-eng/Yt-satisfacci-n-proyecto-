@@ -3243,5 +3243,126 @@
    "matiz": 98.4,
    "matiz_fuerza": 0.27
   }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 0,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 3,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 1601785333,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "fija",
+   "pagina": {
+    "forma": "cuadrado",
+    "l1": "Its !path! becomes a *wall* every bounce",
+    "l2": "How small can its !space! get?"
+   }
+  },
+  "meta": {
+   "title": "How small can its space get? 😱 | Path Wall #3 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 3. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "shorts",
+    "oddly satisfying",
+    "geometry",
+    "space",
+    "satisfying",
+    "bounce",
+    "ball simulation",
+    "satisfying video",
+    "loop",
+    "physics simulation",
+    "asmr physics",
+    "satisfying physics"
+   ]
+  },
+  "titulo": "How small can its space get? 😱 | Path Wall #3 #shorts",
+  "archivo": "release/2026-12-17_1_camino_pared.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-18T15:07:00+00:00",
+  "video_id": "cb1kDkVEN8o",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -2.6,
+   "seg_total": 35.4,
+   "frames": 870,
+   "huella": [
+    "07877a583535d2ca",
+    "17846878b727ce8a",
+    "45c57a19b1e04ece"
+   ],
+   "matiz": 98.7,
+   "matiz_fuerza": 0.193
+  }
+ },
+ {
+  "fecha": "2026-12-17",
+  "slot": 1,
+  "formato": "anillo_multi",
+  "serie": "Ring",
+  "parte": 3,
+  "genoma": {
+   "formato": "anillo_multi",
+   "combo": "base",
+   "seed": 1000629118,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "meta": 60000,
+    "paleta": "neon",
+    "l1": "*1 BALL* → ^{meta}^?",
+    "l2": "Every bounce makes a new one"
+   }
+  },
+  "meta": {
+   "title": "How many balls can this ring handle? 😱 | Ring #3 #shorts",
+   "description": "No gravity, no collisions: every time a ball touches the ring, a new ball is born right there. How many can the ring handle?\n\nRing — part 3. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "shorts",
+    "satisfying physics",
+    "oddly satisfying",
+    "asmr physics",
+    "balls",
+    "overload",
+    "ball simulation",
+    "physics simulation",
+    "multiply",
+    "satisfying video",
+    "satisfying",
+    "ring"
+   ]
+  },
+  "titulo": "How many balls can this ring handle? 😱 | Ring #3 #shorts",
+  "archivo": "release/2026-12-17_2_anillo_multi.mp4",
+  "release_tag": "videos-2026-12-17",
+  "publicar_en": "2026-12-18T21:07:00+00:00",
+  "video_id": "YvqfVN9KltQ",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 122.7,
+   "frames": 1620,
+   "huella": [
+    "11f1d1817993957a",
+    "019153877be1057f",
+    "01917f5fa1e01717"
+   ],
+   "matiz": 8.9,
+   "matiz_fuerza": 0.181
+  }
  }
 ]
