@@ -17,8 +17,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-17T06:33+00:00 · métricas nuevas: 2 · videos evaluados: 26
-- ⚠️ ganadora: versus_mult|base|0|2 (1110 vistas a las 6 h · «Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #2 #shorts»)
+- Última lectura: 2026-12-17T13:44+00:00 · métricas nuevas: 0 · videos evaluados: 26
+- ⚠️ ganadora: pisos_numeros|base|1|0 (1809 vistas a las 6 h · «Can one ball break every floor? 🤯 | Floors #2 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
