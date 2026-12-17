@@ -38,13 +38,16 @@ def leer_analytics(ids_fechas, falso=False):
         for vid, fecha in ids_fechas.items():
             r = ya.reports().query(ids="channel==MINE", startDate=fecha[:10], endDate=hoy, metrics=CAMPOS,
                                    filters=f"video=={vid}").execute()
-            fila = (r.get("rows") or [[0] * 6])[0]
-            out[vid] = dict(zip(CAMPOS.split(","), fila))
-        return out, None
+            if r.get("rows"):                                    # sin filas = Analytics todavía no procesó ese video
+                out[vid] = dict(zip(CAMPOS.split(","), r["rows"][0]))
+        faltan = [v for v in ids_fechas if v not in out]
+        if not faltan:
+            return out, None
     except Exception as e:                                       # típico: el token no tiene el permiso de Analytics
         aviso = f"Analytics no disponible ({str(e)[:120]}); uso la Data API (sin retención). Renová el token con tools/obtener_token.py"
+        faltan = list(ids_fechas)
     yt = build("youtube", "v3", credentials=credenciales(), cache_discovery=False)
-    ids = list(ids_fechas)
+    ids = faltan                                                 # Data API: vistas reales aunque Analytics tarde
     for i in range(0, len(ids), 50):
         for it in yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
             s = it["statistics"]
