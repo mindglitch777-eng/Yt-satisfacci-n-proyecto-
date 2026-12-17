@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cortar a la mitad hasta Planck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Formato corte_planck (ver SPEC.md). Referencia: "Cutting a Watermelon in Half Until the Planck Length" (Neon Bounce HQ,
+   13 M, 201× su media). Versión propia en 2D: el objeto (dibujado en código) se corta a la mitad una y otra vez; la cámara
+   entra a la mitad que queda (zoom ×2 por corte) y la textura es infinita (rejilla con hash por nivel, rebase en cada corte).
+   La escala real va bajando: objeto → células → moléculas → átomos → espacio vacío → núcleo → quarks → espuma cuántica.
+   Los cortes se aceleran (Pacer) hasta varios por cuadro; en Planck: silencio 0,3 s → golpe grave → cartel final → loop. */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-content:center;gap:12px;padding:16px}
+#panel[hidden]{display:none}
+#go{font:900 22px Inter,sans-serif;background:#FFB020;color:#201000;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+</style>
+<script src="../_comun/variacion.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+ <h1 style="margin:0">Cortar hasta Planck</h1>
+ <label>Objeto <select id="obj"><option>a watermelon</option><option>a strawberry</option><option>a pizza</option><option>Tung Tung Sahur</option><option>the Moon</option><option>a donut</option></select></label>
+ <label>Herramienta <select id="her"><option>cuchillo</option><option>laser</option><option>tijera</option></select></label>
+ <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
+ <button id="go" type="button">▶ Empezar</button>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const GEN=window.__GENOME||{};
+let seed=1+((GEN.seed|0)*7919+String(GEN.objeto||'').length*131)%2147483646;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const OBJ_NOMBRE=GEN.objeto||$('obj').value,HER=GEN.herramienta||$('her').value,RITMO=GEN.ritmo||'parejo';
+const PAL=VAR.paleta(GEN.paleta,VAR.PALETAS.atardecer);
+// objetos: tamaño real (m), color base, borde, rasgos y la etapa "material" (antes de las células)
+const OBJS={
+ watermelon:{L:.30,base:'#E8394A',base2:'#C81E3A',borde:'#2E7D32',borde2:'#A5D66F',rasgo:'semilla',mat:'WATERMELON',cel:'PLANT CELLS',mol:'SUGAR MOLECULES'},
+ strawberry:{L:.04,base:'#E0243B',base2:'#B5172E',borde:'#4CAF50',borde2:'#E0243B',rasgo:'aquenio',mat:'STRAWBERRY',cel:'PLANT CELLS',mol:'SUGAR MOLECULES'},
+ pizza:{L:.35,base:'#FFC93C',base2:'#F5A623',borde:'#C77D3A',borde2:'#E8A65A',rasgo:'pepperoni',mat:'PIZZA',cel:'DOUGH CELLS',mol:'STARCH MOLECULES'},
+ tung:{L:1.8,base:'#B07A45',base2:'#8C5A2B',borde:'#5C3A1A',borde2:'#7A4E26',rasgo:'veta',mat:'TUNG TUNG SAHUR',cel:'WOOD FIBERS',mol:'CELLULOSE MOLECULES',cara:true},
+ moon:{L:3.474e6,base:'#B9B9C2',base2:'#8E8E99',borde:'#6E6E78',borde2:'#D8D8E0',rasgo:'crater',mat:'MOON ROCK',cel:'CRYSTALS',mol:'SILICATE MOLECULES'},
+ donut:{L:.09,base:'#FF8FC2',base2:'#E86AA6',borde:'#D99A55',borde2:'#F2C185',rasgo:'chispa',mat:'DONUT',cel:'DOUGH CELLS',mol:'SUGAR MOLECULES'}};
+const OK=/water/i.test(OBJ_NOMBRE)?'watermelon':/straw/i.test(OBJ_NOMBRE)?'strawberry':/pizza/i.test(OBJ_NOMBRE)?'pizza':/tung/i.test(OBJ_NOMBRE)?'tung':/moon/i.test(OBJ_NOMBRE)?'moon':/donut/i.test(OBJ_NOMBRE)?'donut':'watermelon';
+const O=OBJS[OK],PLANCK=1.616e-35,N=Math.ceil(Math.log2(O.L/PLANCK));
+// etapas por tamaño (m): [desde, nombre, estilo]
+const ETAPAS=[[Infinity,O.mat,'obj'],[1.5e-3,O.cel,'cel'],[2e-5,O.mol,'mol'],[2e-9,'ATOMS','ato'],[6e-11,'EMPTY SPACE','vac'],[3e-14,'NUCLEUS','nuc'],[1.2e-15,'QUARKS','qua'],[1e-18,'QUANTUM FOAM','esp']];
+if(OK==='moon')ETAPAS.splice(0,1,[Infinity,'THE MOON','obj'],[2e5,'CRATERS','obj'],[3,'MOON ROCK','obj']);   // la Luna tarda 30 cortes en llegar a 1 mm: más etapas
+function etapaDe(L){let e=0;for(let i=0;i<ETAPAS.length;i++)if(L<ETAPAS[i][0])e=i;return e}
+const PREF=[[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm'],[1e-15,'fm'],[1e-18,'am'],[1e-21,'zm'],[1e-24,'ym'],[1e-27,'rm'],[1e-30,'qm']];
+function medida(L){for(const[f,u]of PREF)if(L>=f){const v=L/f;return(v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2))+' '+u}
+ const ex=Math.floor(Math.log10(L)),m=L/Math.pow(10,ex);return m.toFixed(2)+' × 10'+String(ex).replace(/-/,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])+' m'}
+// ---------- Pacer: cortes acumulados en función del tiempo ----------
+const T0=.2,TF=24.4,T_FIN=27.6;
+const KF={parejo:[[T0,0],[2.6,4],[6,9],[9.5,15],[13,24],[16.5,36],[19.5,52],[22,72],[23.5,90],[TF,1]],
+          explosivo:[[T0,0],[2.8,3],[7,6],[11,10],[14.5,16],[17.5,26],[20,40],[22.3,62],[23.6,88],[TF,1]]}[RITMO]||null;
+function cortesEn(t){const k=KF;if(t<k[0][0])return 0;if(t>=TF)return N;
+ for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],va=i-1===0?0:a[1],vb=i===k.length-1?N:b[1],u=(t-a[0])/(b[0]-a[0]);
+  // tramo final hasta N: exponencial (decenas de cortes por segundo)
+  return i===k.length-1?va+(vb-va)*(Math.exp(3*u)-1)/(Math.exp(3)-1):va+(vb-va)*u}return N}
+// ---------- audio (suave: senos, campanitas, golpe grave; sin ruido) ----------
+let ac,master,verb,tono=null,ultC=-9;
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(ac.destination);master=ac.createGain();master.connect(comp);
+ verb=ac.createConvolver();const len=ac.sampleRate*1.4,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+ verb.buffer=ir;const g=ac.createGain();g.gain.value=.22;verb.connect(g);g.connect(master)}
+const V=()=>+$('vol').value,PENTA=[0,2,4,7,9];
+function nota(o,f,vol,d,t,tipo){const os=ac.createOscillator(),g=ac.createGain();os.type=tipo||'sine';os.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);
+ g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(master);if(o)g.connect(verb);os.start(t);os.stop(t+d+.03)}
+function corteSnd(k){if(!ac)return;const t=ac.currentTime;if(t-ultC<.05)return;ultC=t;const tens=Math.min(1,k/N);
+ const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);   // golpe sordo de la hoja
+ g.gain.setValueAtTime(.32*V()*(1-.5*tens),t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(master);o.start(t);o.stop(t+.18);
+ const paso=Math.min(22,Math.floor(k/4)),f=(HER==='laser'?330:262)*Math.pow(2,(PENTA[paso%5]+12*Math.floor(paso/5))/12)/(paso>14?2:1);
+ nota(1,f,(.09+.08*tens)*V(),.35,t+.01,HER==='tijera'?'triangle':'sine');nota(0,f*2,.03*V(),.15,t+.01)}
+function campana(e){if(!ac)return;const t=ac.currentTime,f=392*Math.pow(2,[0,2,4,7,9,12,14,16][e%8]/12);
+ for(const[m,a,d]of[[1,1,1.4],[2.76,.35,.6],[5.4,.12,.3]])nota(1,f*m,.12*a*V(),d,t)}
+function tonoSet(rate,k){if(!ac)return;const t=ac.currentTime;
+ if(!tono){const o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='triangle';o2.type='sine';f.type='lowpass';f.frequency.value=1500;
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(master);g.connect(verb);g.gain.value=0;o.start();o2.start();tono={o,o2,g}}
+ const fq=Math.min(1100,140+k*7);tono.o.frequency.setTargetAtTime(fq,t,.05);tono.o2.frequency.setTargetAtTime(fq*1.5,t,.05);
+ tono.g.gain.setTargetAtTime(Math.min(.09,.015+rate/700)*V(),t,.08)}
+function pad(){if(!ac)return;const t=ac.currentTime;[196,294,392,587].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*(1+(i%2?.003:-.003));
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035*V(),t+.6);g.gain.setValueAtTime(.035*V(),t+2.2);g.gain.linearRampToValueAtTime(.0001,t+3.1);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+3.2)})}
+function arranque(){if(!ac)return;const t=ac.currentTime;nota(1,523,.08*V(),.5,t+.02);nota(1,784,.05*V(),.6,t+.12)}
+function tonoOff(){if(tono)tono.g.gain.setTargetAtTime(0,ac.currentTime,.01)}
+function golpe(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(30,t+1.1);
+ g.gain.setValueAtTime(.95*V(),t);g.gain.exponentialRampToValueAtTime(.0001,t+1.9);o.connect(g);g.connect(master);g.connect(verb);o.start(t);o.stop(t+2);
+ [0,7,12,16,19,24].forEach((s,i)=>nota(1,196*Math.pow(2,s/12),.11*V(),2.2,t+.35+i*.08))}
+// ---------- geometría ----------
+let W,H,U,CX,CY,S,dpr;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ U=Math.min(W,H*9/16);CX=W/2;CY=H*.5;S=U*.86}
+addEventListener('resize',()=>{if(!running)resize()});
+// ---------- mundo con zoom infinito ----------
+// Coordenadas locales: la ventana va de -1 a 1. Capa j = rejilla de celda 2^-j. offX/offY: corrimiento entero por capa
+// para que, al hacer rebase (zoom ×2 hacia la mitad que queda), cada rasgo conserve su hash (textura continua).
+const CAPAS=14;let offX,offY,obj,cortes,dir;            // obj: centro y radio del objeto (forma) en coords locales
+function h32(a,b,c){let h=(a*374761393+b*668265263+c*2147483647+seed0)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+let seed0=(GEN.seed|0)||12345;
+function rebase(eje,s){// s=-1: queda la mitad izquierda/arriba; centro c = s*0.5 sobre el eje
+ const A=eje?offY:offX;for(let j=0;j<CAPAS-1;j++)A[j]=A[j+1]+s*Math.pow(2,j);A[CAPAS-1]=Math.floor(rnd()*1e6);
+ if(eje){obj.y=(obj.y-s*.5)*2}else{obj.x=(obj.x-s*.5)*2}obj.r*=2}
+function reset(){offX=new Array(CAPAS).fill(0).map(()=>Math.floor(rnd()*1e6));offY=offX.map(()=>Math.floor(rnd()*1e6));
+ obj={x:0,y:0,r:.86};cortes=0;dir=0;anim=[];boomT=-1;silencio=-1;finOk=false;tonoOff();etapaPrev=0;ultEv=-9;T=0}
+let T=0,running=false,last=0,anim=[],boomT=-1,silencio=-1,finOk=false,etapaPrev=0,ultEv=-9;
+const fin0=()=>boomT>=0;
+const sm=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)};
+// ---------- dibujo de rasgos por estilo ----------
+function colorP(i){return PAL[i%PAL.length]}
+function rasgo(est,x,y,c,hv,a){// c = tamaño de celda en px, hv = hash 0..1
+ cx.globalAlpha=a;
+ if(est==='obj'){const r=O.rasgo;
+  if(r==='semilla'){if(hv<.22){cx.fillStyle='#1B1B1B';cx.beginPath();cx.ellipse(x,y,c*.13,c*.22,hv*20,0,6.283);cx.fill();cx.fillStyle='rgba(255,255,255,.25)';cx.beginPath();cx.ellipse(x-c*.04,y-c*.06,c*.04,c*.07,hv*20,0,6.283);cx.fill()}
+   else{cx.fillStyle=hv<.6?'rgba(255,170,180,.35)':'rgba(150,10,40,.25)';cx.beginPath();cx.arc(x,y,c*.18,0,6.283);cx.fill()}}
+  else if(r==='aquenio'){if(hv<.5){cx.fillStyle='#FFE36E';cx.beginPath();cx.ellipse(x,y,c*.08,c*.13,hv*9,0,6.283);cx.fill()}else{cx.fillStyle='rgba(255,140,150,.3)';cx.beginPath();cx.arc(x,y,c*.2,0,6.283);cx.fill()}}
+  else if(r==='pepperoni'){if(hv<.16){cx.fillStyle='#C0392B';cx.beginPath();cx.arc(x,y,c*.36,0,6.283);cx.fill();cx.fillStyle='rgba(120,20,10,.5)';for(let i=0;i<4;i++){cx.beginPath();cx.arc(x+Math.cos(i*1.7+hv*9)*c*.17,y+Math.sin(i*1.7+hv*9)*c*.17,c*.045,0,6.283);cx.fill()}}
+   else{cx.fillStyle=hv<.55?'rgba(255,240,170,.45)':'rgba(230,140,30,.3)';cx.beginPath();cx.arc(x,y,c*.22,0,6.283);cx.fill()}}
+  else if(r==='veta'){cx.strokeStyle=hv<.5?'rgba(70,40,15,.55)':'rgba(220,170,110,.35)';cx.lineWidth=Math.max(1,c*.06);cx.beginPath();cx.moveTo(x-c*.45,y+c*(hv-.5)*.4);cx.bezierCurveTo(x-c*.1,y-c*.25,x+c*.1,y+c*.25,x+c*.45,y-c*(hv-.5)*.4);cx.stroke()}
+  else if(r==='crater'){if(hv<.3){const rr=c*(.15+hv);cx.fillStyle='rgba(60,60,70,.45)';cx.beginPath();cx.arc(x,y,rr,0,6.283);cx.fill();cx.strokeStyle='rgba(235,235,245,.5)';cx.lineWidth=Math.max(1,rr*.18);cx.beginPath();cx.arc(x,y,rr,3.6,5.9);cx.stroke()}
+   else{cx.fillStyle='rgba(90,90,100,.25)';cx.beginPath();cx.arc(x,y,c*.12,0,6.283);cx.fill()}}
+  else if(r==='chispa'){if(hv<.4){cx.strokeStyle=['#FFFFFF','#FFE066','#6EC6FF','#7CFF8A','#B48CFF'][(hv*50|0)%5];cx.lineCap='round';cx.lineWidth=Math.max(1.5,c*.09);const an=hv*40;
+   cx.beginPath();cx.moveTo(x-Math.cos(an)*c*.17,y-Math.sin(an)*c*.17);cx.lineTo(x+Math.cos(an)*c*.17,y+Math.sin(an)*c*.17);cx.stroke()}}}
+ else if(est==='cel'){if(O.rasgo==='crater'){cx.strokeStyle=colorP(hv*8|0);cx.lineWidth=Math.max(1,c*.04);cx.beginPath();for(let i=0;i<6;i++){const an=i*1.047+hv*3;i?cx.lineTo(x+Math.cos(an)*c*.44,y+Math.sin(an)*c*.44):cx.moveTo(x+Math.cos(an)*c*.44,y+Math.sin(an)*c*.44)}cx.closePath();cx.stroke();cx.globalAlpha=a*.25;cx.fillStyle=colorP(hv*8|0);cx.fill()}
+  else{cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=Math.max(1,c*.035);cx.beginPath();cx.ellipse(x,y,c*.46,c*.4,hv*3,0,6.283);cx.stroke();cx.globalAlpha=a*.18;cx.fillStyle=colorP(hv*8|0);cx.fill();
+   cx.globalAlpha=a;cx.fillStyle=colorP(3+(hv*8|0));cx.beginPath();cx.arc(x+c*(hv-.5)*.2,y,c*.11,0,6.283);cx.fill()}}
+ else if(est==='mol'){const n=2+(hv*3|0);for(let i=0;i<n;i++){const an=i*2.1+hv*9,px=x+Math.cos(an)*c*.2,py=y+Math.sin(an)*c*.2;
+   cx.strokeStyle='rgba(255,255,255,.4)';cx.lineWidth=Math.max(1,c*.04);cx.beginPath();cx.moveTo(x,y);cx.lineTo(px,py);cx.stroke();bola(px,py,c*.11,colorP(i+(hv*5|0)))}bola(x,y,c*.15,colorP(hv*7|0))}
+ else if(est==='ato'){cx.strokeStyle='rgba(180,220,255,.45)';cx.lineWidth=Math.max(1,c*.02);for(let i=0;i<2;i++){cx.beginPath();cx.ellipse(x,y,c*.42,c*.15,hv*6+i*1.57,0,6.283);cx.stroke()}
+  bola(x,y,c*.07,colorP(hv*6|0));for(let i=0;i<2;i++){const an=T*(3+hv*2)+i*3.14,ro=hv*6+i*1.57,ex=Math.cos(an)*c*.42,ey=Math.sin(an)*c*.15;bola(x+ex*Math.cos(ro)-ey*Math.sin(ro),y+ex*Math.sin(ro)+ey*Math.cos(ro),c*.035,'#9FE8FF')}}
+ else if(est==='vac'){if(hv<.08){cx.fillStyle=colorP(hv*90|0);cx.globalAlpha=a*.35;cx.beginPath();cx.arc(x,y,c*.05,0,6.283);cx.fill()}}
+ else if(est==='nuc'){for(let i=0;i<5;i++){const an=i*1.26+hv*7,rr=i?c*.17:0;bola(x+Math.cos(an)*rr,y+Math.sin(an)*rr,c*.14,(i+(hv*9|0))%2?'#FF5A5F':'#F2F2F2')}}
+ else if(est==='qua'){const cs=['#FF4D4D','#4DFF88','#4DA3FF'];const ps=[0,1,2].map(i=>{const an=i*2.094+hv*6+T*.8;return[x+Math.cos(an)*c*.22,y+Math.sin(an)*c*.22]});
+  cx.strokeStyle='rgba(255,230,120,.55)';cx.lineWidth=Math.max(1,c*.025);cx.beginPath();for(let i=0;i<3;i++){const[a1,b1]=ps[i],[a2,b2]=ps[(i+1)%3];cx.moveTo(a1,b1);
+   for(let s=1;s<=8;s++){const u=s/8,w=Math.sin(u*Math.PI*6+T*9)*c*.03;cx.lineTo(a1+(a2-a1)*u-(b2-b1)/c*w*3,b1+(b2-b1)*u+(a2-a1)/c*w*3)}}cx.stroke();ps.forEach(([px,py],i)=>bola(px,py,c*.08,cs[i]))}
+ else if(est==='esp'){const p=.5+.5*Math.sin(T*(7+cortes*.08)+hv*40),pr=Math.min(1,Math.max(0,(cortes-N*.5)/(N*.5)));cx.globalCompositeOperation='lighter';cx.globalAlpha=a*(.16+.36*p)*(.45+.35*pr+.5*sm(N-12,N,cortes));cx.fillStyle=colorP((hv*20|0)+(cortes>>2));cx.beginPath();cx.arc(x,y,c*(.18+.25*p),0,6.283);cx.fill()}
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+function bola(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#FFFFFF');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}
+const FONDO={obj:null,cel:'#2A1A24',mol:'#12162B',ato:'#08101E',vac:'#030308',nuc:'#140808',qua:'#0A0614',esp:'#0C0A1C'};
+// dibuja el contenido de la ventana para un mapeo local→pantalla: sx = ox + x*k, sy = oy + y*k (k = px por unidad local)
+function contenido(ox,oy,k,et,fe,clip){
+ const est=ETAPAS[et][2],est2=ETAPAS[Math.min(ETAPAS.length-1,et+1)][2];
+ cx.save();cx.beginPath();clip();cx.clip();
+ // fondo: objeto (forma con borde) en la etapa material; color de la etapa después
+ if(est==='obj'){cx.fillStyle=et===0&&cortes===0?'#0E0B10':O.base2;cx.fillRect(ox-k*3,oy-k*3,k*6,k*6);
+  const r=obj.r*k,x0=ox+obj.x*k,y0=oy+obj.y*k;
+  if(r<k*40){const g=cx.createRadialGradient(x0-r*.3,y0-r*.3,r*.1,x0,y0,r);g.addColorStop(0,O.base);g.addColorStop(1,O.base2);
+   cx.fillStyle='#0E0B10';cx.fillRect(ox-k*3,oy-k*3,k*6,k*6);
+   cx.fillStyle=O.borde;cx.beginPath();cx.arc(x0,y0,r,0,6.283);cx.fill();cx.fillStyle=O.borde2;cx.beginPath();cx.arc(x0,y0,r*.93,0,6.283);cx.fill();
+   cx.fillStyle=g;cx.beginPath();cx.arc(x0,y0,r*(OK==='moon'?.93:.88),0,6.283);cx.fill();
+   if(OK==='strawberry'&&r>4){cx.fillStyle='#2E9E44';for(let i=0;i<7;i++){const an=-Math.PI/2+(i-3)*.32;cx.beginPath();cx.ellipse(x0+Math.cos(an)*r*.95,y0+Math.sin(an)*r*.95,r*.2,r*.07,an,0,6.283);cx.fill()}}
+   if(OK==='donut'&&r>4){cx.fillStyle='#0E0B10';cx.beginPath();cx.arc(x0,y0,r*.28,0,6.283);cx.fill();cx.strokeStyle=O.borde;cx.lineWidth=r*.06;cx.stroke()}}
+  else{const g=cx.createLinearGradient(ox-k,oy-k,ox+k,oy+k);g.addColorStop(0,O.base);g.addColorStop(1,O.base2);cx.fillStyle=g;cx.fillRect(ox-k*3,oy-k*3,k*6,k*6)}}
+ else{cx.fillStyle=FONDO[est];cx.fillRect(ox-k*3,oy-k*3,k*6,k*6)}
+ if(fe>0&&est2!==est){cx.globalAlpha=fe;cx.fillStyle=FONDO[est2];cx.fillRect(ox-k*3,oy-k*3,k*6,k*6);cx.globalAlpha=1}
+ // rasgos en capas (zoom infinito); en la etapa del objeto, recortados a su forma
+ if(est==='obj'&&obj.r<40){cx.beginPath();cx.arc(ox+obj.x*k,oy+obj.y*k,obj.r*k*.88,0,6.283);cx.clip()}
+ const x0=(-W/2-(ox-CX))/k-1,x1=(W/2-(ox-CX))/k+1,y0=(-H/2-(oy-CY))/k-1,y1=(H/2-(oy-CY))/k+1;   // región local visible
+ for(let j=0;j<CAPAS;j++){const cel=Math.pow(2,-j),px=cel*k;if(px<30)break;if(px>900)continue;
+  const a=sm(30,70,px)*(1-sm(420,800,px));if(a<=0)continue;
+  const i0=Math.floor(Math.max(x0,-3)/cel),i1=Math.ceil(Math.min(x1,3)/cel),k0=Math.floor(Math.max(y0,-3)/cel),k1=Math.ceil(Math.min(y1,3)/cel);
+  for(let i=i0;i<=i1;i++)for(let q=k0;q<=k1;q++){const hv=h32(i+offX[j],q+offY[j],cortes+j),jx=(h32(i+offX[j],q+offY[j],cortes+j+77)-.5)*.7,jy=(h32(i+offX[j],q+offY[j],cortes+j+99)-.5)*.7;
+   const sx=ox+(i+.5+jx)*cel*k,sy=oy+(q+.5+jy)*cel*k;
+   if(est==='obj'){const dx=(i+.5)*cel-obj.x,dy=(q+.5)*cel-obj.y;if(dx*dx+dy*dy>obj.r*obj.r*.75)continue}
+   if(fe<1)rasgo(est,sx,sy,px,hv,a*(1-fe));if(fe>0&&est2!==est)rasgo(est2,sx,sy,px,hv,a*fe)}}
+ // cara de Tung Tung Sahur sobre el tronco (solo al principio)
+ if(O.cara&&et===0&&obj.r*k<k*3){const r=obj.r*k,x0b=ox+obj.x*k,y0b=oy+obj.y*k;cx.fillStyle='#fff';for(const s of[-1,1]){cx.beginPath();cx.arc(x0b+s*r*.28,y0b-r*.18,r*.17,0,6.283);cx.fill()}
+  cx.fillStyle='#111';for(const s of[-1,1]){cx.beginPath();cx.arc(x0b+s*r*.25,y0b-r*.15,r*.08,0,6.283);cx.fill()}cx.strokeStyle='#2A160A';cx.lineWidth=r*.06;cx.beginPath();cx.arc(x0b,y0b+r*.2,r*.28,.25,2.9);cx.stroke()}
+ cx.restore()}
+// ---------- herramienta ----------
+function herramienta(x0,y0,x1,y1,u,eje){// u: 0..1 recorrido de la hoja a lo largo del corte
+ const px=x0+(x1-x0)*u,py=y0+(y1-y0)*u;cx.save();
+ if(HER==='laser'){cx.globalCompositeOperation='lighter';cx.strokeStyle=colorP(1);cx.lineWidth=U*.012;cx.shadowColor=colorP(1);cx.shadowBlur=U*.04;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(px,py);cx.stroke();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(px,py,U*.014,0,6.283);cx.fill()}
+ else if(HER==='tijera'){const an=Math.atan2(y1-y0,x1-x0),ab=.35*(1-Math.abs(Math.sin(u*20)));cx.translate(px,py);cx.rotate(an);cx.fillStyle='#D9DEE7';
+  for(const s of[-1,1]){cx.save();cx.rotate(s*ab);cx.beginPath();cx.moveTo(0,0);cx.lineTo(-U*.22,-s*U*.018);cx.lineTo(-U*.22,s*U*.01);cx.closePath();cx.fill();cx.fillStyle=colorP(0);cx.beginPath();cx.ellipse(-U*.27,s*U*.02,U*.05,U*.03,0,0,6.283);cx.fill();cx.restore()}}
+ else{const an=Math.atan2(y1-y0,x1-x0);cx.translate(px,py);cx.rotate(an+Math.PI/2);const L=U*.5;const g=cx.createLinearGradient(-L*.06,0,L*.06,0);g.addColorStop(0,'#8A919C');g.addColorStop(.5,'#F4F6FA');g.addColorStop(1,'#A9B0BB');
+  cx.fillStyle=g;cx.beginPath();cx.moveTo(-L*.5,-U*.01);cx.lineTo(L*.5,-U*.03);cx.lineTo(L*.55,U*.05);cx.lineTo(-L*.5,U*.05);cx.closePath();cx.fill();cx.fillStyle='#2B2B33';cx.fillRect(-L*.95,-U*.005,L*.45,U*.06)}
+ cx.restore()}
+// ---------- bucle ----------
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!running)return;
+ T+=dt;if(T>=T_FIN){reset();arranque();window.__hudFin=false}
+ // cortes que tocan
+ const objetivo=Math.floor(cortesEn(T)),rate=(cortesEn(T+.05)-cortesEn(T))/.05;
+ while(cortes<objetivo&&cortes<N){const eje=dir;dir^=1;const s=(eje?obj.y:obj.x)<=0?-1:1;   // queda la mitad que contiene el centro del objeto
+  anim.push({t:T,eje,s,lento:rate<6});rebase(eje,s);cortes++;corteSnd(cortes);
+  if(T-ultEv>.45&&window.__ev){ultEv=T;window.__ev('evento',{que:'corte',n:cortes})}}
+ if(rate>14&&cortes<N)tonoSet(rate,cortes);else if(cortes<N)tonoOff();
+ if(cortes>=N&&silencio<0){silencio=T;tonoOff()}
+ if(silencio>=0&&boomT<0&&T>=silencio+.3){boomT=T;golpe();setTimeout(pad,700);if(window.__ev)window.__ev('evento',{que:'planck',n:N})}
+ const L=O.L/Math.pow(2,cortes),et=etapaDe(L),Lsig=L/2;let fe=0;
+ if(et<ETAPAS.length-1){const lim=ETAPAS[et+1][0];fe=sm(lim*2,lim,L)}                          // fundido a la etapa siguiente (últimos 2 cortes)
+ if(et!==etapaPrev){etapaPrev=et;campana(et);if(window.__ev)window.__ev('evento',{que:'etapa',n:et})}
+ // animación del último corte lento: hoja + mitades que se separan; el zoom se reparte en la duración del corte
+ const ul=anim.length?anim[anim.length-1]:null;anim=anim.filter(a=>T-a.t<.9);
+ const DUR=ul?Math.min(.62,Math.max(.12,1/Math.max(1,rate)*.9)):0,u=ul?Math.min(1,(T-ul.t)/DUR):1;
+ const corteU=sm(0,.38,u),sepU=sm(.38,1,u);   // 0-38 %: la hoja entra; 38-100 %: se separan y la cámara entra
+ // mapeo: al terminar el corte el contenido ya está en coords nuevas (zoom 1). Durante el corte se ve el estado anterior:
+ // coords viejas = nuevas/2 + c → en pantalla con k=S/2 y zoom e (1..2) hacia la mitad.
+ const zoomV=ul?Math.pow(2,sepU):2,K=S/2*(cortes===0?.78+.22*sm(0,.9,T):1);
+  const marco=()=>cx.rect(0,0,W,H);   // pantalla completa (como la referencia)
+ if(ul&&u<1&&ul.lento){
+  // estado viejo: k_old = K*zoomV/2*... (local nuevo = (viejo - c)*2) → viejo en pantalla: CX + (x_old - c*sepU)*K*zoomV
+  const c=ul.s*.5,eje=ul.eje;
+  const kOld=K*zoomV,oxN=CX-(eje?0:c)*kOld,oyN=CY-(eje?c:0)*kOld;   // origen de coords viejas
+  // en coords viejas, el objeto y los offsets son los de antes del rebase: se dibuja con coords nuevas usando k/2
+  const kNew=kOld/2,ox=oxN+(eje?0:c)*kOld,oy=oyN+(eje?c:0)*kOld;      // x_old = x_new/2 + c
+  const corteX=oxN,corteY=oyN;     // línea de corte: x_old = 0
+  const lejos=sepU*U*.6;
+  // mitad que se cae (la que no contiene el centro): se desplaza y se apaga
+  // mitades: rectángulo de la ventana a un lado u otro de la línea de corte (queda = lado ul.s)
+  const mitad=(lado)=>{const x=0,y=0;if(!eje){const xa=lado<0?x:corteX,xb=lado<0?corteX:x+W;cx.rect(Math.max(x,xa),y,Math.max(0,Math.min(x+W,xb)-Math.max(x,xa)),H)}
+   else{const ya=lado<0?y:corteY,yb=lado<0?corteY:y+H;cx.rect(x,Math.max(y,ya),W,Math.max(0,Math.min(y+H,yb)-Math.max(y,ya)))}};
+  // la que se cae: se aleja hacia su lado, gira un poco y se apaga
+  cx.save();cx.globalAlpha=1-sepU*.9;const dx=eje?0:-ul.s*lejos,dy=eje?-ul.s*lejos:lejos*.4;cx.translate(dx,dy+sepU*sepU*U*.3);
+  contenido(ox,oy,kNew,et,fe,()=>mitad(-ul.s));cx.restore();
+  contenido(ox,oy,kNew,et,fe,()=>mitad(ul.s));
+  // hoja
+  if(u<.45){cx.save();cx.globalAlpha=1-sm(.3,.45,u);const a=eje?[CX-S*.6,corteY,CX+S*.6,corteY]:[corteX,CY-S*.62,corteX,CY+S*.38];herramienta(a[0],a[1],a[2],a[3],corteU,eje);cx.restore()}
+  cx.strokeStyle='rgba(255,255,255,'+(.8*(1-sepU))+')';cx.lineWidth=U*.004;cx.beginPath();eje?(cx.moveTo(0,corteY),cx.lineTo(W,corteY)):(cx.moveTo(corteX,0),cx.lineTo(corteX,H));cx.stroke()}
+ else{const flash=ul?Math.max(0,1-(T-ul.t)*10):0;contenido(CX,CY,K,et,fe,marco);
+  if(flash>0&&cortes<N){cx.globalAlpha=flash*.5;cx.strokeStyle='#fff';cx.lineWidth=U*.006;cx.beginPath();ul.eje?(cx.moveTo(0,CY),cx.lineTo(W,CY)):(cx.moveTo(CX,0),cx.lineTo(CX,H));cx.stroke();cx.globalAlpha=1}}
+ if(cortes===0&&!fin0()){const u0=Math.min(.36,T/.62*.36);herramienta(CX,CY-S*.62,CX,CY+S*.38,u0,0)}
+ // marco de la ventana
+ // etiqueta de etapa y tamaño (como la referencia: nombre arriba, tamaño grande, "SIZE")
+ const fin=boomT>=0;cx.textAlign='center';cx.textBaseline='middle';
+ const ly=H*.80;cx.lineJoin='round';
+ const txt=(t,y,f,col)=>{cx.font=f;cx.lineWidth=U*.012;cx.strokeStyle='rgba(0,0,0,.85)';cx.strokeText(t,W/2,y);cx.fillStyle=col;cx.fillText(t,W/2,y)};
+ txt(fin?'PLANCK LENGTH':ETAPAS[et][1],ly,`900 ${U*.058}px Inter,sans-serif`,'#FFFFFF');
+ txt(fin?'1.6 × 10⁻³⁵ m':medida(L),ly+U*.09,`900 ${U*.085}px Inter,sans-serif`,fin?'#B48CFF':'#7FD3FF');
+ if(fin){const a=Math.min(1,(T-boomT)*2.5);cx.globalAlpha=a;cx.fillStyle='rgba(255,255,255,'+(.5*Math.max(0,1-(T-boomT)*1.5))+')';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
+ window.__hudMeta=N;window.__hudN=cortes;window.__hudVars={medida:medida(L)};if(fin)window.__hudFin=true}
+function start(){initAudio();ac.resume&&ac.resume();$('panel').hidden=true;setTimeout(()=>{resize();reset();running=true;last=0;arranque()},20)}
+resize();reset();requestAnimationFrame(frame);
+$('go').addEventListener('click',start);
+}
+</script>
+</body>
+</html>

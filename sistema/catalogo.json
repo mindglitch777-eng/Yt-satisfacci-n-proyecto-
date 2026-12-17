@@ -1218,5 +1218,86 @@
    "yc": 0.84
   },
   "creditos": "assets/famosos/creditos.json"
+ },
+ "corte_planck": {
+  "estado": "pendiente",
+  "html": "reference/formats/corte_planck/corte_planck.html",
+  "duracion": 28.0,
+  "inicio": "#go",
+  "titulos": [
+   "Cutting {objeto} in half until the Planck length ✂️",
+   "How many cuts from {objeto} to the Planck length? 🤯",
+   "Cutting {objeto} in half… until there's nothing left ✂️"
+  ],
+  "mecanica": "Every cut halves the size. The camera dives into the piece that stays: cells, molecules, atoms, the nucleus, quarks… all the way down to the Planck length.",
+  "serie": "Planck",
+  "tags": [
+   "cutting",
+   "planck length",
+   "zoom",
+   "science",
+   "satisfying"
+  ],
+  "tono_ok": false,
+  "genes_pagina": {
+   "objeto": [
+    "a watermelon",
+    "a strawberry",
+    "a pizza",
+    "Tung Tung Sahur",
+    "the Moon",
+    "a donut"
+   ],
+   "paleta": [
+    "atardecer",
+    "neon",
+    "oceano",
+    "caramelo",
+    "hielo"
+   ],
+   "herramienta": [
+    "cuchillo",
+    "laser",
+    "tijera"
+   ],
+   "ritmo": [
+    "parejo",
+    "explosivo"
+   ]
+  },
+  "viral": {
+   "ref": "KjDnfJ_6ILE",
+   "timeline": {
+    "0": "objeto entero + hoja entrando",
+    "1.2": "primer corte",
+    "8": "células",
+    "14": "moléculas",
+    "18": "átomos",
+    "21": "núcleo y quarks",
+    "24.4": "espuma cuántica: Planck",
+    "24.7": "silencio 0,3 s → golpe grave",
+    "25": "PLANCK LENGTH",
+    "27.6": "loop al objeto entero"
+   },
+   "ganchos": [
+    [
+     "Cutting *{objeto}* in half",
+     "until the ^PLANCK LENGTH^"
+    ],
+    [
+     "*1 cut* = half the size",
+     "How deep can we ^go^?"
+    ]
+   ],
+   "contador": "✂️ CUTS: {n}",
+   "contador_libre": true,
+   "meta": 110,
+   "barra": false,
+   "final": "PLANCK LENGTH! ✂️ {n}",
+   "final_color": "#B48CFF",
+   "y1": 0.075,
+   "y2": 0.12,
+   "yc": 0.205
+  }
  }
 }
