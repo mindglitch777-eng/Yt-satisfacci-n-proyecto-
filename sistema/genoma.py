@@ -138,7 +138,12 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     ultimo = clave(recientes[-1], "formato") if recientes else None
     hab = [f for f in activos if f != ultimo] or activos
     hab = [f for f in hab if hoy_n[f] < ar["max_mismo_formato_por_dia"]] or hab
-    dias = ar.get("dias_entre_mismo_formato", 0)               # D4: el mismo formato, máx. 1 vez cada N días
+    # favoritos (config): los que mejor rinden salen todos los días, 1 vez cada uno, sin esperar la rotación
+    fav = [f for f in cfg.get("favoritos", []) if f in hab and hoy_n[f] == 0]
+    if fav:
+        hab, dias, ar = [rng.choice(fav)], 0, {**ar, "equilibrio": 10 ** 6}
+    else:
+        dias = ar.get("dias_entre_mismo_formato", 0)            # D4: el mismo formato, máx. 1 vez cada N días
     if dias:
         hoy = hoy_local(cfg).date()
         ult = {}

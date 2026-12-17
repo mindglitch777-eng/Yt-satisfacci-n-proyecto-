@@ -87,3 +87,16 @@ def test_regla_ningun_video_igual():
     assert len(set(firmas)) == len(firmas)
     for a, b in zip(gs, gs[1:]):
         assert G._frac(G._sin_hud(a["pagina"]), G._sin_hud(b["pagina"])) >= .5
+
+
+def test_favoritos_salen_todos_los_dias():
+    import random
+    from sistema.comun import config
+    from sistema import genoma as G
+    cat = list(__import__("sistema.comun", fromlist=["catalogo"]).catalogo(solo_activos=True))
+    cfg = {**config(), "favoritos": cat[:2]}
+    hoy, rng = [], random.Random(3)
+    for _ in range(3):
+        g, _ = G.elegir([], hoy, rng, cfg)
+        hoy.append(g)
+    assert {g["formato"] for g in hoy[:2]} == set(cat[:2]) and hoy[2]["formato"] not in cat[:2]

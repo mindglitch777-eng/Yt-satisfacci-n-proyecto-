@@ -11,6 +11,7 @@
   "23:07"
  ],
  "idioma": "en",
+ "favoritos": ["camino_pared", "prensa_giratoria"],
  "camaras": ["pulso", "deriva", "pulso_deriva", "respira", "fija"],
  "antirrepeticion": {
   "ultimos": 50,
