@@ -17,7 +17,9 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-16T17:33+00:00 · métricas nuevas: 2 · videos evaluados: 22
+- Última lectura: 2026-12-17T00:36+00:00 · métricas nuevas: 5 · videos evaluados: 25
+- ⚠️ ganadora: camino_pared|base|1|1 (1662 vistas a las 6 h · «How small can its space get? 😱 | Path Wall #2 #shorts»)
+- ⚠️ ganadora: carrera_pisos|base|0|0 (1416 vistas a las 6 h · «1,000,000 vs 100 vs 1 – which will win? 😱 | Race #2 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
