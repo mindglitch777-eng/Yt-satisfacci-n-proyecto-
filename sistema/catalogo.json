@@ -721,7 +721,7 @@
   "tono_ok": false,
   "genes_pagina": {"meta": [3000, 5000, 7000], "ton": ["100", "1000"], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "atardecer"], "bola": ["0.85", "1"]},
   "viral": {
-   "ref": "grab_prensa_giratoria",
+   "ref": "grab_prensa_giratoria", "composicion_tol": 0.2,
    "timeline": {
     "1.3": "primer aplastado",
     "10.2": 80,

@@ -228,7 +228,7 @@ def revisar(mp4, dur, formato, fmt, eventos, hist=None):
     if ref and os.path.exists(os.path.join(VIRALES, f"{ref}.jpg")):
         v = fmt.get("viral") or {}
         bandas = [v.get("y1", .09), v.get("y2", .135)] + ([v.get("yc", .74)] if v.get("contador") else [])
-        ok, det = composicion(mp4, dur, ref, bandas=bandas)
+        ok, det = composicion(mp4, dur, ref, tol=v.get("composicion_tol", 0.15), bandas=bandas)   # tolerancia propia si el formato la pide
         qc["composicion_como_ref"] = ok
         extra["composicion"] = det
         if not ok:
