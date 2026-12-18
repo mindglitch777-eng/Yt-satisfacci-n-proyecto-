@@ -149,3 +149,19 @@ def test_paleta_repetida_reintenta_sin_caerse(monkeypatch):
     grabar.n = 0
     code, hist, estado = correr(monkeypatch, yt=FalsoYouTube(), grab=grabar)
     assert code == 0 and [h["estado"] for h in hist] == ["subido"] * N_DIA and "QC falló" in estado
+
+
+def test_formato_que_repite_paleta_cede_el_horario_a_otro(monkeypatch):
+    """18/12: un formato que no sale distinto en 2 genomas deja el horario a otro formato (antes se perdía el horario)."""
+    def grabar(g, salida, workers=0, fps=60, dur=None):
+        grabar.formatos.append(g["formato"])
+        os.makedirs(os.path.dirname(salida), exist_ok=True)
+        open(salida, "wb").write(b"mp4")
+        ok = g["formato"] != grabar.formatos[0]          # el primero que se elige nunca sale distinto
+        return {"ok": ok, "qc": {"paleta_distinta": ok}, "vara": {"puntaje": .9}, "lufs": -14.0,
+                "true_peak_dbfs": -1.5, "seg_total": 1, "frames": 2400}
+    grabar.formatos = []
+    code, hist, estado = correr(monkeypatch, yt=FalsoYouTube(), grab=grabar)
+    terco = grabar.formatos[0]
+    assert code == 0 and len(hist) == N_DIA and all(h["formato"] != terco for h in hist)
+    assert grabar.formatos.count(terco) == 2

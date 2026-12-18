@@ -821,13 +821,7 @@
    "loop"
   ],
   "tono_ok": false,
-  "genes_pagina": {
-   "forma": [
-    "circulo",
-    "hexagono",
-    "cuadrado"
-   ]
-  },
+  "genes_pagina": {"forma": ["circulo", "hexagono", "cuadrado"], "paleta": ["viral", "pastel", "neon", "fuego", "oceano", "caramelo", "bosque", "atardecer", "hielo"], "bola": ["viral", "neon", "fuego", "oceano", "pastel"]},
   "viral": {
    "ref": "crUEnD_spGs",
    "timeline": {

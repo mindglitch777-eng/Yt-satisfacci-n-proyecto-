@@ -11,7 +11,7 @@
   "23:07"
  ],
  "idioma": "en",
- "favoritos": ["camino_pared", "prensa_giratoria"],
+ "favoritos": ["camino_pared", "prensa_giratoria", "carrera_pisos", "pisos_numeros", "versus_mult"],
  "camaras": ["pulso", "deriva", "pulso_deriva", "respira", "fija"],
  "antirrepeticion": {
   "ultimos": 50,
@@ -53,7 +53,7 @@
    "primer_evento_s": 3.0,
    "final_ultimo": 0.15,
    "huella_bits": 6,
-   "paleta_grados": 60,
+   "paleta_grados": 60, "paleta_ultimos": 3,
    "matiz_fuerza_min": 0.35,
    "final_desde": 0.55
   }

@@ -109,6 +109,7 @@ def main():
     flojos = set()                  # formatos que hoy no pasaron la vara: no se insiste con otra semilla
     for i, cuando in enumerate(slots):
         g = None
+        fallas_genoma = {}          # formato → fallas de genoma (paleta/huella) en este horario
         for intento in range(3 + cfg["qc"]["reintentos"]):
             if g is None or g["formato"] in flojos or intento >= 1 + cfg["qc"]["reintentos"]:
                 g, av = elegir(hist, hoy_genomas, rng, cfg, evitar=flojos)
@@ -139,6 +140,9 @@ def main():
                     avisos.append(f"vara {g['formato']}: {vara.get('puntaje')} {vara.get('fallas')}")
             elif malos and malos <= DE_GENOMA:
                 g = None                   # se ve igual a otro o repite paleta: otro genoma del mismo formato
+                fallas_genoma[g_f] = fallas_genoma.get(g_f, 0) + 1
+                if fallas_genoma[g_f] >= 2:   # 18/12: si insiste y no sale distinto, el horario pasa a otro formato
+                    flojos.add(g_f)           # (antes se perdía el horario entero; mañana el formato vuelve a probar)
             avisos += [f"{g_f}: {n}" for n in inf.get("notas_virales", [])]
             avisos.append(f"QC falló en {g_f} (seed {s_f}): "
                           f"{[k for k, v in (inf.get('qc') or {}).items() if not v] or inf.get('error')}")

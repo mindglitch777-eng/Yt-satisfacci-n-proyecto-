@@ -217,7 +217,7 @@ def revisar(mp4, dur, formato, fmt, eventos, hist=None):
     qc["huella_unica"] = not dup
     if dup:
         notas.append(f"se ve igual a «{dup[-1].get('titulo')}»")
-    previos = [h for h in hist if h.get("formato") == formato and (h.get("qc") or {}).get("matiz") is not None][-5:]
+    previos = [h for h in hist if h.get("formato") == formato and (h.get("qc") or {}).get("matiz") is not None][-r.get("paleta_ultimos", 5):]
     fuerte = r.get("matiz_fuerza_min", .35)
     cerca = [h for h in previos if extra["matiz_fuerza"] >= fuerte and h["qc"].get("matiz_fuerza", 0) >= fuerte
              and dif_angulo(extra["matiz"], h["qc"]["matiz"]) < r.get("paleta_grados", 60)]

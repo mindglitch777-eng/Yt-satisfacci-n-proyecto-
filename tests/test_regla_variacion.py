@@ -6,7 +6,7 @@ import json, math, pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 HUD = {"l1", "l2", "parte", "pieza", "proxima"}
-PENDIENTES = {"tijera_ritmo", "elipse_luz", "carrera_pisos", "versus_mult", "prensa_multi", "camino_pared",
+PENDIENTES = {"tijera_ritmo", "elipse_luz", "carrera_pisos", "versus_mult", "prensa_multi",
               "anillo_multi", "espiral_madera", "rebote_acelera", "escape_anillos"}
 
 
