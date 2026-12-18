@@ -1,0 +1,101 @@
+{
+ "seg": 14.5,
+ "fps": 60,
+ "frames": 870,
+ "lufs": -13.7,
+ "true_peak_dbfs": -1.6,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/camino_pared_6cuadros.png",
+ "tiempos": [
+  0.05,
+  2.9,
+  5.8,
+  8.7,
+  12.47,
+  14.4
+ ],
+ "brillo": [
+  24.0,
+  40.5,
+  63.2,
+  68.6,
+  67.2,
+  54.9
+ ],
+ "movimiento": [
+  0.14,
+  0.6,
+  1.91,
+  3.76,
+  2.15,
+  7.44
+ ],
+ "vara": {
+  "puntaje": 0.84,
+  "fallas": [
+   "escalada=0.11 (viral: 0.32–0.99)"
+  ],
+  "medidas": {
+   "dur": 14.5,
+   "mov_inicio": 2.37,
+   "eventos_seg": 3.79,
+   "escalada": 0.11,
+   "climax_rel": 0.89,
+   "hueco_max_s": 0.0,
+   "relleno": 21.8,
+   "variedad_ritmo": 0.7
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -27.8,
+  "db_ultimo_s": -31.7,
+  "hueco_mudo_s": 0.75
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "15a56adb95244c5b",
+  "11c56e3ab164ce9a",
+  "45c53a3aa164ce9b"
+ ],
+ "matiz": 147.3,
+ "matiz_fuerza": 0.362,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_camino_pared.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "camino_pared",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/camino_pared.mp4",
+ "seg_grabando": 33.8,
+ "seg_total": 47.1,
+ "pico_crudo": 0.673
+}
