@@ -34,5 +34,5 @@
 
 <!-- Radar -->
 ## Radar
-- Semana 2026-W50: 432 videos, piezas que faltan: blando vs rígido · referencias nuevas en reference/virales/radar/: 6
+- Semana 2026-W51: 304 videos, piezas que faltan: ninguna · referencias nuevas en reference/virales/radar/: 2
 <!-- /Radar -->
