@@ -2,23 +2,20 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-17T22:58+00:00 (709 s)
-- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
+- Última corrida: 2026-12-18T15:46+00:00 (535 s)
+- Videos hechos: 4/6 · subidos ahora: 4 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - How small can its space get? 😱 | Path Wall #3 #shorts → subido (2026-12-18T15:07 UTC)
-  - How many balls can this ring handle? 😱 | Ring #3 #shorts → subido (2026-12-18T21:07 UTC)
-- ⚠️ prensa_giratoria: se ve igual a «I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts»
-- ⚠️ prensa_giratoria: paleta a 3° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 1107775311): ['huella_unica', 'paleta_distinta']
-- ⚠️ prensa_giratoria: paleta a 6° de un video reciente de prensa_giratoria
-- ⚠️ prensa_giratoria: composición distinta de la referencia: 25%: alto de arena 0.67 vs 0.46; 50%: alto de arena 0.68 vs 0.46; 75%: alto de arena 0.67 vs 0.46
-- ⚠️ QC falló en prensa_giratoria (seed 775120434): ['paleta_distinta', 'composicion_como_ref']
-- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (anillo_multi). Hacen falta más formatos activos
-- ⚠️ anillo_multi: paleta a 7° de un video reciente de anillo_multi
-- ⚠️ QC falló en anillo_multi (seed 1775837535): ['paleta_distinta']
-- ⚠️ anillo_multi: paleta a 6° de un video reciente de anillo_multi
-- ⚠️ QC falló en anillo_multi (seed 822301596): ['paleta_distinta']
-- ⚠️ QC falló en anillo_multi (seed 65688486): ['paleta_distinta']
+  - Its path becomes a wall every bounce 🤯 | Path Wall #4 #shorts → subido (2026-12-18T23:37 UTC)
+  - Who breaks all 12 floors first? 🏁 | Race #3 #shorts → subido (2026-12-19T02:07 UTC)
+  - 1 ball vs 177,147 hits… can it break them all? 😱 | Floors #3 #shorts → subido (2026-12-19T12:07 UTC)
+  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #3 #shorts → subido (2026-12-19T15:07 UTC)
+- ⚠️ prensa_giratoria: paleta a 30° de un video reciente de prensa_giratoria
+- ⚠️ prensa_giratoria: composición distinta de la referencia: 50%: alto de arena 0.67 vs 0.46; 75%: alto de arena 0.68 vs 0.46
+- ⚠️ QC falló en prensa_giratoria (seed 126027546): ['paleta_distinta', 'composicion_como_ref']
+- ⚠️ anti-repetición: camino_pared tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (carrera_pisos). Hacen falta más formatos activos
+- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (pisos_numeros). Hacen falta más formatos activos
+- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (versus_mult). Hacen falta más formatos activos
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
