@@ -169,7 +169,7 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     cupo_prueba = sum(1 for x in hoy_genomas if x.get("prueba")) < cfg.get("pruebas_por_dia", 1)
     combs = leer(COMBINACIONES, {})
     negra, ganadoras = set(combs.get("lista_negra", [])), set(combs.get("ganadoras", []))
-    tonos_prev = [r.get("tono") for r in [x for x in recientes if clave(x, "formato") == formato][-5:] if r.get("tono") is not None]
+    tonos_prev = [r.get("tono") for r in [x for x in recientes if clave(x, "formato") == formato][-cfg.get("qc", {}).get("virales", {}).get("paleta_ultimos", 5):] if r.get("tono") is not None]
     grados = cfg.get("qc", {}).get("virales", {}).get("paleta_grados", 60)
     cands, descartes = [], {"negra": 0, "paleta": 0}
     for _ in range(ar["intentos"]):
@@ -204,7 +204,7 @@ def elegir(hist, hoy_genomas, rng=None, cfg=None, evitar=()):
     if any(g["_paleta_ok"] for _, g in cands):                  # D2: paleta a ≥ 60° de los últimos 5 del formato
         cands = [(d, g) for d, g in cands if g["_paleta_ok"]]
     elif catalogo()[formato].get("tono_ok"):
-        avisos.append(f"paleta: {formato} no tiene un tono a ≥{grados}° de sus últimos 5; sumá tonos en config.json")
+        avisos.append(f"paleta: {formato} no tiene un tono a ≥{grados}° de sus últimos videos; sumá tonos en config.json")
     for _, g in cands:
         g.pop("_paleta_ok", None)
         if combinacion(g) in ganadoras:

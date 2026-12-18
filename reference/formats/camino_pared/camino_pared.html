@@ -28,6 +28,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <label>Volumen <input type="range" id="vol" min="0.1" max="1" step="0.05" value="0.8"></label>
  <button id="go" type="button">▶ Empezar</button>
 </div>
+<script src="../_comun/variacion.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -60,8 +61,9 @@ function cortar(P,px,py,nx,ny){const out=[],fuera=[];for(let i=0;i<P.length;i++)
 // ---------- línea de tiempo (Pacer: la velocidad se ajusta para seguir la curva de la referencia) ----------
 const KF=[[0,0],[3,Math.log(.285)],[6,Math.log(.0253)],[9,Math.log(.00189)],[12,Math.log(.000357)]],T_FIN=12.2,T_LOOP=13.0;
 function objetivo(t){if(t>=12)return KF[4][1]+(t-12)*-.6;for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const[a,la]=KF[i-1],[b,lb]=KF[i];return la+(lb-la)*(t-a)/(b-a)}}
-const PAST=['#7FA8FF','#F48CF4','#9BF08A','#8EE6F5','#FFB27A','#C5F25E','#B08CFF','#FF9AA8','#F5E46A','#6BE3C0'];
-const BOLA=['#FF5A6E','#7CF08A','#FFE55C','#6FD8FF','#FF9A4D'];
+// genes de variación (regla 15/12): paleta de las piezas cortadas y colores de la bola/trazo; 'viral' = la de la grabación
+const PAST=VAR.paleta(GEN.paleta,null)||['#7FA8FF','#F48CF4','#9BF08A','#8EE6F5','#FFB27A','#C5F25E','#B08CFF','#FF9AA8','#F5E46A','#6BE3C0'];
+const BOLA=VAR.paleta(GEN.bola,null)||['#FF5A6E','#7CF08A','#FFE55C','#6FD8FF','#FF9A4D'];
 let viejos=[],T=0,acc=0,running=false,last=0,P,A0,pieces,ball,cam,rebotes,fin=-1,flash=0,inicio;
 function reset(){T=0;acc=0;fin=-1;flash=0;arrancar()}
 function arrancar(){P=poligonoInicial();A0=area(P);pieces=[];rebotes=0;const a=-1.05;
