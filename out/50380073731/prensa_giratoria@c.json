@@ -1,0 +1,116 @@
+{
+ "seg": 28.5,
+ "fps": 60,
+ "frames": 1710,
+ "lufs": -14.0,
+ "true_peak_dbfs": -1.7,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/prensa_giratoria@c_6cuadros.png",
+ "tiempos": [
+  0.05,
+  5.7,
+  11.4,
+  17.1,
+  24.51,
+  28.4
+ ],
+ "brillo": [
+  15.1,
+  13.2,
+  17.9,
+  27.6,
+  32.5,
+  31.6
+ ],
+ "movimiento": [
+  0.02,
+  0.08,
+  2.16,
+  10.34,
+  15.7,
+  19.02
+ ],
+ "vara": {
+  "puntaje": 0.93,
+  "fallas": [
+   "eventos_seg=0.6 (viral: 0.97–7.24)"
+  ],
+  "medidas": {
+   "dur": 28.5,
+   "mov_inicio": 0.86,
+   "eventos_seg": 0.6,
+   "escalada": 0.94,
+   "climax_rel": 0.95,
+   "hueco_max_s": 1.4,
+   "relleno": 16.8,
+   "variedad_ritmo": 0.6
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -19.1,
+  "db_ultimo_s": -9.2,
+  "hueco_mudo_s": 0.0
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": false,
+  "paleta_distinta": false,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "04d09795c2e1f47e",
+  "44c21597c2e1d67e",
+  "14876ed691d8852f"
+ ],
+ "matiz": 26.2,
+ "matiz_fuerza": 0.955,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_prensa_giratoria.jpg",
+ "notas_virales": [
+  "se ve igual a «I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts»",
+  "paleta a 2° de un video reciente de prensa_giratoria"
+ ],
+ "genoma": {
+  "formato": "prensa_giratoria",
+  "combo": "base",
+  "seed": 130204059,
+  "tono": 0,
+  "hook": 1,
+  "acento": null,
+  "controles": {},
+  "titulo": 1,
+  "camara": "fija",
+  "pagina": {
+   "meta": 3000,
+   "ton": "1000",
+   "paleta": "fuego",
+   "bola": "1",
+   "l1": "The press *SPINS*",
+   "l2": "Can 1 ball become {meta}?"
+  }
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/prensa_giratoria@c.mp4",
+ "seg_grabando": 76.0,
+ "seg_total": 100.6,
+ "pico_crudo": 0.679
+}

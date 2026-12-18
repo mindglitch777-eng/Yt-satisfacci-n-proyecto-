@@ -1,0 +1,112 @@
+{
+ "seg": 14.5,
+ "fps": 60,
+ "frames": 870,
+ "lufs": -14.1,
+ "true_peak_dbfs": -2.5,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/camino_pared@a_6cuadros.png",
+ "tiempos": [
+  0.05,
+  2.9,
+  5.8,
+  8.7,
+  12.47,
+  14.4
+ ],
+ "brillo": [
+  23.7,
+  50.8,
+  49.3,
+  53.1,
+  62.8,
+  53.2
+ ],
+ "movimiento": [
+  0.13,
+  10.53,
+  4.49,
+  3.86,
+  3.08,
+  7.36
+ ],
+ "vara": {
+  "puntaje": 1.0,
+  "fallas": [],
+  "medidas": {
+   "dur": 14.5,
+   "mov_inicio": 2.2,
+   "eventos_seg": 3.93,
+   "escalada": 0.67,
+   "climax_rel": 0.89,
+   "hueco_max_s": 0.0,
+   "relleno": 16.6,
+   "variedad_ritmo": 0.76
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -24.5,
+  "db_ultimo_s": -31.4,
+  "hueco_mudo_s": 0.75
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": false,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "15b76a48253592db",
+  "1585684ab725de1b",
+  "44c53b1ba560ce9e"
+ ],
+ "matiz": 198.5,
+ "matiz_fuerza": 0.878,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_camino_pared.jpg",
+ "notas_virales": [
+  "paleta a 13° de un video reciente de camino_pared"
+ ],
+ "genoma": {
+  "formato": "camino_pared",
+  "combo": "base",
+  "seed": 715765307,
+  "tono": 0,
+  "hook": 0,
+  "acento": null,
+  "controles": {},
+  "titulo": 2,
+  "camara": "respira",
+  "pagina": {
+   "forma": "cuadrado",
+   "paleta": "oceano",
+   "bola": "oceano",
+   "l1": "Its !path! becomes a *wall* every bounce",
+   "l2": "How small can its !space! get?"
+  }
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/camino_pared@a.mp4",
+ "seg_grabando": 29.7,
+ "seg_total": 52.5,
+ "pico_crudo": 0.679
+}

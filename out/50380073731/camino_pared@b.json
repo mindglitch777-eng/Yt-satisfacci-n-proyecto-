@@ -1,0 +1,110 @@
+{
+ "seg": 14.5,
+ "fps": 60,
+ "frames": 870,
+ "lufs": -14.1,
+ "true_peak_dbfs": -1.6,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/camino_pared@b_6cuadros.png",
+ "tiempos": [
+  0.05,
+  2.9,
+  5.8,
+  8.7,
+  12.47,
+  14.4
+ ],
+ "brillo": [
+  24.1,
+  50.6,
+  55.8,
+  57.4,
+  67.8,
+  59.9
+ ],
+ "movimiento": [
+  0.19,
+  9.93,
+  2.83,
+  2.47,
+  2.93,
+  8.32
+ ],
+ "vara": {
+  "puntaje": 1.0,
+  "fallas": [],
+  "medidas": {
+   "dur": 14.5,
+   "mov_inicio": 1.63,
+   "eventos_seg": 3.66,
+   "escalada": 0.68,
+   "climax_rel": 0.89,
+   "hueco_max_s": 0.0,
+   "relleno": 20.4,
+   "variedad_ritmo": 0.7
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -24.7,
+  "db_ultimo_s": -31.8,
+  "hueco_mudo_s": 0.75
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "15977a482535d2da",
+  "17856878b5a5ce58",
+  "04867b5be1640edd"
+ ],
+ "matiz": 140.4,
+ "matiz_fuerza": 0.633,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_camino_pared.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "camino_pared",
+  "combo": "base",
+  "seed": 729295844,
+  "tono": 0,
+  "hook": 1,
+  "acento": null,
+  "controles": {},
+  "titulo": 2,
+  "camara": "deriva",
+  "pagina": {
+   "forma": "cuadrado",
+   "paleta": "bosque",
+   "bola": "pastel",
+   "l1": "Every *BOUNCE* cuts its space",
+   "l2": "How small can it ^get^?"
+  }
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/camino_pared@b.mp4",
+ "seg_grabando": 29.5,
+ "seg_total": 48.8,
+ "pico_crudo": 0.671
+}
