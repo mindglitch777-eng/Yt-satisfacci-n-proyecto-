@@ -1,18 +1,18 @@
 # Reporte de crecimiento — 2026-12-18
 
-Videos evaluados: **18** · puntaje mediano 3.14
+Videos evaluados: **20** · puntaje mediano 3.14
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
 | camara | fija | 69% | 4.5 |
+| formato | versus_mult | 67% | 1 |
 | tono | 60 | 67% | 1 |
 | tono | 30 | 67% | 1 |
 | hook | - | 67% | 1 |
-| controles | - | 62% | 6 |
-| titulo | 2 | 62% | 2 |
-| formato | versus_mult | 60% | 0.5 |
+| titulo | 2 | 67% | 2.5 |
+| controles | - | 61% | 7 |
 | formato | prensa_giratoria | 60% | 0.5 |
 | formato | pisos_numeros | 60% | 0.5 |
 | formato | espiral_madera | 60% | 0.5 |
@@ -36,3 +36,4 @@ Videos evaluados: **18** · puntaje mediano 3.14
 - Probar más **formato=anillo_multi** (casi sin datos).
 - Probar más **formato=versus_mult** (casi sin datos).
 
+> ⚠️ ganadora: camino_pared|base|0|1 (2694 vistas a las 6 h · «How small can its space get? 😱 | Path Wall #3 #shorts»)

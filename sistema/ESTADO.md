@@ -26,7 +26,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-18T17:52+00:00 · métricas nuevas: 3 · videos evaluados: 18
+- Última lectura: 2026-12-18T22:25+00:00 · métricas nuevas: 2 · videos evaluados: 20
+- ⚠️ ganadora: camino_pared|base|0|1 (2694 vistas a las 6 h · «How small can its space get? 😱 | Path Wall #3 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
