@@ -1,1 +1,1 @@
-{"formato": "prensa_giratoria", "controles": {}, "hook": 0, "titulo": 0, "seed": 21, "pagina": {"meta": 7000, "ton": "1000", "paleta": "neon", "bola": "0.85", "paso": "90"}, "camara": "pulso"}
+{"formato": "prensa_giratoria", "combo": "base", "seed": 99233079, "tono": 0, "hook": 1, "acento": null, "controles": {}, "titulo": 2, "camara": "fija", "pagina": {"meta": 7000, "ton": "1000", "paleta": "pastel", "bola": "0.85", "l1": "The press *SPINS*", "l2": "Can 1 ball become {meta}?"}}

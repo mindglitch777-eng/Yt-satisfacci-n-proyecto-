@@ -1,1 +1,1 @@
-{"formato": "prensa_giratoria", "controles": {}, "hook": 0, "titulo": 0, "seed": 7, "pagina": {"meta": 5000, "ton": "100", "paleta": "viral", "bola": "1", "paso": "45"}, "camara": "fija"}
+{"formato": "prensa_giratoria", "combo": "base", "seed": 1215638003, "tono": 0, "hook": 0, "acento": null, "controles": {}, "titulo": 1, "camara": "pulso", "pagina": {"meta": 3000, "ton": "100", "paleta": "viral", "bola": "0.85", "l1": "*{ton} TON SPINNING PRESS*", "l2": "1 ball → ^{meta}^?"}}
