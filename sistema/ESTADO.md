@@ -26,10 +26,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-18T10:00+00:00 · métricas nuevas: 0 · videos evaluados: 16
-- ⚠️ ganadora: prensa_giratoria|base|1|2 (1335 vistas a las 6 h · «I crushed one ball into 3,000 pieces (spinning press) 😱 | Spinning Press #2 #shorts»)
-- ⚠️ ganadora: gancho_meta|base|0|0 (1252 vistas a las 6 h · «Can 1 ball become 300? 🤯 | Hooks #2 #shorts»)
-- ⚠️ ganadora: elipse_luz|base|0|2 (1449 vistas a las 6 h · «The ellipse never misses ✨ | Ellipse #3 #shorts»)
+- Última lectura: 2026-12-18T17:52+00:00 · métricas nuevas: 3 · videos evaluados: 18
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
