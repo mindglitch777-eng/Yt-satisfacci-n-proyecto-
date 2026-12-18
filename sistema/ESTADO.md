@@ -2,20 +2,15 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-18T18:27+00:00 (332 s)
-- Videos hechos: 0/6 · subidos ahora: 0 · pendientes recuperados: 0
+- Última corrida: 2026-12-18T22:59+00:00 (650 s)
+- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-- ⚠️ prensa_giratoria: composición distinta de la referencia: 50%: alto de arena 0.67 vs 0.46; 75%: alto de arena 0.68 vs 0.46
-- ⚠️ QC falló en prensa_giratoria (seed 1430627013): ['composicion_como_ref']
-- ⚠️ anti-repetición: camino_pared tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ camino_pared: paleta a 3° de un video reciente de camino_pared
-- ⚠️ QC falló en camino_pared (seed 1268592360): ['paleta_distinta']
-- ⚠️ QC falló en camino_pared (seed 1114167928): ['paleta_distinta']
-- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #1 #shorts»
-- ⚠️ QC falló en camino_pared (seed 642386191): ['huella_unica', 'paleta_distinta']
-- ⚠️ camino_pared: paleta a 4° de un video reciente de camino_pared
-- ⚠️ QC falló en camino_pared (seed 1858765075): ['paleta_distinta']
-- ⚠️ slot 1: ningún intento pasó el control de calidad, se saltea
+  - Every bounce counts… can it reach the bottom? 🔥 | Floors #4 #shorts → subido (2026-12-19T18:07 UTC)
+  - Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #4 #shorts → subido (2026-12-19T21:07 UTC)
+- ⚠️ carrera_pisos: paleta a 55° de un video reciente de carrera_pisos
+- ⚠️ QC falló en carrera_pisos (seed 117752891): ['paleta_distinta']
+- ⚠️ carrera_pisos: paleta a 59° de un video reciente de carrera_pisos
+- ⚠️ QC falló en carrera_pisos (seed 1047590370): ['paleta_distinta']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

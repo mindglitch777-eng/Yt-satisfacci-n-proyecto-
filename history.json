@@ -3609,5 +3609,128 @@
    "matiz": 231.6,
    "matiz_fuerza": 0.171
   }
+ },
+ {
+  "fecha": "2026-12-18",
+  "slot": 0,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 4,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 427654509,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "base": "5",
+    "paleta": "atardecer",
+    "bola": "rosa",
+    "l1": "Can it break",
+    "l2": "^ALL {meta}^ floors?"
+   }
+  },
+  "meta": {
+   "title": "Every bounce counts… can it reach the bottom? 🔥 | Floors #4 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 4. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "floors",
+    "oddly satisfying",
+    "break",
+    "numbers",
+    "satisfying video",
+    "ball simulation",
+    "shorts",
+    "bounce",
+    "asmr physics",
+    "satisfying",
+    "physics simulation"
+   ]
+  },
+  "titulo": "Every bounce counts… can it reach the bottom? 🔥 | Floors #4 #shorts",
+  "archivo": "release/2026-12-18_1_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-18",
+  "publicar_en": "2026-12-19T18:07:00+00:00",
+  "video_id": "qvGIbqNvJLc",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 48.3,
+   "frames": 1290,
+   "huella": [
+    "413b919c6bc663b4",
+    "111a5b3f43dc27c4",
+    "501b1b3a0f7aa7a4"
+   ],
+   "matiz": 4.5,
+   "matiz_fuerza": 0.815
+  }
+ },
+ {
+  "fecha": "2026-12-18",
+  "slot": 1,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 4,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 1330313210,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "par": "4,5",
+    "l1": "*×{a} vs ×{b}*",
+    "l2": "Who breaks all lines first?"
+   }
+  },
+  "meta": {
+   "title": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #4 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 4. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "shorts",
+    "oddly satisfying",
+    "race",
+    "satisfying",
+    "versus",
+    "x5",
+    "physics simulation",
+    "ball simulation",
+    "multiply",
+    "asmr physics",
+    "satisfying video",
+    "x4"
+   ]
+  },
+  "titulo": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #4 #shorts",
+  "archivo": "release/2026-12-18_2_versus_mult.mp4",
+  "release_tag": "videos-2026-12-18",
+  "publicar_en": "2026-12-19T21:07:00+00:00",
+  "video_id": "im7L0qckkZ0",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.3,
+   "seg_total": 60.0,
+   "frames": 1020,
+   "huella": [
+    "0255969a5a7a7a3a",
+    "1315c4c41a3a7e7e",
+    "4e15835c1e4a3a7b"
+   ],
+   "matiz": 231.4,
+   "matiz_fuerza": 0.155
+  }
  }
 ]
