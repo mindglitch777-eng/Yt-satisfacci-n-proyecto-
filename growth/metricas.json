@@ -87,6 +87,15 @@
    "likes": 8,
    "comments": 0,
    "leido": "2026-12-15T12:12+00:00"
+  },
+  "168": {
+   "views": 3152,
+   "averageViewPercentage": 94.48,
+   "averageViewDuration": 26,
+   "subscribersGained": 1,
+   "likes": 14,
+   "comments": 1,
+   "leido": "2026-12-19T19:16+00:00"
   }
  },
  "qdxhCZHrJ3Q": {},
@@ -406,6 +415,12 @@
   "6": {
    "views": 1021,
    "leido": "2026-12-19T12:44+00:00"
+  }
+ },
+ "o1aBC20db4E": {
+  "6": {
+   "views": 1180,
+   "leido": "2026-12-19T19:16+00:00"
   }
  }
 }

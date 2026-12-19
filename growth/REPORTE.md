@@ -6,21 +6,21 @@ Videos evaluados: **21** · puntaje mediano 3.05
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| camara | fija | 71% | 5 |
+| camara | fija | 73% | 5.5 |
 | formato | versus_mult | 67% | 1 |
 | tono | 60 | 67% | 1 |
 | tono | 30 | 67% | 1 |
 | hook | - | 67% | 1 |
 | titulo | 2 | 67% | 2.5 |
+| controles | - | 65% | 8 |
+| pagina | - | 65% | 6.5 |
 | hook | 2 | 64% | 3.5 |
-| controles | - | 63% | 7.5 |
-| pagina | - | 62% | 6 |
+| combo | base | 61% | 12 |
 | formato | prensa_giratoria | 60% | 0.5 |
 | formato | espiral_madera | 60% | 0.5 |
 | formato | prensa_multi | 60% | 0.5 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 60% | 0.5 |
 | pagina | forma=circulo | 60% | 0.5 |
-| pagina | base=4 | 60% | 0.5 |
 
 ## Videos que superaron 2× la mediana
 
@@ -37,4 +37,4 @@ Videos evaluados: **21** · puntaje mediano 3.05
 - Probar más **formato=anillo_multi** (casi sin datos).
 - Probar más **formato=versus_mult** (casi sin datos).
 
-> ⚠️ ganadora: carrera_pisos|base|3|2 (1021 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #3 #shorts»)
+> ⚠️ ganadora: pisos_numeros|base|0|1 (1180 vistas a las 6 h · «1 ball vs 177,147 hits… can it break them all? 😱 | Floors #3 #shorts»)

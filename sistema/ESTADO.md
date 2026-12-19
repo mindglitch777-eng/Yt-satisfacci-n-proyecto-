@@ -20,8 +20,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-19T12:44+00:00 · métricas nuevas: 0 · videos evaluados: 21
-- ⚠️ ganadora: carrera_pisos|base|3|2 (1021 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #3 #shorts»)
+- Última lectura: 2026-12-19T19:16+00:00 · métricas nuevas: 1 · videos evaluados: 21
+- ⚠️ ganadora: pisos_numeros|base|0|1 (1180 vistas a las 6 h · «1 ball vs 177,147 hits… can it break them all? 😱 | Floors #3 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
