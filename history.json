@@ -3984,5 +3984,66 @@
    "matiz": 0.9,
    "matiz_fuerza": 0.081
   }
+ },
+ {
+  "fecha": "2026-12-19",
+  "slot": 0,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 4,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 1311052897,
+   "tono": 260,
+   "hook": 2,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 0,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "l1": "Never bet against *1 BALL*",
+    "l2": "Who breaks all 12 floors first?"
+   }
+  },
+  "meta": {
+   "title": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #4 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 4. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "ball simulation",
+    "physics simulation",
+    "satisfying video",
+    "oddly satisfying",
+    "race",
+    "satisfying",
+    "shorts",
+    "floors",
+    "who wins",
+    "asmr physics",
+    "satisfying physics"
+   ]
+  },
+  "titulo": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #4 #shorts",
+  "archivo": "release/2026-12-19_1_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-19",
+  "publicar_en": "2026-12-20T18:07:00+00:00",
+  "video_id": "a0enFbFI7Ew",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.0,
+   "seg_total": 234.3,
+   "frames": 1980,
+   "huella": [
+    "43d014fb0736cb2e",
+    "4b91011f1c7ae33e",
+    "53a1895b847e435e"
+   ],
+   "matiz": 118.8,
+   "matiz_fuerza": 0.429
+  }
  }
 ]

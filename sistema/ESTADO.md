@@ -2,29 +2,11 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-19T14:59+00:00 (727 s)
-- Videos hechos: 4/6 · subidos ahora: 4 · pendientes recuperados: 0
+- Última corrida: 2026-12-19T17:57+00:00 (242 s)
+- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts → subido (2026-12-19T23:37 UTC)
-  - Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #5 #shorts → subido (2026-12-20T02:07 UTC)
-  - Which brainrot survives? 🧠 | Brainrot Battle #2 #shorts → subido (2026-12-20T12:07 UTC)
-  - Can 1 ball fill the circle? ⚔️ | Saw #4 #shorts → subido (2026-12-20T15:07 UTC)
-- ⚠️ carrera_pisos: paleta a 56° de un video reciente de carrera_pisos
-- ⚠️ QC falló en carrera_pisos (seed 1382974738): ['paleta_distinta']
-- ⚠️ anti-repetición: pisos_numeros tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ pisos_numeros: paleta a 33° de un video reciente de pisos_numeros
-- ⚠️ QC falló en pisos_numeros (seed 640524474): ['paleta_distinta']
-- ⚠️ QC falló en carrera_pisos (seed 1349619046): ['paleta_distinta']
-- ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ pisos_numeros: paleta a 34° de un video reciente de pisos_numeros
-- ⚠️ QC falló en pisos_numeros (seed 1072391171): ['paleta_distinta']
-- ⚠️ prensa_giratoria: paleta a 10° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 1792793752): ['paleta_distinta']
-- ⚠️ prensa_giratoria: paleta a 4° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 393617090): ['paleta_distinta']
-- ⚠️ pisos_numeros: paleta a 6° de un video reciente de pisos_numeros
-- ⚠️ QC falló en pisos_numeros (seed 390377524): ['paleta_distinta']
-- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (sierra_x2). Hacen falta más formatos activos
+  - 1,000,000 vs 100 vs 1 – which will win? 😱 | Race #4 #shorts → subido (2026-12-20T18:07 UTC)
+- ⚠️ anti-repetición: carrera_pisos tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
