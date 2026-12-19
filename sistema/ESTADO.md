@@ -21,9 +21,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-19T05:42+00:00 · métricas nuevas: 2 · videos evaluados: 21
-- ⚠️ ganadora: banderas|base|2|0 (1084 vistas a las 6 h · «Which flag survives? 🌎 | Flags #2 #shorts»)
-- ⚠️ ganadora: anillo_multi|base|1|1 (1111 vistas a las 6 h · «How many balls can this ring handle? 😱 | Ring #3 #shorts»)
+- Última lectura: 2026-12-19T12:44+00:00 · métricas nuevas: 0 · videos evaluados: 21
+- ⚠️ ganadora: carrera_pisos|base|3|2 (1021 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #3 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

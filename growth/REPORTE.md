@@ -37,5 +37,4 @@ Videos evaluados: **21** · puntaje mediano 3.05
 - Probar más **formato=anillo_multi** (casi sin datos).
 - Probar más **formato=versus_mult** (casi sin datos).
 
-> ⚠️ ganadora: banderas|base|2|0 (1084 vistas a las 6 h · «Which flag survives? 🌎 | Flags #2 #shorts»)
-> ⚠️ ganadora: anillo_multi|base|1|1 (1111 vistas a las 6 h · «How many balls can this ring handle? 😱 | Ring #3 #shorts»)
+> ⚠️ ganadora: carrera_pisos|base|3|2 (1021 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #3 #shorts»)
