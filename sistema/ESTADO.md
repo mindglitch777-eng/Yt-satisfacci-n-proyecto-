@@ -2,11 +2,13 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-19T17:57+00:00 (242 s)
+- Última corrida: 2026-12-19T22:28+00:00 (156 s)
 - Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - 1,000,000 vs 100 vs 1 – which will win? 😱 | Race #4 #shorts → subido (2026-12-20T18:07 UTC)
-- ⚠️ anti-repetición: carrera_pisos tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts → subido (2026-12-20T21:07 UTC)
+- ⚠️ prensa_giratoria: paleta a 6° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 714648287): ['paleta_distinta']
+- ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
