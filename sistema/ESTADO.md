@@ -22,8 +22,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-19T19:16+00:00 · métricas nuevas: 1 · videos evaluados: 21
-- ⚠️ ganadora: pisos_numeros|base|0|1 (1180 vistas a las 6 h · «1 ball vs 177,147 hits… can it break them all? 😱 | Floors #3 #shorts»)
+- Última lectura: 2026-12-19T23:59+00:00 · métricas nuevas: 3 · videos evaluados: 23
+- ⚠️ ganadora: versus_mult|base|1|0 (1274 vistas a las 6 h · «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #3 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
