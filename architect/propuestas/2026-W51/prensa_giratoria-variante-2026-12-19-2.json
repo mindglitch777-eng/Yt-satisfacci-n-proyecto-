@@ -1,0 +1,257 @@
+{
+ "seg": 28.5,
+ "fps": 60,
+ "frames": 1710,
+ "lufs": -14.0,
+ "true_peak_dbfs": -1.6,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W51/prensa_giratoria-variante-2026-12-19-2_6cuadros.png",
+ "tiempos": [
+  0.05,
+  5.7,
+  11.4,
+  17.1,
+  24.51,
+  28.4
+ ],
+ "brillo": [
+  14.1,
+  12.3,
+  18.0,
+  30.4,
+  29.1,
+  31.9
+ ],
+ "movimiento": [
+  0.01,
+  0.1,
+  2.58,
+  9.42,
+  14.38,
+  18.97
+ ],
+ "vara": {
+  "puntaje": 0.93,
+  "fallas": [
+   "eventos_seg=0.67 (viral: 0.97–7.24)"
+  ],
+  "medidas": {
+   "dur": 28.5,
+   "mov_inicio": 0.86,
+   "eventos_seg": 0.67,
+   "escalada": 0.96,
+   "climax_rel": 0.95,
+   "hueco_max_s": 1.4,
+   "relleno": 15.2,
+   "variedad_ritmo": 0.65
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -19.1,
+  "db_ultimo_s": -9.2,
+  "hueco_mudo_s": 0.0
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": false,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "00d893bdc0e9f47c",
+  "41ea3e9dc0e1947c",
+  "102f6ed295d88d2d"
+ ],
+ "matiz": 56.4,
+ "matiz_fuerza": 0.463,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W51/qc_prensa_giratoria.jpg",
+ "notas_virales": [
+  "paleta a 32° de un video reciente de prensa_giratoria"
+ ],
+ "genoma": {
+  "formato": "prensa_giratoria",
+  "combo": "prensa_giratoria-variante-2026-12-19-2",
+  "seed": 315184409,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "meta": 5000,
+   "ton": "1000",
+   "paleta": "caramelo",
+   "bola": "0.85"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W51/prensa_giratoria-variante-2026-12-19-2.mp4",
+ "seg_grabando": 83.9,
+ "seg_total": 110.0,
+ "pico_crudo": 0.683,
+ "eventos": [
+  {
+   "t": 0,
+   "tipo": "hud",
+   "l1": "*1000 TON SPINNING PRESS*",
+   "l2": "1 ball → ^5,000^?",
+   "contador": "Balls: 1 / 5,000",
+   "meta": 5000
+  },
+  {
+   "t": 1.317,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 3
+  },
+  {
+   "t": 4.117,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 10
+  },
+  {
+   "t": 6.3,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 30
+  },
+  {
+   "t": 8.3,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 100
+  },
+  {
+   "t": 10.2,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 250
+  },
+  {
+   "t": 12.017,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 450
+  },
+  {
+   "t": 13.517,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 700
+  },
+  {
+   "t": 15.017,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 1000
+  },
+  {
+   "t": 16.317,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 1300
+  },
+  {
+   "t": 17.517,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 1700
+  },
+  {
+   "t": 18.717,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 2100
+  },
+  {
+   "t": 19.717,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 2500
+  },
+  {
+   "t": 20.717,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 2900
+  },
+  {
+   "t": 21.617,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 3300
+  },
+  {
+   "t": 22.517,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 3700
+  },
+  {
+   "t": 23.417,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 4100
+  },
+  {
+   "t": 24.317,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 4550
+  },
+  {
+   "t": 25.117,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 5000
+  },
+  {
+   "t": 25.117,
+   "tipo": "final",
+   "texto": "5,000 BALLS!"
+  },
+  {
+   "t": 25.917,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 5000
+  },
+  {
+   "t": 26.717,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 5000
+  },
+  {
+   "t": 27.517,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 5000
+  },
+  {
+   "t": 28.317,
+   "tipo": "evento",
+   "que": "crush",
+   "n": 5000
+  }
+ ]
+}

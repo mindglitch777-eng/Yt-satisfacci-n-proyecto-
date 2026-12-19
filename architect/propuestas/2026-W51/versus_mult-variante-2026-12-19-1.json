@@ -1,0 +1,206 @@
+{
+ "seg": 17.0,
+ "fps": 60,
+ "frames": 1020,
+ "lufs": -14.3,
+ "true_peak_dbfs": -1.2,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W51/versus_mult-variante-2026-12-19-1_6cuadros.png",
+ "tiempos": [
+  0.05,
+  3.4,
+  6.8,
+  10.2,
+  14.62,
+  16.9
+ ],
+ "brillo": [
+  37.9,
+  33.1,
+  33.7,
+  32.7,
+  29.9,
+  29.9
+ ],
+ "movimiento": [
+  0.7,
+  1.24,
+  1.36,
+  2.13,
+  0.75,
+  0.76
+ ],
+ "vara": {
+  "puntaje": 0.67,
+  "fallas": [
+   "escalada=-0.08 (viral: 0.32–0.99)",
+   "climax_rel=0.56 (viral: 0.67–1.0)",
+   "relleno=-6.4 (viral: -5.57–34.02)"
+  ],
+  "medidas": {
+   "dur": 17.0,
+   "mov_inicio": 1.44,
+   "eventos_seg": 3.18,
+   "escalada": -0.08,
+   "climax_rel": 0.56,
+   "hueco_max_s": 0.0,
+   "relleno": -6.4,
+   "variedad_ritmo": 0.83
+  },
+  "umbral": 0.79,
+  "ok": false
+ },
+ "sonido": {
+  "db_primer_s": -14.5,
+  "db_ultimo_s": -22.5,
+  "hueco_mudo_s": 0.35
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "4444c5cc5c783b7b",
+  "461591cc1cba6e3b",
+  "4611c4c8196e7f37"
+ ],
+ "matiz": 275.7,
+ "matiz_fuerza": 0.036,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W51/qc_versus_mult.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "versus_mult",
+  "combo": "versus_mult-variante-2026-12-19-1",
+  "seed": 1559320360,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "par": "2,3"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W51/versus_mult-variante-2026-12-19-1.mp4",
+ "seg_grabando": 33.8,
+ "seg_total": 46.0,
+ "pico_crudo": 0.649,
+ "eventos": [
+  {
+   "t": 0,
+   "tipo": "hud",
+   "l1": "*WHO BREAKS ALL*",
+   "l2": "*LINES FIRST?*",
+   "contador": "×2 vs ×3: 0 / 2",
+   "meta": 2
+  },
+  {
+   "t": 0.3,
+   "tipo": "evento",
+   "que": "x2",
+   "lado": 0,
+   "n": 1
+  },
+  {
+   "t": 0.3,
+   "tipo": "evento",
+   "que": "x3",
+   "lado": 1,
+   "n": 1
+  },
+  {
+   "t": 2.117,
+   "tipo": "evento",
+   "que": "x2",
+   "lado": 0,
+   "n": 2
+  },
+  {
+   "t": 2.117,
+   "tipo": "evento",
+   "que": "x3",
+   "lado": 1,
+   "n": 3
+  },
+  {
+   "t": 3.95,
+   "tipo": "evento",
+   "que": "x2",
+   "lado": 0,
+   "n": 4
+  },
+  {
+   "t": 3.95,
+   "tipo": "evento",
+   "que": "x3",
+   "lado": 1,
+   "n": 9
+  },
+  {
+   "t": 5.817,
+   "tipo": "evento",
+   "que": "x2",
+   "lado": 0,
+   "n": 8
+  },
+  {
+   "t": 5.833,
+   "tipo": "evento",
+   "que": "x3",
+   "lado": 1,
+   "n": 27
+  },
+  {
+   "t": 7.717,
+   "tipo": "evento",
+   "que": "x2",
+   "lado": 0,
+   "n": 16
+  },
+  {
+   "t": 7.85,
+   "tipo": "evento",
+   "que": "x3",
+   "lado": 1,
+   "n": 81
+  },
+  {
+   "t": 9.7,
+   "tipo": "evento",
+   "que": "x2",
+   "lado": 0,
+   "n": 32
+  },
+  {
+   "t": 10.217,
+   "tipo": "evento",
+   "que": "x3",
+   "lado": 1,
+   "n": 243
+  },
+  {
+   "t": 10.217,
+   "tipo": "final",
+   "texto": "WINNER!"
+  }
+ ]
+}
