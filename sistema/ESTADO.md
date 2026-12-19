@@ -21,8 +21,9 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-18T22:25+00:00 · métricas nuevas: 2 · videos evaluados: 20
-- ⚠️ ganadora: camino_pared|base|0|1 (2694 vistas a las 6 h · «How small can its space get? 😱 | Path Wall #3 #shorts»)
+- Última lectura: 2026-12-19T05:42+00:00 · métricas nuevas: 2 · videos evaluados: 21
+- ⚠️ ganadora: banderas|base|2|0 (1084 vistas a las 6 h · «Which flag survives? 🌎 | Flags #2 #shorts»)
+- ⚠️ ganadora: anillo_multi|base|1|1 (1111 vistas a las 6 h · «How many balls can this ring handle? 😱 | Ring #3 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
