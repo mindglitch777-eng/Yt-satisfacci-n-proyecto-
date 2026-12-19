@@ -3732,5 +3732,257 @@
    "matiz": 231.4,
    "matiz_fuerza": 0.155
   }
+ },
+ {
+  "fecha": "2026-12-19",
+  "slot": 0,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 5,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 1739857100,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "forma": "hexagono",
+    "paleta": "pastel",
+    "bola": "neon",
+    "l1": "Its !path! becomes a *wall* every bounce",
+    "l2": "How small can its !space! get?"
+   }
+  },
+  "meta": {
+   "title": "Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 5. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "bounce",
+    "satisfying",
+    "satisfying video",
+    "asmr physics",
+    "shorts",
+    "satisfying physics",
+    "geometry",
+    "oddly satisfying",
+    "physics simulation",
+    "space",
+    "ball simulation",
+    "loop"
+   ]
+  },
+  "titulo": "Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts",
+  "archivo": "release/2026-12-19_1_camino_pared.mp4",
+  "release_tag": "videos-2026-12-19",
+  "publicar_en": "2026-12-19T23:37:00+00:00",
+  "video_id": "R1OQudHRcF8",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 40.4,
+   "frames": 870,
+   "huella": [
+    "15e56a92b46d5b12",
+    "15ed4a92b46d5b12",
+    "15e56a9ab5655912"
+   ],
+   "matiz": 206.1,
+   "matiz_fuerza": 0.275
+  }
+ },
+ {
+  "fecha": "2026-12-19",
+  "slot": 1,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 5,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 1508203255,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "pulso",
+   "pagina": {
+    "par": "3,4",
+    "l1": "*WHO BREAKS ALL*",
+    "l2": "*LINES FIRST?*"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #5 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 5. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "multiply",
+    "ball simulation",
+    "shorts",
+    "physics simulation",
+    "race",
+    "x4",
+    "oddly satisfying",
+    "asmr physics",
+    "x5",
+    "satisfying physics",
+    "versus",
+    "satisfying",
+    "satisfying video"
+   ]
+  },
+  "titulo": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #5 #shorts",
+  "archivo": "release/2026-12-19_2_versus_mult.mp4",
+  "release_tag": "videos-2026-12-19",
+  "publicar_en": "2026-12-20T02:07:00+00:00",
+  "video_id": "EG0VMSjYt6c",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.1,
+   "seg_total": 33.0,
+   "frames": 1020,
+   "huella": [
+    "4445c4ccd878797b",
+    "4654d4c04939fe6e",
+    "4e15c14c5c6a3b3b"
+   ],
+   "matiz": 235.0,
+   "matiz_fuerza": 0.113
+  }
+ },
+ {
+  "fecha": "2026-12-19",
+  "slot": 2,
+  "formato": "batalla_brainrot",
+  "serie": "Brainrot Battle",
+  "parte": 2,
+  "genoma": {
+   "formato": "batalla_brainrot",
+   "combo": "base",
+   "seed": 1761143208,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "fija",
+   "pagina": {
+    "grupo": "brainrot",
+    "n": "4",
+    "lineas": "14",
+    "ancho": "0.55",
+    "l1": "*WHICH BRAINROT*",
+    "l2": "SURVIVES?"
+   }
+  },
+  "meta": {
+   "title": "Which brainrot survives? 🧠 | Brainrot Battle #2 #shorts",
+   "description": "Brainrot characters bounce inside a circle tied by elastic strings. When two crash, one explodes. The last brainrot standing wins.\n\nBrainrot Battle — part 2. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "physics simulation",
+    "satisfying video",
+    "brainrot",
+    "satisfying physics",
+    "ball simulation",
+    "tralalero tralala",
+    "who wins",
+    "satisfying",
+    "tung tung sahur",
+    "asmr physics",
+    "shorts",
+    "battle"
+   ]
+  },
+  "titulo": "Which brainrot survives? 🧠 | Brainrot Battle #2 #shorts",
+  "archivo": "release/2026-12-19_3_batalla_brainrot.mp4",
+  "release_tag": "videos-2026-12-19",
+  "publicar_en": "2026-12-20T12:07:00+00:00",
+  "video_id": "AcHefu9CaY8",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 58.4,
+   "frames": 1860,
+   "huella": [
+    "41d3909cb0e167e7",
+    "41cbc49c99c166e7",
+    "11ccc493b9e532b3"
+   ],
+   "matiz": 48.4,
+   "matiz_fuerza": 0.94
+  }
+ },
+ {
+  "fecha": "2026-12-19",
+  "slot": 3,
+  "formato": "sierra_x2",
+  "serie": "Saw",
+  "parte": 4,
+  "genoma": {
+   "formato": "sierra_x2",
+   "combo": "base",
+   "seed": 1340302894,
+   "tono": 260,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "fija",
+   "pagina": {
+    "meta": 1200,
+    "paleta": "viral",
+    "vuelta": "1.5",
+    "bola": "0.8",
+    "hoja": "violeta",
+    "l1": "*THE SWORD*",
+    "l2": "Can 1 ball become {meta}?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can 1 ball fill the circle? ⚔️ | Saw #4 #shorts",
+   "description": "A glowing sword spins non-stop and sweeps the balls against a fixed bar; every ball caught in the wedge is cut into 2 and flies back out, until the circle is full.\n\nSaw — part 4. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "double",
+    "cut",
+    "satisfying video",
+    "satisfying",
+    "shorts",
+    "oddly satisfying",
+    "ball simulation",
+    "physics simulation",
+    "asmr physics",
+    "sword"
+   ]
+  },
+  "titulo": "Can 1 ball fill the circle? ⚔️ | Saw #4 #shorts",
+  "archivo": "release/2026-12-19_4_sierra_x2.mp4",
+  "release_tag": "videos-2026-12-19",
+  "publicar_en": "2026-12-20T15:07:00+00:00",
+  "video_id": "lwHXr_2Uulw",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 52.2,
+   "frames": 1800,
+   "huella": [
+    "0690d3c63cb3676c",
+    "16934a4e2cb5375a",
+    "159c6a633d95ca4a"
+   ],
+   "matiz": 0.9,
+   "matiz_fuerza": 0.081
+  }
  }
 ]
