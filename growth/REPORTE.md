@@ -1,26 +1,26 @@
 # Reporte de crecimiento — 2026-12-20
 
-Videos evaluados: **24** · puntaje mediano 2.57
+Videos evaluados: **25** · puntaje mediano 2.56
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| formato | sierra_x2 | 71% | 1.5 |
+| hook | 2 | 75% | 4 |
 | formato | versus_mult | 71% | 1.5 |
 | camara | fija | 71% | 6.5 |
 | pagina | - | 68% | 7.5 |
+| formato | batalla_famosos | 67% | 1 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 67% | 1 |
+| pagina | grupo=famosos_internet,n=8 | 67% | 1 |
 | tono | 30 | 67% | 1 |
 | hook | - | 67% | 1 |
-| hook | 2 | 64% | 3.5 |
+| controles | - | 65% | 11 |
+| camara | pulso | 64% | 3.5 |
+| titulo | 0 | 64% | 9 |
+| combo | base | 63% | 15.5 |
+| formato | sierra_x2 | 62% | 2 |
 | tono | 200 | 62% | 2 |
-| hook | 0 | 62% | 6 |
-| controles | - | 62% | 10 |
-| combo | base | 61% | 14.5 |
-| formato | espiral_madera | 60% | 0.5 |
-| formato | prensa_multi | 60% | 0.5 |
-| pagina | forma=circulo | 60% | 0.5 |
 
 ## Videos que superaron 2× la mediana
 
@@ -32,12 +32,9 @@ Videos evaluados: **24** · puntaje mediano 2.57
 
 ## Qué probar
 
-- Probar más **formato=sierra_x2** (casi sin datos).
 - Probar más **formato=carrera_pisos** (casi sin datos).
 - Probar más **formato=anillo_multi** (casi sin datos).
 - Probar más **formato=versus_mult** (casi sin datos).
 - Probar más **formato=prensa_giratoria** (casi sin datos).
+- Probar más **formato=batalla_famosos** (casi sin datos).
 
-> ⚠️ ganadora: pisos_numeros|base|1|2 (1193 vistas a las 6 h · «Every bounce counts… can it reach the bottom? 🔥 | Floors #4 #shorts»)
-> ⚠️ ganadora: versus_mult|base|1|2 (1191 vistas a las 6 h · «Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #4 #shorts»)
-> ⚠️ ganadora: camino_pared|base|0|0 (1168 vistas a las 6 h · «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»)
