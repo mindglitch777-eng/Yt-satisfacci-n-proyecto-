@@ -2,12 +2,11 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-20T17:59+00:00 (121 s)
+- Última corrida: 2026-12-20T22:40+00:00 (49 s)
 - Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - 1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts → subido (2026-12-21T18:07 UTC)
-- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»
-- ⚠️ QC falló en camino_pared (seed 902716475): ['huella_unica']
+  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #8 #shorts → subido (2026-12-21T21:07 UTC)
+- ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
