@@ -2,13 +2,24 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-19T22:28+00:00 (156 s)
-- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
+- Última corrida: 2026-12-20T15:15+00:00 (561 s)
+- Videos hechos: 4/6 · subidos ahora: 4 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts → subido (2026-12-20T21:07 UTC)
+  - Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts → subido (2026-12-20T23:37 UTC)
+  - ×5 looks faster… but who really wins? 😱 | Versus #7 #shorts → subido (2026-12-21T02:07 UTC)
+  - 1,000,000 vs 100 vs 1 – which will win? 😱 | Race #5 #shorts → subido (2026-12-21T12:07 UTC)
+  - Can one ball break every floor? 🤯 | Floors #5 #shorts → subido (2026-12-21T15:07 UTC)
+- ⚠️ pisos_numeros: paleta a 7° de un video reciente de pisos_numeros
+- ⚠️ QC falló en pisos_numeros (seed 1840866556): ['paleta_distinta']
+- ⚠️ prensa_giratoria: paleta a 4° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 1194706970): ['paleta_distinta']
+- ⚠️ anti-repetición: pisos_numeros tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ pisos_numeros: paleta a 32° de un video reciente de pisos_numeros
+- ⚠️ QC falló en pisos_numeros (seed 2118392747): ['paleta_distinta']
+- ⚠️ prensa_giratoria: paleta a 40° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 999691015): ['paleta_distinta']
 - ⚠️ prensa_giratoria: paleta a 6° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 714648287): ['paleta_distinta']
-- ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ QC falló en prensa_giratoria (seed 441654481): ['paleta_distinta']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

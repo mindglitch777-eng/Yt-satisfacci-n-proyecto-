@@ -4107,5 +4107,251 @@
    "matiz": 225.4,
    "matiz_fuerza": 0.108
   }
+ },
+ {
+  "fecha": "2026-12-20",
+  "slot": 0,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 6,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 932369977,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "forma": "circulo",
+    "paleta": "neon",
+    "bola": "neon",
+    "l1": "Every *BOUNCE* cuts its space",
+    "l2": "How small can it ^get^?"
+   }
+  },
+  "meta": {
+   "title": "Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 6. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "asmr physics",
+    "shorts",
+    "geometry",
+    "loop",
+    "bounce",
+    "oddly satisfying",
+    "physics simulation",
+    "satisfying physics",
+    "satisfying",
+    "satisfying video",
+    "space",
+    "ball simulation"
+   ]
+  },
+  "titulo": "Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts",
+  "archivo": "release/2026-12-20_1_camino_pared.mp4",
+  "release_tag": "videos-2026-12-20",
+  "publicar_en": "2026-12-20T23:37:00+00:00",
+  "video_id": "4Cfsi0rDdiQ",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 29.5,
+   "frames": 870,
+   "huella": [
+    "14a56adbb5244c5b",
+    "11856e5ab125ceda",
+    "14856b7aa4e51b9a"
+   ],
+   "matiz": 137.8,
+   "matiz_fuerza": 0.122
+  }
+ },
+ {
+  "fecha": "2026-12-20",
+  "slot": 1,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 7,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 2034147370,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso",
+   "pagina": {
+    "par": "2,3",
+    "l1": "*×{a} vs ×{b}*",
+    "l2": "Who breaks all lines first?"
+   }
+  },
+  "meta": {
+   "title": "×5 looks faster… but who really wins? 😱 | Versus #7 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 7. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "asmr physics",
+    "x4",
+    "shorts",
+    "multiply",
+    "ball simulation",
+    "satisfying video",
+    "physics simulation",
+    "x5",
+    "oddly satisfying",
+    "satisfying",
+    "versus",
+    "race",
+    "satisfying physics"
+   ]
+  },
+  "titulo": "×5 looks faster… but who really wins? 😱 | Versus #7 #shorts",
+  "archivo": "release/2026-12-20_2_versus_mult.mp4",
+  "release_tag": "videos-2026-12-20",
+  "publicar_en": "2026-12-21T02:07:00+00:00",
+  "video_id": "qOmJZGIdxMc",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 34.0,
+   "frames": 1020,
+   "huella": [
+    "465480da5e3a2b6f",
+    "461791c81c3e6e3b",
+    "4611c4ca1a6e6e3f"
+   ],
+   "matiz": 248.3,
+   "matiz_fuerza": 0.097
+  }
+ },
+ {
+  "fecha": "2026-12-20",
+  "slot": 2,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 5,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 23183457,
+   "tono": 60,
+   "hook": 1,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 0,
+   "camara": "pulso",
+   "pagina": {
+    "l1": "Which will *WIN*?",
+    "l2": "1,000,000 vs 100 vs 1"
+   }
+  },
+  "meta": {
+   "title": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #5 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 5. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "asmr physics",
+    "shorts",
+    "physics simulation",
+    "floors",
+    "satisfying physics",
+    "ball simulation",
+    "satisfying video",
+    "race",
+    "who wins"
+   ]
+  },
+  "titulo": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #5 #shorts",
+  "archivo": "release/2026-12-20_3_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-20",
+  "publicar_en": "2026-12-21T12:07:00+00:00",
+  "video_id": "smKMedjApNQ",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.4,
+   "seg_total": 146.4,
+   "frames": 1980,
+   "huella": [
+    "43c114920737df3d",
+    "43d114871673e73c",
+    "4395045b96b6635e"
+   ],
+   "matiz": 284.4,
+   "matiz_fuerza": 0.379
+  }
+ },
+ {
+  "fecha": "2026-12-20",
+  "slot": 3,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 5,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 727349289,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "respira",
+   "pagina": {
+    "base": "5",
+    "paleta": "neon",
+    "bola": "cian",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   }
+  },
+  "meta": {
+   "title": "Can one ball break every floor? 🤯 | Floors #5 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 5. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "floors",
+    "numbers",
+    "satisfying video",
+    "asmr physics",
+    "physics simulation",
+    "satisfying physics",
+    "ball simulation",
+    "bounce",
+    "break",
+    "shorts",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Can one ball break every floor? 🤯 | Floors #5 #shorts",
+  "archivo": "release/2026-12-20_4_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-20",
+  "publicar_en": "2026-12-21T15:07:00+00:00",
+  "video_id": "-boW3l-1-lc",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 33.8,
+   "frames": 1290,
+   "huella": [
+    "0166959c7f6ec1b0",
+    "00d67f3f557a2580",
+    "00175f7e077885bc"
+   ],
+   "matiz": 334.3,
+   "matiz_fuerza": 0.068
+  }
  }
 ]
