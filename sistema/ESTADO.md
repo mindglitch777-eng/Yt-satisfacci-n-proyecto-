@@ -22,8 +22,10 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-19T23:59+00:00 · métricas nuevas: 3 · videos evaluados: 23
-- ⚠️ ganadora: versus_mult|base|1|0 (1274 vistas a las 6 h · «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #3 #shorts»)
+- Última lectura: 2026-12-20T05:37+00:00 · métricas nuevas: 2 · videos evaluados: 24
+- ⚠️ ganadora: pisos_numeros|base|1|2 (1193 vistas a las 6 h · «Every bounce counts… can it reach the bottom? 🔥 | Floors #4 #shorts»)
+- ⚠️ ganadora: versus_mult|base|1|2 (1191 vistas a las 6 h · «Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #4 #shorts»)
+- ⚠️ ganadora: camino_pared|base|0|0 (1168 vistas a las 6 h · «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

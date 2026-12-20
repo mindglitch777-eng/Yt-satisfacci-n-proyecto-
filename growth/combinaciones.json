@@ -6,6 +6,7 @@
   "anillo_multi|base|1|1",
   "banderas|base|2|0",
   "batalla_famosos|base|2|0",
+  "camino_pared|base|0|0",
   "camino_pared|base|0|1",
   "camino_pared|base|1|0",
   "camino_pared|base|1|1",
@@ -20,6 +21,7 @@
   "pisos_numeros|base|0|1",
   "pisos_numeros|base|0|2",
   "pisos_numeros|base|1|0",
+  "pisos_numeros|base|1|2",
   "prensa_giratoria|base|0|1",
   "prensa_giratoria|base|1|2",
   "prensa_multi|base|2|0",
@@ -29,6 +31,7 @@
   "tijera_ritmo|base|3|0",
   "versus_mult|base|0|0",
   "versus_mult|base|0|2",
-  "versus_mult|base|1|0"
+  "versus_mult|base|1|0",
+  "versus_mult|base|1|2"
  ]
 }
