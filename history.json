@@ -4353,5 +4353,68 @@
    "matiz": 334.3,
    "matiz_fuerza": 0.068
   }
+ },
+ {
+  "fecha": "2026-12-20",
+  "slot": 0,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 3,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 1894730631,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "fija",
+   "pagina": {
+    "meta": 3000,
+    "ton": "1000",
+    "paleta": "oceano",
+    "bola": "0.85",
+    "l1": "*{ton} TON SPINNING PRESS*",
+    "l2": "1 ball → ^{meta}^?"
+   }
+  },
+  "meta": {
+   "title": "1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts",
+   "description": "One hydraulic press inside a circle. The two plates close and squeeze every ball caught between them into many new balls of a new color, then the press spins 45° and closes again, faster each time, until the circle is full.\n\nSpinning Press — part 3. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "ball simulation",
+    "physics simulation",
+    "multiply",
+    "satisfying",
+    "spinning",
+    "oddly satisfying",
+    "press",
+    "satisfying physics",
+    "satisfying video",
+    "shorts",
+    "asmr physics",
+    "crush"
+   ]
+  },
+  "titulo": "1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts",
+  "archivo": "release/2026-12-20_1_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-20",
+  "publicar_en": "2026-12-21T18:07:00+00:00",
+  "video_id": "ga0AquIIGUU",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 71.6,
+   "frames": 1710,
+   "huella": [
+    "00d883bdc2e9f47c",
+    "41ca949fc2e1d47c",
+    "148f6bc691d8852f"
+   ],
+   "matiz": 164.9,
+   "matiz_fuerza": 0.379
+  }
  }
 ]
