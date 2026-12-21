@@ -218,6 +218,15 @@
    "likes": 69,
    "comments": 0,
    "leido": "2026-12-17T20:53+00:00"
+  },
+  "168": {
+   "views": 10287,
+   "averageViewPercentage": 116.08000000000001,
+   "averageViewDuration": 25,
+   "subscribersGained": 12,
+   "likes": 71,
+   "comments": 0,
+   "leido": "2026-12-21T06:20+00:00"
   }
  },
  "rqnfVYDnRIM": {
@@ -519,6 +528,14 @@
   "6": {
    "views": 1021,
    "leido": "2026-12-19T12:44+00:00"
+  },
+  "48": {
+   "views": 1076,
+   "likes": 7,
+   "comments": 1,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-21T06:20+00:00"
   }
  },
  "o1aBC20db4E": {
@@ -573,6 +590,18 @@
   "6": {
    "views": 1156,
    "leido": "2026-12-21T00:42+00:00"
+  }
+ },
+ "6ysZHBXvrDA": {
+  "6": {
+   "views": 1246,
+   "leido": "2026-12-21T06:20+00:00"
+  }
+ },
+ "4Cfsi0rDdiQ": {
+  "6": {
+   "views": 10427,
+   "leido": "2026-12-21T06:20+00:00"
   }
  }
 }

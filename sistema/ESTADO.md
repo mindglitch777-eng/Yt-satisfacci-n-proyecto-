@@ -20,8 +20,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-21T00:42+00:00 · métricas nuevas: 3 · videos evaluados: 29
-- ⚠️ ganadora: carrera_pisos|base|2|0 (1156 vistas a las 6 h · «1,000,000 vs 100 vs 1 – which will win? 😱 | Race #4 #shorts»)
+- Última lectura: 2026-12-21T06:20+00:00 · métricas nuevas: 2 · videos evaluados: 30
+- ⚠️ ganadora: camino_pared|base|1|2 (10427 vistas a las 6 h · «Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
