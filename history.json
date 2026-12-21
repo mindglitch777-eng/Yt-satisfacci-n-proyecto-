@@ -4478,5 +4478,258 @@
    "matiz": 232.7,
    "matiz_fuerza": 0.172
   }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 0,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 6,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1236776309,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "base": "5",
+    "paleta": "caramelo",
+    "bola": "rosa",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "1 ball vs 177,147 hits… can it break them all? 😱 | Floors #6 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 6. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "numbers",
+    "bounce",
+    "break",
+    "physics simulation",
+    "floors",
+    "asmr physics",
+    "shorts",
+    "satisfying physics",
+    "oddly satisfying",
+    "ball simulation",
+    "satisfying video"
+   ]
+  },
+  "titulo": "1 ball vs 177,147 hits… can it break them all? 😱 | Floors #6 #shorts",
+  "archivo": "release/2026-12-21_1_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-21",
+  "publicar_en": "2026-12-21T23:37:00+00:00",
+  "video_id": "grql9WD_X7U",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 33.9,
+   "frames": 1290,
+   "huella": [
+    "0136959c7f6ec194",
+    "00765d3e47b867b0",
+    "001e5f7e157a85b8"
+   ],
+   "matiz": 303.7,
+   "matiz_fuerza": 0.196
+  }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 1,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 6,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 95170852,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 2,
+   "camara": "respira",
+   "pagina": {
+    "l1": "Never bet against *1 BALL*",
+    "l2": "Who breaks all 12 floors first?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Who breaks all 12 floors first? 🏁 | Race #6 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 6. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "who wins",
+    "satisfying physics",
+    "floors",
+    "ball simulation",
+    "asmr physics",
+    "physics simulation",
+    "race",
+    "oddly satisfying",
+    "shorts",
+    "satisfying"
+   ]
+  },
+  "titulo": "Who breaks all 12 floors first? 🏁 | Race #6 #shorts",
+  "archivo": "release/2026-12-21_2_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-21",
+  "publicar_en": "2026-12-22T02:07:00+00:00",
+  "video_id": "cDjUtwpH6IU",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.5,
+   "seg_total": 156.2,
+   "frames": 1980,
+   "huella": [
+    "43d9047a0136df2f",
+    "53a0a01e147ee63f",
+    "53b5005b143e7b5a"
+   ],
+   "matiz": 219.6,
+   "matiz_fuerza": 0.466
+  }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 2,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 9,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 1894743029,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "fija",
+   "pagina": {
+    "par": "4,5",
+    "l1": "*×{a} vs ×{b}*",
+    "l2": "Who breaks all lines first?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "×5 looks faster… but who really wins? 😱 | Versus #9 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 9. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "ball simulation",
+    "x5",
+    "shorts",
+    "multiply",
+    "versus",
+    "race",
+    "satisfying video",
+    "satisfying physics",
+    "physics simulation",
+    "satisfying",
+    "asmr physics",
+    "oddly satisfying",
+    "x4"
+   ]
+  },
+  "titulo": "×5 looks faster… but who really wins? 😱 | Versus #9 #shorts",
+  "archivo": "release/2026-12-21_3_versus_mult.mp4",
+  "release_tag": "videos-2026-12-21",
+  "publicar_en": "2026-12-22T12:07:00+00:00",
+  "video_id": "zKdDKcJuCLo",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 31.1,
+   "frames": 1020,
+   "huella": [
+    "4414d6da1a6a6a3f",
+    "0316d4d4193b3e6e",
+    "4e16814c1e6e3b3b"
+   ],
+   "matiz": 227.7,
+   "matiz_fuerza": 0.152
+  }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 3,
+  "formato": "gancho_meta",
+  "serie": "Hooks",
+  "parte": 3,
+  "genoma": {
+   "formato": "gancho_meta",
+   "combo": "base",
+   "seed": 1950770498,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "meta": 500,
+    "paleta": "oceano",
+    "bola": "1",
+    "l1": "*PART {parte}: {pieza}*",
+    "l2": "Can 1 ball become {meta}?",
+    "parte": 3,
+    "pieza": "3 HOOKS",
+    "proxima": "4 HOOKS"
+   }
+  },
+  "meta": {
+   "title": "Part 3: can it reach 300? 🔥 | Hooks #3 #shorts",
+   "description": "Two curved hooks spin around a gear like scissors. When they close they trap balls and squeeze them flat: every crushed ball comes out as 4 new ones. Can 1 ball become 300?\n\nHooks — part 3. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "multiply",
+    "ball simulation",
+    "satisfying video",
+    "asmr physics",
+    "oddly satisfying",
+    "hook",
+    "part",
+    "gear",
+    "shorts",
+    "satisfying",
+    "physics simulation",
+    "satisfying physics",
+    "300"
+   ]
+  },
+  "titulo": "Part 3: can it reach 300? 🔥 | Hooks #3 #shorts",
+  "archivo": "release/2026-12-21_4_gancho_meta.mp4",
+  "release_tag": "videos-2026-12-21",
+  "publicar_en": "2026-12-22T15:07:00+00:00",
+  "video_id": "84nJcInPe8E",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 60.8,
+   "frames": 1800,
+   "huella": [
+    "41d136c6393b6569",
+    "40c43f93e8c8372f",
+    "40c43f93e0671b3d"
+   ],
+   "matiz": 162.3,
+   "matiz_fuerza": 0.559
+  }
  }
 ]
