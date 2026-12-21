@@ -4731,5 +4731,67 @@
    "matiz": 162.3,
    "matiz_fuerza": 0.559
   }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 1,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 10,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 1974353162,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "fija",
+   "pagina": {
+    "par": "2,3",
+    "l1": "*WHO BREAKS ALL*",
+    "l2": "*LINES FIRST?*"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "×4 vs ×5 – who breaks all lines first? 🤯 | Versus #10 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 10. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "asmr physics",
+    "x5",
+    "shorts",
+    "multiply",
+    "satisfying",
+    "satisfying video",
+    "race",
+    "physics simulation",
+    "satisfying physics",
+    "versus",
+    "oddly satisfying",
+    "ball simulation",
+    "x4"
+   ]
+  },
+  "titulo": "×4 vs ×5 – who breaks all lines first? 🤯 | Versus #10 #shorts",
+  "archivo": "release/2026-12-21_2_versus_mult.mp4",
+  "release_tag": "videos-2026-12-21",
+  "publicar_en": "2026-12-22T21:07:00+00:00",
+  "video_id": "ccqruhevB7M",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.1,
+   "seg_total": 29.9,
+   "frames": 1020,
+   "huella": [
+    "4444c5cc5c783b7b",
+    "461591c81cbe6e3b",
+    "4611c4c8196e7f37"
+   ],
+   "matiz": 274.2,
+   "matiz_fuerza": 0.037
+  }
  }
 ]
