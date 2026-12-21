@@ -1,26 +1,26 @@
 # Reporte de crecimiento — 2026-12-21
 
-Videos evaluados: **30** · puntaje mediano 2.48
+Videos evaluados: **32** · puntaje mediano 2.46
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| formato | versus_mult | 71% | 1.5 |
 | pagina | - | 70% | 8 |
 | hook | 2 | 69% | 4.5 |
 | formato | batalla_famosos | 67% | 1 |
+| formato | espiral_madera | 67% | 1 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 67% | 1 |
 | pagina | grupo=famosos_internet,n=8 | 67% | 1 |
 | pagina | forma=circulo | 67% | 1 |
 | pagina | base=4 | 67% | 1 |
+| pagina | material=vidrio,tablas=360 | 67% | 1 |
 | tono | 30 | 67% | 1 |
 | hook | - | 67% | 1 |
-| camara | fija | 67% | 7 |
 | camara | respira | 67% | 1 |
-| titulo | 0 | 64% | 10.5 |
+| titulo | 0 | 67% | 11.5 |
+| controles | - | 63% | 15.5 |
 | formato | sierra_x2 | 62% | 2 |
-| formato | elipse_luz | 62% | 2 |
 
 ## Videos que superaron 2× la mediana
 
@@ -32,10 +32,10 @@ Videos evaluados: **30** · puntaje mediano 2.48
 
 ## Qué probar
 
-- Probar más **formato=versus_mult** (casi sin datos).
 - Probar más **formato=prensa_giratoria** (casi sin datos).
 - Probar más **formato=batalla_famosos** (casi sin datos).
-- Probar más **formato=pisos_numeros** (casi sin datos).
 - Probar más **formato=rebote_acelera** (casi sin datos).
+- Probar más **formato=espiral_madera** (casi sin datos).
+- Probar más **formato=prensa_multi** (casi sin datos).
 
-> ⚠️ ganadora: camino_pared|base|1|2 (10427 vistas a las 6 h · «Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts»)
+> ⚠️ ganadora: versus_mult|base|1|1 (2426 vistas a las 6 h · «×5 looks faster… but who really wins? 😱 | Versus #7 #shorts»)

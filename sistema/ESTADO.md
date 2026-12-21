@@ -20,8 +20,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-21T06:20+00:00 · métricas nuevas: 2 · videos evaluados: 30
-- ⚠️ ganadora: camino_pared|base|1|2 (10427 vistas a las 6 h · «Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts»)
+- Última lectura: 2026-12-21T16:08+00:00 · métricas nuevas: 4 · videos evaluados: 32
+- ⚠️ ganadora: versus_mult|base|1|1 (2426 vistas a las 6 h · «×5 looks faster… but who really wins? 😱 | Versus #7 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
