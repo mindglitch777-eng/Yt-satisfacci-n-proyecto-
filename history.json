@@ -4917,5 +4917,193 @@
    "matiz": 345.3,
    "matiz_fuerza": 0.117
   }
+ },
+ {
+  "fecha": "2026-12-22",
+  "slot": 0,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 11,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 2109175944,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "par": "3,4",
+    "l1": "*WHO BREAKS ALL*",
+    "l2": "*LINES FIRST?*"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #11 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 11. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "physics simulation",
+    "race",
+    "satisfying",
+    "ball simulation",
+    "x5",
+    "versus",
+    "shorts",
+    "satisfying physics",
+    "satisfying video",
+    "multiply",
+    "oddly satisfying",
+    "x4",
+    "asmr physics"
+   ]
+  },
+  "titulo": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #11 #shorts",
+  "archivo": "release/2026-12-22_1_versus_mult.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-23T02:07:00+00:00",
+  "video_id": "ZjqAdVSon74",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.4,
+   "seg_total": 41.2,
+   "frames": 1020,
+   "huella": [
+    "0555c4c8d8797a7a",
+    "471585c0493afe6e",
+    "4c15c35c5c6a3b33"
+   ],
+   "matiz": 234.9,
+   "matiz_fuerza": 0.118
+  }
+ },
+ {
+  "fecha": "2026-12-22",
+  "slot": 1,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 8,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 228232533,
+   "tono": 260,
+   "hook": 3,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 2,
+   "camara": "respira",
+   "pagina": {
+    "l1": "*1 ball* vs ^1,000,000^",
+    "l2": "Who reaches the bottom first?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Who breaks all 12 floors first? 🏁 | Race #8 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 8. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "oddly satisfying",
+    "shorts",
+    "race",
+    "ball simulation",
+    "physics simulation",
+    "floors",
+    "satisfying",
+    "who wins",
+    "asmr physics",
+    "satisfying video"
+   ]
+  },
+  "titulo": "Who breaks all 12 floors first? 🏁 | Race #8 #shorts",
+  "archivo": "release/2026-12-22_2_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-23T12:07:00+00:00",
+  "video_id": "LHIbrVQHfFI",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 185.8,
+   "frames": 1980,
+   "huella": [
+    "439105e30737db2e",
+    "53a1201f0476e73f",
+    "43b5015ba43e525f"
+   ],
+   "matiz": 118.7,
+   "matiz_fuerza": 0.447
+  }
+ },
+ {
+  "fecha": "2026-12-22",
+  "slot": 2,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 4,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 1748348511,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "respira",
+   "pagina": {
+    "meta": 5000,
+    "ton": "100",
+    "paleta": "neon",
+    "bola": "1",
+    "l1": "*{ton} TON SPINNING PRESS*",
+    "l2": "1 ball → ^{meta}^?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #4 #shorts",
+   "description": "One hydraulic press inside a circle. The two plates close and squeeze every ball caught between them into many new balls of a new color, then the press spins 45° and closes again, faster each time, until the circle is full.\n\nSpinning Press — part 4. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "oddly satisfying",
+    "physics simulation",
+    "spinning",
+    "shorts",
+    "satisfying physics",
+    "multiply",
+    "asmr physics",
+    "press",
+    "crush",
+    "satisfying",
+    "ball simulation"
+   ]
+  },
+  "titulo": "The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #4 #shorts",
+  "archivo": "release/2026-12-22_3_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-23T15:07:00+00:00",
+  "video_id": "-B2kAPYRwqU",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 99.1,
+   "frames": 1710,
+   "huella": [
+    "00d897adc0e9f47c",
+    "006a3f9fc0ea947c",
+    "012f7ad685d8852f"
+   ],
+   "matiz": 75.1,
+   "matiz_fuerza": 0.185
+  }
  }
 ]
