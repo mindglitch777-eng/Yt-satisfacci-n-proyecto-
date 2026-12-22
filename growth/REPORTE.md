@@ -1,17 +1,16 @@
 # Reporte de crecimiento — 2026-12-22
 
-Videos evaluados: **35** · puntaje mediano 2.56
+Videos evaluados: **36** · puntaje mediano 2.51
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| pagina | - | 73% | 9 |
 | hook | 2 | 71% | 5 |
 | camara | respira | 71% | 1.5 |
+| pagina | - | 70% | 9.5 |
 | formato | sierra_x2 | 67% | 2.5 |
 | formato | elipse_luz | 67% | 2.5 |
-| formato | versus_mult | 67% | 2.5 |
 | formato | batalla_famosos | 67% | 1 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
@@ -21,6 +20,7 @@ Videos evaluados: **35** · puntaje mediano 2.56
 | pagina | base=4 | 67% | 1 |
 | pagina | material=vidrio,tablas=360 | 67% | 1 |
 | pagina | meta=3000,modo=columnas,ton=100 | 67% | 1 |
+| tono | 30 | 67% | 1 |
 
 ## Videos que superaron 2× la mediana
 
@@ -38,6 +38,3 @@ Videos evaluados: **35** · puntaje mediano 2.56
 - Probar más **formato=espiral_madera** (casi sin datos).
 - Probar más **formato=prensa_multi** (casi sin datos).
 
-> ⚠️ ganadora: carrera_pisos|base|1|0 (1128 vistas a las 6 h · «1,000,000 vs 100 vs 1 – which will win? 😱 | Race #5 #shorts»)
-> ⚠️ ganadora: pisos_numeros|base|0|0 (6598 vistas a las 6 h · «Can one ball break every floor? 🤯 | Floors #5 #shorts»)
-> ⚠️ ganadora: prensa_giratoria|base|0|0 (1293 vistas a las 6 h · «1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts»)
