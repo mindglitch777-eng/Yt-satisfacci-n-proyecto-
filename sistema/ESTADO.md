@@ -2,23 +2,37 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-21T21:53+00:00 (386 s)
-- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
+- Última corrida: 2026-12-22T01:44+00:00 (1059 s)
+- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - ×4 vs ×5 – who breaks all lines first? 🤯 | Versus #10 #shorts → subido (2026-12-22T21:07 UTC)
-- ⚠️ prensa_giratoria: paleta a 27° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 17238152): ['paleta_distinta']
-- ⚠️ carrera_pisos: paleta a 56° de un video reciente de carrera_pisos
-- ⚠️ QC falló en carrera_pisos (seed 344283185): ['paleta_distinta']
-- ⚠️ anti-repetición: camino_pared tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ camino_pared: se ve igual a «How small can its space get? 😱 | Path Wall #2 #shorts»
-- ⚠️ QC falló en camino_pared (seed 1515465767): ['huella_unica']
+  - Never bet against 1 ball 🤯 | Race #7 #shorts → subido (2026-12-22T18:07 UTC)
+  - Can one ball break every floor? 🤯 | Floors #7 #shorts → subido (2026-12-22T23:37 UTC)
+- ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ prensa_giratoria: paleta a 29° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 1493817735): ['paleta_distinta']
+- ⚠️ prensa_giratoria: paleta a 26° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 828688889): ['paleta_distinta']
 - ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 - ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts»
-- ⚠️ QC falló en versus_mult (seed 1436472485): ['huella_unica']
-- ⚠️ pisos_numeros: paleta a 34° de un video reciente de pisos_numeros
-- ⚠️ QC falló en pisos_numeros (seed 745707304): ['paleta_distinta']
-- ⚠️ slot 1: ningún intento pasó el control de calidad, se saltea
+- ⚠️ QC falló en versus_mult (seed 283402687): ['huella_unica']
+- ⚠️ pisos_numeros: paleta a 3° de un video reciente de pisos_numeros
+- ⚠️ QC falló en pisos_numeros (seed 2142595643): ['paleta_distinta']
+- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts»
+- ⚠️ QC falló en versus_mult (seed 625814132): ['huella_unica']
+- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»
+- ⚠️ QC falló en camino_pared (seed 140633769): ['huella_unica']
+- ⚠️ camino_pared: se ve igual a «How small can its space get? 😱 | Path Wall #2 #shorts»
+- ⚠️ QC falló en camino_pared (seed 1528297298): ['huella_unica']
+- ⚠️ QC falló en camino_pared (seed 1272843291): ['huella_unica']
+- ⚠️ elipse_luz: se ve igual a «Will they all hit the same point? 🎯 | Ellipse #1 #shorts»
+- ⚠️ elipse_luz: paleta a 54° de un video reciente de elipse_luz
+- ⚠️ QC falló en elipse_luz (seed 513558299): ['huella_unica', 'paleta_distinta']
+- ⚠️ elipse_luz: se ve igual a «The ellipse never misses ✨ | Ellipse #3 #shorts»
+- ⚠️ elipse_luz: paleta a 0° de un video reciente de elipse_luz
+- ⚠️ QC falló en elipse_luz (seed 400803125): ['huella_unica', 'paleta_distinta']
+- ⚠️ anillo_multi: paleta a 4° de un video reciente de anillo_multi
+- ⚠️ QC falló en anillo_multi (seed 66916565): ['paleta_distinta']
+- ⚠️ slot 3: ningún intento pasó el control de calidad, se saltea
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

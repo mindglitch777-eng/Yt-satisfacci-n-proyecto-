@@ -4793,5 +4793,129 @@
    "matiz": 274.2,
    "matiz_fuerza": 0.037
   }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 0,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 7,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 1884457466,
+   "tono": 150,
+   "hook": 0,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 1,
+   "camara": "deriva",
+   "pagina": {
+    "l1": "*1,000,000* vs ^100^ vs !1!",
+    "l2": "Which will win?"
+   }
+  },
+  "meta": {
+   "title": "Never bet against 1 ball 🤯 | Race #7 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 7. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "satisfying physics",
+    "physics simulation",
+    "shorts",
+    "asmr physics",
+    "satisfying video",
+    "floors",
+    "race",
+    "ball simulation",
+    "who wins",
+    "satisfying"
+   ]
+  },
+  "titulo": "Never bet against 1 ball 🤯 | Race #7 #shorts",
+  "archivo": "release/2026-12-21_1_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-22T18:07:00+00:00",
+  "video_id": "xYnaANk0bNc",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.4,
+   "seg_total": 216.7,
+   "frames": 1980,
+   "huella": [
+    "43cc145b0636db3e",
+    "4bc1045f067ee636",
+    "53a5004aa676f27e"
+   ],
+   "matiz": 8.5,
+   "matiz_fuerza": 0.411
+  }
+ },
+ {
+  "fecha": "2026-12-21",
+  "slot": 1,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 7,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1679433949,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "base": "3",
+    "paleta": "neon",
+    "bola": "oro",
+    "l1": "Can it break",
+    "l2": "^ALL {meta}^ floors?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can one ball break every floor? 🤯 | Floors #7 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 7. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "asmr physics",
+    "ball simulation",
+    "satisfying",
+    "break",
+    "physics simulation",
+    "satisfying video",
+    "floors",
+    "shorts",
+    "numbers",
+    "oddly satisfying",
+    "satisfying physics",
+    "bounce"
+   ]
+  },
+  "titulo": "Can one ball break every floor? 🤯 | Floors #7 #shorts",
+  "archivo": "release/2026-12-21_2_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-22T23:37:00+00:00",
+  "video_id": "H88J8GLqhcU",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 46.8,
+   "frames": 1290,
+   "huella": [
+    "01361b9c436f63bc",
+    "00165b3f47d8e5ac",
+    "001f5f3e177a85a8"
+   ],
+   "matiz": 345.3,
+   "matiz_fuerza": 0.117
+  }
  }
 ]
