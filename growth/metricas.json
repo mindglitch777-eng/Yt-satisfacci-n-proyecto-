@@ -290,6 +290,15 @@
    "likes": 6,
    "comments": 0,
    "leido": "2026-12-17T00:36+00:00"
+  },
+  "168": {
+   "views": 3465,
+   "averageViewPercentage": 84.9,
+   "averageViewDuration": 22,
+   "subscribersGained": 4,
+   "likes": 28,
+   "comments": 0,
+   "leido": "2026-12-22T00:59+00:00"
   }
  },
  "hQTI-_LBPB8": {
@@ -305,6 +314,15 @@
    "likes": 1,
    "comments": 0,
    "leido": "2026-12-17T00:36+00:00"
+  },
+  "168": {
+   "views": 1803,
+   "averageViewPercentage": 83.77,
+   "averageViewDuration": 22,
+   "subscribersGained": 0,
+   "likes": 8,
+   "comments": 0,
+   "leido": "2026-12-22T00:59+00:00"
   }
  },
  "rrSDzHEygoQ": {
@@ -320,6 +338,15 @@
    "likes": 9,
    "comments": 1,
    "leido": "2026-12-17T00:36+00:00"
+  },
+  "168": {
+   "views": 1821,
+   "averageViewPercentage": 67.14,
+   "averageViewDuration": 22,
+   "subscribersGained": 1,
+   "likes": 14,
+   "comments": 1,
+   "leido": "2026-12-22T00:59+00:00"
   }
  },
  "fZS9iVBtHZA": {
@@ -588,18 +615,45 @@
   "6": {
    "views": 1193,
    "leido": "2026-12-20T05:37+00:00"
+  },
+  "48": {
+   "views": 1206,
+   "averageViewPercentage": 85.51,
+   "averageViewDuration": 18,
+   "subscribersGained": 2,
+   "likes": 8,
+   "comments": 0,
+   "leido": "2026-12-22T00:59+00:00"
   }
  },
  "im7L0qckkZ0": {
   "6": {
    "views": 1191,
    "leido": "2026-12-20T05:37+00:00"
+  },
+  "48": {
+   "views": 1592,
+   "averageViewPercentage": 112.38,
+   "averageViewDuration": 20,
+   "subscribersGained": 1,
+   "likes": 7,
+   "comments": 0,
+   "leido": "2026-12-22T00:59+00:00"
   }
  },
  "R1OQudHRcF8": {
   "6": {
    "views": 1168,
    "leido": "2026-12-20T05:37+00:00"
+  },
+  "48": {
+   "views": 1286,
+   "averageViewPercentage": 92.27,
+   "averageViewDuration": 13,
+   "subscribersGained": 0,
+   "likes": 5,
+   "comments": 0,
+   "leido": "2026-12-22T00:59+00:00"
   }
  },
  "EG0VMSjYt6c": {
@@ -642,6 +696,24 @@
   "6": {
    "views": 2426,
    "leido": "2026-12-21T16:08+00:00"
+  }
+ },
+ "smKMedjApNQ": {
+  "6": {
+   "views": 1128,
+   "leido": "2026-12-22T00:59+00:00"
+  }
+ },
+ "-boW3l-1-lc": {
+  "6": {
+   "views": 6598,
+   "leido": "2026-12-22T00:59+00:00"
+  }
+ },
+ "ga0AquIIGUU": {
+  "6": {
+   "views": 1293,
+   "leido": "2026-12-22T00:59+00:00"
   }
  }
 }

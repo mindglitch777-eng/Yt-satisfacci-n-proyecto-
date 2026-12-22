@@ -32,8 +32,10 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-21T16:08+00:00 · métricas nuevas: 4 · videos evaluados: 32
-- ⚠️ ganadora: versus_mult|base|1|1 (2426 vistas a las 6 h · «×5 looks faster… but who really wins? 😱 | Versus #7 #shorts»)
+- Última lectura: 2026-12-22T00:59+00:00 · métricas nuevas: 6 · videos evaluados: 35
+- ⚠️ ganadora: carrera_pisos|base|1|0 (1128 vistas a las 6 h · «1,000,000 vs 100 vs 1 – which will win? 😱 | Race #5 #shorts»)
+- ⚠️ ganadora: pisos_numeros|base|0|0 (6598 vistas a las 6 h · «Can one ball break every floor? 🤯 | Floors #5 #shorts»)
+- ⚠️ ganadora: prensa_giratoria|base|0|0 (1293 vistas a las 6 h · «1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

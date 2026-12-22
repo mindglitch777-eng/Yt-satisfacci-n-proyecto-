@@ -1,26 +1,26 @@
-# Reporte de crecimiento — 2026-12-21
+# Reporte de crecimiento — 2026-12-22
 
-Videos evaluados: **32** · puntaje mediano 2.46
+Videos evaluados: **35** · puntaje mediano 2.56
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| pagina | - | 70% | 8 |
-| hook | 2 | 69% | 4.5 |
+| pagina | - | 73% | 9 |
+| hook | 2 | 71% | 5 |
+| camara | respira | 71% | 1.5 |
+| formato | sierra_x2 | 67% | 2.5 |
+| formato | elipse_luz | 67% | 2.5 |
+| formato | versus_mult | 67% | 2.5 |
 | formato | batalla_famosos | 67% | 1 |
 | formato | espiral_madera | 67% | 1 |
+| formato | prensa_multi | 67% | 1 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 67% | 1 |
 | pagina | grupo=famosos_internet,n=8 | 67% | 1 |
 | pagina | forma=circulo | 67% | 1 |
 | pagina | base=4 | 67% | 1 |
 | pagina | material=vidrio,tablas=360 | 67% | 1 |
-| tono | 30 | 67% | 1 |
-| hook | - | 67% | 1 |
-| camara | respira | 67% | 1 |
-| titulo | 0 | 67% | 11.5 |
-| controles | - | 63% | 15.5 |
-| formato | sierra_x2 | 62% | 2 |
+| pagina | meta=3000,modo=columnas,ton=100 | 67% | 1 |
 
 ## Videos que superaron 2× la mediana
 
@@ -38,4 +38,6 @@ Videos evaluados: **32** · puntaje mediano 2.46
 - Probar más **formato=espiral_madera** (casi sin datos).
 - Probar más **formato=prensa_multi** (casi sin datos).
 
-> ⚠️ ganadora: versus_mult|base|1|1 (2426 vistas a las 6 h · «×5 looks faster… but who really wins? 😱 | Versus #7 #shorts»)
+> ⚠️ ganadora: carrera_pisos|base|1|0 (1128 vistas a las 6 h · «1,000,000 vs 100 vs 1 – which will win? 😱 | Race #5 #shorts»)
+> ⚠️ ganadora: pisos_numeros|base|0|0 (6598 vistas a las 6 h · «Can one ball break every floor? 🤯 | Floors #5 #shorts»)
+> ⚠️ ganadora: prensa_giratoria|base|0|0 (1293 vistas a las 6 h · «1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts»)
