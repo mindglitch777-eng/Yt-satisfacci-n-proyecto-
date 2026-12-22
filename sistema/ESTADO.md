@@ -2,16 +2,13 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-22T16:44+00:00 (384 s)
-- Videos hechos: 3/6 · subidos ahora: 3 · pendientes recuperados: 0
+- Última corrida: 2026-12-22T20:04+00:00 (89 s)
+- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #11 #shorts → subido (2026-12-23T02:07 UTC)
-  - Who breaks all 12 floors first? 🏁 | Race #8 #shorts → subido (2026-12-23T12:07 UTC)
-  - The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #4 #shorts → subido (2026-12-23T15:07 UTC)
+  - 1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts → subido (2026-12-23T18:07 UTC)
 - ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 - ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts»
-- ⚠️ QC falló en versus_mult (seed 1534407964): ['huella_unica']
-- ⚠️ anti-repetición: carrera_pisos tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ QC falló en versus_mult (seed 246725338): ['huella_unica']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

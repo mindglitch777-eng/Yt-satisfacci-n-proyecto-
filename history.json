@@ -5105,5 +5105,67 @@
    "matiz": 75.1,
    "matiz_fuerza": 0.185
   }
+ },
+ {
+  "fecha": "2026-12-22",
+  "slot": 0,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 8,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 101070656,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "deriva",
+   "pagina": {
+    "base": "4",
+    "paleta": "arcoiris",
+    "bola": "blanca",
+    "l1": "Can it break",
+    "l2": "^ALL {meta}^ floors?"
+   }
+  },
+  "meta": {
+   "title": "1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 8. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "oddly satisfying",
+    "shorts",
+    "ball simulation",
+    "bounce",
+    "floors",
+    "break",
+    "numbers",
+    "satisfying physics",
+    "satisfying video",
+    "physics simulation",
+    "asmr physics"
+   ]
+  },
+  "titulo": "1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts",
+  "archivo": "release/2026-12-22_1_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-23T18:07:00+00:00",
+  "video_id": "i6UYYGAGELk",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 38.5,
+   "frames": 1290,
+   "huella": [
+    "01361e9c6b7e94b4",
+    "01565b3f47d827a4",
+    "001f5b3e177a85e8"
+   ],
+   "matiz": 202.2,
+   "matiz_fuerza": 0.337
+  }
  }
 ]
