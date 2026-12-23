@@ -2,24 +2,16 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-23T16:37+00:00 (642 s)
-- Videos hechos: 3/6 · subidos ahora: 3 · pendientes recuperados: 0
+- Última corrida: 2026-12-23T19:44+00:00 (157 s)
+- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts → subido (2026-12-24T02:07 UTC)
-  - Every bounce counts… can it reach the bottom? 🔥 | Floors #9 #shorts → subido (2026-12-24T12:07 UTC)
-  - 1,000,000 vs 100 vs 1 – which will win? 😱 | Race #10 #shorts → subido (2026-12-24T15:07 UTC)
-- ⚠️ anti-repetición: camino_pared tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+  - Can one ball break every floor? 🤯 | Floors #10 #shorts → subido (2026-12-24T18:07 UTC)
 - ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»
-- ⚠️ QC falló en camino_pared (seed 1521555683): ['huella_unica']
-- ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts»
-- ⚠️ QC falló en versus_mult (seed 1528514436): ['huella_unica']
-- ⚠️ QC falló en camino_pared (seed 1675203009): ['huella_unica']
-- ⚠️ QC falló en versus_mult (seed 875350453): ['huella_unica']
-- ⚠️ QC falló en camino_pared (seed 653303872): ['huella_unica']
-- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #8 #shorts»
-- ⚠️ QC falló en versus_mult (seed 2106292557): ['huella_unica']
-- ⚠️ anti-repetición: carrera_pisos tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ QC falló en camino_pared (seed 405463830): ['huella_unica']
+- ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ prensa_giratoria: se ve igual a «The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts»
+- ⚠️ prensa_giratoria: paleta a 58° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 1693518580): ['huella_unica', 'paleta_distinta']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

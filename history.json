@@ -5478,5 +5478,68 @@
    "matiz": 250.5,
    "matiz_fuerza": 0.38
   }
+ },
+ {
+  "fecha": "2026-12-23",
+  "slot": 0,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 10,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 816208801,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "base": "4",
+    "paleta": "fuego",
+    "bola": "oro",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can one ball break every floor? 🤯 | Floors #10 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 10. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "bounce",
+    "floors",
+    "satisfying physics",
+    "shorts",
+    "break",
+    "numbers",
+    "satisfying",
+    "satisfying video",
+    "physics simulation",
+    "oddly satisfying",
+    "asmr physics",
+    "ball simulation"
+   ]
+  },
+  "titulo": "Can one ball break every floor? 🤯 | Floors #10 #shorts",
+  "archivo": "release/2026-12-23_1_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-23",
+  "publicar_en": "2026-12-24T18:07:00+00:00",
+  "video_id": "-we58gYJYcw",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.5,
+   "seg_total": 35.4,
+   "frames": 1290,
+   "huella": [
+    "013e949c6b3eb4b4",
+    "00165f3f47d867a4",
+    "001e7f7e477885a8"
+   ],
+   "matiz": 38.5,
+   "matiz_fuerza": 0.972
+  }
  }
 ]
