@@ -5290,5 +5290,193 @@
    "matiz": 243.1,
    "matiz_fuerza": 0.099
   }
+ },
+ {
+  "fecha": "2026-12-23",
+  "slot": 0,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 5,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 1183935797,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "deriva",
+   "pagina": {
+    "meta": 7000,
+    "ton": "1000",
+    "paleta": "viral",
+    "bola": "0.85",
+    "l1": "The press *SPINS*",
+    "l2": "Can 1 ball become {meta}?"
+   }
+  },
+  "meta": {
+   "title": "The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts",
+   "description": "One hydraulic press inside a circle. The two plates close and squeeze every ball caught between them into many new balls of a new color, then the press spins 45° and closes again, faster each time, until the circle is full.\n\nSpinning Press — part 5. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "asmr physics",
+    "satisfying physics",
+    "multiply",
+    "ball simulation",
+    "press",
+    "physics simulation",
+    "satisfying video",
+    "shorts",
+    "crush",
+    "spinning",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts",
+  "archivo": "release/2026-12-23_1_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-23",
+  "publicar_en": "2026-12-24T02:07:00+00:00",
+  "video_id": "Jm2erIBp1yg",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 100.2,
+   "frames": 1710,
+   "huella": [
+    "04d49785c2e9f47c",
+    "00d01f95c0ead77e",
+    "05175ec495da852f"
+   ],
+   "matiz": 51.8,
+   "matiz_fuerza": 0.479
+  }
+ },
+ {
+  "fecha": "2026-12-23",
+  "slot": 1,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 9,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1150871183,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "pulso",
+   "pagina": {
+    "base": "3",
+    "paleta": "hielo",
+    "bola": "verde",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Every bounce counts… can it reach the bottom? 🔥 | Floors #9 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 9. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "floors",
+    "oddly satisfying",
+    "physics simulation",
+    "shorts",
+    "ball simulation",
+    "satisfying video",
+    "satisfying",
+    "numbers",
+    "asmr physics",
+    "satisfying physics",
+    "break",
+    "bounce"
+   ]
+  },
+  "titulo": "Every bounce counts… can it reach the bottom? 🔥 | Floors #9 #shorts",
+  "archivo": "release/2026-12-23_2_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-23",
+  "publicar_en": "2026-12-24T12:07:00+00:00",
+  "video_id": "qi-hnlQQWOM",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 42.6,
+   "frames": 1290,
+   "huella": [
+    "412e1a946b6b6bb4",
+    "05166a3f2fd062b5",
+    "401f6a7e0f788595"
+   ],
+   "matiz": 203.6,
+   "matiz_fuerza": 0.878
+  }
+ },
+ {
+  "fecha": "2026-12-23",
+  "slot": 2,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 10,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 1736731929,
+   "tono": 30,
+   "hook": 0,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 0,
+   "camara": "pulso",
+   "pagina": {
+    "l1": "*1,000,000* vs ^100^ vs !1!",
+    "l2": "Which will win?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #10 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 10. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "physics simulation",
+    "race",
+    "asmr physics",
+    "oddly satisfying",
+    "satisfying",
+    "satisfying video",
+    "who wins",
+    "ball simulation",
+    "satisfying physics",
+    "floors",
+    "shorts"
+   ]
+  },
+  "titulo": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #10 #shorts",
+  "archivo": "release/2026-12-23_3_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-23",
+  "publicar_en": "2026-12-24T15:07:00+00:00",
+  "video_id": "R3sBrAi80ac",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.5,
+   "seg_total": 190.1,
+   "frames": 1980,
+   "huella": [
+    "4bc804ce0636df3d",
+    "4bc1045e06f2f736",
+    "4bb5045a26b6735a"
+   ],
+   "matiz": 250.5,
+   "matiz_fuerza": 0.38
+  }
  }
 ]
