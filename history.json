@@ -5541,5 +5541,131 @@
    "matiz": 38.5,
    "matiz_fuerza": 0.972
   }
+ },
+ {
+  "fecha": "2026-12-23",
+  "slot": 0,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 7,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 178582419,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso",
+   "pagina": {
+    "forma": "hexagono",
+    "paleta": "bosque",
+    "bola": "fuego",
+    "l1": "Every *BOUNCE* cuts its space",
+    "l2": "How small can it ^get^?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "How small can its space get? 😱 | Path Wall #7 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 7. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "bounce",
+    "oddly satisfying",
+    "asmr physics",
+    "satisfying video",
+    "space",
+    "loop",
+    "satisfying",
+    "satisfying physics",
+    "shorts",
+    "physics simulation",
+    "ball simulation",
+    "geometry"
+   ]
+  },
+  "titulo": "How small can its space get? 😱 | Path Wall #7 #shorts",
+  "archivo": "release/2026-12-23_1_camino_pared.mp4",
+  "release_tag": "videos-2026-12-23",
+  "publicar_en": "2026-12-24T21:07:00+00:00",
+  "video_id": "LQ8wWjDoKHo",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 58.1,
+   "frames": 870,
+   "huella": [
+    "15e56a92b4654b3a",
+    "15a46adbb424497b",
+    "15a46adbb624495b"
+   ],
+   "matiz": 166.7,
+   "matiz_fuerza": 0.74
+  }
+ },
+ {
+  "fecha": "2026-12-23",
+  "slot": 1,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 11,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 462441416,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "respira",
+   "pagina": {
+    "base": "5",
+    "paleta": "caramelo",
+    "bola": "verde",
+    "l1": "Can it break",
+    "l2": "^ALL {meta}^ floors?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Every bounce counts… can it reach the bottom? 🔥 | Floors #11 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 11. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "shorts",
+    "break",
+    "satisfying",
+    "physics simulation",
+    "satisfying video",
+    "ball simulation",
+    "floors",
+    "numbers",
+    "asmr physics",
+    "satisfying physics",
+    "bounce"
+   ]
+  },
+  "titulo": "Every bounce counts… can it reach the bottom? 🔥 | Floors #11 #shorts",
+  "archivo": "release/2026-12-23_2_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-23",
+  "publicar_en": "2026-12-24T23:37:00+00:00",
+  "video_id": "m2lApFwrqZo",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 44.0,
+   "frames": 1290,
+   "huella": [
+    "01369b1e7f6ac1a4",
+    "00565f3f575a27a0",
+    "001f5b7e077a85ac"
+   ],
+   "matiz": 290.4,
+   "matiz_fuerza": 0.183
+  }
  }
 ]

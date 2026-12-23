@@ -2,16 +2,12 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-23T19:44+00:00 (157 s)
-- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
+- Última corrida: 2026-12-23T23:49+00:00 (106 s)
+- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - Can one ball break every floor? 🤯 | Floors #10 #shorts → subido (2026-12-24T18:07 UTC)
-- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»
-- ⚠️ QC falló en camino_pared (seed 405463830): ['huella_unica']
-- ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ prensa_giratoria: se ve igual a «The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts»
-- ⚠️ prensa_giratoria: paleta a 58° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 1693518580): ['huella_unica', 'paleta_distinta']
+  - How small can its space get? 😱 | Path Wall #7 #shorts → subido (2026-12-24T21:07 UTC)
+  - Every bounce counts… can it reach the bottom? 🔥 | Floors #11 #shorts → subido (2026-12-24T23:37 UTC)
+- Sin avisos.
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
