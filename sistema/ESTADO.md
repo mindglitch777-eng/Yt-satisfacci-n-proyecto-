@@ -29,9 +29,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-23T01:44+00:00 · métricas nuevas: 2 · videos evaluados: 41
-- ⚠️ ganadora: gancho_meta|base|1|2 (1546 vistas a las 6 h · «Part 3: can it reach 300? 🔥 | Hooks #3 #shorts»)
-- ⚠️ ganadora: carrera_pisos|base|0|1 (1703 vistas a las 6 h · «Never bet against 1 ball 🤯 | Race #7 #shorts»)
+- Última lectura: 2026-12-23T10:51+00:00 · métricas nuevas: 1 · videos evaluados: 42
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

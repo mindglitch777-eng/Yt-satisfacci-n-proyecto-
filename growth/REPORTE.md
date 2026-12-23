@@ -1,6 +1,6 @@
 # Reporte de crecimiento — 2026-12-23
 
-Videos evaluados: **41** · puntaje mediano 2.56
+Videos evaluados: **42** · puntaje mediano 2.51
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
@@ -39,5 +39,3 @@ Videos evaluados: **41** · puntaje mediano 2.56
 - Probar más **formato=espiral_madera** (casi sin datos).
 - Probar más **formato=prensa_multi** (casi sin datos).
 
-> ⚠️ ganadora: gancho_meta|base|1|2 (1546 vistas a las 6 h · «Part 3: can it reach 300? 🔥 | Hooks #3 #shorts»)
-> ⚠️ ganadora: carrera_pisos|base|0|1 (1703 vistas a las 6 h · «Never bet against 1 ball 🤯 | Race #7 #shorts»)
