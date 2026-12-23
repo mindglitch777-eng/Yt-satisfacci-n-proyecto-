@@ -411,6 +411,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-18T17:52+00:00"
+  },
+  "168": {
+   "views": 1699,
+   "averageViewPercentage": 88.63,
+   "averageViewDuration": 13,
+   "subscribersGained": 0,
+   "likes": 15,
+   "comments": 1,
+   "leido": "2026-12-23T19:17+00:00"
   }
  },
  "_qcXhLgMu68": {
@@ -425,6 +434,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-18T17:52+00:00"
+  },
+  "168": {
+   "views": 1533,
+   "averageViewPercentage": 81.99,
+   "averageViewDuration": 27,
+   "subscribersGained": 0,
+   "likes": 7,
+   "comments": 1,
+   "leido": "2026-12-23T19:17+00:00"
   }
  },
  "95nNzIE9DfE": {
@@ -440,6 +458,15 @@
    "likes": 3,
    "comments": 1,
    "leido": "2026-12-18T22:25+00:00"
+  },
+  "168": {
+   "views": 870,
+   "averageViewPercentage": 68.45,
+   "averageViewDuration": 21,
+   "subscribersGained": 0,
+   "likes": 6,
+   "comments": 1,
+   "leido": "2026-12-23T19:17+00:00"
   }
  },
  "TyuDXPPUjx0": {
@@ -778,18 +805,42 @@
   "6": {
    "views": 1128,
    "leido": "2026-12-22T00:59+00:00"
+  },
+  "48": {
+   "views": 1294,
+   "likes": 17,
+   "comments": 0,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-23T19:17+00:00"
   }
  },
  "-boW3l-1-lc": {
   "6": {
    "views": 6598,
    "leido": "2026-12-22T00:59+00:00"
+  },
+  "48": {
+   "views": 17046,
+   "likes": 151,
+   "comments": 0,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-23T19:17+00:00"
   }
  },
  "ga0AquIIGUU": {
   "6": {
    "views": 1293,
    "leido": "2026-12-22T00:59+00:00"
+  },
+  "48": {
+   "views": 1731,
+   "likes": 12,
+   "comments": 0,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-23T19:17+00:00"
   }
  },
  "d_Z3nN-3Jc4": {
@@ -844,6 +895,12 @@
   "6": {
    "views": 1153,
    "leido": "2026-12-23T10:51+00:00"
+  }
+ },
+ "LHIbrVQHfFI": {
+  "6": {
+   "views": 1098,
+   "leido": "2026-12-23T19:17+00:00"
   }
  }
 }
