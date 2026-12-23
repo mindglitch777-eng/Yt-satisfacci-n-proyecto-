@@ -2,13 +2,20 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-22T20:04+00:00 (89 s)
-- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
+- Última corrida: 2026-12-22T23:56+00:00 (364 s)
+- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - 1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts → subido (2026-12-23T18:07 UTC)
+  - Who breaks all 12 floors first? 🏁 | Race #9 #shorts → subido (2026-12-23T21:07 UTC)
+  - Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #12 #shorts → subido (2026-12-23T23:37 UTC)
+- ⚠️ camino_pared: se ve igual a «How small can its space get? 😱 | Path Wall #2 #shorts»
+- ⚠️ QC falló en camino_pared (seed 1766226741): ['huella_unica']
+- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #5 #shorts»
+- ⚠️ QC falló en camino_pared (seed 780284796): ['huella_unica']
+- ⚠️ anti-repetición: carrera_pisos tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ carrera_pisos: se ve igual a «Who breaks all 12 floors first? 🏁 | Race #3 #shorts»
+- ⚠️ carrera_pisos: paleta a 59° de un video reciente de carrera_pisos
+- ⚠️ QC falló en carrera_pisos (seed 2055015542): ['huella_unica', 'paleta_distinta']
 - ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts»
-- ⚠️ QC falló en versus_mult (seed 246725338): ['huella_unica']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->

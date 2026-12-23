@@ -5167,5 +5167,128 @@
    "matiz": 202.2,
    "matiz_fuerza": 0.337
   }
+ },
+ {
+  "fecha": "2026-12-22",
+  "slot": 0,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 9,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 1068865236,
+   "tono": 90,
+   "hook": 1,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "l1": "Which will *WIN*?",
+    "l2": "1,000,000 vs 100 vs 1"
+   }
+  },
+  "meta": {
+   "title": "Who breaks all 12 floors first? 🏁 | Race #9 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 9. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "shorts",
+    "asmr physics",
+    "ball simulation",
+    "race",
+    "physics simulation",
+    "floors",
+    "who wins",
+    "satisfying video",
+    "satisfying physics",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Who breaks all 12 floors first? 🏁 | Race #9 #shorts",
+  "archivo": "release/2026-12-22_1_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-23T21:07:00+00:00",
+  "video_id": "9vLzDblZzYE",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.3,
+   "seg_total": 120.3,
+   "frames": 1980,
+   "huella": [
+    "43c014d31237df3d",
+    "439104c7167af33b",
+    "4395144397b66a5e"
+   ],
+   "matiz": 311.9,
+   "matiz_fuerza": 0.347
+  }
+ },
+ {
+  "fecha": "2026-12-22",
+  "slot": 1,
+  "formato": "versus_mult",
+  "serie": "Versus",
+  "parte": 12,
+  "genoma": {
+   "formato": "versus_mult",
+   "combo": "base",
+   "seed": 281541798,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "par": "2,3",
+    "l1": "*×{a} vs ×{b}*",
+    "l2": "Who breaks all lines first?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #12 #shorts",
+   "description": "Two balls, two stacks with the same lines. Every hit multiplies the power (×4 or ×5) and erases that many lines. The ×5 looks faster, but its ball falls from higher every time.\n\nVersus — part 12. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "shorts",
+    "x4",
+    "physics simulation",
+    "x5",
+    "satisfying video",
+    "satisfying",
+    "versus",
+    "race",
+    "multiply",
+    "asmr physics",
+    "satisfying physics",
+    "ball simulation",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #12 #shorts",
+  "archivo": "release/2026-12-22_2_versus_mult.mp4",
+  "release_tag": "videos-2026-12-22",
+  "publicar_en": "2026-12-23T23:37:00+00:00",
+  "video_id": "cIuzOqGMbpw",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.3,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 33.3,
+   "frames": 1020,
+   "huella": [
+    "445582ca5e7a3a7a",
+    "471591c81e3a6e3b",
+    "4413c45a1a4e7e3f"
+   ],
+   "matiz": 243.1,
+   "matiz_fuerza": 0.099
+  }
  }
 ]
