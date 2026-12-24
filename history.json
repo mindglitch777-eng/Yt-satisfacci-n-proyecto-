@@ -5667,5 +5667,193 @@
    "matiz": 290.4,
    "matiz_fuerza": 0.183
   }
+ },
+ {
+  "fecha": "2026-12-24",
+  "slot": 0,
+  "formato": "camino_pared",
+  "serie": "Path Wall",
+  "parte": 8,
+  "genoma": {
+   "formato": "camino_pared",
+   "combo": "base",
+   "seed": 1800749963,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "fija",
+   "pagina": {
+    "forma": "circulo",
+    "paleta": "caramelo",
+    "bola": "pastel",
+    "l1": "Its !path! becomes a *wall* every bounce",
+    "l2": "How small can its !space! get?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "How small can its space get? 😱 | Path Wall #8 #shorts",
+   "description": "A ball moves in a straight line; after every bounce, the path it just drew becomes a wall and cuts the space. How small can it get?\n\nPath Wall — part 8. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "physics simulation",
+    "satisfying",
+    "oddly satisfying",
+    "space",
+    "ball simulation",
+    "satisfying video",
+    "geometry",
+    "loop",
+    "asmr physics",
+    "satisfying physics",
+    "bounce",
+    "shorts"
+   ]
+  },
+  "titulo": "How small can its space get? 😱 | Path Wall #8 #shorts",
+  "archivo": "release/2026-12-24_1_camino_pared.mp4",
+  "release_tag": "videos-2026-12-24",
+  "publicar_en": "2026-12-25T02:07:00+00:00",
+  "video_id": "xLfhFhRyOME",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 46.8,
+   "frames": 870,
+   "huella": [
+    "14a46bdb97244c5b",
+    "15856e5ab1254eda",
+    "44857b5aa5241edb"
+   ],
+   "matiz": 358.1,
+   "matiz_fuerza": 0.368
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "slot": 1,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 11,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 1630214715,
+   "tono": 200,
+   "hook": 2,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 2,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "l1": "Never bet against *1 BALL*",
+    "l2": "Who breaks all 12 floors first?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Who breaks all 12 floors first? 🏁 | Race #11 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 11. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "who wins",
+    "physics simulation",
+    "satisfying physics",
+    "shorts",
+    "ball simulation",
+    "race",
+    "oddly satisfying",
+    "asmr physics",
+    "satisfying video",
+    "floors"
+   ]
+  },
+  "titulo": "Who breaks all 12 floors first? 🏁 | Race #11 #shorts",
+  "archivo": "release/2026-12-24_2_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-24",
+  "publicar_en": "2026-12-25T12:07:00+00:00",
+  "video_id": "H6STtXQ8Nno",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -2.6,
+   "seg_total": 241.1,
+   "frames": 1980,
+   "huella": [
+    "43d114ce0536de2f",
+    "43b1259e1473672e",
+    "53a5885aa43e535e"
+   ],
+   "matiz": 58.5,
+   "matiz_fuerza": 0.458
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "slot": 2,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 12,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1980587057,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "fija",
+   "pagina": {
+    "base": "5",
+    "paleta": "neon",
+    "bola": "cian",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "1 ball vs 177,147 hits… can it break them all? 😱 | Floors #12 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 12. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "break",
+    "ball simulation",
+    "shorts",
+    "satisfying physics",
+    "floors",
+    "bounce",
+    "satisfying",
+    "physics simulation",
+    "numbers",
+    "asmr physics",
+    "satisfying video",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "1 ball vs 177,147 hits… can it break them all? 😱 | Floors #12 #shorts",
+  "archivo": "release/2026-12-24_3_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-24",
+  "publicar_en": "2026-12-25T15:07:00+00:00",
+  "video_id": "e8hMbhYi5ow",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.1,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 42.8,
+   "frames": 1290,
+   "huella": [
+    "4136949c6f6fc194",
+    "05d66a3f42d827d4",
+    "40174a7e0778a7bc"
+   ],
+   "matiz": 325.7,
+   "matiz_fuerza": 0.065
+  }
  }
 ]

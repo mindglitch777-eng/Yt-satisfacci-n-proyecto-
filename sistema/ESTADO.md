@@ -2,12 +2,17 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-23T23:49+00:00 (106 s)
-- Videos hechos: 2/6 · subidos ahora: 2 · pendientes recuperados: 0
+- Última corrida: 2026-12-24T16:29+00:00 (525 s)
+- Videos hechos: 3/6 · subidos ahora: 3 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - How small can its space get? 😱 | Path Wall #7 #shorts → subido (2026-12-24T21:07 UTC)
-  - Every bounce counts… can it reach the bottom? 🔥 | Floors #11 #shorts → subido (2026-12-24T23:37 UTC)
-- Sin avisos.
+  - How small can its space get? 😱 | Path Wall #8 #shorts → subido (2026-12-25T02:07 UTC)
+  - Who breaks all 12 floors first? 🏁 | Race #11 #shorts → subido (2026-12-25T12:07 UTC)
+  - 1 ball vs 177,147 hits… can it break them all? 😱 | Floors #12 #shorts → subido (2026-12-25T15:07 UTC)
+- ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ prensa_giratoria: paleta a 2° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 141871851): ['paleta_distinta']
+- ⚠️ pisos_numeros: paleta a 31° de un video reciente de pisos_numeros
+- ⚠️ QC falló en pisos_numeros (seed 1794514268): ['paleta_distinta']
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
