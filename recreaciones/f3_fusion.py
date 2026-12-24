@@ -8,6 +8,13 @@ from PIL import Image, ImageDraw
 from lib import *
 
 GEN = dict(seed=3, tema='emblemas', melodia='oda')
+if len(sys.argv) > 2: GEN['tema'] = sys.argv[2]
+import nichos
+if GEN['tema'] in nichos.TEMAS: GEN['melodia'] = nichos.TEMAS[GEN['tema']]['melodia']; GEN['seed'] = nichos.TEMAS[GEN['tema']]['semilla']
+def dibujar(img, d, g, x, y, k, r):
+    if GEN['tema'] == 'emblemas': return ficha(d, g, x, y, k, r)
+    sp = nichos.sprite(GEN['tema'], int(k), max(8, int(round(r))))
+    img.alpha_composite(sp, (int(round(x - sp.size[0] / 2)), int(round(y - sp.size[1] / 2))))
 C = np.array([540.0, 963.0]); RIN = 486.0; CH = (448, 632); YTOP = 482.0
 RAD = [40, 58, 68, 80, 108, 118, 150, 270]
 NT = len(RAD); DUR = 57.0; SUB = 8; FPS = 30; DT = 1 / (FPS * SUB)
@@ -139,7 +146,7 @@ def frame(t):
     a0 = math.degrees(math.asin((CH[1] - CH[0]) / 2 / (RIN + 10)))
     for i in range(120):
         a1 = -90 + a0 + i * (360 - 2 * a0) / 120; a2 = a1 + (360 - 2 * a0) / 120 + .4
-        c = hsv(i / 120 * .9 + t * .05, .75, 1)
+        c = hsv(i / 120 * .9 + t * .05 + nichos.TEMAS.get(GEN['tema'], {}).get('borde', 0), .75, 1)
         bb = [C[0] - RIN - 12, C[1] - RIN - 12, C[0] + RIN + 12, C[1] + RIN + 12]
         d.arc(bb, a1, a2, fill=c, width=8); g.arc(bb, a1, a2, fill=c, width=16)
     for x in CH:                                              # paredes del tubo
@@ -149,7 +156,7 @@ def frame(t):
     entradas = [e[0] for e in EV if e[1] == 'entra']
     for te in entradas:
         if te > t and (te - t) * VT < 420:
-            y = YTOP - 40 - (te - t) * VT; ficha(d, g, 540, y, 0, RAD[0])
+            y = YTOP - 40 - (te - t) * VT; dibujar(img, d, g, 540, y, 0, RAD[0])
     for (x, y, k, born, _) in sorted(items, key=lambda q: q[2]):
         r = RAD[k] * min(1, .6 + (t - born) / .15 * .4) if born > 0 else RAD[k]
         age = t - born
@@ -162,12 +169,14 @@ def frame(t):
                 rr = r * (1.05 + ((age * .6 + j / 3) % 1) * .6)
                 d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=(255, 215, 120, int(200 * (1 - age / 4))), width=5)
             g.ellipse([x - r * 1.15, y - r * 1.15, x + r * 1.15, y + r * 1.15], outline=(255, 200, 90, int(160 * (1 - age / 4))), width=12)
-        ficha(d, g, x, y, k, r)
+        dibujar(img, d, g, x, y, k, r)
     img = glow(img, gl, 20, 1.3); d = ImageDraw.Draw(img)
-    text(d, (540, 1523), 'Will the Ball Merge Into Final Form?', font(46, 'Bold'), (255, 255, 255, 255))
+    text(d, (540, 1523), nichos.TEMAS.get(GEN['tema'], {}).get('gancho', 'Will the Ball Merge Into Final Form?'), font(46, 'Bold'), (255, 255, 255, 255))
     return img
 
-MEL = {'oda': [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62, 64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 62, 60, 60]}  # Beethoven (dominio público)
+MEL = {'frere': [60, 62, 64, 60, 60, 62, 64, 60, 64, 65, 67, 64, 65, 67, 67, 69, 67, 65, 64, 60, 67, 69, 67, 65, 64, 60, 60, 55, 60, 60, 55, 60],   # Frère Jacques (dominio público)
+       'twinkle': [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60, 67, 67, 65, 65, 64, 64, 62, 67, 67, 65, 65, 64, 64, 62],      # Twinkle Twinkle (dominio público)
+       'oda': [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62, 64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 62, 60, 60]}  # Beethoven (dominio público)
 def audio():
     b = buf(DUR); mel = MEL[GEN['melodia']]; k = 0
     for (t, que, tier) in EV:

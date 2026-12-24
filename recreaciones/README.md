@@ -8,7 +8,7 @@ en la página de comparación.
 |---|---|
 | `f1_liquidos.py` | 5 líquidos, uno se rompe, esperamos 8 años (gota de brea). Reloj con los tiempos medidos del original. |
 | `f2_engranajes.py` | 15 engranajes ÷5: el arcoíris tarda 193,5 años en dar una vuelta. |
-| `f3_fusion.py` | Fusión de fichas en un círculo arcoíris; forma final programada (búsqueda de semilla) al seg ~54. Emblemas propios, sin logos. |
+| `f3_fusion.py` | Fusión de fichas en un círculo arcoíris; forma final programada (búsqueda de semilla) al seg ~54. Emblemas propios, sin logos. Gen `tema`: emblemas, futbol, paises, famosos (`nichos.py`): `python3 f3_fusion.py out/x.mp4 futbol`. |
 | `f4_formulas.py` | Carrera n², n³, 2ⁿ, n!, nⁿ hasta 1.000 y después 1.000.000. |
 
 - `lib.py`: lienzo 1080x1920 (PIL), brillo, cámara y sintetizador suave (senos, campanitas, golpes graves; sin ruido).
