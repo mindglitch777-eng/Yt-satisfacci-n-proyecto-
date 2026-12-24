@@ -93,7 +93,7 @@ def rasgos(img, bandas=()):
             "tinta_abajo": float(tinta[int(H * .66):int(H * .84)].mean())}
 
 
-def composicion(mp4, dur, ref, tol=0.15, bandas=()):
+def composicion(mp4, dur, ref, tol=0.15, bandas=(), fondo_max=40):
     """Compara la composición del video con la captura al 25/50/75 %. Devuelve (ok, detalle)."""
     ref_p = paneles_ref(ref)
     det, ok = {}, True
@@ -102,7 +102,7 @@ def composicion(mp4, dur, ref, tol=0.15, bandas=()):
             continue
         a, b = rasgos(_rgb(mp4, dur * int(e) / 100), bandas), rasgos(_chico(ref_p[e]), bandas)
         malos = []
-        if a["fondo"] > 40:
+        if a["fondo"] > fondo_max:     # fondo_max propio para formatos de fondo claro (el viral original lo es)
             malos.append(f"fondo claro ({a['fondo']:.0f})")
         if abs(a["ancho"] - b["ancho"]) > tol:
             malos.append(f"ancho de arena {a['ancho']:.2f} vs {b['ancho']:.2f}")
@@ -228,7 +228,7 @@ def revisar(mp4, dur, formato, fmt, eventos, hist=None):
     if ref and os.path.exists(os.path.join(VIRALES, f"{ref}.jpg")):
         v = fmt.get("viral") or {}
         bandas = [v.get("y1", .09), v.get("y2", .135)] + ([v.get("yc", .74)] if v.get("contador") else [])
-        ok, det = composicion(mp4, dur, ref, tol=v.get("composicion_tol", 0.15), bandas=bandas)   # tolerancia propia si el formato la pide
+        ok, det = composicion(mp4, dur, ref, tol=v.get("composicion_tol", 0.15), bandas=bandas, fondo_max=v.get("fondo_max", 40))   # tolerancia propia si el formato la pide
         qc["composicion_como_ref"] = ok
         extra["composicion"] = det
         if not ok:

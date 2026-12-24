@@ -87,7 +87,10 @@ def grabar(genoma, salida, workers=0, fps=60, dur=None):
                    "overlay": overlay, "velocidad": fmt.get("velocidad", 1), "hud": hud_cfg(fmt, genoma)}
         jf = os.path.join(td, "trabajo.json")
         json.dump(trabajo, open(jf, "w"))
-        r = subprocess.run(["node", os.path.join(ROOT, "render", "recorder.mjs"), jf], stderr=subprocess.PIPE, text=True)
+        if fmt["html"].endswith(".py"):     # formatos virales en Python (formats/virales): mismo contrato que el grabador JS
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "formats", "virales", "correr.py"), jf], stderr=subprocess.PIPE, text=True)
+        else:
+            r = subprocess.run(["node", os.path.join(ROOT, "render", "recorder.mjs"), jf], stderr=subprocess.PIPE, text=True)
         sys.stderr.write(r.stderr)
         errores_pagina = r.returncode == 3
         if r.returncode not in (0, 3):

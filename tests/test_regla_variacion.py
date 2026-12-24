@@ -30,7 +30,7 @@ def test_cada_formato_varia_en_serio():
         for g in genes:
             if not re.search(rf"GEN(\.{g}\b|\[['\"]{g}['\"]\])", html):
                 malos.append(f"{k}: la página no lee el gen '{g}'")
-        if "paleta" in genes and "variacion.js" not in html:
+        if "paleta" in genes and f["html"].endswith(".html") and "variacion.js" not in html:
             malos.append(f"{k}: usa 'paleta' pero no carga _comun/variacion.js")
     assert not malos, "\n".join(malos)
 

@@ -1293,5 +1293,279 @@
    "y2": 0.12,
    "yc": 0.205
   }
+ },
+ "liquidos_8anios": {
+  "estado": "activo",
+  "inicio": "#go",
+  "tono_ok": false,
+  "html": "formats/virales/f1_liquidos.py",
+  "duracion": 18.8,
+  "titulos": [
+   "5 liquids. One shatters. Then we wait 8 years ⏳",
+   "Which liquid drips last? (one takes 8 years) 🍯",
+   "Water vs honey vs pitch: the 8 year drip ⏳"
+  ],
+  "mecanica": "Five liquids in glass funnels, from water to pitch. A hammer taps each one and the pitch shatters like glass. Then time speeds up until the last drop of pitch falls after 8 years.",
+  "serie": "Slow Liquids",
+  "tags": [
+   "pitch drop",
+   "viscosity",
+   "liquids",
+   "time lapse",
+   "satisfying"
+  ],
+  "genes_pagina": {
+   "paleta": [
+    "clasica",
+    "pastel",
+    "neon"
+   ],
+   "fondo": [
+    "papel",
+    "menta",
+    "lavanda",
+    "cielo"
+   ],
+   "orden": [
+    "normal",
+    "espejo"
+   ],
+   "martillo": [
+    "acero",
+    "dorado",
+    "cobre"
+   ]
+  },
+  "viral": {
+   "ref": "grab_liquidos",
+   "timeline": {
+    "0": "5 embudos + martillos",
+    "0.3": "primer martillazo",
+    "2.5": "la brea se rompe",
+    "3.6": "Then we wait 8 years",
+    "5.85": "arranca el reloj",
+    "12.9": "zoom",
+    "15.3": "cae la gota de brea: 8 years 2 months",
+    "18": "vuelve a empezar"
+   },
+   "ganchos": [
+    [
+     "5 liquids.",
+     "One shatters."
+    ]
+   ],
+   "contador": "{tiempo}",
+   "contador_libre": true,
+   "meta": "8 years 2 months",
+   "barra": false,
+   "final": "8 years 2 months",
+   "final_color": "#E5353B",
+   "y1": 0.17,
+   "y2": 0.17,
+   "yc": 0.24,
+   "hud": false,
+   "fondo_max": 255,
+   "composicion_tol": 0.2
+  }
+ },
+ "engranajes_anios": {
+  "estado": "activo",
+  "inicio": "#go",
+  "tono_ok": false,
+  "html": "formats/virales/f2_engranajes.py",
+  "duracion": 28.0,
+  "titulos": [
+   "15 gears. How many YEARS for one turn of the last one? ⚙️",
+   "Every gear is 5× slower… how long for the last one? ⚙️",
+   "1 turn per second → how many years for the rainbow gear? 🌈"
+  ],
+  "mecanica": "Fifteen gears in a chain, each one turning several times slower than the one before. The counter speeds up until the last gear finally completes one full turn, after years.",
+  "serie": "Gear Chain",
+  "tags": [
+   "gears",
+   "exponential",
+   "time lapse",
+   "math",
+   "satisfying"
+  ],
+  "genes_pagina": {
+   "rel": [
+    4,
+    5,
+    6
+   ],
+   "paleta": [
+    "arcoiris",
+    "neon",
+    "fuego",
+    "hielo"
+   ],
+   "final": [
+    "arcoiris",
+    "dorado"
+   ]
+  },
+  "viral": {
+   "ref": "grab_engranajes",
+   "timeline": {
+    "0": "15 engranajes, How many years?",
+    "1.5": "primera vuelta del rojo",
+    "3.4": "TIME LAPSE",
+    "20.1": "zoom al engranaje final",
+    "25.2": "ONE FULL TURN",
+    "26.5": "se aleja: ONE TURN!"
+   },
+   "ganchos": [
+    [
+     "15 gears.",
+     "How many years?"
+    ]
+   ],
+   "contador": "{n}",
+   "contador_libre": true,
+   "meta": "one turn",
+   "barra": false,
+   "final": "ONE FULL TURN!",
+   "final_color": "#FFD64A",
+   "y1": 0.076,
+   "y2": 0.148,
+   "yc": 0.84,
+   "hud": false,
+   "composicion_tol": 0.32
+  }
+ },
+ "fusion_nichos": {
+  "estado": "activo",
+  "inicio": "#go",
+  "tono_ok": false,
+  "html": "formats/virales/f3_fusion.py",
+  "duracion": 32.0,
+  "titulos": [
+   "Will it merge into its FINAL FORM? 🏆",
+   "Every merge levels it up… can it reach the final form? ✨",
+   "Same pieces merge. Can it get to the top? 🔝"
+  ],
+  "mecanica": "Small pieces drop into a rainbow circle. Two equal pieces that touch merge into the next level, eight levels in all, until the final form appears. Each merge plays the next note of a public-domain melody.",
+  "serie": "Final Form",
+  "tags": [
+   "merge",
+   "suika",
+   "evolution",
+   "physics",
+   "satisfying"
+  ],
+  "genes_pagina": {
+   "tema": [
+    "emblemas",
+    "futbol",
+    "paises",
+    "famosos"
+   ],
+   "melodia": [
+    "oda",
+    "frere",
+    "twinkle"
+   ],
+   "borde": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "viral": {
+   "ref": "grab_fusion",
+   "timeline": {
+    "0": "caen fichas por el tubo",
+    "0.1": "primera fusión",
+    "8": "nivel 4",
+    "18": "nivel 6",
+    "28": "forma final (programada por simulación)",
+    "31": "cierre"
+   },
+   "ganchos": [
+    [
+     "Will the Ball Merge",
+     "Into Final Form?"
+    ]
+   ],
+   "contador": "Level {n} / 8",
+   "meta": 8,
+   "barra": false,
+   "final": "FINAL FORM!",
+   "final_color": "#FFD678",
+   "y1": 0.79,
+   "y2": 0.79,
+   "yc": 0.79,
+   "hud": false,
+   "composicion_tol": 0.25
+  }
+ },
+ "formulas_carrera": {
+  "estado": "activo",
+  "inicio": "#go",
+  "tono_ok": false,
+  "html": "formats/virales/f4_formulas.py",
+  "duracion": 24.3,
+  "titulos": [
+   "n² vs n³ vs 2ⁿ vs n! vs nⁿ: first to 1,000,000 📈",
+   "Which formula grows fastest? Race to a million 🏁",
+   "Every bounce adds 1 to n. Who wins? 📈"
+  ],
+  "mecanica": "Five tubes, one per formula. Every bounce adds 1 to n and each tube fills with its value: first race to a small goal, then to one million, until n reaches 1,000.",
+  "serie": "Formula Race",
+  "tags": [
+   "math",
+   "exponential",
+   "factorial",
+   "race",
+   "satisfying"
+  ],
+  "genes_pagina": {
+   "paleta": [
+    "clasica",
+    "neon",
+    "pastel",
+    "fuego"
+   ],
+   "meta1": [
+    100,
+    1000,
+    10000
+   ],
+   "formulas": [
+    "clasico",
+    "alt"
+   ]
+  },
+  "viral": {
+   "ref": "grab_formulas",
+   "timeline": {
+    "0": "FIRST TO 1,000",
+    "0.23": "primer rebote",
+    "5.5": "n = 10",
+    "6.2": "Then the goal is 1,000,000",
+    "11": "1,000 bounces",
+    "17.8": "zoom",
+    "20.1": "n = 1,000",
+    "23": "vuelve a empezar"
+   },
+   "ganchos": [
+    [
+     "FIRST TO 1,000",
+     "Then 1,000,000."
+    ]
+   ],
+   "contador": "n = {n} / 1,000",
+   "meta": 1000,
+   "barra": false,
+   "final": "n = 1,000",
+   "final_color": "#FFFFFF",
+   "y1": 0.175,
+   "y2": 0.29,
+   "yc": 0.76,
+   "hud": false,
+   "composicion_tol": 0.2
+  }
  }
 }
