@@ -5855,5 +5855,67 @@
    "matiz": 325.7,
    "matiz_fuerza": 0.065
   }
+ },
+ {
+  "fecha": "2026-12-24",
+  "slot": 0,
+  "formato": "carrera_pisos",
+  "serie": "Race",
+  "parte": 12,
+  "genoma": {
+   "formato": "carrera_pisos",
+   "combo": "base",
+   "seed": 208226184,
+   "tono": 260,
+   "hook": 1,
+   "acento": null,
+   "controles": {
+    "t1": "",
+    "t2": ""
+   },
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "l1": "Which will *WIN*?",
+    "l2": "1,000,000 vs 100 vs 1"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #12 #shorts",
+   "description": "1,000,000 vs 100 vs 1: three columns race through twelve floors that get four times harder each time.\n\nRace — part 12. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "who wins",
+    "floors",
+    "shorts",
+    "satisfying",
+    "ball simulation",
+    "satisfying physics",
+    "physics simulation",
+    "asmr physics",
+    "satisfying video",
+    "race"
+   ]
+  },
+  "titulo": "1,000,000 vs 100 vs 1 – which will win? 😱 | Race #12 #shorts",
+  "archivo": "release/2026-12-24_1_carrera_pisos.mp4",
+  "release_tag": "videos-2026-12-24",
+  "publicar_en": "2026-12-25T18:07:00+00:00",
+  "video_id": "FE_saxdPoMw",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.4,
+   "seg_total": 180.0,
+   "frames": 1980,
+   "huella": [
+    "43d004471736db3f",
+    "439104571672e73f",
+    "43a501579636f27a"
+   ],
+   "matiz": 121.2,
+   "matiz_fuerza": 0.409
+  }
  }
 ]

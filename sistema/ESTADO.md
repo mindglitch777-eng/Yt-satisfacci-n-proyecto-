@@ -2,17 +2,13 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-24T16:29+00:00 (525 s)
-- Videos hechos: 3/6 · subidos ahora: 3 · pendientes recuperados: 0
+- Última corrida: 2026-12-24T19:43+00:00 (227 s)
+- Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot
-  - How small can its space get? 😱 | Path Wall #8 #shorts → subido (2026-12-25T02:07 UTC)
-  - Who breaks all 12 floors first? 🏁 | Race #11 #shorts → subido (2026-12-25T12:07 UTC)
-  - 1 ball vs 177,147 hits… can it break them all? 😱 | Floors #12 #shorts → subido (2026-12-25T15:07 UTC)
-- ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ prensa_giratoria: paleta a 2° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 141871851): ['paleta_distinta']
-- ⚠️ pisos_numeros: paleta a 31° de un video reciente de pisos_numeros
-- ⚠️ QC falló en pisos_numeros (seed 1794514268): ['paleta_distinta']
+  - 1,000,000 vs 100 vs 1 – which will win? 😱 | Race #12 #shorts → subido (2026-12-25T18:07 UTC)
+- ⚠️ camino_pared: paleta a 30° de un video reciente de camino_pared
+- ⚠️ QC falló en camino_pared (seed 1013069888): ['paleta_distinta']
+- ⚠️ anti-repetición: carrera_pisos tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
