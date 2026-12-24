@@ -21,7 +21,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-23T19:17+00:00 · métricas nuevas: 6 · videos evaluados: 45
+- Última lectura: 2026-12-24T01:51+00:00 · métricas nuevas: 3 · videos evaluados: 47
+- ⚠️ ganadora: pisos_numeros|base|1|1 (1250 vistas a las 6 h · «1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

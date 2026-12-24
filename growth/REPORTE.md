@@ -1,6 +1,6 @@
-# Reporte de crecimiento — 2026-12-23
+# Reporte de crecimiento — 2026-12-24
 
-Videos evaluados: **45** · puntaje mediano 2.56
+Videos evaluados: **47** · puntaje mediano 2.56
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
@@ -39,3 +39,4 @@ Videos evaluados: **45** · puntaje mediano 2.56
 - Probar más **formato=prensa_multi** (casi sin datos).
 - Probar más **formato=tijera_ritmo** (casi sin datos).
 
+> ⚠️ ganadora: pisos_numeros|base|1|1 (1250 vistas a las 6 h · «1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts»)
