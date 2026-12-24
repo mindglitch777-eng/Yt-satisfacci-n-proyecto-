@@ -1,6 +1,6 @@
 # Reporte de crecimiento — 2026-12-24
 
-Videos evaluados: **48** · puntaje mediano 2.58
+Videos evaluados: **51** · puntaje mediano 2.54
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
@@ -9,18 +9,18 @@ Videos evaluados: **48** · puntaje mediano 2.58
 | formato | camino_pared | 75% | 4 |
 | formato | elipse_luz | 67% | 2.5 |
 | formato | anillo_multi | 67% | 2.5 |
+| formato | batalla_famosos | 67% | 1 |
+| formato | pisos_numeros | 67% | 4 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
-| pagina | - | 67% | 11.5 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 67% | 1 |
+| pagina | grupo=famosos_internet,n=8 | 67% | 1 |
 | pagina | forma=circulo | 67% | 1 |
 | pagina | base=4 | 67% | 1 |
 | pagina | material=vidrio,tablas=360 | 67% | 1 |
 | pagina | meta=3000,modo=columnas,ton=100 | 67% | 1 |
 | pagina | meta=30000,paleta=hielo | 67% | 1 |
 | pagina | forma=hexagono | 67% | 1 |
-| pagina | base=4,bola=blanca,paleta=oceano | 67% | 1 |
-| pagina | par=4,5 | 67% | 1 |
 
 ## Videos que superaron 2× la mediana
 
@@ -40,5 +40,3 @@ Videos evaluados: **48** · puntaje mediano 2.58
 - Probar más **formato=prensa_multi** (casi sin datos).
 - Probar más **formato=tijera_ritmo** (casi sin datos).
 
-> ⚠️ lista negra: carrera_pisos|base|1|2 (7 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #9 #shorts»)
-> ⚠️ ganadora: prensa_giratoria|base|1|1 (1450 vistas a las 6 h · «The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts»)

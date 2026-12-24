@@ -26,9 +26,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-24T10:54+00:00 · métricas nuevas: 2 · videos evaluados: 48
-- ⚠️ lista negra: carrera_pisos|base|1|2 (7 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #9 #shorts»)
-- ⚠️ ganadora: prensa_giratoria|base|1|1 (1450 vistas a las 6 h · «The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts»)
+- Última lectura: 2026-12-24T19:13+00:00 · métricas nuevas: 3 · videos evaluados: 51
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
