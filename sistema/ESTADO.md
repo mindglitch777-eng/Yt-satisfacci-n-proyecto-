@@ -21,8 +21,9 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-24T01:51+00:00 · métricas nuevas: 3 · videos evaluados: 47
-- ⚠️ ganadora: pisos_numeros|base|1|1 (1250 vistas a las 6 h · «1 ball vs 177,147 hits… can it break them all? 😱 | Floors #8 #shorts»)
+- Última lectura: 2026-12-24T10:54+00:00 · métricas nuevas: 2 · videos evaluados: 48
+- ⚠️ lista negra: carrera_pisos|base|1|2 (7 vistas a las 6 h · «Who breaks all 12 floors first? 🏁 | Race #9 #shorts»)
+- ⚠️ ganadora: prensa_giratoria|base|1|1 (1450 vistas a las 6 h · «The press spins… can 1 ball become 7,000? 🤯 | Spinning Press #5 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
