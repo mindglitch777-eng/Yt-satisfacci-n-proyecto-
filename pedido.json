@@ -1,153 +1,90 @@
 {
- "fase": "canales2+descubrir3",
+ "fase": "canales4+detalle",
  "tareas": [
   {
    "fase": "canales",
-   "salida": "canales2",
+   "salida": "canales4",
    "canales": [
-    "UC1fYzrV2KrPJwtOXKB4mqgg",
-    "UC1sELGmy5jp5fQUugmuYlXQ",
-    "UC36GEMDS2buvdXRnms16oVA",
-    "UC3G_c4EkM7Zus4qZdMPwaKw",
-    "UC4TX3h4QQgsCzndbYag6new",
-    "UC4_Nm6jYVBaBEMYAQI3-obQ",
-    "UC5Cir_uIdUB1r6NEMruzbrg",
-    "UC6QGWJuHd0Dv1tvC9ena3LQ",
-    "UC7lZOHEPEuGMNh4S4TQDUQA",
-    "UC8Dcym4KhTkQv7eCJ87JgCA",
-    "UCBxTpXdYnffF6Ls32EJ8_mg",
-    "UCF4r7zkLghl4dL8QSeqP78A",
-    "UCHQ6IK7bgQM_BkAYqOy7nXA",
-    "UCJ6cez9zt9bov0bd6TbzVQQ",
-    "UCMA3DbSKleVofUC_5KetUMg",
-    "UCQj4VyBT3jOOTFbTbfR_iCA",
-    "UCSuc8R9KugLj44FNh_xZG_g",
-    "UCUR7bAKPNejsEZUQh4kjlOA",
-    "UCYActVNa23TFDHFupgXjYyw",
-    "UCauJWjiS0VnXlhYo7sVufHA",
-    "UCb121WShjcpEutmaNqU0HiQ",
-    "UCbFROYhjQ8PW3DGS8i1xXpg",
-    "UCdhQwHEYe8kKJn4Zv5dyPiA",
-    "UChZiuuNDNVPoYGa2MC93KxQ",
-    "UCiGpAuZzie85WvcfB__bVxg",
-    "UCjBXylasH-Dv7vc0Wv1Zk5Q",
-    "UCjGSxVkO8OCItjshYj9grxg",
-    "UCk0sD7G5OBgr-f_dq2whllg",
-    "UCoqlECDNQxpHHIL_CPMpFHA",
-    "UCorqH2hysKIge2RQHVFNxlw",
-    "UCp7xyDDsBr777d1hpxfG7Kw",
-    "UCpcoJ-TZg-dY14nfB8KPZYw",
-    "UCrIOM_mYFG-3ecq4Hnxi-Dw",
-    "UCr_d6NHPWlI2n05ZNmIdq7g",
-    "UCu4Ier82JrcFuvYDxVy8bzQ",
-    "UCvB_IBe8Cr4SOGK_NqRzBgw",
-    "UCwlYeoiJsel60-S2zKrN2lA"
-   ],
-   "paginas": 1
-  },
-  {
-   "fase": "canales",
-   "salida": "canales3",
-   "canales": [
-    "UC24ugRKUK-YJ9QJ9yzs_HFQ",
-    "UC3lo0OWSiXMc-F2t1EEb1Hw",
-    "UC7IfCnYmExsyABurt8qWqJg",
-    "UC7ui_fqNDQpsclzcSs3ewzA",
-    "UC8_ajLRPr5CR61MRP57qNQg",
-    "UCGK_Op1GJ9t81EyhJDIfG8A",
-    "UCHZNI1ru1rP6AQfc-LaL8sw",
-    "UCJHN9Q6_vpQtEcjjiTpIiLg",
-    "UCUJ0vqQ-m0aSrnixXLfx13g",
-    "UCUayw3SkGYlGK_XosKVbtZg",
-    "UCWb93FdW5glliv1hIlIdilg",
-    "UCcN2eyGprJfFdIhsY7Jng4Q",
-    "UCeq4RgR7S7KG6KRRe4FcaOA",
-    "UCew_WLuO6UbQ9WYSNdxp0rQ",
-    "UCf6mPi8OFImaoeP7WxV-wFQ",
-    "UCfzL89b-Tz_fhfvm7eQZDDg",
-    "UChEkE9e8zXMgmNNoTUTiHJg",
-    "UCoAo3vm9pE-zmB49tps9slA",
-    "UCpOBLHvHIUhMBViwm5FaTCg",
-    "UCy6SjqTZH0ow-7PCiEap5mg",
-    "UCzRqgmYXlmnkpFuJ8pbUCzQ"
+    "UC4tbpjQGXCQbIhiFtgZ09KA",
+    "UCwLw1OsvVQjMzKZmeO5vNrQ",
+    "UCwSAmjZ6HjZktjPlKjmIcBA",
+    "UCbKFRINYpJi8agk4oOaFiYQ",
+    "UCbBfVt8dSGhFR5V43X6mKfw",
+    "UC7eW0-f_81EGlkOx_ZtVpQA",
+    "UCrayrQ6EXpASrH6nCRQ6UDw",
+    "UCsSoLdQZtm1btF5Wj35qo-A",
+    "UC-C8eZwxuza3Nijdx9BpPJg"
    ],
    "paginas": 4
   },
   {
-   "fase": "descubrir",
-   "salida": "descubrir3",
-   "max_busquedas": 12,
-   "desde": "2026-01-01T00:00:00Z",
-   "cuadrantes": {
-    "mc_es": {
-     "idioma": "es",
-     "busquedas": [
-      [
-       "minecraft historia escuela primaria anécdota animado",
-       "viewCount"
-      ],
-      [
-       "mi hermano minecraft historia narrada",
-       "relevance"
-      ],
-      [
-       "minecraft mamá abuela humor latino",
-       "viewCount"
-      ]
-     ]
-    },
-    "mc_en": {
-     "idioma": "en",
-     "busquedas": [
-      [
-       "minecraft villager family funny story",
-       "viewCount"
-      ],
-      [
-       "when your mom minecraft animation",
-       "viewCount"
-      ],
-      [
-       "minecraft school story narrated shorts",
-       "relevance"
-      ]
-     ]
-    },
-    "rb_es": {
-     "idioma": "es",
-     "busquedas": [
-      [
-       "me hice el dormido en clase roblox historia",
-       "relevance"
-      ],
-      [
-       "mi hermano roblox historia narrada",
-       "viewCount"
-      ],
-      [
-       "cuando tu mamá roblox animación",
-       "viewCount"
-      ]
-     ]
-    },
-    "rb_en": {
-     "idioma": "en",
-     "busquedas": [
-      [
-       "when your mom roblox animation",
-       "viewCount"
-      ],
-      [
-       "my brother roblox story narrated",
-       "viewCount"
-      ],
-      [
-       "i pretended roblox story school",
-       "relevance"
-      ]
-     ]
-    }
-   }
+   "fase": "detalle",
+   "videos": [
+    "x45uH2PBfVU",
+    "3XUQhmMRhYc",
+    "wwOBYC4rI7c",
+    "bgmtGUrQSe0",
+    "j-l6zg_3P6w",
+    "l2YbiPNhJvY",
+    "8YdOoQXw3u0",
+    "4Fll9LZZLsM",
+    "lZQN4jPvuQ8",
+    "OzJ4qYwqxCU",
+    "-P_Lh2CVw3c",
+    "NNraApEAORI",
+    "PGp7usCFIYA",
+    "ZEm5hmSHjec",
+    "qRvUhqzE_gk",
+    "AIPP9sayI7o",
+    "v33Ne8GmiNo",
+    "r151nt3EU3M",
+    "IGw1GgVXJYA",
+    "g6mNkUKFaYQ",
+    "_De3j5TAvQ8",
+    "IBgk6VrTdPc",
+    "Irpm0MZRvqM",
+    "TcjvhqHQFUI",
+    "ytXUWLss0AU",
+    "Nkfew-OCX7s",
+    "HwSX4fLgFJQ",
+    "rGUiTZwsHpk",
+    "YpRdvCl3Li8",
+    "h9GVhQVrtBo",
+    "FB8ZjYQKqVs",
+    "hjGajhzWV08",
+    "RrbFl_BgunU",
+    "i_owIamTSEc",
+    "AohEYQuXlUk",
+    "N6I43KWV2wc",
+    "sqBeqgBzemI",
+    "jaTDTSTpMjY",
+    "h6CHsJ3BP3s",
+    "XykByyMAmNw",
+    "6Qn4YG5-uag",
+    "HJ2yqgs4gCI",
+    "pT5IE9ce-a0",
+    "up-Ul_KYFZ4",
+    "lgNq_gvlpos",
+    "_6oZVeGB-Q4",
+    "EXIayyJk410",
+    "N5_hOr5ROiw",
+    "AiPk_DpRG68",
+    "camJqtt9xMY",
+    "ri4G41q82jA",
+    "CNTBvi3_HD8",
+    "HfzFoj276_0",
+    "ESXkzitisLc",
+    "zy_OldG_6Ps",
+    "eFsrUY5juDc",
+    "vvk1b6qIHFE",
+    "SOcwPJAXtcQ",
+    "HB6_MgkhQsw",
+    "2X1IyAfEUYc",
+    "jlphjHxy7Xw",
+    "3Pf8EKpAdaE",
+    "jeM6FG3Zwxc",
+    "6zX_jympc5I"
+   ]
   }
  ]
 }
