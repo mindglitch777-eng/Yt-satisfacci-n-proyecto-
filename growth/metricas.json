@@ -599,6 +599,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-20T12:50+00:00"
+  },
+  "168": {
+   "views": 8596,
+   "averageViewPercentage": 91.1,
+   "averageViewDuration": 28,
+   "subscribersGained": 8,
+   "likes": 52,
+   "comments": 1,
+   "leido": "2026-12-25T18:59+00:00"
   }
  },
  "cb1kDkVEN8o": {
@@ -613,6 +622,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-20T19:34+00:00"
+  },
+  "168": {
+   "views": 11966,
+   "averageViewPercentage": 110.15000000000002,
+   "averageViewDuration": 16,
+   "subscribersGained": 6,
+   "likes": 46,
+   "comments": 0,
+   "leido": "2026-12-25T18:59+00:00"
   }
  },
  "D0lSsDdTmQk": {
@@ -627,6 +645,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-20T19:34+00:00"
+  },
+  "168": {
+   "views": 1918,
+   "averageViewPercentage": 74.12,
+   "averageViewDuration": 23,
+   "subscribersGained": 1,
+   "likes": 10,
+   "comments": 9,
+   "leido": "2026-12-25T18:59+00:00"
   }
  },
  "YvqfVN9KltQ": {
@@ -1022,18 +1049,42 @@
   "6": {
    "views": 1098,
    "leido": "2026-12-23T19:17+00:00"
+  },
+  "48": {
+   "views": 1662,
+   "likes": 10,
+   "comments": 1,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-25T18:59+00:00"
   }
  },
  "-B2kAPYRwqU": {
   "6": {
    "views": 1147,
    "leido": "2026-12-24T01:51+00:00"
+  },
+  "48": {
+   "views": 1212,
+   "likes": 10,
+   "comments": 1,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-25T18:59+00:00"
   }
  },
  "i6UYYGAGELk": {
   "6": {
    "views": 1250,
    "leido": "2026-12-24T01:51+00:00"
+  },
+  "48": {
+   "views": 8537,
+   "likes": 72,
+   "comments": 0,
+   "averageViewPercentage": null,
+   "subscribersGained": 0,
+   "leido": "2026-12-25T18:59+00:00"
   }
  },
  "9vLzDblZzYE": {
@@ -1088,6 +1139,12 @@
   "6": {
    "views": 1,
    "leido": "2026-12-25T11:03+00:00"
+  }
+ },
+ "H6STtXQ8Nno": {
+  "6": {
+   "views": 2,
+   "leido": "2026-12-25T18:59+00:00"
   }
  }
 }
