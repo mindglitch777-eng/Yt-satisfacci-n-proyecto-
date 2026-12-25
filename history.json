@@ -6171,5 +6171,69 @@
    "matiz": 42.4,
    "matiz_fuerza": 0.55
   }
+ },
+ {
+  "fecha": "2026-12-25",
+  "slot": 1,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 6,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 1846696029,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "meta": 7000,
+    "ton": "1000",
+    "paleta": "atardecer",
+    "bola": "1",
+    "l1": "The press *SPINS*",
+    "l2": "Can 1 ball become {meta}?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "I crushed one ball into 7,000 pieces (spinning press) 😱 | Spinning Press #6 #shorts",
+   "description": "One hydraulic press inside a circle. The two plates close and squeeze every ball caught between them into many new balls of a new color, then the press spins 45° and closes again, faster each time, until the circle is full.\n\nSpinning Press — part 6. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "physics simulation",
+    "multiply",
+    "satisfying video",
+    "press",
+    "satisfying",
+    "ball simulation",
+    "asmr physics",
+    "shorts",
+    "spinning",
+    "crush",
+    "satisfying physics"
+   ]
+  },
+  "titulo": "I crushed one ball into 7,000 pieces (spinning press) 😱 | Spinning Press #6 #shorts",
+  "archivo": "release/2026-12-25_2_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-25",
+  "publicar_en": "2026-12-26T18:07:00+00:00",
+  "video_id": "87EqyHEAI-k",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 73.7,
+   "frames": 1710,
+   "huella": [
+    "04d49695c2e1f47e",
+    "44d21e95c0cad67e",
+    "10877cd294da8d2f"
+   ],
+   "matiz": 339.8,
+   "matiz_fuerza": 0.76
+  }
  }
 ]
