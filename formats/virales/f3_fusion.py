@@ -140,7 +140,7 @@ FR = EV = None; FIN = None; VT = 400
 def preparar():
     global FR, EV, FIN, VT
     iv, seed, _ = buscar(); FIN, FR, EV = simular(iv, seed); VT = 145 / iv[0]
-    print('elegido: intervalo', iv, 'semilla', seed, 'final en', FIN)
+    print('elegido: intervalo', iv, 'semilla', seed, 'final en', FIN, file=sys.stderr)
 
 def frame(t):
     img = Image.new('RGBA', (W, H), (0, 0, 0, 255)); gl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
