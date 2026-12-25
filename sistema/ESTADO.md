@@ -2,24 +2,24 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-25T19:29+00:00 (643 s)
+- Última corrida: 2026-12-25T23:31+00:00 (585 s)
 - Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot, liquidos_8anios, engranajes_anios, fusion_nichos, formulas_carrera
-  - I crushed one ball into 7,000 pieces (spinning press) 😱 | Spinning Press #6 #shorts → subido (2026-12-26T18:07 UTC)
-- ⚠️ camino_pared: paleta a 6° de un video reciente de camino_pared
-- ⚠️ QC falló en camino_pared (seed 1113230537): ['paleta_distinta']
+  - Can one ball break every floor? 🤯 | Floors #14 #shorts → subido (2026-12-26T23:37 UTC)
+- ⚠️ anti-repetición: camino_pared tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
+- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #4 #shorts»
+- ⚠️ camino_pared: paleta a 29° de un video reciente de camino_pared
+- ⚠️ QC falló en camino_pared (seed 1902867574): ['huella_unica', 'paleta_distinta']
+- ⚠️ camino_pared: paleta a 36° de un video reciente de camino_pared
+- ⚠️ QC falló en camino_pared (seed 1618805638): ['paleta_distinta']
 - ⚠️ carrera_pisos: paleta a 58° de un video reciente de carrera_pisos
-- ⚠️ QC falló en carrera_pisos (seed 1149517100): ['paleta_distinta']
-- ⚠️ QC falló en carrera_pisos (seed 1980644046): ['paleta_distinta']
+- ⚠️ QC falló en carrera_pisos (seed 1599540014): ['paleta_distinta']
 - ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 - ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts»
-- ⚠️ QC falló en versus_mult (seed 274625254): ['huella_unica']
-- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #4 #shorts»
-- ⚠️ QC falló en camino_pared (seed 61519681): ['huella_unica']
+- ⚠️ QC falló en versus_mult (seed 1750731417): ['huella_unica']
+- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts»
+- ⚠️ QC falló en versus_mult (seed 1708693204): ['huella_unica']
 - ⚠️ slot 1: ningún intento pasó el control de calidad, se saltea
-- ⚠️ prensa_giratoria: paleta a 25° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 643712068): ['paleta_distinta']
-- ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
 <!-- /Fábrica -->
 
 <!-- Arquitecto -->
