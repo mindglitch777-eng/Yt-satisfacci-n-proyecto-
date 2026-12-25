@@ -1,90 +1,76 @@
 {
- "fase": "canales4+detalle",
+ "fase": "nicho escolar",
  "tareas": [
   {
-   "fase": "canales",
-   "salida": "canales4",
-   "canales": [
-    "UC4tbpjQGXCQbIhiFtgZ09KA",
-    "UCwLw1OsvVQjMzKZmeO5vNrQ",
-    "UCwSAmjZ6HjZktjPlKjmIcBA",
-    "UCbKFRINYpJi8agk4oOaFiYQ",
-    "UCbBfVt8dSGhFR5V43X6mKfw",
-    "UC7eW0-f_81EGlkOx_ZtVpQA",
-    "UCrayrQ6EXpASrH6nCRQ6UDw",
-    "UCsSoLdQZtm1btF5Wj35qo-A",
-    "UC-C8eZwxuza3Nijdx9BpPJg"
-   ],
-   "paginas": 4
-  },
-  {
-   "fase": "detalle",
-   "videos": [
-    "x45uH2PBfVU",
-    "3XUQhmMRhYc",
-    "wwOBYC4rI7c",
-    "bgmtGUrQSe0",
-    "j-l6zg_3P6w",
-    "l2YbiPNhJvY",
-    "8YdOoQXw3u0",
-    "4Fll9LZZLsM",
-    "lZQN4jPvuQ8",
-    "OzJ4qYwqxCU",
-    "-P_Lh2CVw3c",
-    "NNraApEAORI",
-    "PGp7usCFIYA",
-    "ZEm5hmSHjec",
-    "qRvUhqzE_gk",
-    "AIPP9sayI7o",
-    "v33Ne8GmiNo",
-    "r151nt3EU3M",
-    "IGw1GgVXJYA",
-    "g6mNkUKFaYQ",
-    "_De3j5TAvQ8",
-    "IBgk6VrTdPc",
-    "Irpm0MZRvqM",
-    "TcjvhqHQFUI",
-    "ytXUWLss0AU",
-    "Nkfew-OCX7s",
-    "HwSX4fLgFJQ",
-    "rGUiTZwsHpk",
-    "YpRdvCl3Li8",
-    "h9GVhQVrtBo",
-    "FB8ZjYQKqVs",
-    "hjGajhzWV08",
-    "RrbFl_BgunU",
-    "i_owIamTSEc",
-    "AohEYQuXlUk",
-    "N6I43KWV2wc",
-    "sqBeqgBzemI",
-    "jaTDTSTpMjY",
-    "h6CHsJ3BP3s",
-    "XykByyMAmNw",
-    "6Qn4YG5-uag",
-    "HJ2yqgs4gCI",
-    "pT5IE9ce-a0",
-    "up-Ul_KYFZ4",
-    "lgNq_gvlpos",
-    "_6oZVeGB-Q4",
-    "EXIayyJk410",
-    "N5_hOr5ROiw",
-    "AiPk_DpRG68",
-    "camJqtt9xMY",
-    "ri4G41q82jA",
-    "CNTBvi3_HD8",
-    "HfzFoj276_0",
-    "ESXkzitisLc",
-    "zy_OldG_6Ps",
-    "eFsrUY5juDc",
-    "vvk1b6qIHFE",
-    "SOcwPJAXtcQ",
-    "HB6_MgkhQsw",
-    "2X1IyAfEUYc",
-    "jlphjHxy7Xw",
-    "3Pf8EKpAdaE",
-    "jeM6FG3Zwxc",
-    "6zX_jympc5I"
-   ]
+   "fase": "descubrir",
+   "salida": "descubrir4",
+   "desde": "2026-11-01T00:00:00Z",
+   "max_busquedas": 12,
+   "cuadrantes": {
+    "rb_es": {
+     "idioma": "es",
+     "busquedas": [
+      [
+       "mi maestra dijo roblox historia",
+       "viewCount"
+      ],
+      [
+       "mi maestra dijo roblox historia",
+       "date"
+      ],
+      [
+       "me hice el dormido en clase roblox animacion",
+       "relevance"
+      ],
+      [
+       "mi mamá me dijo roblox historia animada escuela",
+       "date"
+      ],
+      [
+       "mi maestra prohibió roblox",
+       "relevance"
+      ]
+     ]
+    },
+    "mc_es": {
+     "idioma": "es",
+     "busquedas": [
+      [
+       "mi maestra dijo minecraft animacion historia",
+       "viewCount"
+      ],
+      [
+       "mi maestra dijo minecraft animacion historia",
+       "date"
+      ],
+      [
+       "mi mamá minecraft historia narrada escuela animacion",
+       "relevance"
+      ],
+      [
+       "en mi escuela minecraft historia animada",
+       "date"
+      ]
+     ]
+    },
+    "en": {
+     "idioma": "en",
+     "busquedas": [
+      [
+       "my teacher said roblox story animation",
+       "viewCount"
+      ],
+      [
+       "my teacher banned roblox story",
+       "date"
+      ],
+      [
+       "my teacher minecraft story animation narrated",
+       "viewCount"
+      ]
+     ]
+    }
+   }
   }
  ]
 }
