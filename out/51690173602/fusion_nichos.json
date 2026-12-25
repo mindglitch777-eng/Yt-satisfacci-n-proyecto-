@@ -1,0 +1,100 @@
+elegido: intervalo (0.26, 0.16) semilla 50 final en 30.487499999998587
+{
+ "seg": 32.0,
+ "fps": 60,
+ "frames": 1920,
+ "lufs": -14.0,
+ "true_peak_dbfs": -2.0,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/fusion_nichos_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.4,
+  12.8,
+  19.2,
+  27.52,
+  31.9
+ ],
+ "brillo": [
+  7.0,
+  11.7,
+  15.7,
+  18.5,
+  22.5,
+  26.6
+ ],
+ "movimiento": [
+  1.45,
+  6.05,
+  9.38,
+  11.68,
+  8.8,
+  11.12
+ ],
+ "vara": {
+  "puntaje": 1.0,
+  "fallas": [],
+  "medidas": {
+   "dur": 32.0,
+   "mov_inicio": 3.22,
+   "eventos_seg": 4.22,
+   "escalada": 0.88,
+   "climax_rel": 0.89,
+   "hueco_max_s": 0.0,
+   "relleno": 10.9,
+   "variedad_ritmo": 0.79
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -18.3,
+  "db_ultimo_s": -14.1,
+  "hueco_mudo_s": 0.35
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "4d185ac33d3663b1",
+  "14594984377b96b6",
+  "182c6fd9a436d3e0"
+ ],
+ "matiz": 37.8,
+ "matiz_fuerza": 0.573,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_fusion_nichos.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "fusion_nichos",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/fusion_nichos.mp4",
+ "seg_grabando": 151.7,
+ "seg_total": 167.4,
+ "pico_crudo": 0.709
+}

@@ -1,0 +1,101 @@
+{
+ "seg": 28.0,
+ "fps": 60,
+ "frames": 1680,
+ "lufs": -13.8,
+ "true_peak_dbfs": -2.0,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/engranajes_anios_6cuadros.png",
+ "tiempos": [
+  0.05,
+  5.6,
+  11.2,
+  16.8,
+  24.08,
+  27.9
+ ],
+ "brillo": [
+  37.0,
+  36.0,
+  38.9,
+  40.8,
+  42.8,
+  38.4
+ ],
+ "movimiento": [
+  0.36,
+  2.57,
+  4.92,
+  5.98,
+  14.63,
+  0.03
+ ],
+ "vara": {
+  "puntaje": 0.91,
+  "fallas": [
+   "mov_inicio=0.32 (viral: 0.34–∞)"
+  ],
+  "medidas": {
+   "dur": 28.0,
+   "mov_inicio": 0.32,
+   "eventos_seg": 5.54,
+   "escalada": 0.9,
+   "climax_rel": 0.88,
+   "hueco_max_s": 0.2,
+   "relleno": 5.9,
+   "variedad_ritmo": 0.52
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -16.4,
+  "db_ultimo_s": -12.4,
+  "hueco_mudo_s": 0.15
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": true,
+ "huella": [
+  "54da0be9261635e9",
+  "14964be96f163469",
+  "44a56897376b12ce"
+ ],
+ "matiz": 4.0,
+ "matiz_fuerza": 0.144,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/qc_engranajes_anios.jpg",
+ "notas_virales": [],
+ "genoma": {
+  "formato": "engranajes_anios",
+  "seed": 7,
+  "tono": 0,
+  "hook_texto": null,
+  "controles": {}
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/muestra/engranajes_anios.mp4",
+ "seg_grabando": 137.3,
+ "seg_total": 155.0,
+ "pico_crudo": 0.709
+}
