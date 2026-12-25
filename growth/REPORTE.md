@@ -1,26 +1,26 @@
-# Reporte de crecimiento — 2026-12-24
+# Reporte de crecimiento — 2026-12-25
 
-Videos evaluados: **51** · puntaje mediano 2.54
+Videos evaluados: **53** · puntaje mediano 2.69
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
 | formato | camino_pared | 75% | 4 |
+| camara | deriva | 68% | 10.5 |
 | formato | elipse_luz | 67% | 2.5 |
 | formato | anillo_multi | 67% | 2.5 |
-| formato | batalla_famosos | 67% | 1 |
-| formato | pisos_numeros | 67% | 4 |
+| formato | prensa_giratoria | 67% | 2.5 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 67% | 1 |
-| pagina | grupo=famosos_internet,n=8 | 67% | 1 |
 | pagina | forma=circulo | 67% | 1 |
 | pagina | base=4 | 67% | 1 |
 | pagina | material=vidrio,tablas=360 | 67% | 1 |
 | pagina | meta=3000,modo=columnas,ton=100 | 67% | 1 |
 | pagina | meta=30000,paleta=hielo | 67% | 1 |
 | pagina | forma=hexagono | 67% | 1 |
+| pagina | base=4,bola=blanca,paleta=oceano | 67% | 1 |
 
 ## Videos que superaron 2× la mediana
 
