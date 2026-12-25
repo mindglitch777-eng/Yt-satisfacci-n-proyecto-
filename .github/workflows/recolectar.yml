@@ -1,0 +1,24 @@
+name: Investigación Minecraft y Roblox (solo lectura)
+# Rama aislada: no toca main ni la fábrica. Corre al cambiar pedido.json en esta rama.
+on:
+  push:
+    branches: [investigacion-minecraft-roblox]
+    paths: [pedido.json]
+permissions: { contents: write }
+concurrency: { group: investigacion-mc-rbx, cancel-in-progress: false }
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q Pillow
+      - env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python recolectar.py
+      - if: always()
+        run: |
+          git config user.name "investigacion-bot"; git config user.email "github-actions@users.noreply.github.com"
+          git add datos && git commit -qm "Datos: $(python -c 'import json;print(json.load(open("pedido.json"))["fase"])')" || exit 0
+          git pull -q --rebase && git push -q

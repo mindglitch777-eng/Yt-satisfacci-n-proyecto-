@@ -1,0 +1,226 @@
+{
+ "fase": "descubrir",
+ "max_busquedas": 60,
+ "desde": "2026-01-01T00:00:00Z",
+ "cuadrantes": {
+  "mc_es": {
+   "idioma": "es",
+   "busquedas": [
+    [
+     "historias de minecraft animado",
+     "relevance"
+    ],
+    [
+     "minecraft animacion historia",
+     "viewCount"
+    ],
+    [
+     "minecraft animación español",
+     "viewCount"
+    ],
+    [
+     "minecraft escuela animacion",
+     "relevance"
+    ],
+    [
+     "minecraft familia historia animada",
+     "relevance"
+    ],
+    [
+     "historia de aldeano minecraft",
+     "relevance"
+    ],
+    [
+     "minecraft animacion graciosa español",
+     "relevance"
+    ],
+    [
+     "minecraft historia triste animacion",
+     "viewCount"
+    ],
+    [
+     "minecraft situaciones graciosas animacion",
+     "relevance"
+    ],
+    [
+     "minecraft pobre vs rico historia",
+     "relevance"
+    ],
+    [
+     "minecraft noob hermano historia animada",
+     "relevance"
+    ],
+    [
+     "minecraft pero animado narrado historia corta",
+     "relevance"
+    ]
+   ]
+  },
+  "mc_en": {
+   "idioma": "en",
+   "busquedas": [
+    [
+     "minecraft animation story",
+     "viewCount"
+    ],
+    [
+     "minecraft animation story",
+     "relevance"
+    ],
+    [
+     "minecraft animated shorts",
+     "viewCount"
+    ],
+    [
+     "minecraft school animation",
+     "relevance"
+    ],
+    [
+     "minecraft family story animation",
+     "relevance"
+    ],
+    [
+     "minecraft villager story animation",
+     "viewCount"
+    ],
+    [
+     "minecraft funny animation",
+     "viewCount"
+    ],
+    [
+     "minecraft sad story animation",
+     "relevance"
+    ],
+    [
+     "minecraft relatable animation",
+     "relevance"
+    ],
+    [
+     "minecraft poor vs rich animation",
+     "relevance"
+    ],
+    [
+     "minecraft monster school short",
+     "viewCount"
+    ],
+    [
+     "minecraft mob life story",
+     "relevance"
+    ]
+   ]
+  },
+  "rb_es": {
+   "idioma": "es",
+   "busquedas": [
+    [
+     "historias de roblox",
+     "viewCount"
+    ],
+    [
+     "historias de roblox",
+     "relevance"
+    ],
+    [
+     "roblox animacion historia español",
+     "relevance"
+    ],
+    [
+     "roblox historia de escuela",
+     "relevance"
+    ],
+    [
+     "roblox historia de familia",
+     "relevance"
+    ],
+    [
+     "roblox historia de amigos",
+     "relevance"
+    ],
+    [
+     "roblox historia triste español",
+     "relevance"
+    ],
+    [
+     "roblox animacion graciosa español",
+     "relevance"
+    ],
+    [
+     "roblox situaciones graciosas",
+     "relevance"
+    ],
+    [
+     "roblox pobre vs rico historia",
+     "relevance"
+    ],
+    [
+     "cuento roblox narrado historia corta",
+     "relevance"
+    ],
+    [
+     "roblox animado español",
+     "viewCount"
+    ]
+   ]
+  },
+  "rb_en": {
+   "idioma": "en",
+   "busquedas": [
+    [
+     "roblox animation story",
+     "viewCount"
+    ],
+    [
+     "roblox animation story",
+     "relevance"
+    ],
+    [
+     "roblox animated short",
+     "viewCount"
+    ],
+    [
+     "roblox school story animation",
+     "relevance"
+    ],
+    [
+     "roblox family story",
+     "relevance"
+    ],
+    [
+     "roblox funny animation",
+     "viewCount"
+    ],
+    [
+     "roblox sad story",
+     "relevance"
+    ],
+    [
+     "roblox relatable animation",
+     "relevance"
+    ],
+    [
+     "roblox poor vs rich story",
+     "relevance"
+    ],
+    [
+     "roblox mini movie story",
+     "relevance"
+    ],
+    [
+     "roblox storytime animation",
+     "relevance"
+    ],
+    [
+     "roblox bully story",
+     "relevance"
+    ]
+   ]
+  }
+ },
+ "canales_extra": [
+  "UChSqzxAyXfDiG4Tm-rEyHng",
+  "UCew_WLuO6UbQ9WYSNdxp0rQ",
+  "UCFhLoduc81Sa11TsXRrC6pg",
+  "UCksZwImooFqx5_yhN07obQQ",
+  "UCQ0ld6DyDYSe1_BQyhhldqA"
+ ]
+}
