@@ -1,76 +1,99 @@
 {
- "fase": "nicho escolar",
+ "fase": "nicho escolar canales",
  "tareas": [
   {
-   "fase": "descubrir",
-   "salida": "descubrir4",
-   "desde": "2026-11-01T00:00:00Z",
-   "max_busquedas": 12,
-   "cuadrantes": {
-    "rb_es": {
-     "idioma": "es",
-     "busquedas": [
-      [
-       "mi maestra dijo roblox historia",
-       "viewCount"
-      ],
-      [
-       "mi maestra dijo roblox historia",
-       "date"
-      ],
-      [
-       "me hice el dormido en clase roblox animacion",
-       "relevance"
-      ],
-      [
-       "mi mamá me dijo roblox historia animada escuela",
-       "date"
-      ],
-      [
-       "mi maestra prohibió roblox",
-       "relevance"
-      ]
-     ]
-    },
-    "mc_es": {
-     "idioma": "es",
-     "busquedas": [
-      [
-       "mi maestra dijo minecraft animacion historia",
-       "viewCount"
-      ],
-      [
-       "mi maestra dijo minecraft animacion historia",
-       "date"
-      ],
-      [
-       "mi mamá minecraft historia narrada escuela animacion",
-       "relevance"
-      ],
-      [
-       "en mi escuela minecraft historia animada",
-       "date"
-      ]
-     ]
-    },
-    "en": {
-     "idioma": "en",
-     "busquedas": [
-      [
-       "my teacher said roblox story animation",
-       "viewCount"
-      ],
-      [
-       "my teacher banned roblox story",
-       "date"
-      ],
-      [
-       "my teacher minecraft story animation narrated",
-       "viewCount"
-      ]
-     ]
-    }
-   }
+   "fase": "canales",
+   "salida": "canales5",
+   "canales": [
+    "UChi2zziUCM2dl-64Ks6RBLg",
+    "UC7WUvIaNx2vQcnIpTBvkhfw",
+    "UCUO6u4zLtACSS57w3KVx-qQ",
+    "UCanKHMRAyFxyEJhUyV_VyXQ",
+    "UCgLSpKRFbAW-lBUhkaE2Z4w",
+    "UCYR2QYi9kw3toQb2ENLYYsQ",
+    "UCRfdNVW_V3HEfzwIPRCBrfQ",
+    "UCp53hfaRA5NgSRLrWlDVYyA",
+    "UCh9QKpDIFxdnPqm3s_7WPNg",
+    "UCbUi2PDS8GGr8yFT-Wz_yCg",
+    "UC-MKWygR9WJ_Pu3nC8M-Xyg",
+    "UCdGrw8RErNr2bLIYGof_XzQ",
+    "UCu8fqeK6xQ8aZQj8L5erdMA",
+    "UCtS1A3tWwuv-sYEVKwIBDcg",
+    "UC9TMoqQykNMZB5I3EKAxOuw",
+    "UC12hLDl6EuHzkJHyHJ79Yig",
+    "UCGnn5awAgCL4R2X_HuvvSog",
+    "UCAomjIKgiyu8iN-T9JcjtNA",
+    "UC123oEmZOfKs4bx7GjzeQEA",
+    "UCTztduj-HSxf0_XNg8TeZqg",
+    "UCX8_WF-9EY2yw5AA1VACx_A",
+    "UClnoSRTIp-9Z8dt4TU4FkhQ",
+    "UC0eViMuxqhSStb0qUnCBKDg",
+    "UCBuSJMiMySP0iopy7oKZ-Aw",
+    "UCkulw_9uLFM2EHz5eUK2E2g",
+    "UCfU4B7LJWBKIs_j652REf8A",
+    "UCvdQZ_hZsQxxvoyIWg8URkQ",
+    "UCNWYdpqBRHmpucQCeABM0Vw",
+    "UCAZFuNzzEhOfC6d17uaZUGQ",
+    "UC4rT5W1eDTu5bQVixaECRZg",
+    "UCVVBDPlBRiDqANTs8xgMgEA",
+    "UCd5zQTNfHImXXH6O8DxsHVw",
+    "UC_vjIGZTkUVTIkdqElHyUNw",
+    "UCua5chUVOqIapJsKSHmAHjw",
+    "UCIT3NhmV_SDmsTFL5VA3Z8Q",
+    "UCqWUXlavIptc2ilLGsZyH3g",
+    "UCE9SQYifBGN3f4ygTkjktIQ",
+    "UCMzQi-oZEm2mtMc1fS4xRVQ",
+    "UCQYfKQza4BL1biwc6PWEX_g",
+    "UC1_qw_SkRsGjM1GkoxVb-cw",
+    "UCnNtSXmbvF-VyOc9UwmC97g",
+    "UC6LfSdZg6XeDinBf_OPMvxA",
+    "UCsUY46GswGypAdKy9F8sv1g",
+    "UC9ksYAZOB01aObA1tsgzPeA",
+    "UCrJyqGdf_KiUWIC44FHpOrQ",
+    "UC3ihJWps5JKR5KyGTuzOGmw",
+    "UCeZdny31E83dgPIVlDNB8xw",
+    "UCsI2n64LfpG4Tb20-MzZx7w",
+    "UCXQ3PdWsUNJBLt97E1vt0LQ",
+    "UCGF4moBTgzWd6oVcn6XTFkw",
+    "UCjK6jVttEnY-IqVVjoOB1Mg",
+    "UCxaxM4c_Kdftz5mtgjCLw-Q",
+    "UCr8lXmE7h4XdYZqiIsjkukQ",
+    "UCPEwNQdR03PfQ1jnWpinJzA",
+    "UCGjEiOGe6k6rCNad_CT5qJQ",
+    "UC-_x0s98lMKNbWkVqmaBdPQ",
+    "UCgmb2CV4Lj9j1tJ6dUan02Q",
+    "UC2OyRZIZ_GMjFVuY26-pXQQ",
+    "UCDcOl2tpAdlzCUon5nvlY7A",
+    "UCDfWbmgcQEe_OO6qLbIkqPg",
+    "UCsifk36hax11g0p-zxQu_2A",
+    "UCM85cUO9AE8DHcgNkc1u7Vg",
+    "UCN0dX28z7mV5dBxMqK_aGXw",
+    "UCG2LKrjcgKWCxdNmGysuyeQ",
+    "UCPsK_q-vhVW0gJdAq-VeGpA"
+   ],
+   "paginas": 2
+  },
+  {
+   "fase": "detalle",
+   "salida": "detalle2",
+   "videos": [
+    "qm2TjIzUrHw",
+    "lGtaqv-b4Ds",
+    "gqTIVjxO8uQ",
+    "qxGneeFqLCQ",
+    "30hflbQBcyA",
+    "DyRw8VYdtJs",
+    "5Lli6EUa__M",
+    "4YmcTwXVdQw",
+    "d9L2dCR_nnM",
+    "VxUVpBDnEDg",
+    "J4iqp0OcrGc",
+    "ou0uGKOgzWs",
+    "M1y4TDb9UP8",
+    "Me7RhnrMP1w",
+    "8DOztaAuXUU",
+    "TYGMhISJgY8"
+   ]
   }
  ]
 }
