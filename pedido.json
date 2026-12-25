@@ -1,226 +1,165 @@
 {
- "fase": "descubrir",
- "max_busquedas": 60,
- "desde": "2026-01-01T00:00:00Z",
- "cuadrantes": {
-  "mc_es": {
-   "idioma": "es",
-   "busquedas": [
-    [
-     "historias de minecraft animado",
-     "relevance"
-    ],
-    [
-     "minecraft animacion historia",
-     "viewCount"
-    ],
-    [
-     "minecraft animación español",
-     "viewCount"
-    ],
-    [
-     "minecraft escuela animacion",
-     "relevance"
-    ],
-    [
-     "minecraft familia historia animada",
-     "relevance"
-    ],
-    [
-     "historia de aldeano minecraft",
-     "relevance"
-    ],
-    [
-     "minecraft animacion graciosa español",
-     "relevance"
-    ],
-    [
-     "minecraft historia triste animacion",
-     "viewCount"
-    ],
-    [
-     "minecraft situaciones graciosas animacion",
-     "relevance"
-    ],
-    [
-     "minecraft pobre vs rico historia",
-     "relevance"
-    ],
-    [
-     "minecraft noob hermano historia animada",
-     "relevance"
-    ],
-    [
-     "minecraft pero animado narrado historia corta",
-     "relevance"
-    ]
+ "tareas": [
+  {
+   "fase": "canales",
+   "canales": [
+    "UC-IC1Sv1onK1kWlJTTQfrkw",
+    "UC0AE_22J0kAo30yjasaeFqw",
+    "UC1L_0OERu17kZWQYyyMsSPA",
+    "UC24ugRKUK-YJ9QJ9yzs_HFQ",
+    "UC3BXtvelt1dIBV7Bd0y66XQ",
+    "UC3JFb_pjrfzu-Nuvx8nm8Tg",
+    "UC3lo0OWSiXMc-F2t1EEb1Hw",
+    "UC43IeHdkrLEmpEob_2lKWDA",
+    "UC7IfCnYmExsyABurt8qWqJg",
+    "UC7ui_fqNDQpsclzcSs3ewzA",
+    "UC8_ajLRPr5CR61MRP57qNQg",
+    "UC9iDlvBVMyE4sazC_cjaJ2A",
+    "UCAIA4hApZyK540jKInVwkTQ",
+    "UCC9mPgS1FZ38_lnY9jfMZBA",
+    "UCDD4GC1977ZEc2ETXLOJLeg",
+    "UCE4eANYeql9_VU7823i8keA",
+    "UCEkXfTlFuvdFp03_44m1xVA",
+    "UCEo6KfgEqoVJlNUzH5iOK1w",
+    "UCF8pWseTNaWrG6MGbB_erWg",
+    "UCFLP4Dx9cnvLjpkOaWlYvwA",
+    "UCFr9zkC-N-Mkph3SA7ZcQhg",
+    "UCGK_Op1GJ9t81EyhJDIfG8A",
+    "UCGQ-J4L2tSx7kQUxT75pmYw",
+    "UCHZNI1ru1rP6AQfc-LaL8sw",
+    "UCHxRIK_NniHK6WVeYekQ1WQ",
+    "UCIHhFcvn1XksAQlcvBSNe5Q",
+    "UCIYvVtu8QGQKqof-zJmSSzg",
+    "UCJHN9Q6_vpQtEcjjiTpIiLg",
+    "UCJwlZmNlEf731UaCYxOcACQ",
+    "UCK2WCrRlxqXXKS710sRZHDQ",
+    "UCKFSoyFkxmn1E5dJv1c5URA",
+    "UCK_nokl6wPjQJbpD5BAKvTg",
+    "UCKcCWq8-IGOXg80-RV2pUkg",
+    "UCKqSDd51tNiciOSrrb59-sA",
+    "UCLORFSMT52T1A3khE7bALJA",
+    "UCLZefG8N0Si_GUxIAwji6uQ",
+    "UCM6ASA7tRO4OyEsdBm1EO2w",
+    "UCMp_E5pRSM1HCcOoRUVdBag",
+    "UCPOClr-xmulZASixNO_MCpw",
+    "UCPXzcXM-mTPQLVzfFlo6k-A",
+    "UCQ0ld6DyDYSe1_BQyhhldqA",
+    "UCQ1KiZ9HcrMz4WQ6j745ovg",
+    "UCQ4AvkoyUTweQqMsMno24zA",
+    "UCQ_Y8NK3sGt5cGjDHlPP3gg",
+    "UCR8VW1DkEA1R2AtN-DOtVEg",
+    "UCTONGI5BWhX4A5X7ms_3Amg",
+    "UCUJ0vqQ-m0aSrnixXLfx13g",
+    "UCUTIBXVyNGJIxNhkD1e0Qfw",
+    "UCUayw3SkGYlGK_XosKVbtZg",
+    "UCVw-KRqVYSgCLCaCwgPY7xw",
+    "UCVygDqsJqZGUPhJvpD8s5yg",
+    "UCW8cy7kTPDfEiJrj22C2GFw",
+    "UCWb93FdW5glliv1hIlIdilg",
+    "UCZ-ra3fLlHvmoEv0iXzg3xA",
+    "UCZLXDGJFEiI8DESbhR1IAZg",
+    "UC_NqVr5AA1vziN0ZLR-QiLw",
+    "UC_uksw6ni_l7Mnr2buIwzEg",
+    "UCaAIQQuK0ZpJW_aBZ55PK4g",
+    "UCcN2eyGprJfFdIhsY7Jng4Q",
+    "UCdifZWvFfOCVhrLSJuT0RkA",
+    "UCeq4RgR7S7KG6KRRe4FcaOA",
+    "UCew_WLuO6UbQ9WYSNdxp0rQ",
+    "UCf2gg_AUPn1gODWpWBefrFw",
+    "UCf6mPi8OFImaoeP7WxV-wFQ",
+    "UCfA4BmbSW3yi-rdo-vEZeNA",
+    "UCfAan2Kcp2sbHa5uFBEEzSg",
+    "UCfF7GECIz-rj74KMh9S4ilg",
+    "UCfzL89b-Tz_fhfvm7eQZDDg",
+    "UCgHV9ws3KIKEywKCI5CIssw",
+    "UCgfea7K5YOmnozJYEksVFGw",
+    "UChDAK8IxOdp7dh-r9TjZt9Q",
+    "UChEkE9e8zXMgmNNoTUTiHJg",
+    "UChSqzxAyXfDiG4Tm-rEyHng",
+    "UChWXR2U70zP9xdbfJVnh9NA",
+    "UChnD0jpUnvz6fvqe6W4556g",
+    "UCjT9jpo2JI3Owo3ftsHuPQA",
+    "UCksZwImooFqx5_yhN07obQQ",
+    "UClJyWamVRyIzxbTWyaLHG8A",
+    "UCmQc2QPuY19sTiDs7E4ol4g",
+    "UCmuCtdpTK3a_6wi6LW39o6A",
+    "UCnsMKKJvgDho0hvNfddbJcQ",
+    "UCoAo3vm9pE-zmB49tps9slA",
+    "UCog34Qd9V0uL_yK2-0eI9Kw",
+    "UCp1jT5S2nRWpl6sGFxMSlHA",
+    "UCpOBLHvHIUhMBViwm5FaTCg",
+    "UCpVbtX0cC18k-AtFWP77LdQ",
+    "UCpr6TDn75i5LQIsGfnn3Eww",
+    "UCq0QaP-KqB5h3K0Ofqp6-oQ",
+    "UCr9Fnd5zL0szMijulCnmZkQ",
+    "UCw8MnY7SYd5EP-TvBGHM-Lg",
+    "UCwqk8t9_ohvXpX5MTb4bekA",
+    "UCx2BASOLuq2o_ZM_uxgVh9Q",
+    "UCy6SjqTZH0ow-7PCiEap5mg",
+    "UCygzlxpPe-TAbC26VF__z_Q",
+    "UCzRqgmYXlmnkpFuJ8pbUCzQ"
    ]
   },
-  "mc_en": {
-   "idioma": "en",
-   "busquedas": [
-    [
-     "minecraft animation story",
-     "viewCount"
-    ],
-    [
-     "minecraft animation story",
-     "relevance"
-    ],
-    [
-     "minecraft animated shorts",
-     "viewCount"
-    ],
-    [
-     "minecraft school animation",
-     "relevance"
-    ],
-    [
-     "minecraft family story animation",
-     "relevance"
-    ],
-    [
-     "minecraft villager story animation",
-     "viewCount"
-    ],
-    [
-     "minecraft funny animation",
-     "viewCount"
-    ],
-    [
-     "minecraft sad story animation",
-     "relevance"
-    ],
-    [
-     "minecraft relatable animation",
-     "relevance"
-    ],
-    [
-     "minecraft poor vs rich animation",
-     "relevance"
-    ],
-    [
-     "minecraft monster school short",
-     "viewCount"
-    ],
-    [
-     "minecraft mob life story",
-     "relevance"
-    ]
-   ]
-  },
-  "rb_es": {
-   "idioma": "es",
-   "busquedas": [
-    [
-     "historias de roblox",
-     "viewCount"
-    ],
-    [
-     "historias de roblox",
-     "relevance"
-    ],
-    [
-     "roblox animacion historia español",
-     "relevance"
-    ],
-    [
-     "roblox historia de escuela",
-     "relevance"
-    ],
-    [
-     "roblox historia de familia",
-     "relevance"
-    ],
-    [
-     "roblox historia de amigos",
-     "relevance"
-    ],
-    [
-     "roblox historia triste español",
-     "relevance"
-    ],
-    [
-     "roblox animacion graciosa español",
-     "relevance"
-    ],
-    [
-     "roblox situaciones graciosas",
-     "relevance"
-    ],
-    [
-     "roblox pobre vs rico historia",
-     "relevance"
-    ],
-    [
-     "cuento roblox narrado historia corta",
-     "relevance"
-    ],
-    [
-     "roblox animado español",
-     "viewCount"
-    ]
-   ]
-  },
-  "rb_en": {
-   "idioma": "en",
-   "busquedas": [
-    [
-     "roblox animation story",
-     "viewCount"
-    ],
-    [
-     "roblox animation story",
-     "relevance"
-    ],
-    [
-     "roblox animated short",
-     "viewCount"
-    ],
-    [
-     "roblox school story animation",
-     "relevance"
-    ],
-    [
-     "roblox family story",
-     "relevance"
-    ],
-    [
-     "roblox funny animation",
-     "viewCount"
-    ],
-    [
-     "roblox sad story",
-     "relevance"
-    ],
-    [
-     "roblox relatable animation",
-     "relevance"
-    ],
-    [
-     "roblox poor vs rich story",
-     "relevance"
-    ],
-    [
-     "roblox mini movie story",
-     "relevance"
-    ],
-    [
-     "roblox storytime animation",
-     "relevance"
-    ],
-    [
-     "roblox bully story",
-     "relevance"
-    ]
-   ]
+  {
+   "fase": "descubrir",
+   "salida": "descubrir2",
+   "max_busquedas": 10,
+   "desde": "2026-01-01T00:00:00Z",
+   "cuadrantes": {
+    "mc_es": {
+     "idioma": "es",
+     "busquedas": [
+      [
+       "en este pueblo minecraft historia",
+       "viewCount"
+      ],
+      [
+       "en mi pueblo minecraft animacion regla",
+       "relevance"
+      ]
+     ]
+    },
+    "mc_en": {
+     "idioma": "en",
+     "busquedas": [
+      [
+       "in this town minecraft story",
+       "viewCount"
+      ],
+      [
+       "in this world minecraft animation story narrated",
+       "relevance"
+      ]
+     ]
+    },
+    "rb_es": {
+     "idioma": "es",
+     "busquedas": [
+      [
+       "en este pueblo roblox",
+       "viewCount"
+      ],
+      [
+       "en este mundo roblox historia",
+       "viewCount"
+      ]
+     ]
+    },
+    "rb_en": {
+     "idioma": "en",
+     "busquedas": [
+      [
+       "in this town roblox story",
+       "viewCount"
+      ],
+      [
+       "in this world roblox story animation",
+       "viewCount"
+      ]
+     ]
+    }
+   }
   }
- },
- "canales_extra": [
-  "UChSqzxAyXfDiG4Tm-rEyHng",
-  "UCew_WLuO6UbQ9WYSNdxp0rQ",
-  "UCFhLoduc81Sa11TsXRrC6pg",
-  "UCksZwImooFqx5_yhN07obQQ",
-  "UCQ0ld6DyDYSe1_BQyhhldqA"
- ]
+ ],
+ "fase": "canales+descubrir2"
 }

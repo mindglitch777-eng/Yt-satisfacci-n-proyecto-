@@ -138,11 +138,18 @@ def detalle(p):
         return {"videos": dict(ex.map(uno, p["videos"]))}
 
 
-if __name__ == "__main__":
-    p = json.load(open("pedido.json", encoding="utf-8"))
+def correr(p):
+    USO.update(search=0, otras=0)
+    ERRORES.clear()
     sal = {"descubrir": descubrir, "canales": de_canal, "detalle": detalle}[p["fase"]](p)
-    sal["meta"] = {"recolectado": dt.datetime.now(dt.timezone.utc).isoformat(), "uso": USO, "errores": ERRORES}
-    os.makedirs("datos", exist_ok=True)
-    nombre = p.get("salida", p["fase"])
-    json.dump(sal, open(f"datos/{nombre}.json", "w", encoding="utf-8"), ensure_ascii=False)
+    sal["meta"] = {"recolectado": dt.datetime.now(dt.timezone.utc).isoformat(), "uso": dict(USO), "errores": list(ERRORES)}
+    with open(f"datos/{p.get('salida', p['fase'])}.json", "w", encoding="utf-8") as f:
+        json.dump(sal, f, ensure_ascii=False)
     print({k: len(v) for k, v in sal.items()}, USO, ERRORES[:5])
+
+
+if __name__ == "__main__":
+    pedido = json.load(open("pedido.json", encoding="utf-8"))
+    os.makedirs("datos", exist_ok=True)
+    for tarea in pedido.get("tareas", [pedido]):
+        correr(tarea)
