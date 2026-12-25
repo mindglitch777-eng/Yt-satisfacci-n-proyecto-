@@ -92,8 +92,14 @@ def de_canal(p):
         sal = {}
         # UUSH = Shorts del canal; UUPS = Shorts populares. Prefijos no documentados por Google.
         for lista, pref in (("recientes", "UUSH"), ("populares", "UUPS")):
-            r = get("playlistItems", part="contentDetails", playlistId=pref + cid[2:], maxResults=50)
-            sal[lista] = [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+            sal[lista], tok = [], None
+            for _ in range(p.get("paginas", 1) if lista == "recientes" else 1):
+                r = get("playlistItems", part="contentDetails", playlistId=pref + cid[2:], maxResults=50,
+                        **({"pageToken": tok} if tok else {}))
+                sal[lista] += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+                tok = r.get("nextPageToken")
+                if not tok:
+                    break
         return cid, sal
 
     with ThreadPoolExecutor(6) as ex:

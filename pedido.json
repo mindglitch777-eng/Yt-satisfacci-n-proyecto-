@@ -1,121 +1,98 @@
 {
+ "fase": "canales2+descubrir3",
  "tareas": [
   {
    "fase": "canales",
+   "salida": "canales2",
    "canales": [
-    "UC-IC1Sv1onK1kWlJTTQfrkw",
-    "UC0AE_22J0kAo30yjasaeFqw",
-    "UC1L_0OERu17kZWQYyyMsSPA",
+    "UC1fYzrV2KrPJwtOXKB4mqgg",
+    "UC1sELGmy5jp5fQUugmuYlXQ",
+    "UC36GEMDS2buvdXRnms16oVA",
+    "UC3G_c4EkM7Zus4qZdMPwaKw",
+    "UC4TX3h4QQgsCzndbYag6new",
+    "UC4_Nm6jYVBaBEMYAQI3-obQ",
+    "UC5Cir_uIdUB1r6NEMruzbrg",
+    "UC6QGWJuHd0Dv1tvC9ena3LQ",
+    "UC7lZOHEPEuGMNh4S4TQDUQA",
+    "UC8Dcym4KhTkQv7eCJ87JgCA",
+    "UCBxTpXdYnffF6Ls32EJ8_mg",
+    "UCF4r7zkLghl4dL8QSeqP78A",
+    "UCHQ6IK7bgQM_BkAYqOy7nXA",
+    "UCJ6cez9zt9bov0bd6TbzVQQ",
+    "UCMA3DbSKleVofUC_5KetUMg",
+    "UCQj4VyBT3jOOTFbTbfR_iCA",
+    "UCSuc8R9KugLj44FNh_xZG_g",
+    "UCUR7bAKPNejsEZUQh4kjlOA",
+    "UCYActVNa23TFDHFupgXjYyw",
+    "UCauJWjiS0VnXlhYo7sVufHA",
+    "UCb121WShjcpEutmaNqU0HiQ",
+    "UCbFROYhjQ8PW3DGS8i1xXpg",
+    "UCdhQwHEYe8kKJn4Zv5dyPiA",
+    "UChZiuuNDNVPoYGa2MC93KxQ",
+    "UCiGpAuZzie85WvcfB__bVxg",
+    "UCjBXylasH-Dv7vc0Wv1Zk5Q",
+    "UCjGSxVkO8OCItjshYj9grxg",
+    "UCk0sD7G5OBgr-f_dq2whllg",
+    "UCoqlECDNQxpHHIL_CPMpFHA",
+    "UCorqH2hysKIge2RQHVFNxlw",
+    "UCp7xyDDsBr777d1hpxfG7Kw",
+    "UCpcoJ-TZg-dY14nfB8KPZYw",
+    "UCrIOM_mYFG-3ecq4Hnxi-Dw",
+    "UCr_d6NHPWlI2n05ZNmIdq7g",
+    "UCu4Ier82JrcFuvYDxVy8bzQ",
+    "UCvB_IBe8Cr4SOGK_NqRzBgw",
+    "UCwlYeoiJsel60-S2zKrN2lA"
+   ],
+   "paginas": 1
+  },
+  {
+   "fase": "canales",
+   "salida": "canales3",
+   "canales": [
     "UC24ugRKUK-YJ9QJ9yzs_HFQ",
-    "UC3BXtvelt1dIBV7Bd0y66XQ",
-    "UC3JFb_pjrfzu-Nuvx8nm8Tg",
     "UC3lo0OWSiXMc-F2t1EEb1Hw",
-    "UC43IeHdkrLEmpEob_2lKWDA",
     "UC7IfCnYmExsyABurt8qWqJg",
     "UC7ui_fqNDQpsclzcSs3ewzA",
     "UC8_ajLRPr5CR61MRP57qNQg",
-    "UC9iDlvBVMyE4sazC_cjaJ2A",
-    "UCAIA4hApZyK540jKInVwkTQ",
-    "UCC9mPgS1FZ38_lnY9jfMZBA",
-    "UCDD4GC1977ZEc2ETXLOJLeg",
-    "UCE4eANYeql9_VU7823i8keA",
-    "UCEkXfTlFuvdFp03_44m1xVA",
-    "UCEo6KfgEqoVJlNUzH5iOK1w",
-    "UCF8pWseTNaWrG6MGbB_erWg",
-    "UCFLP4Dx9cnvLjpkOaWlYvwA",
-    "UCFr9zkC-N-Mkph3SA7ZcQhg",
     "UCGK_Op1GJ9t81EyhJDIfG8A",
-    "UCGQ-J4L2tSx7kQUxT75pmYw",
     "UCHZNI1ru1rP6AQfc-LaL8sw",
-    "UCHxRIK_NniHK6WVeYekQ1WQ",
-    "UCIHhFcvn1XksAQlcvBSNe5Q",
-    "UCIYvVtu8QGQKqof-zJmSSzg",
     "UCJHN9Q6_vpQtEcjjiTpIiLg",
-    "UCJwlZmNlEf731UaCYxOcACQ",
-    "UCK2WCrRlxqXXKS710sRZHDQ",
-    "UCKFSoyFkxmn1E5dJv1c5URA",
-    "UCK_nokl6wPjQJbpD5BAKvTg",
-    "UCKcCWq8-IGOXg80-RV2pUkg",
-    "UCKqSDd51tNiciOSrrb59-sA",
-    "UCLORFSMT52T1A3khE7bALJA",
-    "UCLZefG8N0Si_GUxIAwji6uQ",
-    "UCM6ASA7tRO4OyEsdBm1EO2w",
-    "UCMp_E5pRSM1HCcOoRUVdBag",
-    "UCPOClr-xmulZASixNO_MCpw",
-    "UCPXzcXM-mTPQLVzfFlo6k-A",
-    "UCQ0ld6DyDYSe1_BQyhhldqA",
-    "UCQ1KiZ9HcrMz4WQ6j745ovg",
-    "UCQ4AvkoyUTweQqMsMno24zA",
-    "UCQ_Y8NK3sGt5cGjDHlPP3gg",
-    "UCR8VW1DkEA1R2AtN-DOtVEg",
-    "UCTONGI5BWhX4A5X7ms_3Amg",
     "UCUJ0vqQ-m0aSrnixXLfx13g",
-    "UCUTIBXVyNGJIxNhkD1e0Qfw",
     "UCUayw3SkGYlGK_XosKVbtZg",
-    "UCVw-KRqVYSgCLCaCwgPY7xw",
-    "UCVygDqsJqZGUPhJvpD8s5yg",
-    "UCW8cy7kTPDfEiJrj22C2GFw",
     "UCWb93FdW5glliv1hIlIdilg",
-    "UCZ-ra3fLlHvmoEv0iXzg3xA",
-    "UCZLXDGJFEiI8DESbhR1IAZg",
-    "UC_NqVr5AA1vziN0ZLR-QiLw",
-    "UC_uksw6ni_l7Mnr2buIwzEg",
-    "UCaAIQQuK0ZpJW_aBZ55PK4g",
     "UCcN2eyGprJfFdIhsY7Jng4Q",
-    "UCdifZWvFfOCVhrLSJuT0RkA",
     "UCeq4RgR7S7KG6KRRe4FcaOA",
     "UCew_WLuO6UbQ9WYSNdxp0rQ",
-    "UCf2gg_AUPn1gODWpWBefrFw",
     "UCf6mPi8OFImaoeP7WxV-wFQ",
-    "UCfA4BmbSW3yi-rdo-vEZeNA",
-    "UCfAan2Kcp2sbHa5uFBEEzSg",
-    "UCfF7GECIz-rj74KMh9S4ilg",
     "UCfzL89b-Tz_fhfvm7eQZDDg",
-    "UCgHV9ws3KIKEywKCI5CIssw",
-    "UCgfea7K5YOmnozJYEksVFGw",
-    "UChDAK8IxOdp7dh-r9TjZt9Q",
     "UChEkE9e8zXMgmNNoTUTiHJg",
-    "UChSqzxAyXfDiG4Tm-rEyHng",
-    "UChWXR2U70zP9xdbfJVnh9NA",
-    "UChnD0jpUnvz6fvqe6W4556g",
-    "UCjT9jpo2JI3Owo3ftsHuPQA",
-    "UCksZwImooFqx5_yhN07obQQ",
-    "UClJyWamVRyIzxbTWyaLHG8A",
-    "UCmQc2QPuY19sTiDs7E4ol4g",
-    "UCmuCtdpTK3a_6wi6LW39o6A",
-    "UCnsMKKJvgDho0hvNfddbJcQ",
     "UCoAo3vm9pE-zmB49tps9slA",
-    "UCog34Qd9V0uL_yK2-0eI9Kw",
-    "UCp1jT5S2nRWpl6sGFxMSlHA",
     "UCpOBLHvHIUhMBViwm5FaTCg",
-    "UCpVbtX0cC18k-AtFWP77LdQ",
-    "UCpr6TDn75i5LQIsGfnn3Eww",
-    "UCq0QaP-KqB5h3K0Ofqp6-oQ",
-    "UCr9Fnd5zL0szMijulCnmZkQ",
-    "UCw8MnY7SYd5EP-TvBGHM-Lg",
-    "UCwqk8t9_ohvXpX5MTb4bekA",
-    "UCx2BASOLuq2o_ZM_uxgVh9Q",
     "UCy6SjqTZH0ow-7PCiEap5mg",
-    "UCygzlxpPe-TAbC26VF__z_Q",
     "UCzRqgmYXlmnkpFuJ8pbUCzQ"
-   ]
+   ],
+   "paginas": 4
   },
   {
    "fase": "descubrir",
-   "salida": "descubrir2",
-   "max_busquedas": 10,
+   "salida": "descubrir3",
+   "max_busquedas": 12,
    "desde": "2026-01-01T00:00:00Z",
    "cuadrantes": {
     "mc_es": {
      "idioma": "es",
      "busquedas": [
       [
-       "en este pueblo minecraft historia",
+       "minecraft historia escuela primaria anécdota animado",
        "viewCount"
       ],
       [
-       "en mi pueblo minecraft animacion regla",
+       "mi hermano minecraft historia narrada",
        "relevance"
+      ],
+      [
+       "minecraft mamá abuela humor latino",
+       "viewCount"
       ]
      ]
     },
@@ -123,11 +100,15 @@
      "idioma": "en",
      "busquedas": [
       [
-       "in this town minecraft story",
+       "minecraft villager family funny story",
        "viewCount"
       ],
       [
-       "in this world minecraft animation story narrated",
+       "when your mom minecraft animation",
+       "viewCount"
+      ],
+      [
+       "minecraft school story narrated shorts",
        "relevance"
       ]
      ]
@@ -136,11 +117,15 @@
      "idioma": "es",
      "busquedas": [
       [
-       "en este pueblo roblox",
+       "me hice el dormido en clase roblox historia",
+       "relevance"
+      ],
+      [
+       "mi hermano roblox historia narrada",
        "viewCount"
       ],
       [
-       "en este mundo roblox historia",
+       "cuando tu mamá roblox animación",
        "viewCount"
       ]
      ]
@@ -149,17 +134,20 @@
      "idioma": "en",
      "busquedas": [
       [
-       "in this town roblox story",
+       "when your mom roblox animation",
        "viewCount"
       ],
       [
-       "in this world roblox story animation",
+       "my brother roblox story narrated",
        "viewCount"
+      ],
+      [
+       "i pretended roblox story school",
+       "relevance"
       ]
      ]
     }
    }
   }
- ],
- "fase": "canales+descubrir2"
+ ]
 }
