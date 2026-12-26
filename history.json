@@ -6551,5 +6551,69 @@
    "matiz": 183.9,
    "matiz_fuerza": 0.558
   }
+ },
+ {
+  "fecha": "2026-12-26",
+  "slot": 1,
+  "formato": "sierra_x2",
+  "serie": "Saw",
+  "parte": 5,
+  "genoma": {
+   "formato": "sierra_x2",
+   "combo": "base",
+   "seed": 722712378,
+   "tono": 90,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "meta": 800,
+    "paleta": "atardecer",
+    "vuelta": "1.6",
+    "bola": "0.9",
+    "hoja": "violeta",
+    "l1": "*THE SWORD*",
+    "l2": "Can 1 ball become {meta}?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can 1 ball fill the circle? ⚔️ | Saw #5 #shorts",
+   "description": "A glowing sword spins non-stop and sweeps the balls against a fixed bar; every ball caught in the wedge is cut into 2 and flies back out, until the circle is full.\n\nSaw — part 5. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying physics",
+    "sword",
+    "double",
+    "physics simulation",
+    "satisfying video",
+    "satisfying",
+    "asmr physics",
+    "cut",
+    "ball simulation",
+    "shorts",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Can 1 ball fill the circle? ⚔️ | Saw #5 #shorts",
+  "archivo": "release/2026-12-26_2_sierra_x2.mp4",
+  "release_tag": "videos-2026-12-26",
+  "publicar_en": "2026-12-27T21:07:00+00:00",
+  "video_id": "dMug429bt4M",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 78.0,
+   "frames": 1800,
+   "huella": [
+    "1794c292bd836c7a",
+    "1199c6662d99397a",
+    "14972f60e8971b6a"
+   ],
+   "matiz": 79.9,
+   "matiz_fuerza": 0.747
+  }
  }
 ]
