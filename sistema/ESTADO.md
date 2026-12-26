@@ -46,8 +46,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-26T10:34+00:00 · métricas nuevas: 2 · videos evaluados: 60
-- ⚠️ lista negra: gancho_meta|base|1|0 (1 vistas a las 6 h · «Can 1 ball become 300? 🤯 | Hooks #4 #shorts»)
+- Última lectura: 2026-12-26T17:50+00:00 · métricas nuevas: 4 · videos evaluados: 62
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
