@@ -6487,5 +6487,69 @@
    "matiz": 82.1,
    "matiz_fuerza": 0.177
   }
+ },
+ {
+  "fecha": "2026-12-26",
+  "slot": 0,
+  "formato": "prensa_giratoria",
+  "serie": "Spinning Press",
+  "parte": 7,
+  "genoma": {
+   "formato": "prensa_giratoria",
+   "combo": "base",
+   "seed": 1826716441,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "meta": 3000,
+    "ton": "100",
+    "paleta": "oceano",
+    "bola": "1",
+    "l1": "The press *SPINS*",
+    "l2": "Can 1 ball become {meta}?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "The press spins… can 1 ball become 3,000? 🤯 | Spinning Press #7 #shorts",
+   "description": "One hydraulic press inside a circle. The two plates close and squeeze every ball caught between them into many new balls of a new color, then the press spins 45° and closes again, faster each time, until the circle is full.\n\nSpinning Press — part 7. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "crush",
+    "press",
+    "oddly satisfying",
+    "asmr physics",
+    "satisfying physics",
+    "multiply",
+    "satisfying",
+    "physics simulation",
+    "ball simulation",
+    "shorts",
+    "satisfying video",
+    "spinning"
+   ]
+  },
+  "titulo": "The press spins… can 1 ball become 3,000? 🤯 | Spinning Press #7 #shorts",
+  "archivo": "release/2026-12-26_1_prensa_giratoria.mp4",
+  "release_tag": "videos-2026-12-26",
+  "publicar_en": "2026-12-26T21:07:00+00:00",
+  "video_id": "80HM4yhTAjs",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.0,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 130.1,
+   "frames": 1710,
+   "huella": [
+    "04d49785c4e9f47c",
+    "44d09597c0ead47e",
+    "050f7cd495da852e"
+   ],
+   "matiz": 183.9,
+   "matiz_fuerza": 0.558
+  }
  }
 ]
