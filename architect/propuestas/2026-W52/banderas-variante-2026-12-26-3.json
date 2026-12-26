@@ -1,0 +1,165 @@
+{
+ "seg": 31.0,
+ "fps": 60,
+ "frames": 1860,
+ "lufs": -13.9,
+ "true_peak_dbfs": -1.5,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W52/banderas-variante-2026-12-26-3_6cuadros.png",
+ "tiempos": [
+  0.05,
+  6.2,
+  12.4,
+  18.6,
+  26.66,
+  30.9
+ ],
+ "brillo": [
+  11.3,
+  12.3,
+  12.3,
+  10.5,
+  9.7,
+  13.5
+ ],
+ "movimiento": [
+  1.04,
+  1.99,
+  1.88,
+  1.83,
+  2.12,
+  3.58
+ ],
+ "vara": {
+  "puntaje": 0.85,
+  "fallas": [
+   "escalada=0.15 (viral: 0.32–0.99)"
+  ],
+  "medidas": {
+   "dur": 31.0,
+   "mov_inicio": 1.54,
+   "eventos_seg": 3.26,
+   "escalada": 0.15,
+   "climax_rel": 0.95,
+   "hueco_max_s": 0.1,
+   "relleno": -1.7,
+   "variedad_ritmo": 0.87
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -15.2,
+  "db_ultimo_s": -11.7,
+  "hueco_mudo_s": 1.1
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": true,
+  "paleta_distinta": false,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "05cf4adab5c77012",
+  "069ecfc3b2872546",
+  "0edbc38e26d330c6"
+ ],
+ "matiz": 23.2,
+ "matiz_fuerza": 0.78,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W52/qc_banderas.jpg",
+ "notas_virales": [
+  "paleta a 6° de un video reciente de banderas"
+ ],
+ "genoma": {
+  "formato": "banderas",
+  "combo": "banderas-variante-2026-12-26-3",
+  "seed": 1975847202,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "grupo": "europa",
+   "n": "6",
+   "lineas": "20",
+   "ancho": "0.55"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W52/banderas-variante-2026-12-26-3.mp4",
+ "seg_grabando": 64.6,
+ "seg_total": 82.2,
+ "pico_crudo": 0.832,
+ "eventos": [
+  {
+   "t": 0,
+   "tipo": "hud",
+   "l1": "*WHICH FLAG*",
+   "l2": "SURVIVES?",
+   "contador": "Flags left: 6 / 6",
+   "meta": 6
+  },
+  {
+   "t": 0.783,
+   "tipo": "evento",
+   "que": "choque"
+  },
+  {
+   "t": 4.283,
+   "tipo": "evento",
+   "que": "cae",
+   "pais": "ENG",
+   "quedan": 5
+  },
+  {
+   "t": 4.717,
+   "tipo": "evento",
+   "que": "cae",
+   "pais": "FRA",
+   "quedan": 4
+  },
+  {
+   "t": 10.333,
+   "tipo": "evento",
+   "que": "cae",
+   "pais": "ESP",
+   "quedan": 3
+  },
+  {
+   "t": 12.133,
+   "tipo": "evento",
+   "que": "cae",
+   "pais": "NED",
+   "quedan": 2
+  },
+  {
+   "t": 26.383,
+   "tipo": "evento",
+   "que": "cae",
+   "pais": "POR",
+   "quedan": 1
+  },
+  {
+   "t": 26.383,
+   "tipo": "final",
+   "texto": "ITALY WINS!"
+  }
+ ]
+}

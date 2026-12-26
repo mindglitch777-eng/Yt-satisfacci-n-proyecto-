@@ -1,0 +1,332 @@
+{
+ "seg": 14.5,
+ "fps": 60,
+ "frames": 870,
+ "lufs": -14.1,
+ "true_peak_dbfs": -2.3,
+ "cuadros_control": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W52/camino_pared-variante-2026-12-26-2_6cuadros.png",
+ "tiempos": [
+  0.05,
+  2.9,
+  5.8,
+  8.7,
+  12.47,
+  14.4
+ ],
+ "brillo": [
+  23.7,
+  53.0,
+  58.6,
+  62.6,
+  65.7,
+  60.1
+ ],
+ "movimiento": [
+  0.15,
+  11.07,
+  2.67,
+  2.14,
+  2.21,
+  6.69
+ ],
+ "vara": {
+  "puntaje": 1.0,
+  "fallas": [],
+  "medidas": {
+   "dur": 14.5,
+   "mov_inicio": 1.85,
+   "eventos_seg": 3.59,
+   "escalada": 0.6,
+   "climax_rel": 0.89,
+   "hueco_max_s": 0.0,
+   "relleno": 18.6,
+   "variedad_ritmo": 0.69
+  },
+  "umbral": 0.79,
+  "ok": true
+ },
+ "sonido": {
+  "db_primer_s": -24.7,
+  "db_ultimo_s": -31.7,
+  "hueco_mudo_s": 0.75
+ },
+ "qc": {
+  "cuadros_completos": true,
+  "no_negro": true,
+  "en_movimiento": true,
+  "con_sonido": true,
+  "sin_clipping": true,
+  "lufs_ok": true,
+  "suena_al_arrancar": true,
+  "suena_al_final": true,
+  "sin_bache_mudo": true,
+  "satisfactorio": true,
+  "ficha_completa": true,
+  "duracion_14_33": true,
+  "evento_antes_3s": true,
+  "gancho_y_contador": true,
+  "final_en_ultimo_15": true,
+  "huella_unica": false,
+  "paleta_distinta": true,
+  "composicion_como_ref": true
+ },
+ "ok": false,
+ "huella": [
+  "07877a583535d2ca",
+  "17846878b727ce8a",
+  "45c57a19b1e04ece"
+ ],
+ "matiz": 98.7,
+ "matiz_fuerza": 0.193,
+ "composicion": {
+  "25": [],
+  "50": [],
+  "75": []
+ },
+ "lado_a_lado": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W52/qc_camino_pared.jpg",
+ "notas_virales": [
+  "se ve igual a «How small can its space get? 😱 | Path Wall #3 #shorts»"
+ ],
+ "genoma": {
+  "formato": "camino_pared",
+  "combo": "camino_pared-variante-2026-12-26-2",
+  "seed": 635504105,
+  "tono": 0,
+  "pagina": {},
+  "controles": {
+   "forma": "cuadrado",
+   "paleta": "bosque",
+   "bola": "viral"
+  },
+  "titulo": 0
+ },
+ "mp4": "/home/runner/work/Yt-satisfacci-n-proyecto-/Yt-satisfacci-n-proyecto-/architect/propuestas/2026-W52/camino_pared-variante-2026-12-26-2.mp4",
+ "seg_grabando": 31.3,
+ "seg_total": 45.9,
+ "pico_crudo": 0.682,
+ "eventos": [
+  {
+   "t": 0,
+   "tipo": "hud",
+   "l1": "Its !path! becomes a *wall* every bounce",
+   "l2": "How small can its !space! get?",
+   "contador": "Space left: 100.0%",
+   "meta": 100
+  },
+  {
+   "t": 0.367,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.6458283965699021
+  },
+  {
+   "t": 0.933,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.6423225919203923
+  },
+  {
+   "t": 1.35,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.6353359716139115
+  },
+  {
+   "t": 1.783,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.6139635712314058
+  },
+  {
+   "t": 1.983,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.5333512773917167
+  },
+  {
+   "t": 2.2,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.46209444610680056
+  },
+  {
+   "t": 2.433,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.2994762684771723
+  },
+  {
+   "t": 2.867,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.15026097008633826
+  },
+  {
+   "t": 3.65,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.13108577406853417
+  },
+  {
+   "t": 4.133,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.0740527058944264
+  },
+  {
+   "t": 4.667,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.059854321497956685
+  },
+  {
+   "t": 5.133,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.03586093328525022
+  },
+  {
+   "t": 5.583,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.02582673901413943
+  },
+  {
+   "t": 6.083,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.01793288391371828
+  },
+  {
+   "t": 6.467,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.012138132588658604
+  },
+  {
+   "t": 6.95,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.00973281535395581
+  },
+  {
+   "t": 7.367,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.008918747291025169
+  },
+  {
+   "t": 7.75,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.007826975944432777
+  },
+  {
+   "t": 7.933,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.007463672159837478
+  },
+  {
+   "t": 8.083,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.007065324998916938
+  },
+  {
+   "t": 8.317,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.006524191549788243
+  },
+  {
+   "t": 8.5,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.005958994689036736
+  },
+  {
+   "t": 8.667,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.005641713159189968
+  },
+  {
+   "t": 8.85,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.003670954824860391
+  },
+  {
+   "t": 8.95,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.0030212793244130736
+  },
+  {
+   "t": 9.05,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.002140530762331934
+  },
+  {
+   "t": 9.183,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.002072812677990264
+  },
+  {
+   "t": 9.333,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.0015251935390010762
+  },
+  {
+   "t": 9.483,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.0009596279586377074
+  },
+  {
+   "t": 9.75,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.0009025112295697963
+  },
+  {
+   "t": 10.083,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.000608207102420287
+  },
+  {
+   "t": 10.35,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.00032360813861925824
+  },
+  {
+   "t": 10.867,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.0002710115992901933
+  },
+  {
+   "t": 11.417,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.00022456921081782257
+  },
+  {
+   "t": 11.867,
+   "tipo": "evento",
+   "que": "rebote",
+   "espacio": 0.00018445579777550994
+  },
+  {
+   "t": 12.217,
+   "tipo": "final",
+   "texto": "Only 0.0184% left!"
+  }
+ ]
+}
