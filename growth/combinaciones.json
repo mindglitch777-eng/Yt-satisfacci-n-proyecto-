@@ -1,6 +1,7 @@
 {
  "lista_negra": [
-  "carrera_pisos|base|1|2"
+  "carrera_pisos|base|1|2",
+  "gancho_meta|base|1|0"
  ],
  "ganadoras": [
   "anillo_multi|base|0|0",
