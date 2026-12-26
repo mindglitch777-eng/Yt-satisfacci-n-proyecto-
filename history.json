@@ -6298,5 +6298,194 @@
    "matiz": 6.6,
    "matiz_fuerza": 0.826
   }
+ },
+ {
+  "fecha": "2026-12-26",
+  "slot": 1,
+  "formato": "formulas_carrera",
+  "serie": "Formula Race",
+  "parte": 1,
+  "genoma": {
+   "formato": "formulas_carrera",
+   "combo": "base",
+   "seed": 286103245,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "paleta": "pastel",
+    "meta1": 10000,
+    "formulas": "alt",
+    "l1": "FIRST TO 1,000",
+    "l2": "Then 1,000,000."
+   }
+  },
+  "meta": {
+   "title": "Every bounce adds 1 to n. Who wins? 📈 | Formula Race #1 #shorts",
+   "description": "Five tubes, one per formula. Every bounce adds 1 to n and each tube fills with its value: first race to a small goal, then to one million, until n reaches 1,000.\n\nFormula Race — part 1. Which machine should come next? Tell me in the comments.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "factorial",
+    "race",
+    "asmr physics",
+    "satisfying video",
+    "satisfying physics",
+    "shorts",
+    "satisfying",
+    "oddly satisfying",
+    "physics simulation",
+    "math",
+    "ball simulation",
+    "exponential"
+   ]
+  },
+  "titulo": "Every bounce adds 1 to n. Who wins? 📈 | Formula Race #1 #shorts",
+  "archivo": "release/2026-12-26_2_formulas_carrera.mp4",
+  "release_tag": "videos-2026-12-26",
+  "publicar_en": "2026-12-27T02:07:00+00:00",
+  "video_id": "tgMQFPMTmO4",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.7,
+   "true_peak_dbfs": -1.9,
+   "seg_total": 134.4,
+   "frames": 1458,
+   "huella": [
+    "154a6a95376bc94a",
+    "114b6a94b56ec16b",
+    "005f7fa0ac2fac70"
+   ],
+   "matiz": 35.7,
+   "matiz_fuerza": 0.162
+  }
+ },
+ {
+  "fecha": "2026-12-26",
+  "slot": 2,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 15,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1059841618,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "deriva",
+   "pagina": {
+    "base": "4",
+    "paleta": "arcoiris",
+    "bola": "verde",
+    "l1": "Can *ONE* ball break",
+    "l2": "*EVERY* floor?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can one ball break every floor? 🤯 | Floors #15 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 15. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "asmr physics",
+    "ball simulation",
+    "satisfying",
+    "shorts",
+    "numbers",
+    "bounce",
+    "satisfying physics",
+    "physics simulation",
+    "floors",
+    "break",
+    "oddly satisfying",
+    "satisfying video"
+   ]
+  },
+  "titulo": "Can one ball break every floor? 🤯 | Floors #15 #shorts",
+  "archivo": "release/2026-12-26_3_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-26",
+  "publicar_en": "2026-12-27T12:07:00+00:00",
+  "video_id": "BJuak18sTTQ",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 44.4,
+   "frames": 1290,
+   "huella": [
+    "01361d9c677e94b4",
+    "00365f3f47d825ac",
+    "00165f7e857a85f8"
+   ],
+   "matiz": 200.2,
+   "matiz_fuerza": 0.318
+  }
+ },
+ {
+  "fecha": "2026-12-26",
+  "slot": 3,
+  "formato": "banderas",
+  "serie": "Flags",
+  "parte": 3,
+  "genoma": {
+   "formato": "banderas",
+   "combo": "base",
+   "seed": 1038149219,
+   "tono": 0,
+   "hook": 2,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso_deriva",
+   "pagina": {
+    "grupo": "sudamerica",
+    "n": "8",
+    "lineas": "20",
+    "ancho": "0.55",
+    "l1": "Only ^ONE^ flag",
+    "l2": "*SURVIVES*"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Which flag survives? 🌎 | Flags #3 #shorts",
+   "description": "Each flag is tied to the wall by fans of strings; touching the wall ties a new fan. Crossing another flag's strings cuts them, and a flag with no strings left explodes. The last flag standing wins.\n\nFlags — part 3. Watch it again: the end loops into the start.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying video",
+    "satisfying",
+    "ball simulation",
+    "who wins",
+    "shorts",
+    "satisfying physics",
+    "elimination",
+    "asmr physics",
+    "physics simulation",
+    "flags",
+    "countries",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Which flag survives? 🌎 | Flags #3 #shorts",
+  "archivo": "release/2026-12-26_4_banderas.mp4",
+  "release_tag": "videos-2026-12-26",
+  "publicar_en": "2026-12-27T15:07:00+00:00",
+  "video_id": "AsgfNDzAc30",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 89.7,
+   "frames": 1860,
+   "huella": [
+    "509e0fc1f48733b2",
+    "0e91d3d69c8761c6",
+    "129787c5b29770e4"
+   ],
+   "matiz": 82.1,
+   "matiz_fuerza": 0.177
+  }
  }
 ]
