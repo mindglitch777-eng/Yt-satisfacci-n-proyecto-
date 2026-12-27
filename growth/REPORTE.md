@@ -1,16 +1,16 @@
-# Reporte de crecimiento — 2026-12-26
+# Reporte de crecimiento — 2026-12-27
 
-Videos evaluados: **64** · puntaje mediano 2.78
+Videos evaluados: **66** · puntaje mediano 2.78
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| formato | camino_pared | 80% | 5.5 |
+| formato | camino_pared | 76% | 6.5 |
 | pagina | forma=cuadrado | 75% | 2 |
 | tono | 60 | 73% | 3.5 |
-| formato | versus_mult | 70% | 8 |
-| controles | - | 69% | 36.5 |
+| controles | - | 68% | 38.5 |
+| formato | versus_mult | 67% | 8.5 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
 | formato | banderas | 67% | 1 |
@@ -45,5 +45,3 @@ Videos evaluados: **64** · puntaje mediano 2.78
 - Probar más **formato=prensa_multi** (casi sin datos).
 - Probar más **formato=tijera_ritmo** (casi sin datos).
 
-> ⚠️ ganadora: engranajes_anios|base|0|1 (1068 vistas a las 6 h · «Every gear is 5× slower… how long for the last one? ⚙️ | Gear Chain #1 #shorts»)
-> ⚠️ ganadora: liquidos_8anios|base|0|0 (1129 vistas a las 6 h · «5 liquids. One shatters. Then we wait 8 years ⏳ | Slow Liquids #1 #shorts»)

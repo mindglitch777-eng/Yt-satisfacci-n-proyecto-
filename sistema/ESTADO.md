@@ -37,9 +37,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-26T22:23+00:00 · métricas nuevas: 4 · videos evaluados: 64
-- ⚠️ ganadora: engranajes_anios|base|0|1 (1068 vistas a las 6 h · «Every gear is 5× slower… how long for the last one? ⚙️ | Gear Chain #1 #shorts»)
-- ⚠️ ganadora: liquidos_8anios|base|0|0 (1129 vistas a las 6 h · «5 liquids. One shatters. Then we wait 8 years ⏳ | Slow Liquids #1 #shorts»)
+- Última lectura: 2026-12-27T06:30+00:00 · métricas nuevas: 4 · videos evaluados: 66
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
