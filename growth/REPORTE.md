@@ -1,16 +1,16 @@
 # Reporte de crecimiento — 2026-12-27
 
-Videos evaluados: **67** · puntaje mediano 2.73
+Videos evaluados: **69** · puntaje mediano 2.73
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
+| formato | elipse_luz | 80% | 3 |
+| controles | mus=0 | 80% | 3 |
 | formato | camino_pared | 76% | 6.5 |
 | pagina | forma=cuadrado | 75% | 2 |
 | tono | 60 | 73% | 3.5 |
-| formato | pisos_numeros | 68% | 7.5 |
-| controles | - | 68% | 39 |
 | formato | versus_mult | 67% | 8.5 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
@@ -45,4 +45,3 @@ Videos evaluados: **67** · puntaje mediano 2.73
 - Probar más **formato=prensa_multi** (casi sin datos).
 - Probar más **formato=tijera_ritmo** (casi sin datos).
 
-> ⚠️ lista negra: formulas_carrera|base|0|2 (5 vistas a las 6 h · «Every bounce adds 1 to n. Who wins? 📈 | Formula Race #1 #shorts»)

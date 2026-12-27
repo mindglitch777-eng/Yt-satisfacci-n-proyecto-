@@ -58,8 +58,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-27T13:56+00:00 · métricas nuevas: 2 · videos evaluados: 67
-- ⚠️ lista negra: formulas_carrera|base|0|2 (5 vistas a las 6 h · «Every bounce adds 1 to n. Who wins? 📈 | Formula Race #1 #shorts»)
+- Última lectura: 2026-12-27T19:59+00:00 · métricas nuevas: 4 · videos evaluados: 69
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
