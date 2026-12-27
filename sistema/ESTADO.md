@@ -2,48 +2,57 @@
 
 <!-- Fábrica -->
 ## Fábrica
-- Última corrida: 2026-12-27T18:38+00:00 (1367 s)
+- Última corrida: 2026-12-27T23:07+00:00 (2216 s)
 - Videos hechos: 1/6 · subidos ahora: 1 · pendientes recuperados: 0
 - Formatos activos: sierra_x2, elipse_luz, carrera_pisos, gancho_meta, pisos_numeros, versus_mult, prensa_giratoria, banderas, camino_pared, anillo_multi, batalla_brainrot, liquidos_8anios, engranajes_anios, fusion_nichos, formulas_carrera
-  - Every bounce counts… can it reach the bottom? 🔥 | Floors #16 #shorts → subido (2026-12-27T23:37 UTC)
+  - Can 1 ball become 300? 🤯 | Hooks #5 #shorts → subido (2026-12-28T23:37 UTC)
 - ⚠️ anti-repetición: versus_mult tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts»
-- ⚠️ QC falló en versus_mult (seed 1568664024): ['huella_unica']
+- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #1 #shorts»
+- ⚠️ QC falló en versus_mult (seed 239295350): ['huella_unica']
+- ⚠️ camino_pared: paleta a 29° de un video reciente de camino_pared
+- ⚠️ QC falló en camino_pared (seed 33143411): ['paleta_distinta']
+- ⚠️ carrera_pisos: paleta a 57° de un video reciente de carrera_pisos
+- ⚠️ QC falló en carrera_pisos (seed 203911839): ['paleta_distinta']
 - ⚠️ anti-repetición: prensa_giratoria tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ prensa_giratoria: se ve igual a «The press spins… can 1 ball become 5,000? 🤯 | Spinning Press #4 #shorts»
-- ⚠️ QC falló en prensa_giratoria (seed 431047140): ['huella_unica']
-- ⚠️ QC falló en versus_mult (seed 1729543224): ['huella_unica']
-- ⚠️ camino_pared: paleta a 33° de un video reciente de camino_pared
-- ⚠️ QC falló en camino_pared (seed 1595925176): ['paleta_distinta']
-- ⚠️ QC falló en versus_mult (seed 1782464104): ['huella_unica']
-- ⚠️ anti-repetición: camino_pared tiene pocas combinaciones (distancia bajada a 0.26); sumale hooks, títulos o variantes
-- ⚠️ camino_pared: paleta a 40° de un video reciente de camino_pared
-- ⚠️ QC falló en camino_pared (seed 226945219): ['paleta_distinta']
-- ⚠️ slot 2: ningún intento pasó el control de calidad, se saltea
-- ⚠️ carrera_pisos: paleta a 52° de un video reciente de carrera_pisos
-- ⚠️ QC falló en carrera_pisos (seed 2064414880): ['paleta_distinta']
-- ⚠️ carrera_pisos: paleta a 58° de un video reciente de carrera_pisos
-- ⚠️ QC falló en carrera_pisos (seed 1409253008): ['paleta_distinta']
-- ⚠️ prensa_giratoria: paleta a 6° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 1645219412): ['huella_unica', 'paleta_distinta']
+- ⚠️ prensa_giratoria: paleta a 1° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 964881352): ['paleta_distinta']
+- ⚠️ versus_mult: se ve igual a «×4 vs ×5 – who breaks all lines first? 🤯 | Versus #6 #shorts»
+- ⚠️ QC falló en versus_mult (seed 256590234): ['huella_unica']
+- ⚠️ slot 1: ningún intento pasó el control de calidad, se saltea
 - ⚠️ prensa_giratoria: se ve igual a «1 ball vs a spinning 1,000 TON press 💥 | Spinning Press #3 #shorts»
-- ⚠️ prensa_giratoria: paleta a 50° de un video reciente de prensa_giratoria
-- ⚠️ QC falló en prensa_giratoria (seed 1144766871): ['huella_unica', 'paleta_distinta']
+- ⚠️ QC falló en prensa_giratoria (seed 1952382470): ['huella_unica']
+- ⚠️ camino_pared: se ve igual a «Its path becomes a wall every bounce 🤯 | Path Wall #4 #shorts»
+- ⚠️ camino_pared: paleta a 24° de un video reciente de camino_pared
+- ⚠️ QC falló en camino_pared (seed 682348397): ['huella_unica', 'paleta_distinta']
+- ⚠️ QC falló en camino_pared (seed 1297149717): ['huella_unica']
+- ⚠️ QC falló en carrera_pisos (seed 2081695769): ['paleta_distinta']
+- ⚠️ prensa_giratoria: paleta a 2° de un video reciente de prensa_giratoria
+- ⚠️ QC falló en prensa_giratoria (seed 2128639564): ['paleta_distinta']
+- ⚠️ slot 2: ningún intento pasó el control de calidad, se saltea
+- ⚠️ carrera_pisos: paleta a 53° de un video reciente de carrera_pisos
+- ⚠️ QC falló en carrera_pisos (seed 886313314): ['paleta_distinta']
+- ⚠️ carrera_pisos: paleta a 58° de un video reciente de carrera_pisos
+- ⚠️ QC falló en carrera_pisos (seed 386877600): ['paleta_distinta']
 - ⚠️ elipse_luz: se ve igual a «Will they all hit the same point? 🎯 | Ellipse #1 #shorts»
-- ⚠️ elipse_luz: paleta a 54° de un video reciente de elipse_luz
-- ⚠️ QC falló en elipse_luz (seed 375842342): ['suena_al_arrancar', 'huella_unica', 'paleta_distinta']
-- ⚠️ slot 3: ningún intento pasó el control de calidad, se saltea
 - ⚠️ elipse_luz: paleta a 37° de un video reciente de elipse_luz
-- ⚠️ QC falló en elipse_luz (seed 1743425296): ['huella_unica', 'paleta_distinta']
-- ⚠️ anillo_multi: se ve igual a «Every bounce makes a new ball 🤯 | Ring #2 #shorts»
-- ⚠️ QC falló en anillo_multi (seed 1866489718): ['huella_unica']
-- ⚠️ anillo_multi: paleta a 5° de un video reciente de anillo_multi
-- ⚠️ QC falló en anillo_multi (seed 1811312187): ['paleta_distinta']
-- ⚠️ batalla_brainrot: paleta a 6° de un video reciente de batalla_brainrot
-- ⚠️ QC falló en batalla_brainrot (seed 1081891455): ['paleta_distinta']
+- ⚠️ QC falló en elipse_luz (seed 2085178467): ['huella_unica', 'paleta_distinta']
 - ⚠️ elipse_luz: se ve igual a «377 balls, 1 ellipse – every single one hits 🤯 | Ellipse #2 #shorts»
-- ⚠️ elipse_luz: paleta a 29° de un video reciente de elipse_luz
-- ⚠️ QC falló en elipse_luz (seed 300100337): ['huella_unica', 'paleta_distinta']
+- ⚠️ elipse_luz: paleta a 43° de un video reciente de elipse_luz
+- ⚠️ QC falló en elipse_luz (seed 1492805033): ['huella_unica', 'paleta_distinta']
+- ⚠️ anillo_multi: paleta a 4° de un video reciente de anillo_multi
+- ⚠️ QC falló en anillo_multi (seed 1572433763): ['paleta_distinta']
+- ⚠️ slot 3: ningún intento pasó el control de calidad, se saltea
+- ⚠️ anillo_multi: paleta a 6° de un video reciente de anillo_multi
+- ⚠️ QC falló en anillo_multi (seed 2119806254): ['paleta_distinta']
+- ⚠️ anillo_multi: se ve igual a «How many balls can this ring handle? 😱 | Ring #3 #shorts»
+- ⚠️ QC falló en anillo_multi (seed 3785655): ['huella_unica', 'paleta_distinta']
+- ⚠️ batalla_brainrot: paleta a 5° de un video reciente de batalla_brainrot
+- ⚠️ QC falló en batalla_brainrot (seed 1863972789): ['paleta_distinta']
+- ⚠️ batalla_brainrot: paleta a 6° de un video reciente de batalla_brainrot
+- ⚠️ QC falló en batalla_brainrot (seed 1688500431): ['paleta_distinta']
+- ⚠️ rotación: no hay formato libre hace 3 días; uso el que hace más que no sale (gancho_meta). Hacen falta más formatos activos
+- ⚠️ gancho_meta: paleta a 17° de un video reciente de gancho_meta
+- ⚠️ QC falló en gancho_meta (seed 38937644): ['paleta_distinta']
 - ⚠️ slot 4: ningún intento pasó el control de calidad, se saltea
 <!-- /Fábrica -->
 

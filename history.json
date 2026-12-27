@@ -6740,5 +6740,72 @@
    "matiz": 294.4,
    "matiz_fuerza": 0.186
   }
+ },
+ {
+  "fecha": "2026-12-27",
+  "slot": 4,
+  "formato": "gancho_meta",
+  "serie": "Hooks",
+  "parte": 5,
+  "genoma": {
+   "formato": "gancho_meta",
+   "combo": "base",
+   "seed": 1931193551,
+   "tono": 90,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso",
+   "pagina": {
+    "meta": 400,
+    "paleta": "pastel",
+    "bola": "1",
+    "l1": "*PART {parte}*",
+    "l2": "Can 1 ball become {meta}?",
+    "parte": 5,
+    "pieza": "1 HOOK",
+    "proxima": "2 HOOKS"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Can 1 ball become 300? 🤯 | Hooks #5 #shorts",
+   "description": "Two curved hooks spin around a gear like scissors. When they close they trap balls and squeeze them flat: every crushed ball comes out as 4 new ones. Can 1 ball become 300?\n\nHooks — part 5. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "physics simulation",
+    "hook",
+    "satisfying video",
+    "part",
+    "satisfying physics",
+    "gear",
+    "asmr physics",
+    "300",
+    "ball simulation",
+    "shorts",
+    "satisfying",
+    "multiply",
+    "oddly satisfying"
+   ]
+  },
+  "titulo": "Can 1 ball become 300? 🤯 | Hooks #5 #shorts",
+  "archivo": "release/2026-12-27_5_gancho_meta.mp4",
+  "release_tag": "videos-2026-12-27",
+  "publicar_en": "2026-12-28T23:37:00+00:00",
+  "video_id": "FZwFxa4BdUM",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -1.7,
+   "seg_total": 89.0,
+   "frames": 1800,
+   "huella": [
+    "49cc26c6393bc563",
+    "44cc3f1fe8c83323",
+    "40cc3f9f64641b33"
+   ],
+   "matiz": 249.4,
+   "matiz_fuerza": 0.272
+  }
  }
 ]
