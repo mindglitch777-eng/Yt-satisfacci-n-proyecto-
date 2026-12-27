@@ -6615,5 +6615,67 @@
    "matiz": 79.9,
    "matiz_fuerza": 0.747
   }
+ },
+ {
+  "fecha": "2026-12-27",
+  "slot": 3,
+  "formato": "fusion_nichos",
+  "serie": "Final Form",
+  "parte": 1,
+  "genoma": {
+   "formato": "fusion_nichos",
+   "combo": "base",
+   "seed": 31565118,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 0,
+   "camara": "pulso",
+   "pagina": {
+    "tema": "emblemas",
+    "melodia": "twinkle",
+    "borde": 0.0,
+    "l1": "Will the Ball Merge",
+    "l2": "Into Final Form?"
+   }
+  },
+  "meta": {
+   "title": "Will it merge into its FINAL FORM? 🏆 | Final Form #1 #shorts",
+   "description": "Small pieces drop into a rainbow circle. Two equal pieces that touch merge into the next level, eight levels in all, until the final form appears. Each merge plays the next note of a public-domain melody.\n\nFinal Form — part 1. Guess the final number before it ends.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "oddly satisfying",
+    "satisfying video",
+    "asmr physics",
+    "suika",
+    "ball simulation",
+    "physics",
+    "evolution",
+    "satisfying",
+    "shorts",
+    "satisfying physics",
+    "merge",
+    "physics simulation"
+   ]
+  },
+  "titulo": "Will it merge into its FINAL FORM? 🏆 | Final Form #1 #shorts",
+  "archivo": "release/2026-12-27_4_fusion_nichos.mp4",
+  "release_tag": "videos-2026-12-27",
+  "publicar_en": "2026-12-28T12:07:00+00:00",
+  "video_id": "HVEeGyR-nV4",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.9,
+   "true_peak_dbfs": -2.0,
+   "seg_total": 188.8,
+   "frames": 1920,
+   "huella": [
+    "581d0fd23a2de592",
+    "186c4b91666fd9b0",
+    "491c3cc32c3ce337"
+   ],
+   "matiz": 33.1,
+   "matiz_fuerza": 0.583
+  }
  }
 ]
