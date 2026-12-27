@@ -6677,5 +6677,68 @@
    "matiz": 33.1,
    "matiz_fuerza": 0.583
   }
+ },
+ {
+  "fecha": "2026-12-27",
+  "slot": 0,
+  "formato": "pisos_numeros",
+  "serie": "Floors",
+  "parte": 16,
+  "genoma": {
+   "formato": "pisos_numeros",
+   "combo": "base",
+   "seed": 1235994049,
+   "tono": 0,
+   "hook": 1,
+   "acento": null,
+   "controles": {},
+   "titulo": 2,
+   "camara": "fija",
+   "pagina": {
+    "base": "5",
+    "paleta": "caramelo",
+    "bola": "verde",
+    "l1": "Can it break",
+    "l2": "^ALL {meta}^ floors?"
+   },
+   "ganadora": true
+  },
+  "meta": {
+   "title": "Every bounce counts… can it reach the bottom? 🔥 | Floors #16 #shorts",
+   "description": "One ball bounces on numbered floors. Every hit takes 1 off the number; at 0 the floor explodes and the chamber gets smaller, so the ball bounces faster and faster.\n\nFloors — part 16. Subscribe to see the next part of the series.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "floors",
+    "ball simulation",
+    "shorts",
+    "asmr physics",
+    "satisfying video",
+    "satisfying physics",
+    "bounce",
+    "break",
+    "numbers",
+    "oddly satisfying",
+    "physics simulation"
+   ]
+  },
+  "titulo": "Every bounce counts… can it reach the bottom? 🔥 | Floors #16 #shorts",
+  "archivo": "release/2026-12-27_1_pisos_numeros.mp4",
+  "release_tag": "videos-2026-12-27",
+  "publicar_en": "2026-12-27T23:37:00+00:00",
+  "video_id": "HMSKS9co05E",
+  "estado": "subido",
+  "qc": {
+   "lufs": -14.2,
+   "true_peak_dbfs": -1.6,
+   "seg_total": 28.9,
+   "frames": 1290,
+   "huella": [
+    "41331b9e6b6bc194",
+    "015a5b3f42d827f4",
+    "501f5b7a077827a4"
+   ],
+   "matiz": 294.4,
+   "matiz_fuerza": 0.186
+  }
  }
 ]
