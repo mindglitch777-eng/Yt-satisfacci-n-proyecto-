@@ -17,12 +17,12 @@
    2.0
   ],
   "versus_mult": [
-   8.5,
+   9.0,
    3.0
   ],
   "prensa_giratoria": [
-   3.0,
-   2.5
+   4.0,
+   3.0
   ],
   "batalla_famosos": [
    1.0,
@@ -34,7 +34,7 @@
   ],
   "pisos_numeros": [
    6.5,
-   4.0
+   4.5
   ],
   "rebote_acelera": [
    1.0,
@@ -67,12 +67,16 @@
   "engranajes_anios": [
    1.0,
    1.5
+  ],
+  "liquidos_8anios": [
+   1.5,
+   1.0
   ]
  },
  "combo": {
   "base": [
-   34.0,
-   24.0
+   36.0,
+   25.0
   ],
   "rebote_acelera-variante-2026-12-13-3": [
    1.0,
@@ -161,7 +165,7 @@
    1.0
   ],
   "par=3,4": [
-   2.5,
+   3.0,
    2.5
   ],
   "base=5,bola=rosa,paleta=atardecer": [
@@ -189,12 +193,12 @@
    1.0
   ],
   "base=5,bola=cian,paleta=neon": [
-   1.0,
-   2.0
+   2.0,
+   1.5
   ],
   "bola=0.85,meta=3000,paleta=oceano,ton=1000": [
-   1.0,
-   1.5
+   2.0,
+   1.0
   ],
   "base=5,bola=rosa,paleta=caramelo": [
    1.0,
@@ -225,22 +229,34 @@
    1.5
   ],
   "base=4,bola=oro,paleta=fuego": [
-   1.5,
-   1.0
+   1.0,
+   1.5
   ],
   "bola=fuego,forma=hexagono,paleta=bosque": [
    1.0,
    1.5
   ],
   "base=5,bola=verde,paleta=caramelo": [
-   1.5,
-   1.0
+   1.0,
+   1.5
   ],
   "bola=pastel,forma=circulo,paleta=caramelo": [
    1.0,
    1.5
   ],
   "final=arcoiris,paleta=fuego,rel=5": [
+   1.0,
+   1.5
+  ],
+  "fondo=lavanda,martillo=cobre,orden=espejo,paleta=clasica": [
+   1.5,
+   1.0
+  ],
+  "bola=1,meta=7000,paleta=atardecer,ton=1000": [
+   1.0,
+   1.5
+  ],
+  "bola=1,meta=3000,paleta=oceano,ton=100": [
    1.0,
    1.5
   ]
@@ -259,8 +275,8 @@
    3.5
   ],
   "0": [
-   28.0,
-   16.0
+   30.0,
+   17.0
   ],
   "320": [
    1.0,
@@ -290,11 +306,11 @@
   ],
   "1": [
    15.0,
-   8.0
+   9.5
   ],
   "0": [
-   15.0,
-   11.5
+   17.0,
+   11.0
   ],
   "3": [
    1.0,
@@ -303,8 +319,8 @@
  },
  "controles": {
   "-": [
-   30.0,
-   14.5
+   32.0,
+   15.5
   ],
   "t1=,t2=": [
    3.0,
@@ -329,7 +345,7 @@
  },
  "camara": {
   "fija": [
-   12.5,
+   13.5,
    8.0
   ],
   "pulso": [
@@ -337,36 +353,36 @@
    6.0
   ],
   "deriva": [
-   9.0,
-   6.5
+   9.5,
+   7.0
   ],
   "respira": [
-   3.5,
+   4.0,
    4.0
   ],
   "pulso_deriva": [
    6.0,
-   4.5
+   5.0
   ]
  },
  "titulo": {
   "1": [
    7.0,
-   9.5
+   10.0
   ],
   "2": [
-   10.0,
-   7.5
+   9.5,
+   8.5
   ],
   "0": [
-   19.0,
-   10.0
+   21.5,
+   9.5
   ]
  },
  "acento": {
   "-": [
-   34.0,
-   25.0
+   36.0,
+   26.0
   ]
  }
 }

@@ -1043,6 +1043,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-23T19:17+00:00"
+  },
+  "168": {
+   "views": 17068,
+   "averageViewPercentage": 91.58,
+   "averageViewDuration": 20,
+   "subscribersGained": 20,
+   "likes": 151,
+   "comments": 0,
+   "leido": "2026-12-28T22:57+00:00"
   }
  },
  "ga0AquIIGUU": {
@@ -1057,6 +1066,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-23T19:17+00:00"
+  },
+  "168": {
+   "views": 1786,
+   "averageViewPercentage": 78.41,
+   "averageViewDuration": 22,
+   "subscribersGained": 5,
+   "likes": 12,
+   "comments": 0,
+   "leido": "2026-12-28T22:57+00:00"
   }
  },
  "d_Z3nN-3Jc4": {
@@ -1072,6 +1090,15 @@
    "likes": 15,
    "comments": 2,
    "leido": "2026-12-24T01:51+00:00"
+  },
+  "168": {
+   "views": 1479,
+   "averageViewPercentage": 95.9,
+   "averageViewDuration": 17,
+   "subscribersGained": 0,
+   "likes": 15,
+   "comments": 2,
+   "leido": "2026-12-28T22:57+00:00"
   }
  },
  "grql9WD_X7U": {
@@ -1443,12 +1470,30 @@
   "6": {
    "views": 1129,
    "leido": "2026-12-26T22:23+00:00"
+  },
+  "48": {
+   "views": 1195,
+   "averageViewPercentage": 116.52,
+   "averageViewDuration": 22,
+   "subscribersGained": 1,
+   "likes": 4,
+   "comments": 0,
+   "leido": "2026-12-28T22:57+00:00"
   }
  },
  "87EqyHEAI-k": {
   "6": {
    "views": 0,
    "leido": "2026-12-27T06:30+00:00"
+  },
+  "48": {
+   "views": 0,
+   "averageViewPercentage": 0,
+   "averageViewDuration": 0,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "leido": "2026-12-28T22:57+00:00"
   }
  },
  "aOTW-SAUa5M": {
@@ -1461,6 +1506,15 @@
   "6": {
    "views": 1,
    "leido": "2026-12-27T06:30+00:00"
+  },
+  "48": {
+   "views": 1,
+   "averageViewPercentage": 3.1,
+   "averageViewDuration": 0,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "leido": "2026-12-28T22:57+00:00"
   }
  },
  "tgMQFPMTmO4": {
@@ -1491,6 +1545,12 @@
   "6": {
    "views": 3,
    "leido": "2026-12-28T12:23+00:00"
+  }
+ },
+ "HVEeGyR-nV4": {
+  "6": {
+   "views": 2,
+   "leido": "2026-12-28T22:57+00:00"
   }
  }
 }
