@@ -16,7 +16,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: mkdir -p out/$GITHUB_RUN_ID && python -m tools.diag_canal out/$GITHUB_RUN_ID/diag.json
+        run: mkdir -p out/$GITHUB_RUN_ID && python -m tools.frenar_programados out/$GITHUB_RUN_ID/frenar.json; python -m tools.diag_canal out/$GITHUB_RUN_ID/diag.json
       - run: |
           git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
           git fetch origin muestras && git worktree add /tmp/m origin/muestras -b ml
