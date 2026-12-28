@@ -67,7 +67,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-28T01:40+00:00 · métricas nuevas: 3 · videos evaluados: 70
+- Última lectura: 2026-12-28T12:23+00:00 · métricas nuevas: 3 · videos evaluados: 71
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

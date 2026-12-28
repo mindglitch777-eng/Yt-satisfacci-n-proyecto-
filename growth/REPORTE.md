@@ -1,17 +1,17 @@
 # Reporte de crecimiento — 2026-12-28
 
-Videos evaluados: **70** · puntaje mediano 2.71
+Videos evaluados: **71** · puntaje mediano 2.73
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
-| formato | elipse_luz | 80% | 3 |
-| controles | mus=0 | 80% | 3 |
+| tono | 60 | 83% | 4 |
+| pagina | par=2,3 | 80% | 3 |
 | formato | camino_pared | 78% | 7 |
 | pagina | forma=cuadrado | 75% | 2 |
-| tono | 60 | 73% | 3.5 |
-| formato | versus_mult | 68% | 9 |
+| formato | versus_mult | 74% | 9.5 |
+| controles | - | 67% | 42.5 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
 | formato | banderas | 67% | 1 |
@@ -34,6 +34,7 @@ Videos evaluados: **70** · puntaje mediano 2.71
 - [How small can its space get? 😱 | Path Wall #3 #shorts](https://youtube.com/shorts/cb1kDkVEN8o) — 11966 vistas, retención 110.15000000000002%
 - [Bigger multiplier, slower ball? ×4 vs ×5 🔥 | Versus #4 #shorts](https://youtube.com/shorts/im7L0qckkZ0) — 21862 vistas, retención 115.23%
 - [Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts](https://youtube.com/shorts/4Cfsi0rDdiQ) — 22504 vistas, retención 105.67999999999999%
+- [×5 looks faster… but who really wins? 😱 | Versus #7 #shorts](https://youtube.com/shorts/qOmJZGIdxMc) — 5575 vistas, retención 107.62%
 
 ## Qué probar
 
