@@ -1,7 +1,7 @@
 """Diagnóstico de solo lectura: estado en YouTube de los últimos videos subidos (privacidad, para niños, restricciones, vistas)."""
 import json, sys
 from googleapiclient.discovery import build
-from growth.learn import credenciales
+from publish.upload import credenciales
 
 h = json.load(open("history.json"))
 ids = [x["video_id"] for x in h[-60:] if x.get("video_id")]
