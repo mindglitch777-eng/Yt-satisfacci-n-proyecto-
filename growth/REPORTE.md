@@ -1,19 +1,18 @@
 # Reporte de crecimiento — 2026-12-29
 
-Videos evaluados: **78** · puntaje mediano 2.83
+Videos evaluados: **80** · puntaje mediano 2.83
 
 ## Piezas que ganan (probabilidad de superar la mediana)
 
 | gen | valor | prob. | videos |
 |---|---|---|---|
 | tono | 60 | 83% | 4 |
-| formato | versus_mult | 80% | 10.5 |
-| pagina | par=2,3 | 80% | 3 |
+| pagina | par=2,3 | 82% | 3.5 |
+| formato | versus_mult | 81% | 11 |
 | pagina | par=4,5 | 80% | 3 |
 | formato | camino_pared | 78% | 7 |
 | formato | gancho_meta | 75% | 2 |
 | pagina | forma=cuadrado | 75% | 2 |
-| camara | fija | 67% | 21 |
 | formato | espiral_madera | 67% | 1 |
 | formato | prensa_multi | 67% | 1 |
 | pagina | meta=5000,modo=giratoria,ton=100 | 67% | 1 |
@@ -21,6 +20,7 @@ Videos evaluados: **78** · puntaje mediano 2.83
 | pagina | base=4 | 67% | 1 |
 | pagina | material=vidrio,tablas=360 | 67% | 1 |
 | pagina | meta=3000,modo=columnas,ton=100 | 67% | 1 |
+| pagina | meta=30000,paleta=hielo | 67% | 1 |
 
 ## Videos que superaron 2× la mediana
 
@@ -35,11 +35,10 @@ Videos evaluados: **78** · puntaje mediano 2.83
 - [Every bounce cuts its own space… how far can it go? 🔥 | Path Wall #6 #shorts](https://youtube.com/shorts/4Cfsi0rDdiQ) — 22504 vistas, retención 105.67999999999999%
 - [Can one ball break every floor? 🤯 | Floors #5 #shorts](https://youtube.com/shorts/-boW3l-1-lc) — 17068 vistas, retención 91.58%
 - [×5 looks faster… but who really wins? 😱 | Versus #9 #shorts](https://youtube.com/shorts/zKdDKcJuCLo) — 32487 vistas, retención 124.86%
+- [Never bet against 1 ball 🤯 | Race #7 #shorts](https://youtube.com/shorts/xYnaANk0bNc) — 24255 vistas, retención 88.51%
 
 ## Qué probar
 
-- Bajar el uso de **formato=carrera_pisos** (rinde por debajo de la mediana en ≥6 videos).
-- Bajar el uso de **controles=t1=,t2=** (rinde por debajo de la mediana en ≥6 videos).
 - Probar más **formato=batalla_famosos** (casi sin datos).
 - Probar más **formato=rebote_acelera** (casi sin datos).
 - Probar más **formato=espiral_madera** (casi sin datos).
