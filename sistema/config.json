@@ -1,17 +1,14 @@
 {
  "_doc": "Perillas del sistema. Todo lo demás se ajusta solo. Ver MANUAL.md.",
- "videos_por_dia": 6,
+ "videos_por_dia": 1,
  "zona_horaria": "America/Argentina/Buenos_Aires",
  "horarios_publicacion": [
-  "09:07",
-  "12:07",
-  "15:07",
-  "18:07",
-  "20:37",
-  "23:07"
+  "18:07"
  ],
  "idioma": "en",
- "favoritos": ["camino_pared", "prensa_giratoria", "carrera_pisos", "pisos_numeros", "versus_mult"],
+ "favoritos": [],
+ "_fase0": "29/12/2026: 1 video por día, sin favoritos diarios, mismo formato cada 4 días, títulos sin repetir en los últimos 30, alarma (sistema/alarma.py).",
+ "alarma": {"vistas_6h_min": 50, "seguidos": 2, "desde": "2026-12-29T12:00:00+00:00"},
  "camaras": ["pulso", "deriva", "pulso_deriva", "respira", "fija"],
  "antirrepeticion": {
   "ultimos": 50,
@@ -20,7 +17,7 @@
   "intentos": 60,
   "equilibrio": 2,
   "ventana_formato": 4,
-  "dias_entre_mismo_formato": 3,
+  "dias_entre_mismo_formato": 4,
   "ventana_exacta": 40,
   "cambio_minimo_pagina": 0.5
  },

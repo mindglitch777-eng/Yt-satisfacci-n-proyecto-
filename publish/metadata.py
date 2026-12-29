@@ -19,7 +19,8 @@ def rellenar(texto, vals):
     return re.sub(r"\{(\w+)\}", lambda m: (f"{int(v):,}" if str(v := vals[m.group(1)]).isdigit() else str(v)), texto)
 
 
-def hacer(genoma, parte):
+def hacer(genoma, parte, usados=()):
+    """`usados`: títulos base de los últimos videos del canal (fase 0, 29/12): uno ya usado no se repite mientras haya otro."""
     fmt = catalogo()[genoma["formato"]]
     combo = next((c for c in combos(False) if c["id"] == genoma.get("combo")), None)
     titulos = (combo or {}).get("titulos") or fmt["titulos"]
@@ -28,8 +29,11 @@ def hacer(genoma, parte):
     vals = {"parte": parte, **{k: v for k, v in (fmt.get("viral") or {}).items() if isinstance(v, (int, str))},
             **(genoma.get("pagina") or {})}
     i0 = (genoma.get('titulo') or 0) % len(titulos)
-    base = next((t for t in (rellenar(titulos[(i0 + j) % len(titulos)], vals) for j in range(len(titulos))) if t),
-                serie)
+    opciones = [t for t in (rellenar(titulos[(i0 + j) % len(titulos)], vals) for j in range(len(titulos))) if t]
+    usados = list(usados)
+    libres = [t for t in opciones if t not in usados]
+    # si todos se usaron, el que hace más que no sale
+    base = (libres or sorted(opciones, key=lambda t: max(i for i, u in enumerate(usados) if u == t)) or [serie])[0]
     titulo = f"{base} | {serie} #{parte}"
     if len(titulo) > 90:
         titulo = base[:88]

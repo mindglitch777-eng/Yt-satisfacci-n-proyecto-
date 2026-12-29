@@ -150,7 +150,8 @@ def main():
             avisos.append(f"slot {i + 1}: ningún intento pasó el control de calidad, se saltea")
             continue
         hoy_genomas.append(g)
-        meta = hacer(g, parte)
+        usados = [str(h.get("titulo") or "").split(" | ")[0] for h in hist[-30:]]   # fase 0: sin títulos repetidos
+        meta = hacer(g, parte, usados)
         reg = {"fecha": hoy, "slot": i, "formato": g["formato"], "serie": serie, "parte": parte, "genoma": g, "meta": meta,
                "titulo": meta["title"], "archivo": os.path.relpath(base + ".mp4", ROOT), "release_tag": a.release_tag,
                "publicar_en": cuando.astimezone(dt.timezone.utc).isoformat(), "video_id": None, "estado": "sin_subir",

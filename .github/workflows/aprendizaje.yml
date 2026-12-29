@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: "43 */3 * * *"      # cada 3 h: la lectura de las 6 h (lista negra / ganadoras) llega a tiempo
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, actions: write, issues: write }
 concurrency: { group: escribe-en-main, cancel-in-progress: false }
 jobs:
   aprender:
@@ -20,6 +20,11 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m growth.learn
+      - name: Alarma (si YouTube deja de mostrar el canal, pausa la fábrica y avisa)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m sistema.alarma
       - run: |
           git config user.name "fabrica-bot"; git config user.email "github-actions@users.noreply.github.com"
           git add growth/ sistema/ESTADO.md sistema/combos.json
