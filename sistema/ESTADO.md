@@ -67,8 +67,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-28T22:57+00:00 · métricas nuevas: 6 · videos evaluados: 74
-- ⚠️ lista negra: fusion_nichos|base|0|0 (2 vistas a las 6 h · «Will it merge into its FINAL FORM? 🏆 | Final Form #1 #shorts»)
+- Última lectura: 2026-12-29T07:38+00:00 · métricas nuevas: 4 · videos evaluados: 76
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
