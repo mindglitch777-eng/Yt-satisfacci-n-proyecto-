@@ -1,4 +1,4 @@
-# Reporte de crecimiento — 2026-12-29
+# Reporte de crecimiento — 2026-12-30
 
 Videos evaluados: **80** · puntaje mediano 2.83
 
@@ -8,8 +8,8 @@ Videos evaluados: **80** · puntaje mediano 2.83
 |---|---|---|---|
 | tono | 60 | 83% | 4 |
 | pagina | par=2,3 | 82% | 3.5 |
-| formato | versus_mult | 81% | 11 |
 | pagina | par=4,5 | 80% | 3 |
+| formato | versus_mult | 78% | 11.5 |
 | formato | camino_pared | 78% | 7 |
 | formato | gancho_meta | 75% | 2 |
 | pagina | forma=cuadrado | 75% | 2 |
