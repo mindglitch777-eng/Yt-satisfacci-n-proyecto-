@@ -67,7 +67,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2026-12-30T07:12+00:00 · métricas nuevas: 1 · videos evaluados: 80
+- Última lectura: 2026-12-30T17:17+00:00 · métricas nuevas: 3 · videos evaluados: 81
+- ⚠️ Analytics no disponible (<HttpError 500 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-1); uso la Data API (sin retención). Renová el token con tools/obtener_token.py
 <!-- /Aprendizaje -->
 
 <!-- Radar -->
