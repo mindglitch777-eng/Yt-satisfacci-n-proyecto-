@@ -2,7 +2,7 @@ name: Investigacion de productos (solo lectura de YouTube)
 on:
   push:
     branches: [dropshipping-investigacion]
-    paths: [consultas.json, radar.py]
+    paths: [consultas2.json, radar2.py]
 permissions: { contents: write }
 jobs:
   leer:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
-        run: python3 radar.py
+        run: python3 radar2.py
       - run: |
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add resultado.json && git commit -qm "Resultado de lectura" && git push -q
+          git add resultado2.json && git commit -qm "Resultado de lectura" && git push -q
