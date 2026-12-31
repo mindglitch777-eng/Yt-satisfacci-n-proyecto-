@@ -6869,5 +6869,67 @@
    "matiz": 4.0,
    "matiz_fuerza": 0.191
   }
+ },
+ {
+  "fecha": "2026-12-31",
+  "slot": 0,
+  "formato": "formulas_carrera",
+  "serie": "Formula Race",
+  "parte": 2,
+  "genoma": {
+   "formato": "formulas_carrera",
+   "combo": "base",
+   "seed": 762525481,
+   "tono": 0,
+   "hook": 0,
+   "acento": null,
+   "controles": {},
+   "titulo": 1,
+   "camara": "pulso",
+   "pagina": {
+    "paleta": "clasica",
+    "meta1": 100,
+    "formulas": "clasico",
+    "l1": "FIRST TO 1,000",
+    "l2": "Then 1,000,000."
+   }
+  },
+  "meta": {
+   "title": "Which formula grows fastest? Race to a million 🏁 | Formula Race #2 #shorts",
+   "description": "Five tubes, one per formula. Every bounce adds 1 to n and each tube fills with its value: first race to a small goal, then to one million, until n reaches 1,000.\n\nFormula Race — part 2. Should the next one be ×3? Comment below.\n\n100% generated with code: physics, drawing and sound made by us. No AI video, no third-party footage or music.\n#satisfying #physics #shorts",
+   "tags": [
+    "satisfying",
+    "factorial",
+    "satisfying video",
+    "math",
+    "ball simulation",
+    "oddly satisfying",
+    "physics simulation",
+    "satisfying physics",
+    "exponential",
+    "asmr physics",
+    "shorts",
+    "race"
+   ]
+  },
+  "titulo": "Which formula grows fastest? Race to a million 🏁 | Formula Race #2 #shorts",
+  "archivo": "release/2026-12-31_1_formulas_carrera.mp4",
+  "release_tag": "videos-2026-12-31",
+  "publicar_en": "2027-01-01T21:07:00+00:00",
+  "video_id": "QouB7blYUes",
+  "estado": "subido",
+  "qc": {
+   "lufs": -13.8,
+   "true_peak_dbfs": -1.8,
+   "seg_total": 106.3,
+   "frames": 1458,
+   "huella": [
+    "502f2fd0f06f0a2b",
+    "104f6f90946cd36b",
+    "105f7f80ac2dac6c"
+   ],
+   "matiz": 57.5,
+   "matiz_fuerza": 0.311
+  }
  }
 ]
