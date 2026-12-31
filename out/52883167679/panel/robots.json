@@ -1,0 +1,74 @@
+[
+ {
+  "robot": "Aprendizaje (métricas → pesos)",
+  "archivo": "aprendizaje.yml",
+  "hace": "Lee vistas y retención, aprende y vigila la alarma",
+  "estado": "prendido",
+  "horario": "43 */3 * * *",
+  "ultima_vez": "2026-12-30 23:58",
+  "resultado": "success"
+ },
+ {
+  "robot": "Arquitecto (variantes nuevas de la semana)",
+  "archivo": "arquitecto.yml",
+  "hace": "Propone variantes nuevas de la semana",
+  "estado": "prendido",
+  "horario": "37 11 * * 6",
+  "ultima_vez": "2026-12-26 16:57",
+  "resultado": "success"
+ },
+ {
+  "robot": "Diagnóstico del canal (solo lectura)",
+  "archivo": "diag_canal.yml",
+  "hace": "Diagnóstico y datos de este panel",
+  "estado": "prendido",
+  "horario": "a pedido",
+  "ultima_vez": "2026-12-31 02:02",
+  "resultado": "in_progress"
+ },
+ {
+  "robot": "Fábrica (videos del día)",
+  "archivo": "fabrica.yml",
+  "hace": "Graba, revisa y programa los videos del día",
+  "estado": "prendido",
+  "horario": "17 9 * * *, 47 13 * * *, 27 19 * * *",
+  "ultima_vez": "2026-12-27 23:06",
+  "resultado": "success"
+ },
+ {
+  "robot": "Formatos que duran y explotan (solo lectura)",
+  "archivo": "longevos.yml",
+  "hace": "Busca formatos que duran (a pedido)",
+  "estado": "prendido",
+  "horario": "a pedido",
+  "ultima_vez": "2026-12-23 04:37",
+  "resultado": "success"
+ },
+ {
+  "robot": "Muestra (rama de prueba)",
+  "archivo": "muestra.yml",
+  "hace": "Graba muestras para revisar (a pedido)",
+  "estado": "prendido",
+  "horario": "a pedido",
+  "ultima_vez": "2026-12-24 23:58",
+  "resultado": "success"
+ },
+ {
+  "robot": "Pruebas",
+  "archivo": "pruebas.yml",
+  "hace": "Prueba todo el sistema cada noche",
+  "estado": "prendido",
+  "horario": "51 6 * * *",
+  "ultima_vez": "2026-12-31 02:02",
+  "resultado": "success"
+ },
+ {
+  "robot": "Radar (qué explota en el nicho)",
+  "archivo": "radar.yml",
+  "hace": "Mira qué explota en el nicho",
+  "estado": "prendido",
+  "horario": "23 10 * * 5",
+  "ultima_vez": "2026-12-25 17:15",
+  "resultado": "success"
+ }
+]
