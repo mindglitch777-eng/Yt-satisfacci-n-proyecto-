@@ -11,3 +11,9 @@
 - 2026-12-25 · [The press crushed 1 ball into 2,200 pieces… then I hit rewind ⏪ #simul](https://www.youtube.com/shorts/JIpQMia1B8A) · 1,712,376 vistas · 3.9× · prensa
 - 2026-12-25 · [Can a Fuzzy Ball Squeeze Down Santa's Chimney? 🎅🌙 (Wait for It!) #sati](https://www.youtube.com/shorts/U2yDX_fHJ4k) · 1,293,609 vistas · 3.2× · prensa
 - 2026-12-25 · [VFigures 0 TO 9](https://www.youtube.com/shorts/hHdSmTjCiFQ) · 392,772 vistas · 15.4× · ?
+- 2027-01-01 · [Every bounce cuts 5X, the ball GROWS 😳 #satisfying #shorts](https://www.youtube.com/shorts/VUAb1nVnyjU) · 1,647,138 vistas · 6.3× · sierra
+- 2027-01-01 · [How long can one ball dodge four obsidian rams? #oddlysatisfying #sati](https://www.youtube.com/shorts/Vzueic_3jDM) · 613,000 vistas · 15.7× · esquivar
+- 2027-01-01 · [Cutting a Carrot in Half Until the Planck Length 🥕 #shorts](https://www.youtube.com/shorts/G4lwkpeC-8k) · 437,828 vistas · 9.0× · sierra
+- 2027-01-01 · [VFigures LOWRES (down to 1x1!)](https://www.youtube.com/shorts/LzT6C1L2krw) · 151,895 vistas · 6.2× · ?
+- 2027-01-01 · [Cutting an Orange in Half Until the Planck Length 🍊 #shorts](https://www.youtube.com/shorts/aAv0GwYoodo) · 549,855 vistas · 11.3× · sierra
+- 2027-01-01 · [VFigures GOAL](https://www.youtube.com/shorts/QYimSpMMUxI) · 83,122 vistas · 3.4× · ?

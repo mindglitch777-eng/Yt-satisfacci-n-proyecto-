@@ -34,5 +34,5 @@
 
 <!-- Radar -->
 ## Radar
-- Semana 2026-W52: 302 videos, piezas que faltan: anillos que se rompen · referencias nuevas en reference/virales/radar/: 3
+- Semana 2026-W53: 301 videos, piezas que faltan: batalla de colores, martillo · referencias nuevas en reference/virales/radar/: 6
 <!-- /Radar -->

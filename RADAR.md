@@ -1,30 +1,31 @@
-# Radar 2026-W52
+# Radar 2026-W53
 
-302 videos revisados. Top 20 por velocidad × outlier.
+301 videos revisados. Top 20 por velocidad × outlier.
 
 | # | video | canal | vistas | vistas/día | outlier | mecánica |
 |---|---|---|---|---|---|---|
-| 1 | [Cutting a Steak in Half Until the Planck Length 🥩 #shorts](https://www.youtube.com/shorts/MGvJ_gXrHpg) | Neon Bounce HQ | 6,921,136 | 384,508 | 121.4× | sierra 🆕 |
-| 2 | [Can a Fuzzy Ball Light Up Santa's Snowy Night? 🎅🏠 (Wait for ](https://www.youtube.com/shorts/m1vV0-JI-DQ) | Pop Physics Sim | 2,017,836 | 288,262 | 4.9× | elipse de luz |
-| 3 | [The press crushed 1 ball into 2,200 pieces… then I hit rewin](https://www.youtube.com/shorts/JIpQMia1B8A) | OddlyCoded | 1,712,376 | 244,625 | 3.9× | prensa |
-| 4 | [Can a Fuzzy Ball Squeeze Down Santa's Chimney? 🎅🌙 (Wait for ](https://www.youtube.com/shorts/U2yDX_fHJ4k) | Pop Physics Sim | 1,293,609 | 258,722 | 3.2× | prensa |
-| 5 | [VFigures 0 TO 9](https://www.youtube.com/shorts/hHdSmTjCiFQ) | 27Balls | 392,772 | 49,096 | 15.4× | ? |
-| 6 | [Cutting the Universe in Half Until the Planck Length 🌌 #shor](https://www.youtube.com/shorts/rLLTdTDrtV0) | Neon Bounce HQ | 890,146 | 46,850 | 15.6× | sierra |
-| 7 | [Can a Fuzzy Ball Squeeze Through Snow Man Gifts? 🎁 Wait for ](https://www.youtube.com/shorts/Tgnnp07-63E) | Fuzzy Ball 3D | 1,269,914 | 634,957 | –× | prensa 🆕 |
-| 8 | [Can a Fuzzy Ball Follow the Christmas Carol to Santa? 🎶⛪ (Wa](https://www.youtube.com/shorts/_tWqM9S6QuY) | Pop Physics Sim | 688,653 | 344,326 | 1.7× | ? |
-| 9 | [How long can one ball dodge four obsidian rams? #oddlysatisf](https://www.youtube.com/shorts/Vzueic_3jDM) | Splitworks | 199,163 | 49,791 | 10.3× | esquivar |
-| 10 | [VFigures NUMBERS](https://www.youtube.com/shorts/qHUuQvGzZF4) | 27Balls | 301,161 | 43,023 | 11.8× | ? |
-| 11 | [Can a Fuzzy Ball Squeeze Through Santa's Toy Box? 🎅🧩 (Wait f](https://www.youtube.com/shorts/xCv_HWCC-Es) | Pop Physics Sim | 1,258,066 | 157,258 | 3.1× | prensa |
-| 12 | [Can a Fuzzy Ball Fly with Santa Across the Night Sky? 🎅🛷 (Wa](https://www.youtube.com/shorts/HRexye1JZ0g) | Pop Physics Sim | 939,365 | 187,873 | 2.3× | ? |
-| 13 | [Cutting an Orange in Half Until the Planck Length 🍊 #shorts](https://www.youtube.com/shorts/aAv0GwYoodo) | Neon Bounce HQ | 511,639 | 39,357 | 9.0× | sierra |
-| 14 | [Can a Fuzzy Ball Deliver a Gift with Santa by Moonlight? 🌙🎁 ](https://www.youtube.com/shorts/q6leQn3-UYY) | Pop Physics Sim | 280,512 | 280,512 | 0.7× | elipse de luz |
-| 15 | [Rubber Band Ball vs Watermelon #physics #simulation #ball](https://www.youtube.com/shorts/mg4mgh_dHZ4) | Velique | 1,862,262 | 169,297 | –× | carrera |
-| 16 | [The Gear Grows With Every Ball It Crushes… Until It Fills th](https://www.youtube.com/shorts/VEhsuQve1So) | 7against | 333,272 | 166,636 | –× | anillos que se rompen, llenar, prensa |
-| 17 | [How long can one ball dodge six bronze rams? #oddlysatisfyin](https://www.youtube.com/shorts/WQknUPHilTY) | Splitworks | 57,031 | 57,031 | 2.9× | esquivar |
-| 18 | [Cutting a Kiwi in Half Until the Planck Length 🥝 #shorts](https://www.youtube.com/shorts/OG58n_KIgWc) | Neon Bounce HQ | 283,461 | 31,496 | 5.0× | sierra |
-| 19 | [Cutting a Donut in Half Until the Planck Length 🍩 #shorts](https://www.youtube.com/shorts/PMNml3MsBuc) | Neon Bounce HQ | 322,496 | 26,875 | 5.7× | sierra |
-| 20 | [Can a Fuzzy Ball Squeeze Through Teddy's Christmas Treats? 🧸](https://www.youtube.com/shorts/-Z1hkK-CyqU) | Pop Physics Sim | 797,467 | 72,497 | 1.9× | prensa |
+| 1 | [Every bounce cuts 5X, the ball GROWS 😳 #satisfying #shorts](https://www.youtube.com/shorts/VUAb1nVnyjU) | Intermark  | 1,647,138 | 274,523 | 6.3× | sierra |
+| 2 | [1 cut vs 81 cuts 🐉 dragon fruit #shorts](https://www.youtube.com/shorts/0sJAg9KYr44) | Gravity Pop | 1,276,165 | 1,276,165 | –× | carrera, sierra 🆕 |
+| 3 | [How long can one ball dodge four obsidian rams? #oddlysatisf](https://www.youtube.com/shorts/Vzueic_3jDM) | Splitworks | 613,000 | 55,727 | 15.7× | esquivar |
+| 4 | [Cutting a Carrot in Half Until the Planck Length 🥕 #shorts](https://www.youtube.com/shorts/G4lwkpeC-8k) | Neon Bounce HQ | 437,828 | 62,547 | 9.0× | sierra |
+| 5 | [VFigures LOWRES (down to 1x1!)](https://www.youtube.com/shorts/LzT6C1L2krw) | 27Balls | 151,895 | 75,948 | 6.2× | ? |
+| 6 | [Color-Shifting Spiral Ball Multiplier Physics Simulation #si](https://www.youtube.com/shorts/onfIzEBS21I) | kkuriosu | 397,494 | 132,498 | 2.5× | batalla de colores, llegar al centro, multiplicar |
+| 7 | [Cutting an Orange in Half Until the Planck Length 🍊 #shorts](https://www.youtube.com/shorts/aAv0GwYoodo) | Neon Bounce HQ | 549,855 | 27,493 | 11.3× | sierra |
+| 8 | [VFigures GOAL](https://www.youtube.com/shorts/QYimSpMMUxI) | 27Balls | 83,122 | 83,122 | 3.4× | ? |
+| 9 | [1 Ball, 11,110 Pins. How Many Stay Up?](https://www.youtube.com/shorts/8bRX8JAQLek) | One Of 64 | 996,572 | 249,143 | –× | ? |
+| 10 | [Can a Fuzzy Ball Launch the New Year's Eve Fireworks? 🎆✨ (Wa](https://www.youtube.com/shorts/c9y31L9ZBRM) | Pop Physics Sim | 373,957 | 186,978 | 1.2× | ? |
+| 11 | [Can a Fuzzy Ball Follow the Christmas Carol to Santa? 🎶⛪ (Wa](https://www.youtube.com/shorts/_tWqM9S6QuY) | Pop Physics Sim | 759,231 | 84,359 | 2.5× | ? |
+| 12 | [Every slam splits the hydraulic press in two… 1 → 128 presse](https://www.youtube.com/shorts/I9rzCviU8xw) | OddlyCoded | 209,255 | 209,255 | –× | martillo, multiplicar, prensa |
+| 13 | [1 ball vs 5 machines, and it only gets more CHAOTIC!!](https://www.youtube.com/shorts/X0WJyivZxKk) | Ball Vs. Rules | 500,330 | 125,082 | –× | carrera |
+| 14 | [Cutting a Donut in Half Until the Planck Length 🍩 #shorts](https://www.youtube.com/shorts/PMNml3MsBuc) | Neon Bounce HQ | 339,056 | 17,845 | 6.9× | sierra |
+| 15 | [Cutting a Kiwi in Half Until the Planck Length 🥝 #shorts](https://www.youtube.com/shorts/OG58n_KIgWc) | Neon Bounce HQ | 304,577 | 19,036 | 6.2× | sierra |
+| 16 | [Cutting a Phone in Half Until One Transistor 📱 #shorts](https://www.youtube.com/shorts/Y2ay5U3Rc20) | Neon Bounce HQ | 249,733 | 22,703 | 5.1× | sierra |
+| 17 | [Can a Fuzzy Ball Squeeze Through snow man Gifts? ☃️🎁 Wait fo](https://www.youtube.com/shorts/g8peQRlGytw) | Fuzzy Ball 3D | 220,155 | 110,078 | –× | prensa |
+| 18 | [What happens when four ruby rams slam shut? #oddlysatisfying](https://www.youtube.com/shorts/i7f0_84NK8s) | Splitworks | 90,850 | 45,425 | 2.3× | martillo |
+| 19 | [Red to Purple Spiral Ball Simulation #physics #simulation #s](https://www.youtube.com/shorts/xaIJzzcJ83I) | kkuriosu | 177,043 | 88,522 | 1.1× | llegar al centro |
+| 20 | [What Happens When 500 Billiard Balls Hit The Grid? 🎱🟣 #satis](https://www.youtube.com/shorts/yP4Gp_S8ht0) | BALL GRAVITY LOOPS | 190,999 | 95,500 | –× | ? |
 
 ## Piezas que faltan (mecánicas que todavía no tenemos)
 
-- **anillos que se rompen** — 1 outliers. Ej.: https://www.youtube.com/shorts/VEhsuQve1So → grabar 2–3 de estos y subirlos a `reference/videos/raw/`.
+- **martillo** — 2 outliers. Ej.: https://www.youtube.com/shorts/I9rzCviU8xw → grabar 2–3 de estos y subirlos a `reference/videos/raw/`.
+- **batalla de colores** — 1 outliers. Ej.: https://www.youtube.com/shorts/onfIzEBS21I → grabar 2–3 de estos y subirlos a `reference/videos/raw/`.
