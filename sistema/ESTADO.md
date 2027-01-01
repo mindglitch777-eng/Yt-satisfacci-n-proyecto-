@@ -29,7 +29,7 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2027-01-01T07:37+00:00 · métricas nuevas: 1 · videos evaluados: 82
+- Última lectura: 2027-01-01T17:42+00:00 · métricas nuevas: 2 · videos evaluados: 82
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

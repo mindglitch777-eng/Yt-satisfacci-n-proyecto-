@@ -40,6 +40,8 @@ Videos evaluados: **82** · puntaje mediano 2.91
 
 ## Qué probar
 
+- Bajar el uso de **formato=carrera_pisos** (rinde por debajo de la mediana en ≥6 videos).
+- Bajar el uso de **controles=t1=,t2=** (rinde por debajo de la mediana en ≥6 videos).
 - Probar más **formato=batalla_famosos** (casi sin datos).
 - Probar más **formato=rebote_acelera** (casi sin datos).
 - Probar más **formato=espiral_madera** (casi sin datos).
