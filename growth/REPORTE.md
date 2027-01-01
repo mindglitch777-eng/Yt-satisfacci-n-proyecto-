@@ -1,4 +1,4 @@
-# Reporte de crecimiento — 2026-12-31
+# Reporte de crecimiento — 2027-01-01
 
 Videos evaluados: **82** · puntaje mediano 2.91
 

@@ -1556,6 +1556,15 @@
    "averageViewPercentage": null,
    "subscribersGained": 0,
    "leido": "2026-12-27T06:30+00:00"
+  },
+  "168": {
+   "views": 3,
+   "averageViewPercentage": 189.33,
+   "averageViewDuration": 28,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "leido": "2027-01-01T07:37+00:00"
   }
  },
  "H6STtXQ8Nno": {
@@ -1794,6 +1803,12 @@
    "likes": 0,
    "comments": 0,
    "leido": "2026-12-30T23:59+00:00"
+  }
+ },
+ "FL3BHhFwquo": {
+  "6": {
+   "views": 0,
+   "leido": "2027-01-01T07:37+00:00"
   }
  }
 }
