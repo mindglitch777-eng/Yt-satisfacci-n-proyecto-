@@ -2,10 +2,10 @@ name: Medición semanal Tino Blox (solo lectura)
 # Rama aislada del canal Tino Blox: no toca main ni la fábrica. Corre al cambiar pedido.json en esta rama.
 on:
   push:
-    branches: [claude/project-thread-nb12px]
+    branches: [claude/project-thread-plcbmk]
     paths: [pedido.json]
 permissions: { contents: write }
-concurrency: { group: investigacion-mc-rbx, cancel-in-progress: false }
+concurrency: { group: investigacion-plcbmk, cancel-in-progress: false }
 jobs:
   recolectar:
     runs-on: ubuntu-latest
