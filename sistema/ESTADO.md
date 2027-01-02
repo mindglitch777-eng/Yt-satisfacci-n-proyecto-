@@ -27,7 +27,8 @@
 
 <!-- Aprendizaje -->
 ## Aprendizaje
-- Última lectura: 2027-01-02T00:05+00:00 · métricas nuevas: 1 · videos evaluados: 82
+- Última lectura: 2027-01-02T07:03+00:00 · métricas nuevas: 0 · videos evaluados: 82
+- ⚠️ lista negra: formulas_carrera|base|0|1 (0 vistas a las 6 h · «Which formula grows fastest? Race to a million 🏁 | Formula Race #2 #shorts»)
 <!-- /Aprendizaje -->
 
 <!-- Radar -->

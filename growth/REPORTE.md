@@ -48,3 +48,4 @@ Videos evaluados: **82** · puntaje mediano 2.91
 - Probar más **formato=prensa_multi** (casi sin datos).
 - Probar más **formato=tijera_ritmo** (casi sin datos).
 
+> ⚠️ lista negra: formulas_carrera|base|0|1 (0 vistas a las 6 h · «Which formula grows fastest? Race to a million 🏁 | Formula Race #2 #shorts»)
